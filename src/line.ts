@@ -167,12 +167,17 @@ function ringPaths(facts: BodyFacts, pose: Pose, frame: Frame, stroke: string, h
   const e1 = pose.meridian;
   const e2 = cross(pose.pole, pose.meridian);
   const ring = (r: number, theta: number): Vec3 => [r * (Math.cos(theta) * e1[0] + Math.sin(theta) * e2[0]), r * (Math.cos(theta) * e1[1] + Math.sin(theta) * e2[1]), r * (Math.cos(theta) * e1[2] + Math.sin(theta) * e2[2])];
+  // Start where the ring crosses the picture plane towards the viewer. The two
+  // half-ellipses share their endpoints so there is no break where they meet.
+  const seam = Math.atan2(-e1[2], e2[2]);
+  const half = 60;
   const edge = (km: number, opacity: number, width: number): void => {
     const r = (km / facts.radiusKm) * scaleBy;
-    const pts: Vec3[] = [];
-    for (let k = 0; k <= 120; k += 1) pts.push(ring(r, (k / 120) * 2 * Math.PI));
-    for (const part of runs(pts, (p) => p[2] < 0)) back.push(`<path d="${path(frame, part)}" fill="none" stroke="${stroke}" stroke-opacity="${n(opacity)}" stroke-width="${n(width)}"/>`);
-    for (const part of runs(pts, (p) => p[2] >= 0)) front.push(`<path d="${path(frame, part)}" fill="none" stroke="${stroke}" stroke-opacity="${n(opacity)}" stroke-width="${n(width)}"/>`);
+    const points: Vec3[] = [];
+    for (let k = 0; k < 2 * half; k += 1) points.push(ring(r, seam + (k / half) * Math.PI));
+    const style = `fill="none" stroke="${stroke}" stroke-opacity="${n(opacity)}" stroke-width="${n(width)}"`;
+    back.push(`<path d="${path(frame, [...points.slice(half), points[0]!])}" ${style}/>`);
+    front.push(`<path d="${path(frame, points.slice(0, half + 1))}" ${style}/>`);
   };
   for (const band of facts.rings) {
     const wide = (band.to - band.from) / facts.radiusKm > 0.02;

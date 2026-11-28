@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Illustrated fact sheets** (MODULES-1893). The Sun, eight planets and Pluto have line portraits with English and Japanese alt text in `/fact-sheets`. The public fact-sheet page shows the selected portrait, description, measurements and sources in English or Japanese. The line renderer joins the front and back ring arcs without a gap.
+
 ## [0.91.0] - 2026-11-27
 
 - **Measured lunar polar relief** (MODULES-1906). Close views use Lunar Orbiter Laser Altimeter elevations for the slopes at both poles, with the existing colour map. The illumination of crater walls follows the Sun.

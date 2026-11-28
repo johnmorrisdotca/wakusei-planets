@@ -225,6 +225,8 @@ export interface FactSheet {
   knownMoons: number;
   moonsReadOn: string;
   nasaPage: string;
+  /** The family's line portrait. Use the public URL, or the relative path when serving the Pages build yourself. */
+  picture: { path: string; url: string; alt: { en: string; ja: string } };
   /** Mean surface gravity, m/s², the same figure as `/body-physics`. Giant planets: the mean at 1 bar. The Sun: equatorial. */
   gravityMs2: number;
   description: { en: string; ja: string };
@@ -339,6 +341,7 @@ export function factSheet(id: FactSheetId): FactSheet {
   if (!FACT_SHEET_IDS.includes(id)) throw new RangeError(`There is no fact sheet for "${String(id)}"; it has one for ${FACT_SHEET_IDS.join(", ")}.`);
   const facts = BODIES[id];
   const au = id === "sun" ? 0 : journeyStop(id).sunAu;
+  const picturePath = `fact-sheet-pictures/${id}.svg`;
   const km = (value: number): Length => ({ km: value, miles: value / KM_PER_MILE });
   return {
     id,
@@ -352,6 +355,11 @@ export function factSheet(id: FactSheetId): FactSheet {
     knownMoons: MOONS[id],
     moonsReadOn: MOONS_READ_ON,
     nasaPage: NASA[id],
+    picture: {
+      path: picturePath,
+      url: `https://johnmorrisdotca.github.io/wakusei-planets/${picturePath}`,
+      alt: { en: `Line drawing of ${facts.name.en}`, ja: `${facts.name.ja}の線画` },
+    },
     gravityMs2: GRAVITY_MS2[id],
     description: { ...DESCRIPTION[id] },
   };

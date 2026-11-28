@@ -2,7 +2,7 @@
 // into site/, and the dev server serves the same files, so the tests play the page that is published. The page's words, in both languages, are demo/words.js.
 import { readFileSync } from "node:fs";
 
-import { pageCreditsHtml, pageHeaderHtml, type PageTexts } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { pageCreditsHtml, pageHeaderHtml, type PageCredits, type PageTexts } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { WORDS } from "../demo/words.js";
 import { BODIES, MOONS_OF } from "../src/facts.ts";
 import { MOON_PAGE_HOSTS, moonPage, type MoonPageHost } from "../src/moon-pages/data.ts";
@@ -26,19 +26,25 @@ const scripts = (script: string): string =>
 const said = WORDS as { en: Record<string, string>; ja: Record<string, string> };
 
 /** The family's page frame: what the page is and where its data comes from, in place of `<!--frame:header-->` and `<!--frame:credits-->`. */
-function frame(html: string, title: string, description: string, embed = false): string {
+interface FrameOptions {
+  embed?: boolean;
+  japanese?: PageTexts["ja"];
+  credits?: PageCredits;
+}
+
+function frame(html: string, title: string, description: string, { embed = false, japanese, credits }: FrameOptions = {}): string {
   const name = "Wakusei Planets 惑星";
   const what = title.startsWith(name) ? title.slice(name.length).replace(/^[:\s]+/, "") || title : title;
-  const texts: PageTexts = { en: { name, what, description } };
-  const credits = pageCreditsHtml({ en: said.en.credits!, ja: said.ja.credits! }, { href: NOTICE, embed });
+  const texts: PageTexts = { en: { name, what, description }, ...(japanese ? { ja: japanese } : {}) };
+  const creditLine = pageCreditsHtml(credits ?? { en: said.en.credits!, ja: said.ja.credits! }, { href: NOTICE, embed });
   const header = embed ? "" : pageHeaderHtml(texts, { meta: true, sheets: "kids.html" });
-  return html.replace("<!--frame:header-->", header).replace("<!--frame:credits-->", credits);
+  return html.replace("<!--frame:header-->", header).replace("<!--frame:credits-->", creditLine);
 }
 
 /** A page of the demo with the family's blocks put in where its comments say. */
-function render(file: string, title: string, description: string): string {
+function render(file: string, title: string, description: string, options?: FrameOptions): string {
   const html = readFileSync(new URL(`../demo/${file}`, import.meta.url), "utf8");
-  return frame(html, title, description)
+  return frame(html, title, description, options)
     .replace("<!--family:head-->", familyHead({ id, title, description }))
     .replace("<!--family:header-->", familyHeader({ id, links: LINKS }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
@@ -93,6 +99,13 @@ export const renderPlan = (): string =>
 export const renderKepler = (): string =>
   render("kepler.html", "Wakusei Planets 惑星: Kepler’s laws", "Compare the semimajor axes and periods of real orbits, see equal areas swept in equal time, and adjust a practice orbit. English and Japanese.");
 
+/** The illustrated sheets for the Sun, the eight planets and Pluto. */
+export const renderFactSheets = (): string =>
+  render("fact-sheets.html", `Wakusei Planets 惑星: ${WORDS.en.fs_scope}`, WORDS.en.fs_meta, {
+    japanese: { name: "Wakusei Planets 惑星", what: WORDS.ja.fs_scope, description: WORDS.ja.fs_meta },
+    credits: { en: WORDS.en.fs_credits, ja: WORDS.ja.fs_credits },
+  });
+
 /** The flat map page. */
 export const renderFlat = (): string =>
   render("flat.html", "Wakusei Planets 惑星: flat maps of any body", "Any planet, dwarf planet or moon the package has a picture of, flat: as the photograph or as a line map, with day and night for any time, the sunrise line, the landing, rover and crash sites and named features, and the spacecraft in orbit round the Moon and Mars. English and Japanese, no WebGL.");
@@ -141,7 +154,7 @@ export function renderMoons(host: MoonPageHost): string {
 /** demo/embed.html, the frame a page puts in an iframe: the credit line, and no family header. */
 export function renderEmbed(): string {
   const html = readFileSync(new URL("../demo/embed.html", import.meta.url), "utf8");
-  return frame(html, "Wakusei Planets 惑星: embed", "A body in a frame for another page.", true);
+  return frame(html, "Wakusei Planets 惑星: embed", "A body in a frame for another page.", { embed: true });
 }
 
 /** The code builder, which is its own page and still gets the family's page frame. */
