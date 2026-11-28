@@ -7,6 +7,8 @@ description: Fact sheets for the Sun, the planets and Pluto and eight solar-syst
 
 `/fact-sheets` is what a page about a planet usually says, as data you can print, search or put in a card: size, distance from the Sun, the length of the year and of the day, the number of known moons, NASA's own page, and a short description in English and Japanese. It has no browser code, so it runs on a server.
 
+Open the illustrated sheet and choose a body. [Fact sheets](https://johnmorrisdotca.github.io/wakusei-planets/fact-sheets.html?body=mars).
+
 ```ts
 import { factSheet } from "@johnmorrisdotca/wakusei-planets/fact-sheets";
 
@@ -14,6 +16,7 @@ const mars = factSheet("mars");
 console.log(mars.name.en, mars.name.ja);
 console.log(Math.round(mars.radius.km), Math.round(mars.distanceFromSun.miles / 1e6), mars.yearDays, mars.rotationHours.toFixed(1));
 console.log(mars.knownMoons, mars.moonsReadOn, mars.nasaPage);
+console.log(mars.picture.url, mars.picture.alt.en);
 console.log(mars.description.en);
 ```
 
@@ -27,6 +30,7 @@ console.log(mars.description.en);
 | `rotationHours`, `retrograde` | the time to turn once against the stars, and whether it turns backwards (Venus, Uranus, Pluto). This is not the length of a solar day |
 | `knownMoons`, `moonsReadOn` | the number of known moons and the date it was read: the count grows as moons are found. It is the count of `/moon-catalogue` |
 | `nasaPage` | NASA's own page about the body |
+| `picture` | a self-contained line portrait. Use `url` as the image source and `alt.en` or `alt.ja` as its alt text. `path` is relative to the root of the Pages build |
 | `gravityMs2` | the mean surface gravity in m/s², the same figure as `/body-physics` (for Jupiter, Saturn, Uranus and Neptune, the mean at the 1 bar level; for the Sun, the equatorial surface gravity). NASA's fact sheets, read 2026-11-18 |
 | `description` | a short description in our own words, `en` and `ja` |
 

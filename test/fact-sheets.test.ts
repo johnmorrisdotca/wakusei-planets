@@ -64,6 +64,15 @@ test("a sheet's size, distance and spin are the package's own numbers, in km and
   }
 });
 
+test("each of the ten sheets exposes a public picture and alt text in both languages", () => {
+  for (const id of FACT_SHEET_IDS) {
+    const { name, picture } = factSheet(id);
+    assert.equal(picture.path, `fact-sheet-pictures/${id}.svg`);
+    assert.equal(picture.url, new URL(picture.path, "https://johnmorrisdotca.github.io/wakusei-planets/").href);
+    assert.ok(picture.alt.en.includes(name.en) && picture.alt.ja.includes(name.ja), id);
+  }
+});
+
 test("published figures: the Earth, Mars, Venus and Pluto", () => {
   const earth = factSheet("earth");
   assert.equal(Math.round(earth.distanceFromSun.miles / 1e6), 93, "93 million miles");
@@ -99,7 +108,9 @@ test("the moon counts are what /moon-catalogue holds, read on the same day", () 
 test("a sheet is a copy: changing it does not change the next one; a body without a sheet throws naming itself", () => {
   const a = factSheet("mars");
   a.description.en = "changed";
+  a.picture.alt.ja = "changed";
   assert.notEqual(factSheet("mars").description.en, "changed");
+  assert.notEqual(factSheet("mars").picture.alt.ja, "changed");
   assert.throws(() => factSheet("io" as never), /"io"/);
 });
 

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="stylesheet" href="family.css" />
+    <style>
+      .fs-header { align-items: center; gap: .5rem; padding-bottom: .8rem; border-bottom: 1px solid var(--rule); }
+      .fs-header kazoku-page-header { flex: 1 1 31rem; min-width: 0; }
+      .fs-header nav { gap: .4rem; }
+      .fs-picker { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .4rem; margin: .8rem 0 1rem; }
+      .fs-picker button { padding-inline: .25rem; }
+      .fs-sheet { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+      .fs-sheet figure { display: grid; place-items: center; min-height: 22rem; margin: 0; background: #111c2b; }
+      .fs-sheet img { display: block; width: min(92%, 24rem); height: auto; }
+      .fs-facts { min-width: 0; padding: clamp(1rem, 3.4vw, 2.4rem); }
+      .fs-facts h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+      #fs-kind, .fs-facts dt, .fs-facts small { color: var(--muted); }
+      .fs-facts p { margin: .6rem 0 1rem; line-height: 1.45; }
+      .fs-facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.1rem; margin: 0; }
+      .fs-facts dl > div { border-top: 1px solid var(--rule); padding-block-start: .5rem; }
+      .fs-facts dt, .fs-facts small { font-size: .8rem; }
+      .fs-facts dd { margin: .18rem 0 0; font-weight: 620; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+      .fs-facts small { display: block; margin-top: .15rem; font-weight: 400; }
+      .fs-source { display: inline-flex; align-items: center; min-height: 44px; margin-top: .45rem; font-size: .88rem; }
+      @media (max-width: 780px) {
+        .fs-picker { grid-template-columns: repeat(auto-fit, minmax(3.85rem, 1fr)); }
+      }
+      @media (max-width: 690px) {
+        main { padding-top: .75rem; }
+        .fs-header { margin-bottom: .45rem; padding-bottom: .45rem; }
+        h1 { font-size: 1.5rem; line-height: 1.15; }
+        .fs-picker { gap: .25rem; margin: .55rem 0 .65rem; }
+        .fs-picker button { font-size: .78rem; }
+        .fs-sheet { grid-template-columns: minmax(0, 1fr); }
+        .fs-sheet figure { min-height: 0; height: 8.75rem; }
+        .fs-sheet img { width: min(13.5rem, 75%); height: 8.75rem; object-fit: contain; }
+        .fs-facts { padding: .85rem; }
+        .fs-facts p { margin: .4rem 0 .55rem; font-size: .875rem; line-height: 1.38; }
+        .fs-facts dl { gap: .35rem .65rem; }
+        .fs-facts dl > div { padding-block-start: .375rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="fs-header">
+        <!--frame:header-->
+        <nav>
+          <kazoku-language-picker languages="en ja" address storage="wakusei-planets.page.lang"></kazoku-language-picker>
+          <kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch>
+        </nav>
+      </header>
+      <h1 data-say="pageFactSheets">Fact sheets</h1>
+      <div class="fs-picker" id="fs-picker" role="group" aria-label="Choose a body" data-say-label="fs_choose"></div>
+      <article class="fs-sheet" aria-labelledby="fs-name">
+        <figure><img id="fs-picture" width="480" height="480" alt="" /></figure>
+        <div class="fs-facts">
+          <h2 id="fs-name" aria-live="polite"></h2>
+          <span id="fs-kind"></span>
+          <p id="fs-description"></p>
+          <dl>
+            <div><dt data-say="fs_radius">Equatorial radius</dt><dd id="fs-radius"></dd></div>
+            <div><dt data-say="fs_distance">Mean distance from the Sun</dt><dd id="fs-distance"></dd></div>
+            <div><dt data-say="fs_year">Sidereal year</dt><dd id="fs-year"></dd></div>
+            <div><dt data-say="fs_rotation">Sidereal rotation</dt><dd id="fs-rotation"></dd></div>
+            <div><dt data-say="fs_gravity">Surface gravity</dt><dd id="fs-gravity"></dd></div>
+            <div><dt data-say="fs_moons">Known moons</dt><dd id="fs-moons"></dd></div>
+          </dl>
+          <a id="fs-nasa" class="fs-source"></a>
+        </div>
+      </article>
+      <!--family:unreviewed-->
+      <!--frame:credits-->
+      <!--family:footer-->
+    </main>
+    <!--family:scripts fact-sheets.js-->
+  </body>
+</html>
