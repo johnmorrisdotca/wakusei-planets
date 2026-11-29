@@ -186,16 +186,22 @@ SITES = {
     ],
     "eros": [
         dict(name="NEAR Shoemaker", ja="ニア・シューメーカー", gcat="NEAR Shoemaker", kind="landing", outcome="soft", date="2001-02-12T20:01Z", note="an orbiter that was not designed to land; it touched down and went on working",
-             pos=(-37.2, 81.6, "south, west 278.4", "agency", "https://sbn.psi.edu/pds/resource/near/NEAR_Coordinate_Systems.txt", "planetocentric"), unverified="the PDS file refused automated reading (HTTP 403); the figures are as a search extract quoted them"),
+             pos=(-37.2, 81.6, "south, west 278.4", "agency", "https://naif.jpl.nasa.gov/pub/naif/pds/data/near-a-spice-6-v1.0/nearsp_1000/catalog/mission.cat", "planetocentric"), read="2026-11-29"),
     ],
     "ryugu": [
-        dict(name="Hayabusa2 first touchdown", ja="はやぶさ2 第1回タッチダウン", gcat=("Hayabusa-2", "2019 Feb 21"), kind="landing", outcome="soft", site="Tamatebako", note="touch-and-go sampling"),
+        dict(name="Hayabusa2 first touchdown", ja="はやぶさ2 第1回タッチダウン", gcat=("Hayabusa-2", "2019 Feb 21"), kind="landing", outcome="soft", site="Tamatebako", note="touch-and-go sampling",
+             pos=(4.30, 206.47, "north, east 0-360", "paper", "https://www.jstage.jst.go.jp/article/pjab/98/6/98_PJA9806B-01/_html/-char/ja", "not stated"), read="2026-11-29"),
         dict(name="SCI impact", ja="はやぶさ2 SCI 衝突地点", gcat="SCI", kind="impact", outcome="impact", note="the small carry-on impactor's artificial crater"),
-        dict(name="Hayabusa2 second touchdown", ja="はやぶさ2 第2回タッチダウン", gcat=("Hayabusa-2", "2019 Jul 11"), kind="landing", outcome="soft", site="Uchide-no-kozuchi", note="touch-and-go sampling beside the artificial crater"),
-        dict(name="MASCOT", ja="マスコット", gcat="MASCOT", kind="landing", outcome="soft", note="the German-French lander, which worked for about 17 hours"),
+        dict(name="Hayabusa2 second touchdown", ja="はやぶさ2 第2回タッチダウン", gcat=("Hayabusa-2", "2019 Jul 11"), kind="landing", outcome="soft", site="Uchide-no-kozuchi", note="touch-and-go sampling beside the artificial crater",
+             pos=(10.130, 300.595, "north, east 0-360", "paper", "https://www.jstage.jst.go.jp/article/pjab/98/6/98_PJA9806B-01/_html/-char/ja", "not stated"), read="2026-11-29"),
+        dict(name="MASCOT", ja="マスコット", gcat="MASCOT", kind="landing", outcome="soft", note="the German-French lander, which worked for about 17 hours",
+             pos=(-22.31, 317.16, "south, east 0-360", "paper", "https://hal.science/hal-02381801/document", "not stated"),
+             frame="final imaged rest after the second relocation, printed as south and east; first contact (Scholten et al. 2019) is 22.595 S, 314.914 E", read="2026-11-29"),
     ],
     "bennu": [
-        dict(name="OSIRIS-REx", ja="オサイリス・レックス", gcat="OSIRIS-REx", kind="landing", outcome="soft", site="Nightingale", note="touch-and-go sampling"),
+        dict(name="OSIRIS-REx", ja="オサイリス・レックス", gcat="OSIRIS-REx", kind="landing", outcome="soft", site="Nightingale", note="touch-and-go sampling",
+             pos=(55.8993, 41.8412, "north, longitude as printed", "paper", "https://oro.open.ac.uk/84400/1/Lauretta_et_al_accepted.pdf", "not stated"),
+             frame="OLA v20 shape model and Bennu planetary constants kernel v16; the named site centre is 56 N, 43 E", read="2026-11-29"),
     ],
     "dimorphos": [
         dict(name="DART", ja="DART", gcat="DART", kind="impact", outcome="impact", note="the kinetic impactor, at 6.14 km/s",
@@ -207,8 +213,8 @@ SITES = {
     ],
     "67p": [
         dict(name="Philae at Abydos", ja="フィラエ (アビドス)", gcat=("Philae", "Abydos"), kind="landing", outcome="soft", site="Abydos", approximate=True,
-             pos=(-8.04, -1.60, "south, east", "paper", "https://arxiv.org/pdf/2008.03180", "not stated"), frame="the comet-fixed frame the paper uses, quoting Ulamec et al. 2017", note="the final place, after two bounces from Agilkia",
-             unverified="the paper quotes Ulamec et al. 2017 and does not name the frame; ESA's own pages were read and give no coordinates"),
+             pos=(-8.04, -1.60, "south, east", "paper", "https://arxiv.org/pdf/2008.03180", "not stated"), frame="quoted from Ulamec et al. 2017 without a frame named; this paper's own map positions are Cheops (Preusker et al. 2015)", note="the final place, after two bounces from Agilkia",
+             unverified="Ulamec et al. 2017 (Acta Astronautica) was not opened", read="2026-11-29"),
     ],
     "jupiter": [
         dict(name="Galileo probe", ja="ガリレオ 大気プローブ", gcat="Galileo Probe", kind="entry", outcome="entry", date="1995-12-07T22:04Z", note="entered the atmosphere; sent data for 58 minutes",
@@ -245,7 +251,7 @@ def site_records(body, gcat_path):
             lat, lon, how, sid, url, convention = spec_["pos"]
             typed_lon = lon
             lon = round(base.east180(lon), 4)
-            src = {"id": sid, "read": READ, "url": url, "latitude": convention}
+            src = {"id": sid, "read": spec_.get("read", READ), "url": url, "latitude": convention}
             approx = decimals(str(lat)) <= 1 and decimals(str(typed_lon)) <= 1
         if spec_.get("approximate"):
             approx = True

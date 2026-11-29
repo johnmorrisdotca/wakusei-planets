@@ -426,7 +426,8 @@ test("positions on the other bodies agree with what the sources say, east longit
   const galileo = at("jupiter", "Galileo probe");
   assert.ok(Math.abs(galileo.lat - 6.5) < 1e-6 && Math.abs(galileo.lon - -4.4) < 1e-6 && galileo.date === "1995-12-07T22:04Z");
   const nightingale = at("bennu", "OSIRIS-REx");
-  assert.ok(nightingale.site === "Nightingale" && Math.abs(nightingale.lat - 56) < 1e-6 && Math.abs(nightingale.lon - 43) < 1e-6 && nightingale.approximate === true);
+  assert.ok(nightingale.site === "Nightingale" && Math.abs(nightingale.lat - 55.8993) < 1e-6 && Math.abs(nightingale.lon - 41.8412) < 1e-6 && nightingale.approximate === undefined, "the stored point is the measured contact, not the named site centre");
+  assert.deepEqual(nightingale.gcatPosition, [56, 43]);
   assert.deepEqual(tables.ryugu!.map((p) => p.name.en), ["MASCOT", "Hayabusa2 first touchdown", "SCI impact", "Hayabusa2 second touchdown"]);
   assert.equal(at("ryugu", "SCI impact").kind, "impact");
   assert.equal(at("eros", "NEAR Shoemaker").date, "2001-02-12T20:01Z");
