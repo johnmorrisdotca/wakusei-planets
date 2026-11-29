@@ -200,9 +200,9 @@ SITES = {
              frame="south and east, folded to -180..180; the final imaged rest 22.31 S, 317.16 E is the open mission-paper copy, and this paper's first contact is 22.595 S, 314.914 E", read="2026-11-29"),
     ],
     "bennu": [
-        dict(name="OSIRIS-REx", ja="オサイリス・レックス", gcat="OSIRIS-REx", kind="landing", outcome="soft", site="Nightingale",
-             note="touch-and-go sampling; the measured contact is latitude 55.8993, longitude 41.8412 (OLA v20 shape model and Bennu planetary constants kernel v16; the paper does not say east or west), https://oro.open.ac.uk/84400/1/Lauretta_et_al_accepted.pdf",
-             pos=(56, 43, "as printed by NASA SVS, east or west not stated", "agency", "https://svs.gsfc.nasa.gov/hyperwall/index/data/a000000/a004700/a004744/osiris-rex-asteroid-bennu-sample-site-finalists.txt.html", "not stated"), read="2026-11-29"),
+        dict(name="OSIRIS-REx", ja="オサイリス・レックス", gcat="OSIRIS-REx", kind="landing", outcome="soft", site="Nightingale", note="touch-and-go sampling",
+             pos=(55.8993, 41.8412, "latitude and longitude as printed; east or west not stated", "paper", "https://oro.open.ac.uk/84400/1/Lauretta_et_al_accepted.pdf", "not stated"),
+             frame="OLA v20 shape model and Bennu planetary constants kernel v16; the named site centre is 56 N, 43 (NASA SVS; east or west not stated)", read="2026-11-29"),
     ],
     "dimorphos": [
         dict(name="DART", ja="DART", gcat="DART", kind="impact", outcome="impact", note="the kinetic impactor, at 6.14 km/s",
