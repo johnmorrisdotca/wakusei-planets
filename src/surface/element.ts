@@ -125,6 +125,8 @@ export class WakuseiSurface extends HTMLElement {
   /** Whether the view is being moved now (a drag, a step, a zoom): drawn at the quality of motion, and once more at the quality of rest when it stops. */
   #moving = false;
   #settle: ReturnType<typeof setTimeout> | undefined;
+  /** A draw has been asked for and has not run yet. On a busy machine the ask and the draw are far apart, so a test waits on this rather than on a quiet stretch of time. */
+  #drawQueued = false;
   /** The quality of rest in `auto`: stepped down when a draw at rest takes too long on this machine. */
   #restQuality: "full" | "medium" | "fast" = "full";
   #drawMs: number | undefined;
@@ -219,9 +221,9 @@ export class WakuseiSurface extends HTMLElement {
   }
 
   /** Numbers for a test or a status line: the draws, the tiles, the renderer's own counts, the mesh, the quality of the last draw and the milliseconds of the last measured one. */
-  get stats(): { state: SurfaceState; draws: number; tiles: TerrainProgress | undefined; renderer: SharedRenderer<ThreeParts>["stats"] | undefined; mesh: SurfaceScene["mesh"] | undefined; quality: string; gliding: boolean; scale: number; scaled: number; landing: { t: number; playing: boolean; camera: string; altitude: number; speed: number } | undefined; vehicle: DriveState | undefined; drawMs: number | undefined; rocks: number; vehicleDrawn: boolean } {
+  get stats(): { state: SurfaceState; draws: number; tiles: TerrainProgress | undefined; renderer: SharedRenderer<ThreeParts>["stats"] | undefined; mesh: SurfaceScene["mesh"] | undefined; quality: string; gliding: boolean; scale: number; scaled: number; resting: boolean; landing: { t: number; playing: boolean; camera: string; altitude: number; speed: number } | undefined; vehicle: DriveState | undefined; drawMs: number | undefined; rocks: number; vehicleDrawn: boolean } {
     const scene = this.#view?.scene as SurfaceScene | undefined;
-    return { state: this.#state, draws: this.#draws, tiles: this.#progress, renderer: this.#renderer?.stats, mesh: scene?.mesh, quality: this.#quality(), gliding: this.#glide !== undefined, scale: this.#drawScale, scaled: this.#scaled, landing: this.landing, vehicle: this.#vehicle === undefined ? undefined : { ...this.#vehicle, spin: [...this.#vehicle.spin] }, drawMs: scene?.drawMs ?? this.#drawMs, rocks: scene?.rocks ?? 0, vehicleDrawn: scene?.vehicleDrawn ?? false };
+    return { state: this.#state, draws: this.#draws, tiles: this.#progress, renderer: this.#renderer?.stats, mesh: scene?.mesh, quality: this.#quality(), gliding: this.#glide !== undefined, scale: this.#drawScale, scaled: this.#scaled, resting: this.#resting(), landing: this.landing, vehicle: this.#vehicle === undefined ? undefined : { ...this.#vehicle, spin: [...this.#vehicle.spin] }, drawMs: scene?.drawMs ?? this.#drawMs, rocks: scene?.rocks ?? 0, vehicleDrawn: scene?.vehicleDrawn ?? false };
   }
 
   /** Where the camera was in the last draw: the eye (metres east and north of the site, and its height) and the look; during a move it is the pose on the way, not where the view will end. `undefined` before the first draw. */
@@ -535,18 +537,44 @@ export class WakuseiSurface extends HTMLElement {
       this.#moving = true;
       clearTimeout(this.#settle);
       this.#settle = setTimeout(() => {
+        this.#settle = undefined;
         this.#moving = false;
-        this.#gate?.request();
+        this.#askDraw();
       }, 160);
     }
+    this.#askDraw();
+  }
+
+  /** One picture at the quality of rest, and nothing waiting after it. A descent that has stopped, or a pause, uses this so a busy machine does not still owe a motion picture. */
+  #rest(): void {
+    this.#moving = false;
+    clearTimeout(this.#settle);
+    this.#settle = undefined;
+    this.#askDraw();
+  }
+
+  /** True when nothing will draw until the view changes: not moving, no camera move still on its way, no rest picture waiting, no draw asked for, and the descent is not running. */
+  #resting(): boolean {
+    return !this.#moving && this.#glide === undefined && this.#settle === undefined && !this.#drawQueued && this.#landing?.playing !== true && this.#landingTimer === undefined;
+  }
+
+  #askDraw(): void {
+    if (!this.#view?.live) return;
+    this.#drawQueued = true;
     this.#gate?.request();
   }
 
   #draw(): void {
     const scene = this.#view?.scene as SurfaceScene | undefined;
-    if (scene === undefined || this.#terrain === undefined) return;
+    if (scene === undefined || this.#terrain === undefined) {
+      this.#drawQueued = false;
+      return;
+    }
     const site = this.#site();
-    if (site === undefined) return;
+    if (site === undefined) {
+      this.#drawQueued = false;
+      return;
+    }
     this.#sky = standSky(site.body, site.lat, site.lon, this.#time);
     // `auto`: a draw at rest is timed now and then, and a machine that takes too long at rest steps down (a card does a draw at full quality in a few milliseconds; a phone may not)
     const auto = this.getAttribute("quality") === null || this.getAttribute("quality") === "auto";
@@ -582,6 +610,7 @@ export class WakuseiSurface extends HTMLElement {
     this.#draws += 1;
     this.#placeLabels();
     // a move goes on a frame after a frame, at the quality of motion, until it arrives
+    this.#drawQueued = false;
     if (this.#glide !== undefined) this.#changed();
   }
 
@@ -894,6 +923,7 @@ export class WakuseiSurface extends HTMLElement {
     const was = l.playing;
     l.playing = false;
     clearTimeout(this.#landingTimer);
+    this.#landingTimer = undefined;
     this.#landingFrame(0, true);
     if (was) this.#landingAnnounce();
   }
@@ -975,6 +1005,7 @@ export class WakuseiSurface extends HTMLElement {
     if (stopped) {
       l.playing = false;
       clearTimeout(this.#landingTimer);
+      this.#landingTimer = undefined;
     }
     const pose = landingAt(l.t);
     const td = this.#touchdown();
@@ -1069,12 +1100,15 @@ export class WakuseiSurface extends HTMLElement {
       l.ended = true;
       this.dispatchEvent(new CustomEvent("wakusei-landing-ended", { detail: { t: l.t, rate: l.rate, camera: l.camera }, bubbles: true, composed: true }));
     } else if (!atEnd) l.ended = false;
-    this.#changed(l.playing);
+    // playing: a motion picture, and one at rest a moment after the last. Stopped or paused: that one rest picture, and the motion follow-up is dropped, so a busy machine does not draw it later.
+    if (l.playing) this.#changed(true);
+    else this.#rest();
   }
 
-  /** While the descent runs: the clock moves by the real time between frames (times the rate), at most thirty times a second; at the touchdown, or paused, nothing is drawn. */
+  /** While the descent runs: the clock moves by the real time between frames (times the rate), at most thirty times a second. At the touchdown the clock stops and the frame asks for one rest picture; nothing is drawn after that. */
   #landingTick = (): void => {
     clearTimeout(this.#landingTimer);
+    this.#landingTimer = undefined;
     const l = this.#landing;
     if (l === undefined || !l.playing) return;
     const now = performance.now();
@@ -1085,7 +1119,6 @@ export class WakuseiSurface extends HTMLElement {
     if (l.t >= LANDING.duration - 1e-6) l.t = LANDING.duration;
     this.#landingFrame(seconds, false);
     if (l.playing) this.#landingTimer = setTimeout(this.#landingTick, 33);
-    else this.#changed(true);
   };
 
   // --- the things at the site: a small button on each, which goes to it and says what it is ----------------------------------------------------------------------------------------------------

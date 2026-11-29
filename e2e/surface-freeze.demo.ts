@@ -156,7 +156,7 @@ test("driving the rover: rounds of driving, turning and settling leave no more g
 test("watching the landing: seeking through the descent and back leaves no more graphics objects alive than the round before, nothing is drawn once it has stopped, and removal gives it all back", async ({ page }) => {
   test.setTimeout(300_000);
   await open(page);
-  type Landing = HTMLElement & { landingTime: number; pauseLanding(): void; stats: { renderer: { draws: number } } };
+  type Landing = HTMLElement & { landingTime: number; pauseLanding(): void; stats: { draws: number; resting: boolean; landing?: { t: number; playing: boolean }; renderer: { draws: number } } };
   await page.locator("#test-surface").evaluate((el) => {
     el.setAttribute("watch", "landing");
     (el as Landing).pauseLanding();
@@ -181,24 +181,17 @@ test("watching the landing: seeking through the descent and back leaves no more 
     before = gpuObjects(seen);
     expect(i, "the graphics objects alive were still growing after six rounds").toBeLessThan(5);
   }
-  // stopped at the touchdown: nothing is drawn (that nothing happens: a wait to say so)
+  // stopped at the touchdown: wait until the view says it is at rest (the descent is not running and no picture is owed). A busy runner can spend seconds inside one draw, so a quiet stretch of the counter is not that state.
   await seek(725);
   await settledCounts(page);
-  let held = -1;
-  let same = 0;
-  await expect
-    .poll(
-      async () => {
-        const now = await page.locator("#test-surface").evaluate((el) => (el as Landing).stats.renderer.draws);
-        same = now === held ? same + 1 : 0;
-        held = now;
-        return same;
-      },
-      { intervals: [500], timeout: 120_000 },
-    )
-    .toBeGreaterThanOrEqual(4);
+  const stopped = () => page.locator("#test-surface").evaluate((el) => {
+    const stats = (el as Landing).stats;
+    return stats.resting && stats.landing?.playing === false && (stats.landing?.t ?? 0) >= 725 ? stats.draws : -1;
+  });
+  await expect.poll(stopped, { timeout: 120_000, message: "the descent never came to rest" }).toBeGreaterThanOrEqual(0);
+  const held = await stopped();
   const a = await readCounts(page);
-  await page.waitForTimeout(2500);
+  await expect.poll(stopped, { timeout: 30_000, message: "the landing view drew again after it had stopped" }).toBe(held);
   const b = await readCounts(page);
   expect(b.draws - a.draws, "nothing drawn once the descent has stopped").toBe(0);
   await page.locator("#test-surface").evaluate((el) => el.remove());

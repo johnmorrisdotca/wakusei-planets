@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The landing view stops drawing when the descent stops** (MODULES-1910). Reaching the touchdown marked the view as still moving, so the rest picture waited and a busy machine drew it after the descent had already stopped. The stop now asks for one rest picture and leaves that follow-up unasked. A camera move still on its way keeps drawing until it arrives. The freeze test waits until the view says it is at rest, instead of sleeping.
+
 ## [0.91.0] - 2026-11-27
 
 - **Measured lunar polar relief** (MODULES-1906). Close views use Lunar Orbiter Laser Altimeter elevations for the slopes at both poles, with the existing colour map. The illumination of crater walls follows the Sun.
