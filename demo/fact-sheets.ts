@@ -53,8 +53,9 @@ function render(): void {
   find("fs-name").textContent = sheet.name[lang];
   find("fs-kind").textContent = words[kindWords[sheet.kind]];
   find("fs-description").textContent = sheet.description[lang];
-  value("fs-radius", `${concise(sheet.radius.km)} km`, `${concise(sheet.radius.miles)} mi`);
-  value("fs-distance", `${distance.format(sheet.distanceFromSun.au)} au`, `${distance.format(sheet.distanceFromSun.km)} km · ${distance.format(sheet.distanceFromSun.miles)} mi`);
+  value("fs-radius", `${concise(sheet.radius.km)} km`, `${concise(sheet.radius.miles)}${words.fs_miles}`);
+  if (sheet.id === "sun") value("fs-distance", "—");
+  else value("fs-distance", `${distance.format(sheet.distanceFromSun.au)} au`, `${distance.format(sheet.distanceFromSun.km)} km · ${distance.format(sheet.distanceFromSun.miles)}${words.fs_miles}`);
   value("fs-year", sheet.yearDays === null ? "—" : words.fs_days.replace("{value}", concise(sheet.yearDays)));
   value("fs-rotation", words.fs_hours.replace("{value}", concise(sheet.rotationHours)), ...(sheet.retrograde ? [words.fs_retrograde] : []));
   value("fs-gravity", `${concise(sheet.gravityMs2)} m/s²`);
