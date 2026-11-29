@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- **Spacecraft sites checked against the pages that state them** (MODULES-1043). NEAR's 37.2 S, 278.4 W now cites the NAIF mission catalog. OSIRIS-REx's stored point is the measured contact, 55.8993 latitude and 41.8412 longitude, and the named Nightingale centre (56 N, 43 E) stays beside it as GCAT's. MASCOT's latitude is the final imaged rest, 22.31 S. Hayabusa2's two touchdowns cite the open J-STAGE paper and keep the same places. The SCI crater, Venera 4 to 7, 11 and 12, Tempel 1's stored point and Galileo's longitude are unchanged: the pages that would confirm them were not read, or they disagreed with a distance in the same paper.
+- **Spacecraft sites checked against the pages that state them** (MODULES-1043). NEAR's 37.2 S, 278.4 W now cites the NAIF mission catalog (west longitude, stored as east). Nightingale stays 56 N, 43, from NASA's SVS text, which does not say east or west; the measured contact, 55.8993 and 41.8412 in the OLA v20 frame, is in the note. MASCOT's latitude is the final imaged rest, 22.31 S, east. Hayabusa2's two touchdowns cite the open J-STAGE paper (east, folded into -180 to 180) and keep the same places. The SCI crater, Venera 4 to 7, 11 and 12, Tempel 1's stored point and Galileo's longitude are unchanged.
 
 ## [0.91.0] - 2026-11-27
 
