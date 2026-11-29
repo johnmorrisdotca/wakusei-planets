@@ -7,7 +7,7 @@ description: 太陽、惑星、冥王星のファクトシートと、太陽系�
 
 `/fact-sheets` は、惑星についてのページがたいてい載せていることを、印刷や検索やカードに使えるデータにしたものです。大きさ、太陽からの距離、1年と1日の長さ、知られている衛星の数、NASA の公式ページ、日本語と英語の短い説明が入っています。ブラウザー用のコードはないので、サーバーでも動きます。
 
-イラスト付きのページから天体を選べます。[天体データ](https://johnmorrisdotca.github.io/wakusei-planets/fact-sheets.html?body=mars&lang=ja)。
+イラスト付きの[天体データのページ](https://johnmorrisdotca.github.io/wakusei-planets/fact-sheets.html?body=mars&lang=ja)で、天体を選んで見られます。
 
 ```ts
 import { factSheet } from "@johnmorrisdotca/wakusei-planets/fact-sheets";
@@ -30,7 +30,7 @@ console.log(mars.description.ja);
 | `rotationHours`、`retrograde` | 恒星に対して1回自転する時間と、逆向きに自転するか (金星、天王星、冥王星)。太陽日の長さではありません |
 | `knownMoons`、`moonsReadOn` | 知られている衛星の数と、その数を読み取った日付。衛星が見つかるたびに数は増えます。`/moon-catalogue` と同じ数です |
 | `nasaPage` | その天体についての NASA の公式ページ |
-| `picture` | 天体の線画。画像の参照先は `url`、代替テキストは `alt.en` または `alt.ja` です。`path` は Pages のビルド先のルートからの相対パスです |
+| `picture` | 単体で表示できる天体の線画。画像の `src` には `url` を、代替テキストには `alt.en` か `alt.ja` を使います。`path` は Pages のビルドのルートからの相対パスです |
 | `gravityMs2` | 平均の表面重力 (m/s²)。`/body-physics` と同じ値。木星、土星、天王星、海王星は 1 bar の高さでの平均。太陽は赤道での表面重力。NASA のファクトシートから、2026-11-18 に読んだ値 |
 | `description` | 私たち自身の言葉による短い説明。`en` と `ja` |
 
