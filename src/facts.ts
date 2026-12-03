@@ -1,5 +1,8 @@
 // What is known about each body: sizes, tilt, poles and rotation from the IAU Working Group on Cartographic Coordinates and Rotational Elements (Archinal et al., 2018) and NASA's
 // planetary fact sheets, plus the few features a line drawing shows. Facts, not artwork: every picture is drawn from these numbers.
+import { REVISIONS } from "./data/revisions.data.ts";
+import { RENAMED_IDS } from "./revisions.ts";
+
 /**
  * The planets and the dwarf planet Pluto, nearest the Sun first.
  *
@@ -219,9 +222,13 @@ export interface BodyFacts {
   showLon?: number;
   rings?: readonly RingBand[];
   features?: readonly Feature[];
+  /** Which drawing of the body this is: 1 for its first, and one more each time a release redraws its line drawing. Counted by `pnpm revisions`, never typed. On every body in `BODIES`; a star made from numbers has none. */
+  revision?: number;
+  /** The package version this revision first shipped in. A body not yet released says "next". */
+  revisedIn?: string;
 }
 
-const f = (id: BodyId, kind: BodyFacts["kind"], en: string, ja: string, radiusKm: number, flattening: number, tiltDeg: number, ra: number, dec: number, w0: number, rate: number, rotationHours: number, colour: string, more: Partial<BodyFacts> = {}): BodyFacts => ({
+const f = (id: BodyId, kind: BodyFacts["kind"], en: string, ja: string, radiusKm: number, flattening: number, tiltDeg: number, ra: number, dec: number, w0: number, rate: number, rotationHours: number, colour: string, more: Partial<BodyFacts> = {}): BodyFacts & { revision: number; revisedIn: string } => ({
   id,
   kind,
   name: { en, ja },
@@ -232,6 +239,8 @@ const f = (id: BodyId, kind: BodyFacts["kind"], en: string, ja: string, radiusKm
   prime: { w0, rate },
   rotationHours,
   colour,
+  revision: REVISIONS[id][0],
+  revisedIn: REVISIONS[id][1],
   ...more,
 });
 
@@ -304,7 +313,7 @@ const URANUS_RINGS = ringSystem([
  * console.log(BODIES.jupiter.radiusKm, BODIES.venus.rotationHours < 0);
  * ```
  */
-export const BODIES: Readonly<Record<BodyId, BodyFacts>> = {
+export const BODIES: Readonly<Record<BodyId, BodyFacts & { revision: number; revisedIn: string }>> = {
   sun: f("sun", "star", "Sun", "太陽", 695700, 0, 7.25, 286.13, 63.87, 84.176, 14.1844, 609.12, "#ffcf4d", {
     features: [
       { kind: "oval", lon: 20, lat: 14, rx: 7, ry: 4 },
@@ -447,6 +456,8 @@ export const BODIES: Readonly<Record<BodyId, BodyFacts>> = {
   namaka: f("namaka", "moon", "Namaka", "ナマカ", 75, 0, 0, 282.6, -13, 0, 0, 0, "#d0d0d0", { parent: "haumea", features: dots([[0, 0, 14]]) }),
   dysnomia: f("dysnomia", "moon", "Dysnomia", "ディスノミア", 308, 0, 0, 36.17, 44.51, 0, 22.805163, 378.8616, "#5a5856", { parent: "eris", synchronous: true, features: dots([[-60, 20, 10], [50, -25, 9], [140, 30, 8]]) }),
 };
+
+for (const [old, now] of Object.entries(RENAMED_IDS)) Object.defineProperty(BODIES, old, { value: BODIES[now as BodyId] });
 
 /**
  * Every body's name: the Sun, the planets outward, the dwarf planets, the minor bodies, then the moons of each.

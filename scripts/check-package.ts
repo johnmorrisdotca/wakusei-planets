@@ -1,5 +1,5 @@
 // Check the built package the way a consumer would: the entry files are there, and importing the built index draws every body.
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 
 const entries = ["coordinates", "index", "element", "scene/look", "scene/painter", "door/index", "data-door", "space/index", "space/element", "bodies/all", "earth-places", "bodies/sun", "bodies/jupiter", "bodies/saturn", "bodies/moons-jupiter", "roadster", "data/roadster", "fact-sheets", "body-physics", "discovery", "comets", "data/comets", "places", "places/moon", "places/mars", "landing-sites", "asteroids", "data/asteroids", "approaches", "data/approaches", "moon-catalogue", "data/moon-catalogue", "plan/index", "plan/element", "moon-pages/index", "moon-pages/element", "flat/index", "flat/define", "flat/system", "flat/system-define", "orbiters", "orbiter-facts", "data/orbiters"];
 for (const entry of entries) for (const ext of ["js", "d.ts"]) if (!existsSync(new URL(`../dist/${entry}.${ext}`, import.meta.url))) throw new Error(`missing dist/${entry}.${ext}`);
@@ -207,3 +207,13 @@ const catalogue = await import(catalogueEntry);
 const himalia = catalogue.findCatalogueMoon(506);
 const himaliaKm = Math.hypot(...(catalogue.catalogueMoonPosition(himalia, Date.UTC(2026, 10, 11)) as number[]));
 if (catalogue.MOON_CATALOGUE.length < 400 || himalia?.label !== "Himalia" || himaliaKm < 9e6 || himaliaKm > 14e6) throw new Error("moon catalogue package entry failed");
+
+// revisions.json: in the package, one entry for every body, each agreeing with the facts.
+const revisionsEntry = "@johnmorrisdotca/wakusei-planets/revisions.json";
+const revisions = (await import(revisionsEntry, { with: { type: "json" } })).default;
+if (revisions.version !== JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version || Object.keys(revisions.bodies).length !== mod.BODY_IDS.length) throw new Error("revisions.json is wrong");
+for (const id of mod.BODY_IDS as string[]) {
+  const one = revisions.bodies[id];
+  if (one === undefined || one.revision !== one.history.at(-1).revision || one.revision !== mod.BODIES[id].revision || one.revisedIn !== mod.BODIES[id].revisedIn) throw new Error(`revisions.json does not agree with the facts for ${id}`);
+}
+console.log(`revisions ok: ${mod.BODY_IDS.length} bodies`);

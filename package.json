@@ -928,7 +928,8 @@
       "types": "./dist/moon-catalogue.d.ts",
       "import": "./dist/moon-catalogue.js",
       "default": "./dist/moon-catalogue.js"
-    }
+    },
+    "./revisions.json": "./dist/revisions.json"
   },
   "files": [
     "dist",
@@ -941,9 +942,10 @@
     "node": ">=24"
   },
   "scripts": {
+    "revisions": "node scripts/build-revisions.ts",
     "export:data": "node scripts/export-data.ts",
     "places:planned": "node scripts/check-planned.ts",
-    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json && node scripts/copy-textures.mjs",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json && node scripts/copy-textures.mjs && node scripts/write-revisions.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json && tsc -p tsconfig.demo.json",
     "test": "node --test test/*.test.ts",
