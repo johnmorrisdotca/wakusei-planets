@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- **A revision for each body.** Every body's facts in `BODIES` now have `revision` (1, 2, 3 and on) and `revisedIn`, the package version where its current line drawing first shipped. `pnpm revisions` counts them from a fingerprint of `lineSvg(id)` with its default options, kept in `scripts/revisions.json`: a redrawn body takes the next revision, and nothing else changes one. All 72 bodies start at revision 1, and `revisedIn` is the release where today's drawing first shipped, read from the release tags and the published packages. The shaded and painted looks are not part of a revision.
+- **`revisions.json`.** The package ships `@johnmorrisdotca/wakusei-planets/revisions.json`: for every body its current revision, the version that revision first shipped in, and its history. `BodyRevision` and `RevisionsFile` type it.
+- **Ids that never go.** A body id is never removed or renamed so that it stops working. A renamed body keeps its old id: `BODIES` gives the old id the new body's facts, and `RENAMED_IDS` lists them. No body is renamed yet, so the list is empty. `pnpm revisions` stops if a released id is neither a body nor renamed.
+- **Versions.** The package now follows semantic versioning, as set out in the README's *Versions*, in `CONTRIBUTING.md` and in the upgrading guide (English and Japanese).
+- **Size.** The revision table adds about 0.5 kB gzipped to every entry that reads `BODIES`; the baselines of `./plan` and `./door`, the two that went over their margin, are raised to match.
+
 ## [0.92.0] - 2026-11-28
 
 - **Four named stellar cutaways** (MODULES-1900). The star view can open a red dwarf, a hot main-sequence star, a red giant and a white dwarf at their archived model radii. The legends name each profile and the red giant has a magnified view of its hydrogen-burning shell.

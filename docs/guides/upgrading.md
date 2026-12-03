@@ -5,7 +5,27 @@ order: 11
 description: What changed in each version that you must act on, and what is new that you may want.
 ---
 
-The package is at 0.x, so a minor version can change behaviour. Read [CHANGELOG.md](../../CHANGELOG.md) for the full list; this page says what to act on.
+Read [CHANGELOG.md](../../CHANGELOG.md) for the full list; this page says what to act on. Before 1.0.0 the package was at 0.x, and a minor version could change behaviour.
+
+## 1.0: ids and versions
+
+A body id is a promise: from 1.0.0 no id is removed, and none is renamed so that it stops working. If a body is renamed, its old id still gives the same body, and `RENAMED_IDS` lists it.
+
+The package follows semantic versioning:
+
+- Patch (1.0.1): fixes that do not change any drawing.
+- Minor (1.1.0): new bodies, bodies redrawn, and new options.
+- Major (2.0.0): removing an id or an export, or a breaking change to the API.
+
+A body's line drawing changes only in a minor version, and the changelog names it. Each time it does, the body's `revision` goes up by one and `revisedIn` says the version. Every revision is listed in `@johnmorrisdotca/wakusei-planets/revisions.json`. The shaded and painted looks are not counted as revisions, but the changelog names a change to them.
+
+```ts
+import { BODIES } from "@johnmorrisdotca/wakusei-planets";
+
+console.log(BODIES.mars.revision, BODIES.mars.revisedIn);
+```
+
+To keep a body looking exactly as it does now, pin one exact version of the package. Old versions stay on npm and on the CDN, and the package does not carry old drawings.
 
 ## 0.55: a drag in the rover's chase view turns your head
 

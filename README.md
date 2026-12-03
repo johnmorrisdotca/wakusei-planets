@@ -567,6 +567,28 @@ Each guide has a Japanese twin in [docs/guides/ja](docs/guides/ja/getting-starte
 | [Troubleshooting](docs/guides/troubleshooting.md) | Something does not appear |
 | [Upgrading](docs/guides/upgrading.md) | What to act on between versions |
 
+## Versions
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+| Version | What changes in it |
+| --- | --- |
+| Patch (1.0.**1**) | Fixes that do not change any drawing. |
+| Minor (1.**1**.0) | New bodies, bodies redrawn, and new options. A redrawn body is always named in the [changelog](./CHANGELOG.md), and its `revision` goes up in `revisions.json`. |
+| Major (**2**.0.0) | Removing a body id or an export, or a breaking change to the API. |
+
+A body id is a promise: it is never removed, and never renamed so that it stops working. If a body is renamed, the old id still gives the same body, and `RENAMED_IDS` lists it.
+
+Each body has a `revision` (1, 2, 3 and on) and `revisedIn`, the version where its current line drawing first shipped. Both are in the body's facts, and `@johnmorrisdotca/wakusei-planets/revisions.json` holds the whole history. A revision follows the line drawing (`lineSvg(id)` with its default options). A change to the shaded look or to the painted maps is named in the changelog, but is not counted as a revision.
+
+```ts
+import { BODIES } from "@johnmorrisdotca/wakusei-planets";
+
+console.log(BODIES.mars.revision, BODIES.mars.revisedIn); // 1 0.1.0
+```
+
+If your pages need a body to look exactly as it does today, pin an exact version (`"@johnmorrisdotca/wakusei-planets": "1.0.0"`, or `wakusei-planets@1.0.0` in a CDN address) rather than a range. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
+
 ## Limits
 
 ```ts

@@ -30,6 +30,8 @@ pnpm docs:check   # the reference site's checks: every export documented with a 
 pnpm test:demo    # the demo and the docs site in a real browser (needs: pnpm exec playwright install chromium webkit)
 pnpm test:demo:one --project=webkit-phone  # one of the four (chromium-desk, chromium-phone, webkit-desk, webkit-phone): CI runs them as four jobs
 pnpm test:freeze  # draws, frames, contexts and GPU objects at rest and over a run of changes
+pnpm revisions    # counts each body's revision from its line drawing, and keeps scripts/revisions.json and src/data/revisions.data.ts
+pnpm revisions --release  # at a release only: as pnpm revisions, and stamps the revisions marked next with package.json's new version
 ```
 
 The demo runs at `pnpm dev` → http://127.0.0.1:8225/wakusei-planets/.
@@ -45,3 +47,17 @@ Run by hand from the Mac about once a month, then a patch release; no workflow r
 ## Release
 
 Do not tag and do not publish. A release is prepared by bumping `package.json` (and `src/version.ts`), moving the CHANGELOG's unreleased notes under the new version, and pushing; when CI is green the coordinating session starts the Release workflow, which publishes to npm by trusted publishing. Ask first before a new package name, a first publish, a major version, a deprecation or a licence change.
+
+## Versions, revisions and ids
+
+From 1.0.0 the package follows [semantic versioning](https://semver.org/):
+
+- **Patch**: fixes that do not change any drawing.
+- **Minor**: new bodies, bodies redrawn (always listed in `CHANGELOG.md` and in `revisions.json`), and new options.
+- **Major**: removing an id or an export, or a breaking change to the API.
+
+Anyone who needs a frozen look pins an exact version. Old versions stay on npm and on the CDN, and old drawings are not kept inside the package.
+
+- **A body id is permanent.** Never remove one or rename one away. To rename a body, change its id and add the old id and the new one to `RENAMED_IDS` in `src/revisions.ts`. `BODIES` then gives the old id the new body's facts. `BODY_IDS` lists only the new id. Its entry in `scripts/revisions.json` moves to the new id (`pnpm revisions` does it) and `pnpm revisions` refuses a released id that is neither a body nor in that map. Check by hand the places that compare an id with a name.
+- **Revisions are counted, not typed.** `scripts/revisions.json` is the ledger: for each body id, a list of `{ revision, version, hash }`, where the hash is a fingerprint of `lineSvg(id)` with its default options. `pnpm revisions` adds a revision when a line drawing's hash changes, marked `next`, and a drawing changed again before the release is still the one revision. Commit the ledger and `src/data/revisions.data.ts` with the redraw, never edit them by hand, and list the redrawn body in the changelog. A change that leaves the SVG as it was (a doc, a word, the shaded look, a painted map) changes no revision; name it in the changelog all the same.
+- **At a release**, after the version is bumped and *Unreleased* is moved in `CHANGELOG.md`, run `pnpm revisions --release`: it stamps each revision marked `next` with the new version, and a test fails until it is done. `pnpm build` writes the ledger into the package as `revisions.json`, with each body's current revision, the version it first shipped in, and its history.
