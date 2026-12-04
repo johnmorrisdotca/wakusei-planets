@@ -10,7 +10,7 @@ This is the first stable version. From here the package follows semantic version
 - **`revisions.json`.** The package ships `@johnmorrisdotca/wakusei-planets/revisions.json`: for every body its current revision, the version that revision first shipped in, and its history. `BodyRevision` and `RevisionsFile` type it.
 - **Ids that never go.** A body id is never removed or renamed so that it stops working. A renamed body keeps its old id: `BODIES` gives the old id the new body's facts, and `RENAMED_IDS` lists them. No body is renamed yet, so the list is empty. `pnpm revisions` stops if a released id is neither a body nor renamed.
 - **Versions.** The package now follows semantic versioning, as set out in the README's *Versions*, in `CONTRIBUTING.md` and in the upgrading guide (English and Japanese).
-- **Size.** The revision table adds about 0.5 kB gzipped to every entry that reads `BODIES`; the baselines of `./plan` and `./door`, the two that went over their margin, are raised to match.
+- **Size.** The revision table adds about 0.5 kB gzipped to every entry that reads `BODIES`; the baselines of the entries it pushed over or close to their margin (`./plan`, `./door`, `.`, `./flat`, `./flat/system`, `./nearest`, `./sky-bodies`, `./look` and a few more) are raised to match.
 - **Four named stellar cutaways** (MODULES-1900). The star view can open a red dwarf, a hot main-sequence star, a red giant and a white dwarf at their archived model radii. The legends name each profile and the red giant has a magnified view of its hydrogen-burning shell.
 
 ## [0.91.0] - 2026-11-27
