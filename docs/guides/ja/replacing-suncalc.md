@@ -32,7 +32,7 @@ const { azimuth, altitude } = SunCalc.getPosition(new Date(Date.UTC(2026, 5, 21,
 console.log(azimuth.toFixed(2), altitude.toFixed(2));
 ```
 
-`require()` も Node 22.12 以降で使えます (このパッケージは ESM のみですが、Node はそのバージョンから `require` で ES モジュールを読み込めます)。
+Node 24 以降では、`require()` でこのパッケージの ES モジュールを読み込めます。
 
 ```js no-run
 const { getTimes } = require("@johnmorrisdotca/wakusei-planets/suncalc");

@@ -18,7 +18,7 @@ const where = neptune.date!.source;
 console.log("read from", DISCOVERY_SOURCES[where]![0]);
 ```
 
-`discoveryOf(id)` gives the record of one body in `DISCOVERY_IDS`: the eight planets, nine dwarf planets, the eight minor bodies the package draws (Bennu, Eros, Vesta, Pallas, Chiron, Pholus, Halley and Arrokoth), the Moon and the other moons the package draws in full. `DISCOVERIES` is the whole list in order. The fields, each of them `null` where no source read gives it:
+`discoveryOf(id)` gives the record of one body in `DISCOVERY_IDS`: the eight planets, five recognized dwarf planets, four dwarf planet candidates, the eight minor bodies the package draws (Bennu, Eros, Vesta, Pallas, Chiron, Pholus, Halley and Arrokoth), the Moon and the other moons the package draws in full. `DISCOVERIES` is the whole list in order. The fields, each of them `null` where no source read gives it:
 
 | Field | Meaning |
 |---|---|

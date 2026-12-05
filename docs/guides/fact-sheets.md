@@ -75,10 +75,12 @@ A moon has another body as its main source of gravity. Even an asteroid can have
 
 A piece of rock in interplanetary space may be a **meteoroid**. If it enters an atmosphere at high speed, the light and other effects are a **meteor**. A solid piece that survives the meteor phase is a **meteorite**. Some reach the ground. About 30 micrometres to 1 metre is the IAU's usual size range for a meteoroid. The word can cover any size of object in meteor observations. [IAU Commission F1 meteor terms (2017)](https://www.iau.org/common/Uploaded%20files/Definitions%20of%20terms%20in%20meteor%20astronomy_F1.pdf), [NASA Science on meteors and meteorites](https://science.nasa.gov/solar-system/meteors-meteorites/)
 
+On Venus, a turn measured against the stars takes about 243 Earth days. Its year lasts about 225 Earth days, and successive solar noons are about 117 Earth days apart. [NASA Venus Facts](https://science.nasa.gov/venus/venus-facts/), [NASA GISS on the Venus solar day](https://science.nasa.gov/earth/climate-change/nasa-climate-modeling-suggests-venus-may-have-been-habitable/)
+
 ## Where the facts come from
 
 Radius and rotation are the IAU working group's values and the distance is JPL's approximate elements (both are in the package already, see `NOTICE.md`); the year is from NASA's planetary fact sheets and the surface gravity is the same figure as `/body-physics` (NASA's fact sheets, read 2026-11-18; the Moon's revolution, 27.3217 days, is from its own sheet); the moon count is JPL's planetary satellite page; the links go to NASA's pages and copy nothing from them. The descriptions are written here: no text of NASA's, the IAU's, an encyclopedia's or of another package is copied.
 
 ## Coming from npm-solar-system
 
-If you used npm-solar-system's `getMars()` and its relatives, this has the same facts and more. It is ES modules only; `require()` of an ES module works on Node 22.12 and later, so `const { factSheet } = require("@johnmorrisdotca/wakusei-planets/fact-sheets")` works too. Not here yet: a list of meteor showers and a demo page.
+If you used npm-solar-system's `getMars()` and its relatives, this has the same facts and more. It is ES modules only; `require()` of an ES module works on Node 24 and later, so `const { factSheet } = require("@johnmorrisdotca/wakusei-planets/fact-sheets")` works too. Not here yet: a list of meteor showers and a demo page.

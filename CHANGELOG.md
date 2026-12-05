@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Updated the catalogue and guides for 46 drawn moons, the spacecraft demo and Venus's Magellan map. The guides distinguish the recognized dwarf planets from the candidates and explain Venus's solar day.
+- Recorded Europa Clipper's Earth flyby at NASA's reported time and altitude.
+
 ## [1.0.0] - 2026-12-03
 
 This is the first stable version. From here the package follows semantic versioning: a patch fixes without changing any drawing, a minor adds bodies, redraws bodies (always listed here and in `revisions.json`) and adds options, and a major removes an id or an export or breaks the API. A body id is never removed. To keep a body looking exactly as it does, pin an exact version: old versions stay on npm and on the CDN. Version 0.92.0 was never published; its change is part of this release.

@@ -28,6 +28,8 @@ No picture is used by the line and shaded looks: they are drawn from numbers.
 
 ## The dwarf planets
 
+The package groups Ceres, Pluto, Haumea, Makemake and Eris with four candidates (Orcus, Quaoar, Gonggong and Sedna). [NASA's dwarf planet overview](https://science.nasa.gov/dwarf-planets/) lists the five recognized by the IAU.
+
 Ceres, Orcus, Haumea, Quaoar, Makemake, Gonggong, Eris and Sedna (Pluto is with the planets) and the moons Vanth, Hiʻiaka, Namaka and Dysnomia. Values read on 2026-11-03.
 
 - **Where they are**: JPL Horizons (https://ssd.jpl.nasa.gov/api/horizons.api), fitted as Chebyshev tables from the solar system's barycentre (`scripts/make-dwarf-data.py`, `src/data/dwarfs.ts`), with the Sun's swing about the barycentre worked out from the planets' masses (IAU 2012 and JPL DE440 mass ratios): Ceres 1900 to 2100, the others 1800 to 2200, each within 0.2 arc-seconds of Horizons. Outside those years, NASA/JPL Small-Body Database osculating elements at JD 2461200.5 (https://ssd.jpl.nasa.gov/api/sbdb.api), run as a plain ellipse (`src/data/dwarf.ts`): good for a few years either side of June 2026.
@@ -331,6 +333,8 @@ BepiColombo, Psyche, Europa Clipper, Lucy, JUICE, Hayabusa2, OSIRIS-APEX (OSIRIS
 - **Close approaches**: the Close-Approach Data API (https://ssd-api.jpl.nasa.gov/cad.api, version 1.5, two list requests on 2026-11-11), by `scripts/make-approaches-data.py` (`src/data/approaches.ts`). They are predictions that change as orbits are refined.
 - **Terms**: the Solar System Dynamics services need no key. Their terms ("SSD API Service - Fair Use Policy", https://ssd-api.jpl.nasa.gov/, read 2026-11-11) ask for requests reasonably necessary and cached, one at a time, with an application-specific User-Agent naming the product, its version and a contact, and for automated processes to back off on errors; the scripts do all of these (they stop on an error instead of retrying, and keep the answers outside the repository), and nothing calls the services at run time.
 - **Facts and events** of the eight craft (launch time, site, vehicle, agency, the flybys) are plain facts, not copied text; the page of each mission is its `url` (NASA's, ESA's or JAXA's). The day of every flyby of the eight craft is the closest-approach day on JPL Horizons' path, which the tests check against Horizons, and may differ from an agency's announced date by a day or more (checked 2026-11-11: JUICE's second Earth flyby, ESA, 28 September 2026 11:45 UTC (https://www.esa.int/Science_Exploration/Space_Science/Juice/Juice_to_fly_past_Earth_for_third_gravity_assist), and Lucy at Eurybates, NASA, 11 August 2027 ET (https://science.nasa.gov/mission/lucy/), agree with the path; Lucy at Patroclus does not: path 2033-02-27, NASA 2033-03-03 ET). The exception is Hayabusa2's flyby of Torifune, JAXA's own time, 2026-07-05 18:30 JST (https://global.jaxa.jp/press/2026/07/20260730-1_e.html, read 2026-11-11). The distances are what the agencies state. The Japanese names are the usual Japanese spellings of the missions' names.
+
+- **Europa Clipper's Earth flyby**: NASA Science, [NASA’s Europa Clipper Successfully Completes Earth Gravity Assist](https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/), 2026-12-03, read 2026-12-05. The reported time of 3:14 p.m. EST is 20:14 UTC. The reported altitude is 3,228 km.
 
 ## Every known moon
 

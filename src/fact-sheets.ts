@@ -1,6 +1,6 @@
 // Fact sheets and solar-system definitions, as plain data.
 // Every number is the package's own (radius and rotation from the IAU working group's report, the distance from JPL's approximate elements) or a published figure with its source named here: the sidereal
-// year from NASA's planetary fact sheets (https://nssdc.gsfc.nasa.gov/planetary/factsheet/, read 2026-11-17), the moon counts from JPL's planetary satellite page (read 2026-11-11, the same read as `/moon-catalogue`),
+// year from NASA's planetary fact sheets (https://nssdc.gsfc.nasa.gov/planetary/factsheet/, read 2026-11-17), the moon counts from JPL's planetary satellite page (read 2026-11-18, the same read as `/moon-catalogue`),
 // the page links to NASA's own page for each body (each fetched 2026-11-17). The descriptions are written here in our own words; no text of NASA's, the IAU's or an encyclopedia's is copied.
 // Pure: no DOM, no clock reads, no three.js.
 import { DWARF_ELEMENTS } from "./data/dwarf.ts";
@@ -201,7 +201,7 @@ export interface Length {
  * A fact sheet: what a page about a body usually says, as data.
  *
  * `radius` is the equatorial radius. `distanceFromSun` is the mean distance (zero for the Sun). `yearDays` is the sidereal year in Earth days (the time to go once round the Sun; `null` for the Sun) and
- * `rotationHours` the time to turn once on its axis against the stars (so it is not the length of a solar day: Venus's sidereal rotation is longer than its year's solar day), with `retrograde` true for a body
+ * `rotationHours` the time to turn once on its axis against the stars (as distinct from the time between successive solar noons), with `retrograde` true for a body
  * that turns backwards (Venus, Uranus and Pluto). `knownMoons` is the number of moons known on `moonsReadOn` (a date: the count moves as moons are found). `nasaPage` is NASA's own page about the body.
  * `description` is a short description in our own words. `gravityMs2` is the mean surface gravity in metres per second squared, the same figure `/body-physics` holds (for the giant planets, the mean at the 1 bar level; for the Sun, the equatorial surface gravity).
  *

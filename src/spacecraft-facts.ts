@@ -396,7 +396,7 @@ export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
     events: [
       ev("launch", T(2024, 9, 14, 16, 6), "minute", "Launch", "打ち上げ"),
       flyby(noon(2025, 3, 1), "day", "Mars flyby", "火星フライバイ", "mars", 884),
-      flyby(noon(2026, 12, 3), "day", "Earth flyby", "地球フライバイ", "earth", 3_200),
+      flyby(T(2026, 11, 3, 20, 14), "minute", "Earth flyby", "地球フライバイ", "earth", 3_228),
     ],
   },
   lucy: {

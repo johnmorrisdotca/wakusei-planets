@@ -75,10 +75,12 @@ for (const term of SOLAR_SYSTEM_TERMS) {
 
 惑星と惑星の間を飛ぶ小さな岩のかけらは、**流星体**と呼ばれます。これが高速で大気に入ると、光などの現象が起こります。この現象が**流星**です。流星を生じる段階を経ても残った固体が**隕石**です。地表まで届くものもあります。IAU が示す流星体の大きさの目安は、約30マイクロメートルから1メートルです。流星を観測するときは、流星を起こした天体を、大きさにかかわらず流星体と呼ぶこともあります。出典：[IAU F1 委員会の流星用語 (2017年)](https://www.iau.org/common/Uploaded%20files/Definitions%20of%20terms%20in%20meteor%20astronomy_F1.pdf)、[NASA の流星と隕石の解説](https://science.nasa.gov/solar-system/meteors-meteorites/)
 
+金星では、恒星に対する自転1回に地球の約243日、太陽のまわりの公転1回に約225日かかります。太陽が同じ子午線に戻るまでは約117日です。[NASA の金星の解説](https://science.nasa.gov/venus/venus-facts/)、[NASA GISS の金星の太陽日の説明](https://science.nasa.gov/earth/climate-change/nasa-climate-modeling-suggests-venus-may-have-been-habitable/)
+
 ## 事実の出どころ
 
 半径と自転は IAU の作業部会の値、距離は JPL の近似軌道要素です (どちらもすでにパッケージに入っています。`NOTICE.md` を参照)。1年の長さは NASA の惑星ファクトシート、表面重力は `/body-physics` と同じ値です (NASA のファクトシート、2026-11-18 に読んだもの。月の公転 27.3217 日は、NASA の月のファクトシートの値です)。衛星の数は JPL の惑星衛星のページの値です。リンクは NASA のページへ移動するだけで、中身は写していません。説明はここで書いたもので、NASA、IAU、百科事典、ほかのパッケージの文章は写していません。
 
 ## npm-solar-system から移るとき
 
-npm-solar-system の `getMars()` などを使っていたなら、同じ事実とそれ以上が入っています。ES モジュール専用ですが、Node 22.12 以降なら ES モジュールを `require()` できるので、`const { factSheet } = require("@johnmorrisdotca/wakusei-planets/fact-sheets")` も使えます。まだないもの: 流星群の一覧とデモページ。
+npm-solar-system の `getMars()` などを使っていたなら、同じ事実とそれ以上が入っています。ES モジュール専用ですが、Node 24 以降なら ES モジュールを `require()` できるので、`const { factSheet } = require("@johnmorrisdotca/wakusei-planets/fact-sheets")` も使えます。まだないもの: 流星群の一覧とデモページ。

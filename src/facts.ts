@@ -15,7 +15,7 @@ import { RENAMED_IDS } from "./revisions.ts";
  */
 export const PLANET_IDS = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"] as const;
 /**
- * The dwarf planets besides Pluto, nearest the Sun first (by the size of their orbits).
+ * The package's dwarf planet group besides Pluto, nearest the Sun first by the size of their orbits. Includes the candidates Orcus, Quaoar, Gonggong and Sedna.
  *
  * @example
  * ```ts

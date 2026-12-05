@@ -2,7 +2,7 @@
 title: Famous spacecraft
 section: how-to
 order: 17
-description: "Nineteen spacecraft, from Pioneer 10 to Solar Orbiter, and Starman in the Tesla Roadster: facts, the events of the voyage, and where each one is on any date, fitted to JPL Horizons. Each craft is a table of its own."
+description: "Nineteen craft, including Pioneer 10, Solar Orbiter and Starman in the Tesla Roadster: facts, the events of the voyage, and where each one is on any date, fitted to JPL Horizons. Each craft is a table of its own."
 ---
 
 `/spacecraft` answers two questions about nineteen craft: where is it on a date, and what happened on its voyage? The craft are Voyager 1 and 2, New Horizons, Pioneer 10 and 11, Cassini, Galileo, Juno, Parker Solar Probe and the James Webb Space Telescope, eight from deep space (BepiColombo, Psyche, Europa Clipper, Lucy, JUICE, Hayabusa2, OSIRIS-APEX, Solar Orbiter), and Starman in the Tesla Roadster (`roadster`). The Roadster's path is the one `/roadster` already has; `loadSpacecraft("roadster")` is what loads its 20 kB table, and `findSpacecraft("tesla")` or `findSpacecraft("スターマン")` finds it. Each one's path is a table fitted to JPL Horizons over the whole of Horizons' own record of it, from about an hour after launch to the end of the mission (or, for a craft still flying, to the end of Horizons' predicted path). It runs anywhere, with no DOM and no three.js, and a craft's table loads only when you ask for it. The [spacecraft page](https://johnmorrisdotca.github.io/wakusei-planets/craft.html) draws one craft's path and its place on a date, with the facts and the voyage. The date plays when the page opens, and the time shown is the reader's own.
@@ -112,6 +112,7 @@ Where two solutions meet, Horizons' own record steps. `SPACECRAFT.<id>.joins` li
 
 Positions are from JPL Horizons. The mission records listed in [NOTICE.md](../../NOTICE.md) also cover the Voyager heliopause crossings, Parker's first 29 perihelia through September 2026, the Huygens release and landing, Cassini at Masursky, and Juno's close flybys of Ganymede, Europa and Io. Perihelion distances are above the Sun's surface. A time is given where a source reports one. For these flybys where the mission page and the path disagree, the package keeps the path's date.
 
+- Europa Clipper at Earth: NASA reports closest approach on 2026-12-03 at 20:14 UTC, 3,228 km above Earth's surface. [NASA's flyby report](https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/)
 - Voyager 2 at Saturn: NASA's page gives the closest approach as 01:21 UT on 1981-08-26, and the path's closest approach is at 03:24 UTC. Only the date is kept.
 - Cassini: the page's timeline dates the first Venus flyby 25 April 1998 and the Earth flyby 17 August 1999; the path's closest approaches are 26 April 13:44 UTC and 18 August 03:28 UTC, and those dates are kept. The page times the Saturn orbit insertion 9:12 p.m. UTC on 1 July 2004; the path's closest approach is at 02:38 UTC on 1 July, and only the date is kept.
 - New Horizons flew about 12,500 km above Pluto's surface, according to the Deep Space Network's flyby record and JPL Horizons. At Arrokoth the mission page gives 3,500 km and Horizons gives 5,500 km, a difference within Horizons' uncertainty in the small body's position.
