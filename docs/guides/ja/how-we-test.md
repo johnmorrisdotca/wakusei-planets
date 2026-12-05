@@ -29,6 +29,8 @@ description: 各チェックが何を何と比べているか。カバレッジ�
 
 `pnpm test:usage` は、README とガイドが示す使い方（script タグ、バンドラ、React、Vue、Svelte、Angular、iframe）をそれぞれビルドし、ブラウザで開きます。動かなくなった使い方はここで失敗します。
 
+`pnpm test:readme` は、配布用にパックしたパッケージを使い、README のコードをブラウザなしで確認します。`pnpm test:usage --no-browser` では、単独で実行できる例、実行可能なビルド、ガイドと例の一致も確認し、省略したブラウザ検査を項目ごとに表示します。
+
 ## docs の例
 
 `pnpm docs:check` は、ドキュメントと TSDoc コメントにあるすべての TypeScript の例をビルド済みパッケージに対して型検査し、Node で実行します。壊れたリンクやフロントマターも失敗にします。

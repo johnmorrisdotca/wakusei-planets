@@ -29,6 +29,8 @@ The positions are measured against NASA's JPL Horizons: the tests under `test/` 
 
 `pnpm test:usage` builds each way of using the package that the README and the guides show (a script tag, a bundler, React, Vue, Svelte, Angular, an iframe) and opens it in a browser. A way that stops working fails here.
 
+`pnpm test:readme` runs the README's code checks against the packed package without a browser. `pnpm test:usage --no-browser` also runs the standalone examples, available builds and guide comparisons, and reports each skipped browser check.
+
 ## The docs examples
 
 `pnpm docs:check` type-checks every TypeScript example in the docs and the doc comments against the built package, runs each one in Node, and fails on a broken link or front matter.

@@ -29,11 +29,15 @@ export function updateLedger(ledger, hashes, { renamed = {}, release = false, ve
   const next = {};
   for (const [id, entries] of Object.entries(ledger)) next[id] = entries.map((entry) => ({ ...entry }));
   for (const [old, now] of Object.entries(renamed)) {
-    if (next[old] !== undefined && next[now] === undefined) next[now] = next[old];
+    if (next[old] === undefined) continue;
+    if (next[now] !== undefined) {
+      throw new Error(`cannot rename ${old} to ${now}: both ids have a revision history`);
+    }
+    next[now] = next[old];
     delete next[old];
   }
   const gone = Object.keys(next).filter((id) => hashes[id] === undefined);
-  if (gone.length > 0) throw new Error(`a released id was removed: ${gone.join(", ")}. An id is never removed; rename it in RENAMED_IDS (src/revisions.ts), or release a major version`);
+  if (gone.length > 0) throw new Error(`a released id was removed: ${gone.join(", ")}. An id is never removed; rename it in RENAMED_IDS (src/revisions.ts)`);
   for (const [id, hash] of Object.entries(hashes)) {
     const entries = (next[id] ??= []);
     const last = entries.at(-1);

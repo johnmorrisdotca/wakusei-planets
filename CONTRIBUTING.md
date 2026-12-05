@@ -26,6 +26,7 @@ Work in a git worktree from `origin/main`, one branch per change. Ports: this pa
 pnpm check        # lint, typecheck, unit tests, build, package check
 pnpm test:readme  # every ts block of the README, type-checked and run against the packed package
 pnpm test:usage   # every way of using it in the README and the guides, built and opened
+pnpm test:usage --no-browser  # run packed examples and builds that can run without opening a page
 pnpm docs:check   # the reference site's checks: every export documented with a running example, every guide with its Japanese twin
 pnpm test:demo    # the demo and the docs site in a real browser (needs: pnpm exec playwright install chromium webkit)
 pnpm test:demo:one --project=webkit-phone  # one of the four (chromium-desk, chromium-phone, webkit-desk, webkit-phone): CI runs them as four jobs

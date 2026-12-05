@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 import { extname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium, type Browser, type Page } from "@playwright/test";
-import { acquireBrowserLock } from "@johnmorrisdotca/kazoku-ui/testing";
+import { acquireBrowserLock, SOFTWARE_GL_ARGS } from "@johnmorrisdotca/kazoku-ui/testing";
 import { build as esbuild } from "esbuild";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -27,15 +27,24 @@ const sh = (program: string, args: string[], cwd: string): string => {
   }
 };
 
-const only = process.argv.slice(2);
+const args = process.argv.slice(2);
+const withoutBrowser = args.includes("--no-browser");
+const only = args.filter((arg) => arg !== "--no-browser");
+const remaining = new Set(only);
+let browser: Promise<Browser> | undefined;
+let lock: Awaited<ReturnType<typeof acquireBrowserLock>> | undefined;
+let skippedBrowser = 0;
 const results: string[] = [];
 const failures: string[] = [];
 const step = async (name: string, run: () => Promise<void> | void): Promise<void> => {
   if (only.length > 0 && !only.includes(name)) return;
+  remaining.delete(name);
   const started = Date.now();
+  const skippedBefore = skippedBrowser;
   try {
     await run();
-    results.push(`ok   ${name} (${((Date.now() - started) / 1000).toFixed(1)} s)`);
+    if (skippedBrowser > skippedBefore) results.push(`SKIP ${name} (browser checks)`);
+    else results.push(`ok   ${name} (${((Date.now() - started) / 1000).toFixed(1)} s)`);
   } catch (error) {
     failures.push(`${name}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`);
     results.push(`FAIL ${name}`);
@@ -65,8 +74,16 @@ const serve = async (page: Page, origin: string, folder: string, prefix = ""): P
   });
 };
 
-const opened = async (browser: Browser, run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
-  const context = await browser.newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
+const opened = async (run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
+  if (withoutBrowser) {
+    skippedBrowser++;
+    return;
+  }
+  browser ??= acquireBrowserLock().then((acquired) => {
+    lock = acquired;
+    return chromium.launch({ args: [...SOFTWARE_GL_ARGS] });
+  });
+  const context = await (await browser).newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   const errors: string[] = [];
   // The package's pictures come from the CDN at its own version, and a release commit names a version that is not on npm yet: answer them from the files in this checkout, so the test never depends on the network or on a publish. A step that routes the CDN itself comes later and so is asked first.
@@ -123,9 +140,6 @@ const unpkgAnswer = async (pathname: string): Promise<string | null> => {
 
 const pageOf = (file: string) => readFileSync(file, "utf8");
 
-const lock = await acquireBrowserLock();
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-
 await step("readme", () => {
   // The README's TypeScript and JavaScript blocks: each one is type-checked, and run unless it says `no-run` (it needs a browser).
   const folder = join(usage, "readme");
@@ -157,7 +171,7 @@ await step("typescript", () => {
 });
 
 await step("cdn-jsdelivr", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname !== "/npm/@johnmorrisdotca/wakusei-planets/element/+esm") return route.fulfill({ status: 404, body: "" });
@@ -183,7 +197,7 @@ await step("earth-without-chikyu", async () => {
   // chikyu-earth is an optional peer: a project without it must still build /earth and draw the Earth's line look (this package's own outline).
   const absent = { name: "no-chikyu", setup: (b: import("esbuild").PluginBuild) => b.onResolve({ filter: /^@johnmorrisdotca\/chikyu-earth/ }, (a) => ({ errors: [{ text: `${a.path} is not installed` }] })) };
   const out = await esbuild({ stdin: { contents: `import "@johnmorrisdotca/wakusei-planets/element"; import "@johnmorrisdotca/wakusei-planets/earth";`, resolveDir: usage }, bundle: true, format: "esm", write: false, absWorkingDir: root, logLevel: "silent", plugins: [absent] });
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     const told: string[] = [];
     page.on("console", (message) => message.type() === "info" && told.push(message.text()));
     await page.route("https://page.test/**", (route) => {
@@ -204,7 +218,7 @@ await step("earth-without-chikyu", async () => {
 });
 
 await step("cdn-unpkg", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://unpkg.com/**", async (route) => {
       const { pathname, searchParams } = new URL(route.request().url());
       if (!searchParams.has("module")) return route.fulfill({ status: 404, body: "" });
@@ -218,7 +232,7 @@ await step("cdn-unpkg", async () => {
 });
 
 await step("cdn-realistic", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === "/npm/@johnmorrisdotca/wakusei-planets/element/+esm") return route.fulfill({ body: await bundleOf(modules("element.js")), contentType: "text/javascript" });
@@ -243,7 +257,7 @@ await step("cdn-realistic", async () => {
 });
 
 await step("space", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === "/npm/@johnmorrisdotca/wakusei-planets/space/element/+esm") return route.fulfill({ body: await bundleOf(modules("space/element.js")), contentType: "text/javascript" });
@@ -258,7 +272,7 @@ await step("space", async () => {
 });
 
 await step("asteroids", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === "/npm/@johnmorrisdotca/wakusei-planets/space/element/+esm") return route.fulfill({ body: await bundleOf(modules("space/element.js")), contentType: "text/javascript" });
@@ -277,7 +291,7 @@ await step("asteroids", async () => {
 });
 
 await step("controls", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === "/npm/@johnmorrisdotca/wakusei-planets/element/+esm") return route.fulfill({ body: await bundleOf(modules("element.js")), contentType: "text/javascript" });
@@ -297,7 +311,7 @@ await step("controls", async () => {
 
 await step("iframe", async () => {
   if (!existsSync(at("site", "embed.html"))) throw new Error("site/ is not built: `pnpm test:usage` builds it");
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/wakusei-planets");
     await page.route("https://page.test/**", (route) => route.fulfill({ body: pageOf(join(examples(""), "iframe.html")), contentType: "text/html" }));
     await page.goto("https://page.test/");
@@ -313,7 +327,7 @@ const viteApp = async (name: string, plugins: unknown[] = []): Promise<void> => 
   const dir = examples(name);
   const out = join(usage, "out", name);
   await viteBuild({ root: dir, plugins: plugins as never[], logLevel: "warn", build: { outDir: out, emptyOutDir: true }, base: "./", configFile: false });
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesGlobe(page);
@@ -344,7 +358,7 @@ await step("webpack", async () => {
   if (stats.hasErrors()) throw new Error(stats.toString({ colors: false, errors: true }));
   const out = join(usage, "out", "webpack");
   writeFileSync(join(out, "index.html"), `<!doctype html><html><body><script src="main.js"></script></body></html>`);
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesGlobe(page);
@@ -357,7 +371,7 @@ await step("angular", async () => {
   writeFileSync(join(dir, "tsconfig.json"), JSON.stringify({ compilerOptions: { target: "ES2022", module: "esnext", experimentalDecorators: true, useDefineForClassFields: false } }));
   await esbuild({ entryPoints: [join(dir, "main.ts")], outdir: out, bundle: true, splitting: true, format: "esm", tsconfig: join(dir, "tsconfig.json"), absWorkingDir: root, logLevel: "silent", minify: true });
   writeFileSync(join(out, "index.html"), readFileSync(join(dir, "index.html")));
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesGlobe(page);
@@ -386,7 +400,7 @@ await step("star-node", () => {
 });
 
 await step("star-cdn", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname !== "/npm/@johnmorrisdotca/wakusei-planets/element/+esm") return route.fulfill({ status: 404, body: "" });
@@ -404,7 +418,7 @@ await step("star-cdn", async () => {
 
 await step("star-iframe", async () => {
   if (!existsSync(at("site", "embed.html"))) throw new Error("site/ is not built: `pnpm test:usage` builds it");
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/wakusei-planets");
     await page.route("https://page.test/**", (route) => route.fulfill({ body: pageOf(join(examples("star"), "iframe.html")), contentType: "text/html" }));
     await page.goto("https://page.test/");
@@ -419,7 +433,7 @@ const starApp = async (name: string, plugins: unknown[] = []): Promise<void> => 
   const dir = examples(`star/${name}`);
   const out = join(usage, "out", "star", name);
   await viteBuild({ root: dir, plugins: plugins as never[], logLevel: "warn", build: { outDir: out, emptyOutDir: true }, base: "./", configFile: false });
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesStar(page);
@@ -435,7 +449,7 @@ await step("star-angular", async () => {
   writeFileSync(join(dir, "tsconfig.json"), JSON.stringify({ compilerOptions: { target: "ES2022", module: "esnext", experimentalDecorators: true, useDefineForClassFields: false } }));
   await esbuild({ entryPoints: [join(dir, "main.ts")], outdir: out, bundle: true, splitting: true, format: "esm", tsconfig: join(dir, "tsconfig.json"), absWorkingDir: root, logLevel: "silent", minify: true });
   writeFileSync(join(out, "index.html"), readFileSync(join(dir, "index.html")));
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesStar(page);
@@ -460,7 +474,7 @@ await step("lineup-node", () => {
 });
 
 await step("lineup-cdn", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === "/npm/@johnmorrisdotca/wakusei-planets/lineup/+esm") return route.fulfill({ body: await bundleOf(modules("lineup/element.js")), contentType: "text/javascript" });
@@ -477,7 +491,7 @@ await step("lineup-cdn", async () => {
 
 await step("lineup-iframe", async () => {
   if (!existsSync(at("site", "embed.html"))) throw new Error("site/ is not built: `pnpm test:usage` builds it");
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/wakusei-planets");
     await page.route("https://page.test/**", (route) => route.fulfill({ body: pageOf(join(examples("lineup"), "iframe.html")), contentType: "text/html" }));
     await page.goto("https://page.test/");
@@ -505,7 +519,7 @@ await step("plan-node", () => {
 });
 
 await step("plan-cdn", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === "/npm/@johnmorrisdotca/wakusei-planets/plan/element/+esm") return route.fulfill({ body: await bundleOf(modules("plan/element.js")), contentType: "text/javascript" });
@@ -531,7 +545,7 @@ await step("flat-projections-node", () => {
 });
 
 await step("flat-cdn", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       // the maps' pictures are answered from this checkout by the page opener's own route
@@ -557,7 +571,7 @@ await step("flat-system-node", () => {
 });
 
 await step("flat-system-cdn", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname === "/npm/@johnmorrisdotca/wakusei-planets/flat/system/define/+esm") return route.fulfill({ body: await bundleOf(modules("flat/system-define.js")), contentType: "text/javascript" });
@@ -577,7 +591,7 @@ const lineupApp = async (name: string, plugins: unknown[] = []): Promise<void> =
   const dir = examples(`lineup/${name}`);
   const out = join(usage, "out", "lineup", name);
   await viteBuild({ root: dir, plugins: plugins as never[], logLevel: "warn", build: { outDir: out, emptyOutDir: true }, base: "./", configFile: false });
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesLineup(page);
@@ -593,15 +607,20 @@ await step("lineup-angular", async () => {
   writeFileSync(join(dir, "tsconfig.json"), JSON.stringify({ compilerOptions: { target: "ES2022", module: "esnext", experimentalDecorators: true, useDefineForClassFields: false } }));
   await esbuild({ entryPoints: [join(dir, "main.ts")], outdir: out, bundle: true, splitting: true, format: "esm", tsconfig: join(dir, "tsconfig.json"), absWorkingDir: root, logLevel: "silent", minify: true });
   writeFileSync(join(out, "index.html"), readFileSync(join(dir, "index.html")));
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesLineup(page);
   });
 });
 
-await browser.close();
-lock.release();
+try {
+  await browser?.then((running) => running.close(), () => {});
+} finally {
+  lock?.release();
+}
+
+for (const name of remaining) failures.push(`Unknown usage check: ${name}`);
 
 // 4. The guides and the README hold what was tested, word for word.
 const everything = only.length === 0;
@@ -670,5 +689,8 @@ const unlisted = (folder: string): string[] => readdirSync(at("examples", folder
 const known = new Set([...Object.keys(FILES), "lineup/angular/index.html", "lineup/angular/main.ts", "lineup/react/index.html", "lineup/react/main.tsx", "lineup/svelte/index.html", "lineup/svelte/main.ts", "lineup/vue/index.html", "angular/index.html", "angular/main.ts", "star/angular/index.html", "star/angular/main.ts", "star/react/index.html", "star/react/main.tsx", "star/svelte/index.html", "star/svelte/main.ts", "star/vue/index.html", "react/index.html", "react/main.tsx", "svelte/index.html", "svelte/main.ts", "vue/index.html"]);
 for (const file of everything ? unlisted("") : []) if (!known.has(file)) failures.push(`examples/${file} is not listed in scripts/check-usage.ts: say where the guides show it`);
 
-console.log(failures.length === 0 ? `\nusage ok: ${results.length} ways to use ${NAME}` : `\n${failures.length} failure${failures.length === 1 ? "" : "s"}:\n- ${failures.join("\n- ")}`);
+const passed = results.filter((result) => result.startsWith("ok ")).length;
+const skipped = results.filter((result) => result.startsWith("SKIP ")).length;
+const skipNote = skipped === 0 ? "" : `, ${skipped} with browser checks skipped`;
+console.log(failures.length === 0 ? `\nusage ok: ${passed} complete checks for ${NAME}${skipNote}` : `\n${failures.length} failure${failures.length === 1 ? "" : "s"}:\n- ${failures.join("\n- ")}`);
 if (failures.length > 0) process.exit(1);

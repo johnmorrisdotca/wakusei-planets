@@ -4,6 +4,8 @@
 
 - Updated the catalogue and guides for 46 drawn moons, the spacecraft demo and Venus's Magellan map. The guides distinguish the recognized dwarf planets from the candidates and explain Venus's solar day.
 - Recorded Europa Clipper's Earth flyby at NASA's reported time and altitude.
+- The README and packed usage checks can run without Chromium. The packed usage check reports browser steps skipped with `--no-browser`.
+- The revision generator rejects a rename that would discard an existing body's drawing history.
 
 ## [1.0.0] - 2026-12-03
 

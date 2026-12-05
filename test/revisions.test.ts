@@ -52,6 +52,10 @@ describe("the revision ledger, as it is updated", () => {
     assert.deepEqual(updateLedger(released, { mars: "aaaa", "io-new": "cccc" }, { renamed: { io: "io-new" } })["io-new"], released.io);
   });
 
+  test("refuses to discard a body's history when renaming it to an existing id", () => {
+    assert.throws(() => updateLedger(released, { mars: "aaaa" }, { renamed: { io: "mars" } }), /cannot rename io to mars/);
+  });
+
   test("ships each id's current revision, the version it first shipped in, and its history", () => {
     const file = JSON.parse(shippedText(released, "1.2.0")) as RevisionsFile;
     assert.equal(file.version, "1.2.0");
