@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Documented the New Horizons size estimates for Styx and Kerberos and how they compare with the spherical drawings. / ニュー・ホライズンズの観測に基づくステュクスとケルベロスの寸法の推定値と、球として描いた姿との違いを追記しました。
+
 ## [1.0.1] - 2026-12-06
 
 - Updated the catalogue and guides for 46 drawn moons, the spacecraft demo and Venus's Magellan map. The guides distinguish the recognized dwarf planets from the candidates and explain Venus's solar day.
