@@ -1,5 +1,5 @@
 // The planet on top, and every moon below it in the catalogue's families. A moon the package draws in full uses that picture. The rest are estimated rocks, named with the star the rock already carries.
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 import { setThreeLoader, type WakuseiBody } from "../src/element.ts";
 import "../src/element.ts";
 import "../src/bodies/jupiter.ts";

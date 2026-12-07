@@ -5,7 +5,7 @@ import { MOONS_OF, PLANET_IDS } from "../src/facts.ts";
 import { PLAN_SYSTEMS, planAt, planName, planText, type PlanLang, type PlanSpacing, type PlanSystem } from "../src/plan/index.ts";
 import "../src/plan/element.ts";
 import type { PlanPick, WakuseiPlan } from "../src/plan/element.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 const chooser = (): { lang: PlanLang; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: PlanLang; word(key: string): string | undefined } | undefined;
 const say = (key: string, values: Record<string, string | number> = {}): string => (chooser()?.word(key) ?? WORDS.en[key] ?? key).replace(/\{(\w+)\}/g, (all, name: string) => String(values[name] ?? all));

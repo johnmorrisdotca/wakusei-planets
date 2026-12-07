@@ -1,5 +1,5 @@
 // Mercury through Pluto. The count is the catalogue's. A few moons are drawn; the rest of a world's moons are a number. An estimated rock keeps the star it already carries.
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 import { setThreeLoader, type WakuseiBody } from "../src/element.ts";
 import "../src/element.ts";
 import "../src/bodies/mercury.ts";

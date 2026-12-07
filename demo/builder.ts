@@ -10,7 +10,7 @@ import { embedCode, embedCredit, EMBED_KINDS, type EmbedKind, type EmbedOptions 
 import { BODIES, DWARF_IDS, MINOR_IDS, MOONS_OF, PLANET_IDS, type BodyId, type Look } from "../src/facts.ts";
 import { moonFilterAttributes, type MoonFilter } from "../src/moon-filters.ts";
 import { createMoonControls, moonWord } from "./moon-controls.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 setThreeLoader(() => import("./three-subset.ts"));
 

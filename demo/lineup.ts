@@ -12,7 +12,7 @@ import { LINEUP_LAYOUTS, lineupZoomOf, placeLineup, type LineupLayout } from "..
 import { VERSION } from "../src/version.ts";
 import "../src/lineup/element.ts";
 import { setThreeLoader, type WakuseiLineup } from "../src/lineup/element.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 const chooser = (): { lang: LineupLang; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: LineupLang; word(key: string): string | undefined } | undefined;
 const say = (key: string, values: Record<string, string | number> = {}): string => (chooser()?.word(key) ?? WORDS.en[key] ?? key).replace(/\{(\w+)\}/g, (all, name: string) => String(values[name] ?? all));

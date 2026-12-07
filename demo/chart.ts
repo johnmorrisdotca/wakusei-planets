@@ -1,6 +1,6 @@
 // The Jupiter chart page: the catalogue's circles, in the language the page is using.
 import { jupiterMoonChart, type ChartDot, type JupiterChart } from "../src/jupiter-chart.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 const SVG = "http://www.w3.org/2000/svg";
 const chart = jupiterMoonChart();

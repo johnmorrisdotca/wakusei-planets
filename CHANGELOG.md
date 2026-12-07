@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Converted package scripts and the demo dictionary to TypeScript. / パッケージのスクリプトとデモの用語集を TypeScript に移行しました。
+
 - Documented the New Horizons size estimates for Styx and Kerberos and how they compare with the spherical drawings. / ニュー・ホライズンズの観測に基づくステュクスとケルベロスの寸法の推定値と、球として描いた姿との違いを追記しました。
 
 ## [1.0.1] - 2026-12-06

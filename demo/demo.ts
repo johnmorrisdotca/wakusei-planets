@@ -20,7 +20,7 @@ if (new URLSearchParams(location.search).get("earth-from") === "chikyu") void im
 import { setThreeLoader, type WakuseiBody, type WakuseiMoonSelection } from "../src/element.ts";
 import { creditLine } from "../src/door/index.ts";
 import { turnRate } from "../src/live.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 import { opensPlaying } from "./opens-playing.ts";
 import { bindBodyLabelRow, readBodyLabelState, renderBodyLabelRow } from "./body-label-row.ts";
 import { bindPlacesRow, readPlacesState, renderPlacesRow } from "./places-row.ts";

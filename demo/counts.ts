@@ -1,5 +1,5 @@
 // The moon-count grid: nine painted planets, Mercury through Pluto, each with its count from the catalogue.
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 import { setThreeLoader, type WakuseiBody } from "../src/element.ts";
 import "../src/element.ts";
 import "../src/bodies/mercury.ts";
