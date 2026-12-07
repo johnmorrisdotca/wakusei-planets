@@ -74,6 +74,8 @@ console.log(`Jupiter opposition ${opposition.time.toISOString().slice(0, 16)}Z`)
 
 The [space demo’s eclipse panel](https://johnmorrisdotca.github.io/wakusei-planets/space.html#eclipses) lists upcoming eclipses in UTC and animates a schematic on request.
 
+To get the Moon’s mean ascending and descending node longitudes, call `lunarMeanNode(when)`. The result is in degrees in the mean ecliptic of date, from the ELP-based polynomial in Meeus, chapter 47. For an actual crossing, use `lunarNodes`. Pass its event time to `skyBody("moon", time)` to read the apparent ecliptic longitude.
+
 ## The Moon on a date
 
 `moonCardData(when, { observer })` gives apparent magnitude, angular diameter in arcseconds, distance in kilometres, phase and age, Brown lunation number, sub-Earth and subsolar points, and the north-up pose. Supply a location for the view from that place, including local altitude and azimuth. Omit it for a geocentric view. The magnitude describes the Moon outside the atmosphere, without eclipse darkening.
