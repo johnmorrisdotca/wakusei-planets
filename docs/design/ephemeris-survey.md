@@ -34,6 +34,8 @@ Summary: 8 permissive licences read on a repo page (celestine, astronomy-engine,
 
 ## Contents, from the survey
 
+The published `astronomy-bundle@7.7.7`, `@astronomy-bundle/core@9.38.0` and `@astronomy-bundle/moon@9.38.0` archives were inspected on 2026-12-07. A licence file was absent from all three. The roadmap leaves the benchmark pending on licence clarification.
+
 | Package | What it holds | Accuracy as claimed or measured | Notes |
 |---|---|---|---|
 | celestine 0.9.0 | TypeScript, no dependencies, 2 MB; charts, houses, aspects, transits, stations, progressions, eclipses against the NASA canon | CLAIMS 0.3 to 5 arc-seconds for the Sun and planets and 7.6 for the Moon over 1800 to 2200 against Horizons fixtures. Not verified; theory not stated | astrology-heavy: houses and aspects are not this package's field |
