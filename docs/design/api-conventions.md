@@ -4,6 +4,8 @@
 
 **Reviewed by:** John, and a second developer (2026-11-07, two rounds), whose points are built in below and marked (R). Every open question of draft 2 is now answered.
 
+The area drafts are for review under [the roadmap](../roadmap.md). [設計案の概要](ja.md)
+
 The ambition is one consistent API for the whole sky, so that someone who finds this package rarely needs another. That is a long-term aim. For 1.0 the promise is smaller and firmer: **positions and time** (R). Sky events are designed now, so the foundations are tested against them, and ship as explicitly experimental during 0.x until their search bounds, local-day meaning, missing-event behaviour and accuracy are validated.
 
 ## What is true today
