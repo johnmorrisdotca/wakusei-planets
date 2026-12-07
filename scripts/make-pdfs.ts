@@ -1,5 +1,5 @@
 // The ready-made PDFs of every colouring sheet, printed from the built demo (site/kids.html) by Chromium's page.pdf: A4 and US Letter, English and Japanese, into site/pdf/ with a list page for each language.
-//   pnpm site && node scripts/make-pdfs.mjs
+//   pnpm site && node scripts/make-pdfs.ts
 // The server is this package's picture-script port, 8227. One headless browser, under the browser lock, drawing in software; it is closed when the last PDF is written.
 import { createServer } from "node:http";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -9,9 +9,9 @@ import { SOFTWARE_GL_ARGS, withBrowserLock } from "@johnmorrisdotca/kazoku-ui/te
 
 const PORT = Number(process.env.PDF_PORT ?? 8227);
 const site = new URL("../site/", import.meta.url).pathname;
-const SHEETS = ["sun", "mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto", "moon", "io", "europa", "ganymede", "callisto", "titan", "triton", "charon", "lineup"];
-const PAPERS = ["a4", "letter"];
-const LANGS = ["en", "ja"];
+const SHEETS = ["sun", "mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto", "moon", "io", "europa", "ganymede", "callisto", "titan", "triton", "charon", "lineup"] as const;
+const PAPERS = ["a4", "letter"] as const;
+const LANGS = ["en", "ja"] as const;
 const NAMES = {
   en: { sun: "Sun", mercury: "Mercury", venus: "Venus", earth: "Earth", mars: "Mars", jupiter: "Jupiter", saturn: "Saturn", uranus: "Uranus", neptune: "Neptune", pluto: "Pluto", moon: "Moon", io: "Io", europa: "Europa", ganymede: "Ganymede", callisto: "Callisto", titan: "Titan", triton: "Triton", charon: "Charon", lineup: "All the planets" },
   ja: { sun: "たいよう (太陽)", mercury: "すいせい (水星)", venus: "きんせい (金星)", earth: "ちきゅう (地球)", mars: "かせい (火星)", jupiter: "もくせい (木星)", saturn: "どせい (土星)", uranus: "てんのうせい (天王星)", neptune: "かいおうせい (海王星)", pluto: "めいおうせい (冥王星)", moon: "つき (月)", io: "イオ", europa: "エウロパ", ganymede: "ガニメデ", callisto: "カリスト", titan: "タイタン", triton: "トリトン", charon: "カロン", lineup: "わくせいの ならびかた" },
@@ -20,7 +20,7 @@ const SAY = {
   en: { title: "Colouring sheets: PDFs", intro: "Print on A4 or US Letter. Every sheet is one page.", back: "Back to the page where you pick a sheet", paper: { a4: "A4", letter: "US Letter" }, other: "日本語 (Japanese)", otherPage: "ja.html", page: "kids.html" },
   ja: { title: "ぬりえの PDF", intro: "A4 か USレターで いんさつします。ぬりえは ぜんぶ 1ページです。", back: "ぬりえを えらぶ ページに もどる", paper: { a4: "A4", letter: "USレター" }, other: "English", otherPage: "./", page: "kids.html?lang=ja" },
 };
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".json": "application/json" };
+const types: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".json": "application/json" };
 
 const server = createServer((req, res) => {
   void (async () => {
@@ -37,11 +37,11 @@ const server = createServer((req, res) => {
   })();
 }).listen(PORT);
 
-const file = (sheet, paper, lang) => `wakusei-planets-${sheet}-${paper}-${lang}.pdf`;
+const file = (sheet: typeof SHEETS[number], paper: typeof PAPERS[number], lang: typeof LANGS[number]) => `wakusei-planets-${sheet}-${paper}-${lang}.pdf`;
 await mkdir(join(site, "pdf"), { recursive: true });
 let written = 0;
 await withBrowserLock(async () => {
-  const browser = await chromium.launch({ args: SOFTWARE_GL_ARGS });
+  const browser = await chromium.launch({ args: [...SOFTWARE_GL_ARGS] });
   try {
     for (const lang of LANGS) {
       for (const paper of PAPERS) {

@@ -1,4 +1,4 @@
-// check-size.mjs: the size budget. Every published entry point is bundled and minified as a reader's bundler would (the measure `docs-site.mjs size` uses),
+// check-size.ts: the size budget. Every published entry point is bundled and minified as a reader's bundler would (the measure `docs-site.mjs size` uses),
 // gzipped, and held to the bytes recorded in scripts/size-baseline.json: it fails when an entry grows by more than MARGIN over its baseline (and more than
 // SLACK bytes, so a 300 byte entry may not fail on 20 bytes), when an entry has no baseline and when a baseline names an entry that is gone.
 //
@@ -11,6 +11,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { measureBundles } from "@johnmorrisdotca/kazoku-ui/docs-site";
+
+type Sizes = Record<string, number>;
 
 /** How much an entry may grow over its baseline: 5 per cent. */
 export const MARGIN = 0.05;
@@ -26,7 +28,7 @@ const baselineFile = new URL("./size-baseline.json", import.meta.url);
  * The problems of `now` (entry: gzipped bytes) against `baseline`; empty when within the budget. With `minifiedNow` and `minifiedBaseline` (entry: minified bytes)
  * a gzipped growth over an entry whose minified bundle did not grow by more than MIN_GROWTH is a difference of zlib, not of code, and passes.
  */
-export function overBudget(now, baseline, minifiedNow = {}, minifiedBaseline = {}) {
+export function overBudget(now: Sizes, baseline: Sizes, minifiedNow: Sizes = {}, minifiedBaseline: Sizes = {}) {
   const problems = [];
   for (const [key, gzip] of Object.entries(now)) {
     const was = baseline[key];
@@ -45,7 +47,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeFileSync(baselineFile, `${JSON.stringify({ measured: measured.measured, entries: now, minified }, null, 2)}\n`);
     console.log(`wrote scripts/size-baseline.json: ${Object.keys(now).length} entry points`);
   } else {
-    const recorded = JSON.parse(readFileSync(baselineFile, "utf8"));
+    const recorded = JSON.parse(readFileSync(baselineFile, "utf8")) as { entries: Sizes; minified?: Sizes };
     const problems = overBudget(now, recorded.entries, minified, recorded.minified ?? {});
     if (problems.length > 0) {
       console.error(`The size budget fails:\n- ${problems.join("\n- ")}`);

@@ -1,4 +1,4 @@
-// api-surface.mjs: the public API as text. For every entry point in package.json "exports" (its source file is the "types" path with dist/ -> src/ and .d.ts -> .ts), it lists every
+// api-surface.ts: the public API as text. For every entry point in package.json "exports" (its source file is the "types" path with dist/ -> src/ and .d.ts -> .ts), it lists every
 // export, sorted, with its kind and signature as the TypeScript compiler writes it (comments and function bodies left out), so the snapshot test can hold the whole surface still.
 //
 //   pnpm api:update    rewrite test/api-snapshot.txt: for a change to the public API you mean, in the same commit, with the reason in the CHANGELOG
@@ -13,8 +13,8 @@ const FLAGS = ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefin
 
 /** The entry points: [subpath, source file] for each export with a "types" path that has a source file. */
 export function entryPoints() {
-  const exports = JSON.parse(readFileSync(`${root}package.json`, "utf8")).exports;
-  const found = [];
+  const { exports } = JSON.parse(readFileSync(`${root}package.json`, "utf8")) as { exports: Record<string, string | { types?: string }> };
+  const found: [string, string][] = [];
   for (const [key, value] of Object.entries(exports)) {
     const types = typeof value === "object" ? value.types : undefined;
     if (typeof types !== "string") continue;
@@ -28,14 +28,15 @@ export function entryPoints() {
 export function surfaceOf() {
   const entries = entryPoints();
   const config = ts.getParsedCommandLineOfConfigFile(`${root}tsconfig.json`, {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: (d) => { throw new Error(ts.flattenDiagnosticMessageText(d.messageText, "\n")); } });
+  if (!config) throw new Error("Could not read tsconfig.json");
   const program = ts.createProgram(entries.map(([, file]) => file), { ...config.options, noEmit: true });
   const checker = program.getTypeChecker();
   const printer = ts.createPrinter({ removeComments: true });
-  const flat = (text) => text.replace(/\s+/g, " ").trim();
+  const flat = (text: string) => text.replace(/\s+/g, " ").trim();
   const lines = [];
   for (const [key, file] of entries) {
     const source = program.getSourceFile(file);
-    const module = checker.getSymbolAtLocation(source);
+    const module = source && checker.getSymbolAtLocation(source);
     lines.push(`## ${key}`);
     const exported = module ? checker.getExportsOfModule(module) : [];
     if (exported.length === 0) lines.push("(no exports: it registers itself when imported)");
@@ -47,24 +48,28 @@ export function surfaceOf() {
   // a type the checker names by file prints as import("<absolute path>/src/..."): the snapshot holds the path from the package root, so it is the same in every checkout
   return `${lines.join("\n").split(root).join("")}\n`;
 
-  function describe(name, symbol) {
+  function describe(name: string, symbol: ts.Symbol) {
     const f = symbol.flags;
     const declaration = symbol.declarations?.[0];
-    const node = (n) => flat(printer.printNode(ts.EmitHint.Unspecified, n, n.getSourceFile()));
+    const node = (n: ts.Node) => flat(printer.printNode(ts.EmitHint.Unspecified, n, n.getSourceFile()));
     if (f & ts.SymbolFlags.Function) {
-      const type = checker.getTypeOfSymbolAtLocation(symbol, declaration);
+      const type = declaration ? checker.getTypeOfSymbolAtLocation(symbol, declaration) : checker.getTypeOfSymbol(symbol);
       return `function ${name}${type.getCallSignatures().map((s) => checker.signatureToString(s, undefined, FLAGS)).join(" | ")}`;
     }
     if (f & ts.SymbolFlags.Class) {
       const type = checker.getDeclaredTypeOfSymbol(symbol);
-      const members = checker.getPropertiesOfType(type).filter((m) => !m.declarations?.some((d) => ts.getCombinedModifierFlags(d) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected))).map((m) => `${m.name}: ${checker.typeToString(checker.getTypeOfSymbolAtLocation(m, m.declarations[0]), undefined, FLAGS)}`).sort();
+      const members = checker.getPropertiesOfType(type).filter((m) => !m.declarations?.some((d) => ts.getCombinedModifierFlags(d) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected))).map((m) => {
+        const declaration = m.declarations?.[0];
+        const member = declaration ? checker.getTypeOfSymbolAtLocation(m, declaration) : checker.getTypeOfSymbol(m);
+        return `${m.name}: ${checker.typeToString(member, undefined, FLAGS)}`;
+      }).sort();
       return `class ${name} { ${members.join("; ")} }`;
     }
     if (f & (ts.SymbolFlags.Interface | ts.SymbolFlags.TypeAlias | ts.SymbolFlags.Enum)) {
       return (symbol.declarations ?? []).filter((d) => ts.isInterfaceDeclaration(d) || ts.isTypeAliasDeclaration(d) || ts.isEnumDeclaration(d)).map(node).join(" ");
     }
     if (f & ts.SymbolFlags.Variable) {
-      const type = checker.getTypeOfSymbolAtLocation(symbol, declaration);
+      const type = declaration ? checker.getTypeOfSymbolAtLocation(symbol, declaration) : checker.getTypeOfSymbol(symbol);
       return `const ${name}: ${checker.typeToString(type, undefined, FLAGS)}`;
     }
     return `${name} (${ts.SymbolFlags[f] ?? f})`;

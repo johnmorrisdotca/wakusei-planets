@@ -35,7 +35,7 @@ test("they are wired in: the scripts, the dev dependencies, the Pages step and t
   assert.equal(pkg.scripts["docs:site"], "pnpm build && kazoku-docs-site build");
   assert.equal(pkg.scripts["docs:check"], "pnpm build && kazoku-docs-site check");
   assert.equal(pkg.scripts["size"], "kazoku-docs-site size");
-  assert.match(pkg.scripts["test:demo"] ?? "", /pnpm site && kazoku-docs-site build && node scripts\/awake\.mjs playwright test/);
+  assert.match(pkg.scripts["test:demo"] ?? "", /pnpm site && kazoku-docs-site build && node scripts\/awake\.ts playwright test/);
   for (const name of ["pagefind", "marked", "esbuild"]) {
     assert.ok(pkg.devDependencies?.[name], name);
     assert.equal(pkg.dependencies?.[name], undefined, `${name} builds the docs and is never a dependency of the package`);

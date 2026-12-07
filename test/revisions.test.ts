@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { BODIES, BODY_IDS, lineSvg, RENAMED_IDS, type RevisionsFile } from "../src/index.ts";
-import { LEDGER, NEXT, currentOf, hashOf, readLedger, shippedText, updateLedger } from "../scripts/revisions.mjs";
+import { LEDGER, NEXT, currentOf, hashOf, readLedger, shippedText, updateLedger } from "../scripts/revisions.ts";
 
 const entry = (revision: number, version: string, hash: string) => ({ revision, version, hash });
 

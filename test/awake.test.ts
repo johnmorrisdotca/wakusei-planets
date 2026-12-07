@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { awakeCommand } from "../scripts/awake.mjs";
+import { awakeCommand } from "../scripts/awake.ts";
 
 test("a Mac wraps the command in an idle-sleep assertion and nowhere else changes it", () => {
   assert.deepEqual(awakeCommand("darwin", ["playwright", "test", "--project=freeze"]), { command: "caffeinate", args: ["-i", "playwright", "test", "--project=freeze"] });
@@ -17,6 +17,6 @@ test("an empty command is refused", () => {
 test("the long local browser commands hold that assertion", () => {
   const scripts = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts as Record<string, string>;
   for (const name of ["test:demo", "test:demo:one", "test:freeze", "test:soak", "screenshots"]) {
-    assert.match(scripts[name], /node scripts\/awake\.mjs /, name);
+    assert.match(scripts[name], /node scripts\/awake\.ts /, name);
   }
 });

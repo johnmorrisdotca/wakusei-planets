@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm, writeFile, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { stampSite, stampText } from "../scripts/site-stamp.mjs";
+import { stampSite, stampText } from "../scripts/site-stamp.ts";
 
 const STAMP = "161eccb";
 

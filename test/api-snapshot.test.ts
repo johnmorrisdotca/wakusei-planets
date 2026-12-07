@@ -2,8 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-// @ts-expect-error: a script with no types of its own
-import { surfaceOf } from "../scripts/api-surface.mjs";
+import { surfaceOf } from "../scripts/api-surface.ts";
 
 test("the public API is what test/api-snapshot.txt records", () => {
   const recorded = readFileSync(new URL("./api-snapshot.txt", import.meta.url), "utf8");
