@@ -1,8 +1,9 @@
 // Copy the bundled surface and ring textures. Remote widths stay in the repository.
 import { cpSync, existsSync, mkdirSync, readdirSync } from "node:fs";
-import { BODY_IDS } from "../dist/index.js";
-import "../dist/bodies/all.js";
-import { lookOf } from "../dist/scene/look.js";
+
+const { BODY_IDS } = await import(new URL("../dist/index.js", import.meta.url).href) as typeof import("../src/index.ts");
+await import(new URL("../dist/bodies/all.js", import.meta.url).href);
+const { lookOf } = await import(new URL("../dist/scene/look.js", import.meta.url).href) as typeof import("../src/scene/look.ts");
 
 const repositoryPictures = new Set();
 for (const id of BODY_IDS) {

@@ -4,12 +4,12 @@
   Features: every row of the IAU Gazetteer of Planetary Nomenclature (USGS Astrogeology, public domain), the nightly centre-point shapefiles <https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/<BODY>_nomenclature_center_pts.zip>,
   read from --cache/gaz (download them there first, one request each; the script never fetches), 50 targets and 16,128 names, with the lettered satellite craters of the Moon. A row with no position (the Gazetteer gives the centre 0 N, 0 E and no
   bounds) is left out and listed in the log. Each row keeps its Gazetteer feature id, which is the address of its page (https://planetarynames.wr.usgs.gov/Feature/<id>).
-  Sites: the sites and planned landings of the full lists (`node scripts/dump-places.mjs`, --places) and the `hardware` rows of scripts/make-places-added-data.py (from --cache/landercat.tsv).
+  Sites: the sites and planned landings of the full lists (`node scripts/dump-places.ts`, --places) and the `hardware` rows of scripts/make-places-added-data.py (from --cache/landercat.tsv).
   Ids: every id of 0.66.0 stays (test/fixtures/places-ids-0.66.0.json, --frozen); a new feature takes `<body>/<slug of its clean name>`, and when that is taken `<body>/<slug>-<Gazetteer feature id>`, never a count. A frozen id whose feature the
   Gazetteer has since renamed becomes an alias of the new id (src/data/places-aliases.ts).
   Japanese: a feature's name is the full list's Japanese name where it has one, else its IAU name; a type's plain word is the package's own table (the four new ones are in TYPE_WORDS_NEW below).
 
-Usage: node scripts/dump-places.mjs > places.json; python3 -I scripts/make-places-search-data.py --cache DIR --places places.json [--frozen test/fixtures/places-ids-0.66.0.json]
+Usage: node scripts/dump-places.ts > places.json; python3 -I scripts/make-places-search-data.py --cache DIR --places places.json [--frozen test/fixtures/places-ids-0.66.0.json]
        (DIR holds landercat.tsv and gaz/<BODY>_nomenclature_center_pts.zip)"""
 import importlib.util, json, os, re, sys, unicodedata, zipfile
 
