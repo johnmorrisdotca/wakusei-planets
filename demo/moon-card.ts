@@ -1,5 +1,5 @@
 import { constellationAt } from "@johnmorrisdotca/hoshi-stars/boundaries";
-import "../src/bodies/moon.ts";
+import "../src/bodies/moons-earth.ts";
 import { surfacePoint } from "../src/pose.ts";
 import { setThreeLoader, type WakuseiPortrait } from "../src/portrait/element.ts";
 import { addBody, defaultPortrait, resolve, setItem, toScreen } from "../src/portrait/model.ts";
