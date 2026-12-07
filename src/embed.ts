@@ -104,6 +104,7 @@ export function entryOf(id: BodyId): string {
 function starAttributes(star: StarNumbers): [string, string][] {
   const out: [string, string][] = [["temperature-k", String(star.temperatureK)], ["radius-sun", String(star.radiusSun)]];
   if (star.luminosityClass !== undefined) out.push(["luminosity-class", star.luminosityClass]);
+  if (star.spectralType !== undefined) out.push(["spectral-type", star.spectralType]);
   if (star.rotationDays !== undefined) out.push(["rotation-days", String(star.rotationDays)]);
   if (star.activity !== undefined) out.push(["activity", String(star.activity)]);
   if (star.oblateness !== undefined) out.push(["oblateness", String(star.oblateness)]);

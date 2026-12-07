@@ -41,6 +41,8 @@ description: どんな星も、温度・半径・階級・自転などの数字�
 
 `star` には、数字を JSON で入れることもできます (`star='{"temperatureK":3650,"radiusSun":1057}'`)。`registerStarLook` (下) で登録した星の名前でも構いません。横に書いた属性が優先です。`star` プロパティにはオブジェクトを渡せます。数字が合わないときは、`data-error` に理由が出て、何も描きません。
 
+オブジェクトの `spectralType: "M1-2 Iab"` または要素の `spectral-type="M1-2 Iab"` を指定すると、描画には光度階級 `Iab` が使われます。O、B、A、F、G、K、M のいずれかに細分類の番号または範囲と上の表にある光度階級を付けた形式と、`DA2` などの白色矮星の分類に対応します。`luminosityClass` を明示した場合はそちらが優先されます。温度と半径は別に指定してください。[モーガン・キーナンのスペクトル分類](https://arxiv.org/abs/2410.07301)
+
 ## ES モジュールで
 
 ```html
@@ -178,7 +180,7 @@ export class StarViewComponent implements OnInit {
 
 ## iframe で
 
-埋め込みページは、同じ名前をアドレスで受け取ります: `star`・`temperature-k`・`radius-sun`・`luminosity-class`・`rotation-days`・`activity`・`oblateness`・`inclination-deg`・`corona`・`variable-period-days`・`variable-amplitude`・`estimated`・`look`。
+埋め込みページは、同じ名前をアドレスで受け取ります: `star`・`temperature-k`・`radius-sun`・`luminosity-class`・`spectral-type`・`rotation-days`・`activity`・`oblateness`・`inclination-deg`・`corona`・`variable-period-days`・`variable-amplitude`・`estimated`・`look`。
 
 ```html
 <!doctype html>

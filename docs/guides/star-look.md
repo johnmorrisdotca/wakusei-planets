@@ -41,6 +41,8 @@ The numbers go in attributes, with `star` naming the star. The star's own look i
 
 `star` can also hold the numbers as JSON, `star='{"temperatureK":3650,"radiusSun":1057}'`, or the name of a star you registered with `registerStarLook` (below). Attributes laid beside it win. The `star` property takes an object. A star with numbers that do not fit says what is wrong in `data-error` and draws nothing.
 
+You can supply `spectralType: "M1-2 Iab"` in the object or `spectral-type="M1-2 Iab"` on the element. The drawing uses the luminosity class `Iab`. The supported forms are O, B, A, F, G, K or M with a subtype or subtype range and one of the listed luminosity classes, or a white dwarf designation such as `DA2`. An explicit `luminosityClass` wins. Supply the temperature and radius separately. [Morgan–Keenan spectral classification](https://arxiv.org/abs/2410.07301)
+
 ## As an ES module
 
 ```html
@@ -178,7 +180,7 @@ export class StarViewComponent implements OnInit {
 
 ## In an iframe
 
-The embed page takes the same names in its address: `star`, `temperature-k`, `radius-sun`, `luminosity-class`, `rotation-days`, `activity`, `oblateness`, `inclination-deg`, `corona`, `variable-period-days`, `variable-amplitude`, `estimated` and `look`.
+The embed page takes the same names in its address: `star`, `temperature-k`, `radius-sun`, `luminosity-class`, `spectral-type`, `rotation-days`, `activity`, `oblateness`, `inclination-deg`, `corona`, `variable-period-days`, `variable-amplitude`, `estimated` and `look`.
 
 ```html
 <!doctype html>

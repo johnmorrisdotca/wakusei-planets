@@ -15,6 +15,10 @@ export function portraitStar(value: unknown): StarNumbers | undefined {
   const cls = LUMINOSITY_CLASSES.find((one) => one === raw.luminosityClass);
   if (raw.luminosityClass !== undefined && cls === undefined) return undefined;
   if (cls !== undefined) star.luminosityClass = cls;
+  if (raw.spectralType !== undefined) {
+    if (typeof raw.spectralType !== "string") return undefined;
+    star.spectralType = raw.spectralType;
+  }
   for (const key of NUMBERS) {
     const n = raw[key];
     if (n === undefined) continue;

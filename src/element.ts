@@ -87,7 +87,7 @@ const weakDevice = (): boolean => {
 };
 
 /** The attributes that carry a star's numbers beside `star`, and the number each is. */
-const STAR_ATTRS = ["temperature-k", "radius-sun", "luminosity-class", "rotation-days", "activity", "oblateness", "inclination-deg", "corona", "variable-period-days", "variable-amplitude", "estimated"] as const;
+const STAR_ATTRS = ["temperature-k", "radius-sun", "luminosity-class", "spectral-type", "rotation-days", "activity", "oblateness", "inclination-deg", "corona", "variable-period-days", "variable-amplitude", "estimated"] as const;
 
 const readLook = (value: string | null): Look => (value === "realistic" || value === "painted" || value === "illustrated" ? value : "line");
 
@@ -926,6 +926,7 @@ export class WakuseiBody extends HTMLElement {
         ...(pick("temperature-k") !== null ? { temperatureK: number("temperature-k") } : {}),
         ...(pick("radius-sun") !== null ? { radiusSun: number("radius-sun") } : {}),
         ...(pick("luminosity-class") !== null ? { luminosityClass: pick("luminosity-class") as StarNumbers["luminosityClass"] } : {}),
+        ...(pick("spectral-type") !== null ? { spectralType: pick("spectral-type")! } : {}),
         ...(pick("rotation-days") !== null ? { rotationDays: number("rotation-days") } : {}),
         ...(pick("activity") !== null ? { activity: number("activity") } : {}),
         ...(pick("oblateness") !== null ? { oblateness: number("oblateness") } : {}),

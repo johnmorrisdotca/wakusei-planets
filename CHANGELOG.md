@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The star drawing accepts a spectral designation such as `M1-2 Iab` and uses its luminosity class (MODULES-734). / 恒星の描画で `M1-2 Iab` などのスペクトル型を指定すると、その光度階級が使われます。
 - Documented the New Horizons size estimates for Styx and Kerberos and how they compare with the spherical drawings. / ニュー・ホライズンズの観測に基づくステュクスとケルベロスの寸法の推定値と、球として描いた姿との違いを追記しました。
 
 ## [1.0.1] - 2026-12-06

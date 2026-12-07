@@ -39,7 +39,7 @@ function portrait(): void {
 }
 
 /** The names a star's numbers go by in the address: the element's own attributes. */
-const STAR_KEYS = ["temperature-k", "radius-sun", "luminosity-class", "rotation-days", "oblateness", "activity", "corona", "estimated", "quality"];
+const STAR_KEYS = ["temperature-k", "radius-sun", "luminosity-class", "spectral-type", "rotation-days", "oblateness", "activity", "corona", "estimated", "quality"];
 
 function body(): void {
   const element = document.createElement("wakusei-body") as WakuseiBody;

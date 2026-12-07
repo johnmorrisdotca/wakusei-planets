@@ -63,6 +63,8 @@ export interface StarNumbers {
   radiusSun: number;
   /** The luminosity class: it sets how coarse the surface is (fine cells on a dwarf, a few giant cells on a supergiant, none on a white dwarf). Default `V`. */
   luminosityClass?: LuminosityClass;
+  /** A spectral designation with a supported luminosity class, such as `M1-2 Iab` or `G2V`, or a white dwarf designation such as `DA2`. An explicit `luminosityClass` takes precedence. */
+  spectralType?: string;
   /** Days for one turn at the equator, negative when it turns backwards. Left out, a slow turn is drawn and the picture says the rotation is not given. */
   rotationDays?: number;
   /** How spotted it is, 0 to 1. Left out it follows the temperature and the class: none on hot stars, many on cool dwarfs and red dwarfs, few and large on giants. The spots are illustrative either way. */
@@ -338,12 +340,19 @@ export function starBrightness(periodDays: number, amplitude: number, seconds: n
   return 1 + amplitude * Math.sin((seconds / (periodDays * 86_400)) * Math.PI * 2);
 }
 
-/** Check the numbers before either drawing a star or storing its data in a scene. */
-export function validateStarNumbers(numbers: StarNumbers): void {
+/** Check the numbers and resolve the luminosity class before drawing or storing a star. */
+export function validateStarNumbers(numbers: StarNumbers): LuminosityClass {
   within("temperatureK", numbers.temperatureK, 1000, 200_000);
   within("radiusSun", numbers.radiusSun, 1e-4, 5000);
-  const cls = numbers.luminosityClass ?? "V";
-  if (!(LUMINOSITY_CLASSES as readonly string[]).includes(cls)) throw new RangeError(`luminosityClass must be one of ${LUMINOSITY_CLASSES.join(", ")}, got ${String(cls)}`);
+  const cls = numbers.luminosityClass;
+  if (cls !== undefined && !LUMINOSITY_CLASSES.includes(cls)) throw new RangeError(`luminosityClass must be one of ${LUMINOSITY_CLASSES.join(", ")}, got ${String(cls)}`);
+  let spectralClass: LuminosityClass | undefined;
+  if (numbers.spectralType !== undefined) {
+    const spectral = typeof numbers.spectralType === "string" ? numbers.spectralType.trim() : "";
+    const suffix = /^[OBAFGKM]\d(?:\.\d+)?(?:\s*[-–]\s*[OBAFGKM]?\d(?:\.\d+)?)?\s*(0|Iab|Ia|Ib|III|II|IV|VI|V)$/i.exec(spectral)?.[1];
+    spectralClass = /^D[ABCOQXZ]*(?:\d(?:\.\d+)?)?$/i.test(spectral) ? "D" : LUMINOSITY_CLASSES.find((one) => one.toLowerCase() === suffix?.toLowerCase());
+    if (spectralClass === undefined) throw new RangeError(`spectralType must include a supported luminosity class, got ${String(numbers.spectralType)}`);
+  }
   const optional = (key: string, value: number | undefined, lo: number, hi: number): void => {
     if (value !== undefined) within(key, value, lo, hi);
   };
@@ -356,6 +365,7 @@ export function validateStarNumbers(numbers: StarNumbers): void {
   if ((numbers.variablePeriodDays === undefined) !== (numbers.variableAmplitude === undefined)) throw new RangeError("variablePeriodDays and variableAmplitude are given together, or neither");
   optional("variablePeriodDays", numbers.variablePeriodDays, 1e-4, 1e6);
   optional("variableAmplitude", numbers.variableAmplitude, 0, 1);
+  return cls ?? spectralClass ?? "V";
 }
 
 /**
@@ -377,10 +387,9 @@ export function validateStarNumbers(numbers: StarNumbers): void {
  * ```
  */
 export function starLook(numbers: StarNumbers, options: StarLookOptions = {}): StarLook {
-  validateStarNumbers(numbers);
+  const cls = validateStarNumbers(numbers);
   const low = options.quality === "low";
   const { temperatureK, radiusSun, rotationDays, oblateness = 0, inclinationDeg, corona = 0.8, variablePeriodDays, variableAmplitude } = numbers;
-  const cls = numbers.luminosityClass ?? "V";
   const activity = numbers.activity ?? defaultActivity(temperatureK, cls, rotationDays);
   const name = numbers.name?.trim() || "Star";
   const estimated = new Set(numbers.estimated ?? []);
