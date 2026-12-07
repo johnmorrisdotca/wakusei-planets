@@ -28,6 +28,8 @@ No picture is used by the line and shaded looks: they are drawn from numbers.
 
 - **Scale readings and years on other worlds** (`/fact-sheets`): the Sun, planets, Pluto and the Moon use the NASA fact-sheet gravity listed above. Other drawn moons use `GM / R²`, from the GM and radius already credited for `JOURNEY_STOPS`. A missing GM or a published upper limit gives no reading. The periods use the mean longitude rates in `src/data/orbits.ts` from the orbit fits and publications credited here. The Moon retains the NASA Moon Fact Sheet period of 27.3217 days.
 
+**The dated Moon card** uses the published lunar pole and prime meridian coefficients from [JPL NAIF’s IAU planetary constants kernel](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc), evaluated in terrestrial time. The test samples are from [NASA’s Scientific Visualization Studio, Moon Phase and Libration, 2026](https://svs.gsfc.nasa.gov/5587/). The painted disc uses the NASA/LRO map credited under Surface pictures. Its magnitude model is the one credited above under `/sky-bodies`.
+
 ## The dwarf planets
 
 The package groups Ceres, Pluto, Haumea, Makemake and Eris with four candidates (Orcus, Quaoar, Gonggong and Sedna). [NASA's dwarf planet overview](https://science.nasa.gov/dwarf-planets/) lists the five recognized by the IAU.

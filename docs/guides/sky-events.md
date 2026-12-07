@@ -74,6 +74,14 @@ console.log(`Jupiter opposition ${opposition.time.toISOString().slice(0, 16)}Z`)
 
 The [space demo’s eclipse panel](https://johnmorrisdotca.github.io/wakusei-planets/space.html#eclipses) lists upcoming eclipses in UTC and animates a schematic on request.
 
+## The Moon on a date
+
+`moonCardData(when, { observer })` gives apparent magnitude, angular diameter in arcseconds, distance in kilometres, phase and age, Brown lunation number, sub-Earth and subsolar points, and the north-up pose. Supply a location for the view from that place, including local altitude and azimuth. Omit it for a geocentric view. The magnitude describes the Moon outside the atmosphere, without eclipse darkening.
+
+The Moon on a date demo draws the NASA lunar map with that pose and lighting, overlays five parallels, and saves the card as SVG, PNG or JPEG. Its constellation comes from hoshi-stars. Consumers can pass the returned `equatorialJ2000` to that same boundary lookup when they use hoshi-stars.
+
+On three dates in 2026, the sub-Earth and subsolar coordinates and the position angle of the pole agree with NASA’s samples within 0.01°. Orientation uses the IAU lunar terms in terrestrial time. [NASA’s 2026 samples](https://svs.gsfc.nasa.gov/5587/) · [JPL NAIF planetary constants](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc)
+
 ## The conventions
 
 New names follow the API conventions draft (docs/design/api-conventions.md in the repository): angles in degrees without a suffix, lengths with their unit, times as `Date`, and `null` for an event that does not happen in the window. The older `skyBodies` fields carry a `Deg` suffix; the two stay different until 1.0.

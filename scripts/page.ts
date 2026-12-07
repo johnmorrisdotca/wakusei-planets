@@ -78,6 +78,8 @@ export const renderSpaceFull = (): string =>
 export const renderCraft = (): string =>
   render("craft.html", "Wakusei Planets 惑星: spacecraft", "Nineteen spacecraft, from Pioneer 10 to Solar Orbiter, and Starman in the Tesla Roadster: the path and the place on a date, the facts and the voyage, in English and Japanese. Each craft's table loads only when it is chosen.");
 
+export const renderMoonCard = (): string => render("moon-card.html", "Wakusei Planets 惑星: the Moon on a date", "See the Moon's phase and libration at a date and place and save the drawing and its observing data as a wallpaper.");
+
 /** The star page. */
 export const renderStar = (): string =>
   render("star.html", "Wakusei Planets 惑星: a star from its numbers", "Any star drawn from a few numbers: its temperature gives the colour, its radius the size, its class the grain of the surface, its rotation how it turns. Line or shaded, turnable, with each part marked measured or drawn for looks, and the code to put it in your page.");

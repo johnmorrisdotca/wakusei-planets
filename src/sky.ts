@@ -3,12 +3,14 @@
 // A missing peer cannot be caught here: a static import fails before any code runs, with the runtime's own "cannot find package astronomy-engine", which names it. (A top-level await would let this file word its own error, but
 // the package's size measure and any ES2020 bundler refuse top-level await; see the CHANGELOG, "default, for John to confirm".) Everything is experimental during 0.x. Pure: no DOM, no clock read, no three.js.
 import { ApsisKind, Body, Equator, GeoMoon, GeoVector, Horizon, Ecliptic, KM_PER_AU, Libration, MakeTime, MoonPhase, NextGlobalSolarEclipse, NextLunarApsis, NextLunarEclipse, NextMoonNode, NextMoonQuarter, NodeEventKind, Observer as EngineObserver, Search, SearchAltitude, SearchGlobalSolarEclipse, SearchHourAngle, SearchLocalSolarEclipse, SearchLunarApsis, SearchLunarEclipse, SearchMaxElongation, SearchMoonNode, SearchMoonPhase, SearchMoonQuarter, SearchPeakMagnitude, SearchRiseSet, SearchTransit, Seasons, type AstroTime, type EclipseEvent, type FlexibleDateTime } from "astronomy-engine";
-import { AngleBetween, C_AUDAY, HelioState, NextTransit as NextEngineTransit, RotateVector, Rotation_EQJ_EQD, Vector, type TransitInfo } from "astronomy-engine";
+import { AngleBetween, C_AUDAY, HelioState, NextTransit as NextEngineTransit, ObserverVector, RotateVector, Rotation_EQJ_EQD, Vector, type TransitInfo } from "astronomy-engine";
 import { julianCenturies } from "./clock.ts";
+import type { Pose } from "./ephemeris.ts";
 import type { SkyBodyId } from "./sky-bodies.ts";
-import { moonEquatorial, sunEquatorial } from "./sky/engine.ts";
+import { moonEquatorial, moonMagnitude, sunEquatorial } from "./sky/engine.ts";
 import { trueEquatorialOfDateToEcliptic } from "./sky/frames.ts";
 import type { Observer } from "./sky/types.ts";
+import { add, cross, DEG, dot, fromRaDec, length, RAD, scale, sub, unit, wrap360, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 
 const DAY_MS = 86_400_000;
@@ -272,6 +274,113 @@ export function moonPhaseName(when: When, lang: "en" | "ja"): string {
   if (lang !== "en" && lang !== "ja") throw new RangeError(`lang must be en or ja, got ${String(lang)}`);
   const look = lookOf(MoonPhase(new Date(moment(when, "when"))));
   return (lang === "en" ? LOOKS : LOOKS_JA)[look]!;
+}
+
+/**
+ * The Moon's appearance and observing facts at one instant. Selenographic angles use east-positive longitude. The pose is north-up in the J2000 sky frame.
+ * @example
+ * ```ts
+ * import { moonCardData, type MoonCardData } from "@johnmorrisdotca/wakusei-planets/sky";
+ * const card: MoonCardData = moonCardData(Date.UTC(2026, 5, 23, 12));
+ * console.log(card.phaseName.en, card.distanceKm);
+ * ```
+ */
+export interface MoonCardData {
+  time: Date;
+  phaseName: { en: string; ja: string };
+  ageDays: number;
+  lunation: number;
+  illumination: number;
+  phaseAngle: number;
+  magnitude: number;
+  angularDiameterArcsec: number;
+  distanceKm: number;
+  subEarth: { longitude: number; latitude: number };
+  subObserver: { longitude: number; latitude: number };
+  subSolar: { longitude: number; latitude: number };
+  equatorialJ2000: { rightAscension: number; declination: number };
+  horizontal?: { azimuth: number; altitude: number };
+  pose: Pose;
+}
+
+// IAU lunar orientation coefficients, NAIF pck00011.tpc. Each row has an angle and its daily rate,
+// then the periodic terms for right ascension, declination and prime meridian (degrees).
+const LUNAR_ORIENTATION = [
+  [125.045, -0.0529921, -3.8787, 1.5419, 3.5610], [250.089, -0.1059842, -0.1204, 0.0239, 0.1208],
+  [260.008, 13.0120009, 0.0700, -0.0278, -0.0642], [176.625, 13.3407154, -0.0172, 0.0068, 0.0158],
+  [357.529, 0.9856003, 0, 0, 0.0252], [311.589, 26.4057084, 0.0072, -0.0029, -0.0066],
+  [134.963, 13.0649930, 0, 0.0009, -0.0047], [276.617, 0.3287146, 0, 0, -0.0046],
+  [34.226, 1.7484877, 0, 0, 0.0028], [15.134, -0.1589763, -0.0052, 0.0008, 0.0052],
+  [119.743, 0.0036096, 0, 0, 0.0040], [239.961, 0.1643573, 0, 0, 0.0019],
+  [25.053, 12.9590088, 0.0043, -0.0009, -0.0044],
+] as const;
+
+/**
+ * A north-up lunar pose and the readings for a Moon card. Provide an Earth observer for topocentric range, pose, phase and local alt-az; otherwise the view is from Earth's centre.
+ * Uses astronomy-engine with IAU lunar pole and meridian terms in terrestrial time. Magnitude is outside the atmosphere, without eclipse darkening. Use `equatorialJ2000` with a constellation boundary lookup.
+ * @example
+ * ```ts
+ * import { moonCardData } from "@johnmorrisdotca/wakusei-planets/sky";
+ * const tokyo = { latitude: 35.68, longitude: 139.76 };
+ * console.log(moonCardData(Date.UTC(2026, 5, 23, 12), { observer: tokyo }).horizontal?.altitude);
+ * ```
+ */
+export function moonCardData(when: When, options: { observer?: Observer } = {}): MoonCardData {
+  const ms = moment(when);
+  const date = new Date(ms);
+  const time = MakeTime(date);
+  const moonNow = GeoMoon(time);
+  const emit = time.AddDays(-moonNow.Length() / C_AUDAY);
+  const moonThen = GeoMoon(emit);
+  const moon: Vec3 = [moonThen.x, moonThen.y, moonThen.z];
+  const site = options.observer === undefined ? undefined : observerOf(options.observer);
+  const observer = site === undefined ? undefined : ObserverVector(time, site, false);
+  const toMoon = observer === undefined ? moon : sub(moon, [observer.x, observer.y, observer.z]);
+  const toward = scale(unit(toMoon), -1);
+  const right = unit(cross([0, 0, 1], toward));
+  const up = cross(toward, right);
+  const screen = (dir: Vec3): Vec3 => [dot(dir, right), dot(dir, up), dot(dir, toward)];
+  const sun = GeoVector(Body.Sun, emit, true);
+  const sunlight = unit(sub([sun.x, sun.y, sun.z], moon));
+  const phaseCos = Math.max(-1, Math.min(1, dot(sunlight, toward)));
+  const phaseAngle = Math.acos(phaseCos) * DEG;
+
+  const days = emit.tt;
+  const centuries = days / 36525;
+  let ra = 269.9949 + 0.0031 * centuries;
+  let dec = 66.5392 + 0.0130 * centuries;
+  let w = 38.3213 + 13.17635815 * days - 1.4e-12 * days ** 2;
+  for (const [angle, rate, raAmp, decAmp, wAmp] of LUNAR_ORIENTATION) {
+    const arg = (angle + rate * days) * RAD;
+    const sin = Math.sin(arg);
+    ra += raAmp * sin;
+    dec += decAmp * Math.cos(arg);
+    w += wAmp * sin;
+  }
+  const pole = fromRaDec(ra, dec);
+  const node = fromRaDec(ra + 90, 0);
+  const meridian = add(scale(node, Math.cos(w * RAD)), scale(cross(pole, node), Math.sin(w * RAD)));
+  const east = cross(pole, meridian);
+  const point = (dir: Vec3) => ({ longitude: Math.atan2(dot(dir, east), dot(dir, meridian)) * DEG, latitude: Math.asin(dot(dir, pole)) * DEG });
+  const distanceKm = length(toMoon) * KM_PER_AU;
+  const direction = unit(toMoon);
+  const equatorialJ2000 = { rightAscension: wrap360(Math.atan2(direction[1], direction[0]) * DEG), declination: Math.asin(direction[2]) * DEG };
+  let horizontal: MoonCardData["horizontal"];
+  if (site !== undefined) {
+    const apparent = Equator(Body.Moon, time, site, true, true);
+    const sight = Horizon(time, site, apparent.ra, apparent.dec, "normal");
+    horizontal = { azimuth: sight.azimuth, altitude: sight.altitude };
+  }
+  return {
+    time: date,
+    phaseName: { en: moonPhaseName(ms, "en"), ja: moonPhaseName(ms, "ja") },
+    ageDays: moonAge(ms), lunation: moonLunation(ms), illumination: (1 + phaseCos) / 2, phaseAngle,
+    magnitude: moonMagnitude(phaseAngle, distanceKm), distanceKm,
+    angularDiameterArcsec: 7200 * DEG * Math.asin(MOON_MEAN_RADIUS_KM / distanceKm),
+    subEarth: point(scale(unit(moon), -1)), subObserver: point(toward), subSolar: point(sunlight),
+    equatorialJ2000, ...(horizontal === undefined ? {} : { horizontal }),
+    pose: { pole: screen(pole), meridian: screen(meridian), light: screen(sunlight) },
+  };
 }
 
 /**

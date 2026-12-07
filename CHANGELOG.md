@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Added a dated Moon card with real libration and lighting, bilingual readings and SVG, PNG and JPEG wallpaper exports (MODULES-605). / 日時に応じた秤動と照明、日英の観測値、SVG・PNG・JPEG の壁紙出力を備えた月カードを追加しました。
 - Started the portrait, moon orbits, spacecraft and flat maps moving at the current time, with clocks that can pause and preserve the link (MODULES-816). / 集合写真、衛星の軌道、探査機、平面地図を現在時刻から動かし、一時停止した時刻をリンクに保存できるようにしました。
 - Added lunar eclipse contacts, central solar eclipse locations, transit lists, local lunar occultations and a bilingual eclipse diagram in the space demo (MODULES-674). / 月食の接触時刻、中心食の位置、太陽面通過一覧、観測地での月による掩蔽と、宇宙ビューの日英の食の模式図を追加しました。
 - Added a bilingual demo for comparing scale readings, ages and birthdays across planets and moons, using sourced gravity and orbital periods (MODULES-673). / 出典のある重力値と公転周期を使い、惑星や衛星での体重計の表示、年齢、誕生日を比べる日英デモを追加しました。
