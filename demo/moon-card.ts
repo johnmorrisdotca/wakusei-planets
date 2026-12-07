@@ -48,7 +48,7 @@ function latitudeRings(data: MoonCardData, centreX: number, centreY: number, rad
 function render(): void {
   const at = Date.parse(date.value);
   const located = lat.value !== "" || lon.value !== "";
-  const valid = Number.isFinite(at) && (!located || (lat.validity.valid && lon.validity.valid && Number.isFinite(lat.valueAsNumber) && Number.isFinite(lon.valueAsNumber)));
+  const valid = date.validity.valid && Number.isFinite(at) && (!located || (lat.validity.valid && lon.validity.valid && Number.isFinite(lat.valueAsNumber) && Number.isFinite(lon.valueAsNumber)));
   for (const button of saveButtons) button.disabled = !valid || exporting;
   if (!valid) {
     card = undefined;
