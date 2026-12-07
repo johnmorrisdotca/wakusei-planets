@@ -1,6 +1,6 @@
 // moonAge is days since the previous new moon. The noon age is that number at 03:00 UTC (noon in Japan), rounded to one decimal, held to the National Astronomical Observatory's almanac
 // (暦象年表 令和8年 / 2026, the January Moon table, column 月齢, read from the published PDF). moonPhaseName uses the same office's table of looks (https://www.nao.ac.jp/faq/a0201.html):
-// 新月, 三日月, 上弦, 満月, 下弦. The fat waxing Moon, the fat waning Moon and the thin Moon lit on its eastern side have no name there.
+// 新月, 三日月, 上弦, 満月, 下弦. The other three labels describe the shape using the same explanation.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { moonAge, moonPhaseName, moonPhases } from "../src/sky.ts";
@@ -29,7 +29,7 @@ test("the age is 0 at a new moon and about one day later a day later", () => {
   assert.throws(() => moonAge(Number.NaN), RangeError);
 });
 
-test("the eight English looks, and Japanese only where the Observatory names the look", () => {
+test("all eight looks have English and Japanese labels", () => {
   const year = moonPhases(Date.UTC(2026, 0, 1), Date.UTC(2026, 2, 1));
   const at = (phase: string) => year.find((event) => event.phase === phase)!.time;
   const named: Record<string, string> = { new: "新月", firstQuarter: "上弦", full: "満月", lastQuarter: "下弦" };
@@ -46,10 +46,10 @@ test("the eight English looks, and Japanese only where the Observatory names the
   assert.equal(moonPhaseName(newer + (quarter - newer) / 2, "en"), "waxing crescent");
   assert.equal(moonPhaseName(newer + (quarter - newer) / 2, "ja"), "三日月");
   assert.equal(moonPhaseName(quarter + (full - quarter) / 2, "en"), "waxing gibbous");
-  assert.equal(moonPhaseName(quarter + (full - quarter) / 2, "ja"), null);
+  assert.equal(moonPhaseName(quarter + (full - quarter) / 2, "ja"), "満ちていく月");
   assert.equal(moonPhaseName(full + (last - full) / 2, "en"), "waning gibbous");
-  assert.equal(moonPhaseName(full + (last - full) / 2, "ja"), null);
+  assert.equal(moonPhaseName(full + (last - full) / 2, "ja"), "欠けていく月");
   assert.equal(moonPhaseName(last + (nextNew - last) / 2, "en"), "waning crescent");
-  assert.equal(moonPhaseName(last + (nextNew - last) / 2, "ja"), null);
+  assert.equal(moonPhaseName(last + (nextNew - last) / 2, "ja"), "欠けていく細い月");
   assert.throws(() => moonPhaseName(newer, "fr" as "en"), RangeError);
 });
