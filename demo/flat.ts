@@ -38,7 +38,16 @@ const asked = address.get("body");
 let body: FlatBodyId = isFlatBody(asked) ? asked : "moon";
 let home = address.get("place") ?? "";
 let places: readonly Place[] = [];
-let speedAt = 0;
+const clockTime = address.get("t");
+const clockSpeed = address.get("speed");
+let speedAt = 3;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+flat.speed = clockSpeed === null || Number(clockSpeed) === 0 ? SPEEDS[speedAt]! : Number(clockSpeed);
+const speedIndex = SPEEDS.findIndex((speed) => speed === flat.speed);
+if (speedIndex >= 0) speedAt = speedIndex;
+flat.paused = reduced || (clockSpeed !== null && Number(clockSpeed) === 0) || address.get("play") === "off" || (address.get("play") !== "on" && clockTime !== null && clockSpeed === null);
+const clockAt = Date.parse(clockTime ?? "");
+flat.time = Number.isFinite(clockAt) ? clockAt : "now";
 let chosen: FlatPick | null = null;
 flat.setAttribute("body", body);
 if (readLook(address.get("look")) === "map") flat.setAttribute("look", "map");
@@ -134,12 +143,19 @@ const act: Record<string, () => void> = {
   },
 };
 const clockBox = $("#clock");
+function keepClock(): void {
+  address.set("t", new Date(flat.time).toISOString());
+  address.set("speed", String(flat.speed));
+  address.set("play", flat.paused ? "off" : "on");
+  address.flush();
+}
 for (const name of ["live", "slower", "pause", "faster"]) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset["act"] = name;
   button.addEventListener("click", () => {
     act[name]!();
+    keepClock();
     render();
   });
   clockBox.append(button);
@@ -147,7 +163,11 @@ for (const name of ["live", "slower", "pause", "faster"]) {
 const dateInput = $<HTMLInputElement>("#date");
 dateInput.addEventListener("change", () => {
   const ms = Date.parse(`${dateInput.value}:00Z`);
-  if (Number.isFinite(ms)) flat.time = ms;
+  if (Number.isFinite(ms)) {
+    flat.paused = true;
+    flat.time = ms;
+    keepClock();
+  }
   render();
 });
 const shownTime = $("#shown-time");

@@ -1,5 +1,6 @@
 // The flat solar system page: the Sun, the planets, the belts, the comets and our spacecraft (the Tesla Roadster among them) from above, drawn by <wakusei-flat-system>. Every place is the package's own for the time shown; nothing here asks a server for orbits.
 // Drive the clock, go to a body (the map centres on it and follows it), press anything for its card, and switch the layers, the orbits, the paths and the scale on the map's own controls.
+import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { BODIES } from "../src/facts.ts";
 import { BELTS } from "../src/belts/index.ts";
 import { listComets } from "../src/comets.ts";
@@ -16,10 +17,20 @@ const lang = (): Lang => chooser()?.lang ?? (document.documentElement.lang === "
 const $ = <T extends HTMLElement = HTMLElement>(selector: string): T => document.querySelector<T>(selector)!;
 
 const system = $<WakuseiFlatSystem>("#system");
+const address = createAddressState({ defaults: {} });
 const SPEEDS = [1, 3600, 86400, 864_000, 8_640_000] as const;
 /** The places to go to: the Sun, the Earth, the Tesla, and a craft and a comet a reader has heard of. */
 const GOTO = ["sun", "earth", "roadster", "voyager1", "halley"] as const;
-let speedAt = 0;
+const clockTime = address.get("t");
+const clockSpeed = address.get("speed");
+let speedAt = 2;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+system.speed = clockSpeed === null || Number(clockSpeed) === 0 ? SPEEDS[speedAt]! : Number(clockSpeed);
+const speedIndex = SPEEDS.findIndex((speed) => speed === system.speed);
+if (speedIndex >= 0) speedAt = speedIndex;
+system.paused = reduced || (clockSpeed !== null && Number(clockSpeed) === 0) || address.get("play") === "off" || (address.get("play") !== "on" && clockTime !== null && clockSpeed === null);
+const clockAt = Date.parse(clockTime ?? "");
+system.time = Number.isFinite(clockAt) ? clockAt : "now";
 let chosen: SystemPick | null = null;
 let following: string = "sun";
 const AU_KM = 149_597_870.7;
@@ -62,12 +73,19 @@ const act: Record<string, () => void> = {
   },
 };
 const clockBox = $("#clock");
+function keepClock(): void {
+  address.set("t", new Date(system.time).toISOString());
+  address.set("speed", String(system.speed));
+  address.set("play", system.paused ? "off" : "on");
+  address.flush();
+}
 for (const name of ["live", "slower", "pause", "faster"]) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset["act"] = name;
   button.addEventListener("click", () => {
     act[name]!();
+    keepClock();
     render();
   });
   clockBox.append(button);
@@ -75,7 +93,11 @@ for (const name of ["live", "slower", "pause", "faster"]) {
 const dateInput = $<HTMLInputElement>("#date");
 dateInput.addEventListener("change", () => {
   const ms = Date.parse(`${dateInput.value}:00Z`);
-  if (Number.isFinite(ms)) system.time = ms;
+  if (Number.isFinite(ms)) {
+    system.paused = true;
+    system.time = ms;
+    keepClock();
+  }
   render();
 });
 const shownTime = $("#shown-time");

@@ -9,6 +9,11 @@ setThreeLoader(() => import("./three-subset.ts"));
 
 const pages = document.querySelector<WakuseiMoonPages>("#moons")!;
 const address = createAddressState({ defaults: {} });
+const time = address.get("t");
+const speed = address.get("speed");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+pages.setAttribute("time", time ?? "now");
+pages.setAttribute("speed", reduced ? "0" : speed ?? (time === null ? "3600" : "0"));
 const KEYS = ["tab", "view", "reach", "colour", "sort", "order"] as const;
 const DEFAULTS: Partial<MoonPagesState> = { tab: "orbits", view: "tilted", reach: "all", colour: "direction", sort: "distance", order: "up" };
 
@@ -24,6 +29,10 @@ function keep(state: MoonPagesState): void {
   const asked = new URLSearchParams(location.search).get("lang");
   if (asked !== null) query.set("lang", asked);
   for (const [key, value] of choices(state)) if (value !== null) query.set(key, value);
+  for (const key of ["t", "speed"]) {
+    const value = address.get(key);
+    if (value !== null) query.set(key, value);
+  }
   const tail = query.toString();
   for (const link of document.querySelectorAll<HTMLAnchorElement>("#planets a")) link.href = `${link.dataset["host"]}.html${tail === "" ? "" : `?${tail}`}`;
 }
@@ -33,6 +42,13 @@ pages.addEventListener("wakusei-moon-pages-change", (event) => {
   // written now, before a tab's 3D parts are made and hold the page for a moment
   address.flush();
   keep(state);
+});
+pages.addEventListener("wakusei-moon-clock", (event) => {
+  const { time, speed } = (event as CustomEvent<{ time: number; speed: number }>).detail;
+  address.set("t", new Date(time).toISOString());
+  address.set("speed", String(speed));
+  address.flush();
+  keep(pages.state);
 });
 // the planets' names follow the page's language
 const name = (): void => {

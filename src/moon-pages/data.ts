@@ -133,7 +133,7 @@ export interface MoonPage {
 }
 
 /** The axes of the planet's north pole in the J2000 ecliptic (the plan's own): x along its equator, y a quarter turn on, z up the pole. */
-function poleBasis(host: MoonPageHost): [Vec3, Vec3, Vec3] {
+export function poleBasis(host: MoonPageHost): [Vec3, Vec3, Vec3] {
   const { ra, dec } = BODIES[host].pole;
   const z = toEcliptic(fromRaDec(ra, dec));
   const x = toEcliptic(fromRaDec(ra + 90, 0));

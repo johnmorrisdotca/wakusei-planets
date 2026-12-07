@@ -31,13 +31,61 @@ const all = <T extends HTMLElement = HTMLElement>(selector: string): T[] => [...
 
 const address = createAddressState({ defaults: {} });
 const DEG = 180 / Math.PI;
+const linkedScene = address.get("scene");
+const speedAsked = address.get("speed");
+const requestedRate = speedAsked === null ? 900 : Number(speedAsked);
+const clockRate = Number.isFinite(requestedRate) ? requestedRate : 900;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const initial = (): Portrait => {
-  const text = address.get("scene");
-  return text === null ? { ...PRESETS.find((p) => p.id === "galileans")!.scene } : decodeScene(text);
+  return linkedScene === null ? { ...PRESETS.find((p) => p.id === "galileans")!.scene, date: new Date().toISOString() } : decodeScene(linkedScene);
 };
 const history = createHistory(initial());
 const ui = { selected: -1, tool: "move" as "move" | "turn", tab: "bodies", group: "planets", guides: [] as Guide[] };
 const scene = (): Portrait => history.current;
+let clockTime = scene().date === undefined ? Date.now() : Date.parse(scene().date!);
+let clockPlaying = !reduced && clockRate !== 0 && (address.get("play") === "on" || (address.get("play") === null && (linkedScene === null || speedAsked !== null)));
+let clockVisible = false;
+let clockTimer: ReturnType<typeof setTimeout> | undefined;
+
+function updateClock(): void {
+  const play = $("#portrait-play");
+  play.textContent = say(clockPlaying ? "sf_pause" : "sf_play");
+  play.setAttribute("aria-pressed", String(clockPlaying));
+  const clock = $<HTMLTimeElement>("#portrait-clock");
+  const ms = clockPlaying ? clockTime : Date.parse(scene().date ?? "");
+  if (!Number.isFinite(ms)) {
+    clock.hidden = true;
+    return;
+  }
+  const time = new Date(ms);
+  clock.hidden = false;
+  clock.dateTime = time.toISOString();
+  clock.textContent = time.toLocaleString(lang(), { dateStyle: "medium", timeStyle: "medium" });
+}
+
+function scheduleClock(): void {
+  clearTimeout(clockTimer);
+  if (!clockPlaying || !clockVisible || document.hidden) return;
+  const start = performance.now();
+  clockTimer = setTimeout(() => {
+    clockTime += (performance.now() - start) * (clockRate || 900);
+    const date = new Date(clockTime).toISOString();
+    if (drag === undefined && wheelBase === undefined) view.portrait = { ...scene(), date };
+    const input = $<HTMLInputElement>("#when");
+    if (document.activeElement !== input) input.value = localValue(clockTime);
+    updateClock();
+    scheduleClock();
+  }, 250);
+}
+
+function holdClock(): void {
+  if (!clockPlaying) return;
+  clockPlaying = false;
+  clearTimeout(clockTimer);
+  history.replace({ ...scene(), date: new Date(clockTime).toISOString() });
+  address.set("play", "off");
+  updateClock();
+}
 
 const pressed = (button: Element, on: boolean): void => {
   button.setAttribute("aria-pressed", String(on));
@@ -259,12 +307,13 @@ function render(): void {
   view.setAttribute("lang", lang());
   view.setAttribute("texture-base", "textures/");
   wrap.style.setProperty("--wakusei-ratio", String(p.aspect));
-  view.portrait = p;
+  view.portrait = clockPlaying ? { ...p, date: new Date(clockTime).toISOString() } : p;
   view.editing = { selected: ui.selected, guides: ui.guides };
   renderBodies(p);
   renderSelection(p);
   renderChoices(p);
   renderShare(p);
+  updateClock();
   clearTimeout(writeTimer);
   writeTimer = setTimeout(() => address.set("scene", encodeScene(p) === "" ? "~" : encodeScene(p)), 250);
 }
@@ -301,10 +350,31 @@ for (const b of all("#bgs [data-bg]")) b.addEventListener("click", () => change(
 $("#labels").addEventListener("click", () => change(setPortrait(scene(), { labels: !scene().labels })));
 $("#orbits").addEventListener("click", () => change(setPortrait(scene(), { orbits: !scene().orbits })));
 $("#shadows").addEventListener("click", () => change(setPortrait(scene(), { shadows: !scene().shadows })));
-$("#skydate").addEventListener("click", () => change(setPortrait(scene(), { date: scene().date === undefined ? new Date().toISOString() : undefined })));
+$("#portrait-play").addEventListener("click", () => {
+  if (clockPlaying) holdClock();
+  else {
+    clockTime = scene().date === undefined ? Date.now() : Date.parse(scene().date!);
+    clockPlaying = true;
+    history.replace({ ...scene(), date: new Date(clockTime).toISOString() });
+    address.set("play", "on");
+    if (clockRate === 0) address.set("speed", null);
+    scheduleClock();
+  }
+  render();
+  clearTimeout(writeTimer);
+  address.set("scene", encodeScene(scene()));
+  address.flush();
+});
+$("#skydate").addEventListener("click", () => {
+  holdClock();
+  change(setPortrait(scene(), { date: scene().date === undefined ? new Date().toISOString() : undefined }));
+});
 $<HTMLInputElement>("#when").addEventListener("change", (event) => {
   const ms = Date.parse((event.target as HTMLInputElement).value);
-  if (Number.isFinite(ms)) change(setPortrait(scene(), { date: new Date(ms).toISOString() }));
+  if (Number.isFinite(ms)) {
+    holdClock();
+    change(setPortrait(scene(), { date: new Date(ms).toISOString() }));
+  }
 });
 $<HTMLInputElement>("#sun-az").addEventListener("input", (event) => change(setPortrait(scene(), { light: { ...scene().light, az: Number((event.target as HTMLInputElement).value) } }), "light"));
 $<HTMLInputElement>("#sun-el").addEventListener("input", (event) => change(setPortrait(scene(), { light: { ...scene().light, el: Number((event.target as HTMLInputElement).value) } }), "light"));
@@ -599,6 +669,12 @@ view.addEventListener("wakusei-state", (event) => {
   if (state === "unavailable") $("#hint").textContent = say("noWebgl");
 });
 window.addEventListener("wakusei-language", () => render());
+const clockWatcher = new IntersectionObserver(([entry]) => {
+  clockVisible = entry?.isIntersecting ?? false;
+  scheduleClock();
+});
+clockWatcher.observe(wrap);
+document.addEventListener("visibilitychange", scheduleClock);
 Object.assign(globalThis, { wakuseiPortraitDebug: { scene, history } });
 showTab("bodies");
 render();

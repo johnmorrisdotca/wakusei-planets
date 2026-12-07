@@ -150,6 +150,8 @@ map.addEventListener("wakusei-flat-pick", (event) => {
 
 ## Time
 
+The demo starts at now and advances ten simulated minutes per second, fast enough to see a lunar orbiter move. Pause keeps the date and speed in the link. A date without a speed, `speed=0`, or a reduced-motion preference starts held.
+
 The map keeps the same clock as [the space view](space-view.md): it advances by the time that really passed between two looks, at the speed it runs at, never by a frame's step, so a day a second is a day a second on any machine. The orbiters are worked out for the exact moment of every draw, so a dot is never behind or off its orbit at any speed. At a fast clock a dot would jump a long way between two frames, so it is drawn with a short streak behind it. A running clock draws as often as an orbiter moves half a pixel (up to once a frame, and at least once a second); a held clock, a paused one, a map scrolled out of sight and a hidden tab draw nothing at all, and the element has no timer then.
 
 ## Touch, keyboard and words

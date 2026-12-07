@@ -37,9 +37,8 @@ for (const zone of ZONES) {
     });
 
     test("the spacecraft page's date, launch and events are that page's own times", async ({ page }) => {
-      await page.goto("/wakusei-planets/craft.html");
+      await page.goto(`/wakusei-planets/craft.html?t=${new Date(AT).toISOString()}&play=off`);
       await expect(page.locator("#facts")).toContainText("Voyager 1", { timeout: 30_000 });
-      await page.locator("#play").click();
       const launch = SPACECRAFT.voyager1.launch.date;
       const events = SPACECRAFT.voyager1.events.map((event) => ({ date: event.date, precision: event.precision, name: event.name.en }));
       const read = await page.evaluate(({ launch: at, events: list }) => {

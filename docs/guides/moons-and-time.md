@@ -30,6 +30,8 @@ Set `body.moonFilter = { group: "himalia", discovered: { from: 1900, to: 2026 } 
 
 ## Showing the date while time runs
 
+The giant-planet moon pages start at now and advance one simulated hour per second. This makes the inner moon dots move while the reference orbit lines stay fixed. The caption shows UTC. Pause writes a dated link, and a date alone or a reduced-motion preference starts held.
+
 A page that has a date box needs to know the date the clock has reached. `<wakusei-body>` (with a `time` or `moons`) and `<wakusei-space>` send `wakusei-timechange` with `detail: { time, running }`, `time` being the moment shown in milliseconds since 1970:
 
 - While the clock runs (`rate` or `speed` not 0) it is sent four times a second at most, however fast the picture is drawn (once a second at real time), and only while the tab is shown (the date box is often below the picture, so the picture need not be on screen).
