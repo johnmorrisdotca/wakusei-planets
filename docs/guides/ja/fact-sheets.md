@@ -45,7 +45,9 @@ console.log(discoveryOf("vesta")!.date?.value, discoveryOf("vesta")!.by?.value.j
 
 ## 別の天体での重さと年齢
 
-`weightOn(id, kilograms)` は、その天体での重さで、単位は同じです。重力は `/body-physics` がすでに持っている値なので、地球 (9.82 m/s²) では 1キログラムは1キログラムのままです。`id` には `"moon"` も渡せます (1.62 m/s²)。`worldAge(id, born, on)` は、その天体の年での年齢です。地球の日で数えた、生きてきた日数を、その天体の恒星年で割ります。月の1年は、地球のまわりを 27.3217 日で一周する公転で、NASA の月のファクトシートの値です。`nextBirthday` は、その天体での次の誕生日で、年齢がちょうど整数のときは今日です。太陽には年がないので、`worldAge("sun", ...)` は `null` です。ほかの衛星はまだありません。
+`weightOn(id, kilograms)` は、地球で校正した体重計を、その天体で使った場合の表示です。太陽、8つの惑星、冥王星、月には NASA の重力値を使います。ほかの描画対象の衛星は、出典を明記した `journeyStop` の `GM` と半径を使い、球とみなして推定します。ステュクスなど重力の推定値がない衛星は `RangeError` になります。
+
+`worldAge(id, born, on)` は、生まれてからの日数を、その天体の恒星周期で割った年齢です。衛星は主天体を一周する周期で、月では 27.3217 日です。`nextBirthday` は年齢が次に整数になる時刻で、その時刻がちょうど誕生日なら現在の時刻です。太陽にはこの意味での1年がなく、`null` を返します。[子ども向けデモ](https://johnmorrisdotca.github.io/wakusei-planets/kids.html?lang=ja#world-title)で重さと年齢を比べられます。
 
 ```ts
 import { weightOn, worldAge } from "@johnmorrisdotca/wakusei-planets/fact-sheets";

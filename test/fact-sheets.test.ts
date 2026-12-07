@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { MOON_CATALOGUE_FETCHED, moonCounts } from "../src/moon-catalogue.ts";
 import { DWARF_ELEMENTS } from "../src/data/dwarf.ts";
 import { MINOR_ELEMENTS } from "../src/data/minor.ts";
-import { BODIES, DWARF_IDS, MINOR_IDS } from "../src/facts.ts";
+import { BODIES, DWARF_IDS, MINOR_IDS, MOONS_OF } from "../src/facts.ts";
 import { journeyStop } from "../src/stops.ts";
 import { bodyPhysics } from "../src/body-physics.ts";
 import { FACT_SHEET_IDS, MINOR_FACT_IDS, MOONS_READ_ON, SOLAR_SYSTEM_TERMS, factSheet, minorFact, solarSystemDefinition, weightOn, worldAge } from "../src/fact-sheets.ts";
@@ -135,7 +135,10 @@ test("surface gravity is NASA's fact sheet, and a weight on Earth stays itself",
   assert.ok(Math.abs(weightOn("mars", 40) - 40 * 3.73 / 9.82) < 1e-9);
   assert.ok(Math.abs(weightOn("moon", 40) - 40 * 1.62 / 9.82) < 1e-9);
   assert.ok(weightOn("moon", 40) < weightOn("mars", 40));
-  assert.throws(() => weightOn("io" as never, 40), /"io"/);
+  assert.ok(Math.abs(weightOn("io", 40) - 7.317) < 0.002);
+  assert.ok(Math.abs(weightOn("phobos", 40) - 0.023513) < 0.00001);
+  assert.throws(() => weightOn("styx", 40), /"styx"/);
+  assert.throws(() => weightOn("constructor" as never, 40), /surface gravity/);
   assert.throws(() => weightOn("earth", -1), RangeError);
   assert.throws(() => weightOn("earth", Number.NaN), RangeError);
 });
@@ -152,6 +155,13 @@ test("an age is Earth days divided by that world's year, and the next birthday i
   assert.equal(there.nextBirthday.getTime(), mars.nextBirthday.getTime());
   const moon = worldAge("moon", born, on);
   assert.ok(moon !== null && Math.abs(moon.years - days / 27.3217) < 1e-9);
+  const io = worldAge("io", born, on)!;
+  assert.ok(Math.abs(days / io.years - 1.76914) < 0.0001);
+  for (const id of Object.values(MOONS_OF).flat()) {
+    const age = worldAge(id, born, on);
+    assert.ok(age !== null && age.years > 0 && age.nextBirthday.getTime() >= on, id);
+  }
+  assert.throws(() => worldAge("constructor" as never, born, on), /no world/);
   assert.equal(worldAge("sun", born, on), null);
   assert.ok(weightOn("sun", 40) > 1000);
   assert.throws(() => worldAge("earth", on, born), /on must not be before born/);

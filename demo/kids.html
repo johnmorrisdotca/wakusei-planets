@@ -41,6 +41,20 @@
         <p class="fam-fine"><span data-say="kd_pdfs">Ready-made PDFs for every sheet and paper:</span> <a id="pdfs" href="pdf/" data-say="kd_pdflink">PDF list</a></p>
         <div id="paper" class="kids-paper" role="group" aria-label="Preview of the sheet" data-say-label="kd_preview"><div id="paper-inner"></div></div>
       </section>
+      <section class="fam-panel world-stage" aria-labelledby="world-title">
+        <h2 id="world-title" data-say="kd_world_title">Your weight and age on other worlds</h2>
+        <p data-say="kd_world_help">Enter your weight on Earth and your birthday. On a moon, a year is one trip around its planet.</p>
+        <div class="fam-row">
+          <label><span data-say="kd_world_earth">Your weight on Earth (kg)</span>
+            <input class="fam-field" id="world-weight" type="number" min="0" step="any" inputmode="decimal" /></label>
+          <label><span data-say="kd_world_born">Your birthday</span>
+            <input class="fam-field" id="world-born" type="date" /></label>
+          <label><span data-say="kd_world_group">Choose worlds</span>
+            <select class="fam-field" id="world-group"></select></label>
+        </div>
+        <p id="world-message" class="fam-fine" role="status" hidden></p>
+        <div id="world-cards" class="fam-cards"></div>
+      </section>
       <p class="fam-fine credits"><span data-say="credits">Sizes, tilt and rotation: the IAU and NASA fact sheets.</span> <a href="https://github.com/johnmorrisdotca/wakusei-planets/blob/main/NOTICE.md">NOTICE.md</a></p>
 
       <!--family:unreviewed-->
