@@ -5,28 +5,14 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as A from "astronomy-engine";
+import * as helpers from "../scripts/compare/math.ts";
+import * as ours from "../scripts/compare/our.ts";
+import { render, type Comparison } from "../scripts/compare/render.ts";
 
 type Vector = readonly [number, number, number];
-interface Helpers {
-  arcsec(a: readonly number[], b: readonly number[]): number;
-  dateEclipticToJ2000(a: Vector, ms: number): number[];
-  removeRefraction(h: number, correction: (n: number) => number): number;
-}
-interface Ours {
-  ourVector(body: string, ms: number, group: string, plutoBarycentre?: boolean): Vector;
-  ourHorizontal(body: string, date: string, observer: { latitude: number; longitude: number }): Vector;
-}
-const helpers = await import(new URL("../scripts/compare/math.mjs", import.meta.url).href) as Helpers;
-const ours = await import(new URL("../scripts/compare/our.mjs", import.meta.url).href) as Ours;
-const renderer = await import(new URL("../scripts/compare/render.mjs", import.meta.url).href) as { render(data: unknown, limits: Record<string, number>, ja: boolean): string };
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 const limits = JSON.parse(read("../scripts/compare/limits.json")) as Record<string, number>;
-const results = JSON.parse(read("../scripts/compare/results.json")) as {
-  fixtureSha256: string;
-  observerFixtureSha256: string;
-  rows: { body: string; group: string; date: string; reference: Vector; errors: Record<string, number | null> }[];
-  configuration: { observer: { latitude: number; longitude: number } };
-};
+const results = JSON.parse(read("../scripts/compare/results.json")) as Comparison;
 
 test("every published wakusei comparison stays below its frozen limit on every reference date", () => {
   const measured = new Set<string>();
@@ -62,7 +48,7 @@ test("the comparison covers every body/date in the underlying Horizons vector fi
 test("both language sections are generated from the same recorded measurements and limits", () => {
   for (const ja of [false, true]) {
     const guide = read(`../docs/guides/${ja ? "ja/" : ""}accuracy.md`);
-    assert.ok(guide.includes(renderer.render(results, limits, ja)));
+    assert.ok(guide.includes(render(results, limits, ja)));
   }
 });
 

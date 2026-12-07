@@ -1,26 +1,72 @@
 // The same data feeds both translations; only the surrounding prose differs.
+import type { Vec3 } from '../../src/vec.ts';
+
 export const START='<!-- comparison:start -->';
 export const END='<!-- comparison:end -->';
+export const COMPARATORS=['wakusei','astronomyEngine','solarsystem','suncalc'] as const;
+export type Comparator=typeof COMPARATORS[number];
+
+export interface ResultRow {
+  body: string;
+  group: string;
+  date: string;
+  reference: readonly number[];
+  vectors: { wakusei: readonly number[]; astronomyEngine?: readonly number[]; solarsystem?: Vec3; suncalc?: readonly number[] };
+  errors: Record<Comparator, number | null>;
+  alternatives?: { solarsystemOfDateArcsec: number };
+}
+
+interface SummaryRow {
+  body: string;
+  group: string;
+  count: number;
+  errors: Record<Comparator, { maxArcsec: number; worstDate: string; samples: number } | null>;
+}
+
+interface PackageProfile {
+  version: string;
+  license: string;
+  gzipBytes: number;
+  minifiedBytes?: number;
+  sourceFiles?: number;
+  bundleSha256?: string;
+  sourceSha256?: string;
+}
+
+export interface Comparison {
+  fixtureSha256: string;
+  observerFixtureSha256: string;
+  runtime: { node: string; nodeZlib: string; python: string; pythonZlib: string };
+  configuration: { observer: { latitude: number; longitude: number; heightM: number } };
+  packages: Record<Comparator, PackageProfile> & { wakusei: PackageProfile & { sourceRevision: string } };
+  rows: ResultRow[];
+  summary: SummaryRow[];
+  modernSummary: SummaryRow[];
+}
+
 const names={wakusei:'wakusei',astronomyEngine:'astronomy-engine',solarsystem:'solarsystem',suncalc:'suncalc'};
-const n=x=>x.toFixed(3);
-function table(rows,limits,ja){
+const n=(x: number)=>x.toFixed(3);
+function table(rows: SummaryRow[], limits: Record<string, number>, ja: boolean){
   const headings=ja?['天体','wakusei（秒角）','上限','astronomy-engine','solarsystem','suncalc']:['Body','wakusei (arcsec)','Limit','astronomy-engine','solarsystem','suncalc'];
   return ['| '+headings.join(' | ')+' |','|---|---:|---:|---:|---:|---:|',...rows.map(r=>{
-    const cells=['wakusei','astronomyEngine','solarsystem','suncalc'].map(k=>r.errors[k]?n(r.errors[k].maxArcsec):'—');
+    const cells=COMPARATORS.map(k=>r.errors[k]?n(r.errors[k].maxArcsec):'—');
     if(['ceres','eris'].includes(r.body))cells[2]+='†';
     return `| ${r.body} | ${cells[0]} | ${limits[r.body]===undefined?'—':n(limits[r.body])} | ${cells.slice(1).join(' | ')} |`;
   })].join('\n');
 }
-function sizes(data,ja){
+function sizes(data: Comparison, ja: boolean){
  const head=ja?'| パッケージ・版 | 測定したコード | gzip（バイト） | ライセンス |':'| Package/version | Measured code | Gzip bytes | Licence |';
  const profiles=ja?{wakusei:'メイン全出力＋/suncalc 全出力＋全ての任意テーブル（より細かい惑星級数 tables/vsop を除く）',astronomyEngine:'ESM エントリーの全出力',solarsystem:'Python 全モジュールのソース（下記参照）',suncalc:'ESM エントリーの全出力'}:{wakusei:'All main exports + all /suncalc exports + every optional table (not the finer planet series, tables/vsop)',astronomyEngine:'All ESM entry exports',solarsystem:'All Python module source (see caveat)',suncalc:'All ESM entry exports'};
- return [head,'|---|---|---:|---|',...Object.entries(data.packages).map(([k,v])=>`| ${names[k]} ${v.version} | ${profiles[k]} | ${v.gzipBytes.toLocaleString('en-US')} | ${v.license} |`)].join('\n');
+ return [head,'|---|---|---:|---|',...Object.entries(data.packages).map(([key,v])=>{
+   const k=key as Comparator;
+   return `| ${names[k]} ${v.version} | ${profiles[k]} | ${v.gzipBytes.toLocaleString('en-US')} | ${v.license} |`;
+ })].join('\n');
 }
-export function render(data,limits,ja=false){
+export function render(data: Comparison, limits: Record<string, number>, ja=false){
  const geometric=data.summary.filter(r=>r.group!=='apparentAirlessTopocentric');
  const horizon=data.summary.filter(r=>r.group==='apparentAirlessTopocentric');
  const modern=data.modernSummary.filter(r=>r.errors.astronomyEngine||r.errors.solarsystem||r.errors.suncalc);
- const alt=['ceres','eris'].map(body=>`${body}: ${n(Math.max(...data.rows.filter(r=>r.body===body).map(r=>r.alternatives.solarsystemOfDateArcsec)))}`).join('; ');
+ const alt=['ceres','eris'].map(body=>`${body}: ${n(Math.max(...data.rows.filter(r=>r.body===body).map(r=>r.alternatives!.solarsystemOfDateArcsec)))}`).join('; ');
  const body=ja?`
 ## 他のパッケージとの比較
 
@@ -71,13 +117,13 @@ pnpm install --frozen-lockfile
 pnpm --dir scripts/compare install --frozen-lockfile --ignore-scripts
 python3 -m venv scripts/compare/.venv
 scripts/compare/.venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/compare/requirements.txt
-node scripts/compare/run.mjs
-node scripts/compare/run.mjs --check
+node scripts/compare/run.ts
+node scripts/compare/run.ts --check
 pnpm check
 pnpm docs:check
 ~~~
 
-Windows の仮想環境は Scripts/python.exe を使います。COMPARE_PYTHON で Python の実行ファイルを明示できます。run.mjs は results.json とこの英日セクションを生成します。--check は生成済みの値と文書が一致するか確認します。test/comparison.test.ts は第三者のインストールなしで、同じ参照日の wakusei の値が公開上限を超えないことを検査します。上限は自動で緩めません。
+Windows の仮想環境は Scripts/python.exe を使います。COMPARE_PYTHON で Python の実行ファイルを明示できます。run.ts は results.json とこの英日セクションを生成します。--check は生成済みの値と文書が一致するか確認します。test/comparison.test.ts は第三者のインストールなしで、同じ参照日の wakusei の値が公開上限を超えないことを検査します。上限は自動で緩めません。
 
 参照ベクトル・APIパラメーター・全ての日付ごとの誤差とワースト日付は scripts/compare/ にあります。新しい地平座標の参照を取得する場合だけ python3 -I scripts/compare/fetch-observer.py を実行します。浮動小数点の丸めによるゼロを避けるため、極小の角度にも acos を使いません。Horizons ベクトルは0.1km単位に丸められています。適合テーブルは同じ Horizons を元に作ったものなので、この表はその参照への一致度を示します。全期間の精度、未知の日付での精度、パッケージ全体の優劣はこの少数の点だけでは証明できません。
 
@@ -136,13 +182,13 @@ pnpm install --frozen-lockfile
 pnpm --dir scripts/compare install --frozen-lockfile --ignore-scripts
 python3 -m venv scripts/compare/.venv
 scripts/compare/.venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/compare/requirements.txt
-node scripts/compare/run.mjs
-node scripts/compare/run.mjs --check
+node scripts/compare/run.ts
+node scripts/compare/run.ts --check
 pnpm check
 pnpm docs:check
 ~~~
 
-On Windows use Scripts/python.exe in the virtual environment; COMPARE_PYTHON can name an explicit interpreter. run.mjs writes results.json and these English/Japanese sections. --check verifies the stored scores and generated documentation. test/comparison.test.ts recomputes wakusei's column on the same dates without installing third-party comparators; published limits are never relaxed automatically.
+On Windows use Scripts/python.exe in the virtual environment; COMPARE_PYTHON can name an explicit interpreter. run.ts writes results.json and these English/Japanese sections. --check verifies the stored scores and generated documentation. test/comparison.test.ts recomputes wakusei's column on the same dates without installing third-party comparators; published limits are never relaxed automatically.
 
 scripts/compare/ retains reference vectors, request parameters, per-date errors and worst dates. Only to refresh the additional horizon reference, run python3 -I scripts/compare/fetch-observer.py. Small angles use atan2 rather than acos to avoid cancellation to zero. The geometric Horizons vectors are rounded to 0.1 km. The fitted tables were built from Horizons too, so this measures agreement with that parent ephemeris. Sparse samples cannot prove full-range precision, precision at unseen dates, or blanket superiority of a package.
 

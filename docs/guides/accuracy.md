@@ -44,7 +44,7 @@ The finer Uranus series uses three longitude terms for an offset, a drift and on
 | Neptune | 45″ | 1.6″ | 2.6″ | 3.4″ | 0.7″ | 0.95″ | 19.9″ |
 | Pluto | 39″ | 0.05″ | 0.06″ | 0.2″ | the same | the same | 26.3″ |
 
-An arc-second is 1/3600 of a degree. The first column is where the package started (JPL's approximate elements, measured on the five reference dates), and the second and third are the same code, as it stands now, on the five dates and on the 60. The 60-date column is the honest one: the five dates are a regression grid, and a planet can be worse on the dates between. The last column is [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT) on the same 60 dates (`node scripts/compare/dense.mjs` prints it); its worst dates are mostly near the two ends of the 400 years. Before the longitude corrections, the original full VSOP87B series left 2.2 arc-seconds on Uranus and 3.7 on Neptune against Horizons.
+An arc-second is 1/3600 of a degree. The first column is where the package started (JPL's approximate elements, measured on the five reference dates), and the second and third are the same code, as it stands now, on the five dates and on the 60. The 60-date column is the honest one: the five dates are a regression grid, and a planet can be worse on the dates between. The last column is [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT) on the same 60 dates (`node scripts/compare/dense.ts` prints it); its worst dates are mostly near the two ends of the 400 years. Before the longitude corrections, the original full VSOP87B series left 2.2 arc-seconds on Uranus and 3.7 on Neptune against Horizons.
 
 The series is good for the years 1750 to 2250 and slowly gets worse beyond.
 
@@ -152,7 +152,7 @@ On 192 independent dates within Jacobson’s 100-year interval, the largest angu
 | Nix | fitted | 1.93° | 0.287° | 0.358° | 0.46° |
 | Hydra | fitted | 1.54° | 0.584° | 0.667° | 0.86° |
 
-On the 60 dates the Galilean moons are 6 to 11 times closer than astronomy-engine's (`node scripts/compare/dense.mjs`: Io 411″ against its 2,626″, Europa 132″ against 1,403″, Ganymede 92″ against 814″, Callisto 52″ against 379″), and the Moon 2.47″ against 207″.
+On the 60 dates the Galilean moons are 6 to 11 times closer than astronomy-engine's (`node scripts/compare/dense.ts`: Io 411″ against its 2,626″, Europa 132″ against 1,403″, Ganymede 92″ against 814″, Callisto 52″ against 379″), and the Moon 2.47″ against 207″.
 
 - **Hyperion** is in a 4 to 3 orbital resonance with Titan. On 192 separate Horizons dates from 1800 through 2199, the maximum error in its direction from Saturn's centre fell from 14.40° with the fitted orbit to 0.82° with TASS1.7. The test holds the loaded theory to 1° over these dates. The cut differs from the full Orbiter series by at most 0.015° on the same dates. The fitted orbit answers until the optional table loads.
 - **Mimas, Enceladus, Miranda and Nereid** use corrections to the phase of their orbits. The correction is a drift with a few periodic terms fitted to 768 Horizons dates from 1800 to 2199. A separate set of 192 Horizons dates measured maximum errors of 0.395°, 0.036°, 0.306° and 2.08° respectively. Nereid has eccentricity 0.75, and small timing errors near periapsis still make large angular errors.
@@ -319,13 +319,13 @@ pnpm install --frozen-lockfile
 pnpm --dir scripts/compare install --frozen-lockfile --ignore-scripts
 python3 -m venv scripts/compare/.venv
 scripts/compare/.venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/compare/requirements.txt
-node scripts/compare/run.mjs
-node scripts/compare/run.mjs --check
+node scripts/compare/run.ts
+node scripts/compare/run.ts --check
 pnpm check
 pnpm docs:check
 ~~~
 
-On Windows use Scripts/python.exe in the virtual environment; COMPARE_PYTHON can name an explicit interpreter. run.mjs writes results.json and these English/Japanese sections. --check verifies the stored scores and generated documentation. test/comparison.test.ts recomputes wakusei's column on the same dates without installing third-party comparators; published limits are never relaxed automatically.
+On Windows use Scripts/python.exe in the virtual environment; COMPARE_PYTHON can name an explicit interpreter. run.ts writes results.json and these English/Japanese sections. --check verifies the stored scores and generated documentation. test/comparison.test.ts recomputes wakusei's column on the same dates without installing third-party comparators; published limits are never relaxed automatically.
 
 scripts/compare/ retains reference vectors, request parameters, per-date errors and worst dates. Only to refresh the additional horizon reference, run python3 -I scripts/compare/fetch-observer.py. Small angles use atan2 rather than acos to avoid cancellation to zero. The geometric Horizons vectors are rounded to 0.1 km. The fitted tables were built from Horizons too, so this measures agreement with that parent ephemeris. Sparse samples cannot prove full-range precision, precision at unseen dates, or blanket superiority of a package.
 

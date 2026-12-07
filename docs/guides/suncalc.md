@@ -58,7 +58,7 @@ Rise and set times against JPL Horizons, with the same definition for every pack
 | astronomy-engine 2.1.19 | 0.5 s | 1.4 s | 0.1 to 0.2 s |
 | suncalc 2.1.2 | 5.3 s | 7.1 s | 1.3 to 2.3 s |
 
-The test holds this package to 1 s of Horizons on every one of them (`scripts/compare/rise-set.mjs` measures all three; `python3 -I scripts/compare/fetch-rise-set.py` fetches the reference again). Against astronomy-engine's own rise and set, which uses the Sun's true size instead of a fixed 16 arc-minutes, the tests hold 12 s for the Sun and 8 s for the Moon.
+The test holds this package to 1 s of Horizons on every one of them (`scripts/compare/rise-set.ts` measures all three; `python3 -I scripts/compare/fetch-rise-set.py` fetches the reference again). Against astronomy-engine's own rise and set, which uses the Sun's true size instead of a fixed 16 arc-minutes, the tests hold 12 s for the Sun and 8 s for the Moon.
 
 Two things set the floor, and neither is in any of these packages: the Earth's turn is taken from UTC, which is within 0.9 s of the true UT1 (the worst case above, London in January 2000, is that difference), and the standard refraction is not the weather of the day, which moves sunrise by a few seconds at mid latitudes and by minutes near the horizon in cold or low-pressure air. So a time to the second is honest; a time to the tenth of a second is not.
 
