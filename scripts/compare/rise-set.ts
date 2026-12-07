@@ -9,14 +9,39 @@ import * as S from 'suncalc';
 import * as W from '../../src/suncalc.ts';
 
 const HOUR = 3_600_000, DAY = 24 * HOUR;
-const fixtureBytes = readFileSync(new URL('horizons-rise-set.json', import.meta.url));
-const fixture = JSON.parse(fixtureBytes);
-const limits = JSON.parse(readFileSync(new URL('rise-set-limits.json', import.meta.url), 'utf8'));
-const columns = ['wakusei', 'astronomyEngine', 'suncalc'];
-const valid = d => (d instanceof Date && Number.isFinite(d.getTime()) ? d.getTime() : null);
-const aeTime = t => (t ? t.date.getTime() : null);
+const bodies = ['sun', 'moon'] as const;
+const kinds = ['rise', 'set'] as const;
+const columns = ['wakusei', 'astronomyEngine', 'suncalc'] as const;
+type Body = typeof bodies[number];
+type EventKind = typeof kinds[number];
+type Comparator = typeof columns[number];
+type Result = { outcome: 'missed' | 'none' } | { outcome: 'wrong'; utc: string } | { outcome: 'matched'; utc: string; errorSeconds: number };
+interface Row {
+  site: string;
+  date: string;
+  body: Body;
+  kind: EventKind;
+  reference: string[];
+  results: Record<Comparator, Result>;
+}
+interface Summary {
+  matched: number;
+  medianSeconds: number | null;
+  maxSeconds: number | null;
+  missed: number;
+  wrong: number;
+}
 
-function answers(body, lat, lon, date) {
+const fixtureBytes = readFileSync(new URL('horizons-rise-set.json', import.meta.url));
+const fixture = JSON.parse(fixtureBytes.toString()) as {
+  sites: Record<string, { latitude: number; longitude: number }>;
+  cases: ({ site: string; date: string } & Record<Body, { kind: EventKind; utc: string }[]>)[];
+};
+const limits = JSON.parse(readFileSync(new URL('rise-set-limits.json', import.meta.url), 'utf8')) as Partial<Record<Body, number>>;
+const valid = (d: Date | null | undefined) => (d instanceof Date && Number.isFinite(d.getTime()) ? d.getTime() : null);
+const aeTime = (t: A.AstroTime | null) => (t ? t.date.getTime() : null);
+
+function answers(body: Body, lat: number, lon: number, date: string) {
   const midnight = Date.parse(date + 'T00:00:00Z');
   const place = new A.Observer(lat, lon, 0);
   if (body === 'sun') {
@@ -39,15 +64,15 @@ function answers(body, lat, lon, date) {
   };
 }
 
-const rows = [];
+const rows: Row[] = [];
 for (const c of fixture.cases) {
   const { latitude: lat, longitude: lon } = fixture.sites[c.site];
-  for (const body of ['sun', 'moon']) {
+  for (const body of bodies) {
     const got = answers(body, lat, lon, c.date);
-    for (const kind of ['rise', 'set']) {
+    for (const kind of kinds) {
       const refs = c[body].filter(e => e.kind === kind).map(e => Date.parse(e.utc));
       const inWindow = refs.filter(t => t >= got.window[0] && t < got.window[1]);
-      const row = { site: c.site, date: c.date, body, kind, reference: inWindow.map(t => new Date(t).toISOString()), results: {} };
+      const row: Row = { site: c.site, date: c.date, body, kind, reference: inWindow.map(t => new Date(t).toISOString()), results: {} as Row['results'] };
       for (const k of columns) {
         const t = got[k][kind];
         if (t === null) {
@@ -63,14 +88,14 @@ for (const c of fixture.cases) {
   }
 }
 
-function summary(body) {
+function summary(body: Body): Record<Comparator, Summary> {
   const mine = rows.filter(r => r.body === body);
   return Object.fromEntries(columns.map(k => {
     const errors = mine.map(r => r.results[k]).filter(x => x.outcome === 'matched').map(x => Math.abs(x.errorSeconds)).sort((a, b) => a - b);
-    const count = o => mine.filter(r => r.results[k].outcome === o).length;
+    const count = (o: Result['outcome']) => mine.filter(r => r.results[k].outcome === o).length;
     const median = errors.length ? (errors[(errors.length - 1) >> 1] + errors[errors.length >> 1]) / 2 : null;
     return [k, { matched: errors.length, medianSeconds: median, maxSeconds: errors.at(-1) ?? null, missed: count('missed'), wrong: count('wrong') }];
-  }));
+  })) as Record<Comparator, Summary>;
 }
 
 const output = {
@@ -84,27 +109,27 @@ const output = {
   summary: { sun: summary('sun'), moon: summary('moon') },
   rows,
 };
-for (const body of ['sun', 'moon']) {
+for (const body of bodies) {
   const s = output.summary[body].wakusei, limit = limits[body];
   if (s.missed || s.wrong) throw new Error(`${body}: wakusei missed ${s.missed} and gave ${s.wrong} wrong times`);
-  if (limit !== undefined && s.maxSeconds > limit) throw new Error(`${body}: ${s.maxSeconds} s > published ${limit} s`);
+  if (limit !== undefined && s.maxSeconds !== null && s.maxSeconds > limit) throw new Error(`${body}: ${s.maxSeconds} s > published ${limit} s`);
 }
 const file = new URL('rise-set-results.json', import.meta.url);
 if (process.argv.includes('--check')) {
-  const previous = JSON.parse(readFileSync(file, 'utf8'));
+  const previous = JSON.parse(readFileSync(file, 'utf8')) as typeof output;
   if (previous.fixtureSha256 !== output.fixtureSha256) throw new Error('rise and set reference changed: rerun and review');
   if (previous.rows.length !== rows.length) throw new Error('rise and set coverage changed');
   rows.forEach((row, i) => {
     for (const k of columns) {
       const a = row.results[k], b = previous.rows[i].results[k];
-      if (a.outcome !== b.outcome || Math.abs((a.errorSeconds ?? 0) - (b.errorSeconds ?? 0)) > 0.002) throw new Error(`rise and set drift ${row.site} ${row.date} ${row.body} ${row.kind} ${k}; rerun and review`);
+      if (a.outcome !== b.outcome || (a.outcome === 'matched' && b.outcome === 'matched' && Math.abs(a.errorSeconds - b.errorSeconds) > 0.002)) throw new Error(`rise and set drift ${row.site} ${row.date} ${row.body} ${row.kind} ${k}; rerun and review`);
     }
   });
   // the guide's table quotes the worst times; it must match the recorded measurement
   for (const path of ['../../docs/guides/suncalc.md', '../../docs/guides/ja/suncalc.md']) {
     const guide = readFileSync(new URL(path, import.meta.url), 'utf8');
-    for (const body of ['sun', 'moon']) for (const k of columns) {
-      const quoted = output.summary[body][k].maxSeconds.toFixed(1);
+    for (const body of bodies) for (const k of columns) {
+      const quoted = output.summary[body][k].maxSeconds!.toFixed(1);
       if (!guide.includes(quoted)) throw new Error(`${path} does not quote ${body} ${k} ${quoted} s`);
     }
   }
@@ -113,4 +138,4 @@ if (process.argv.includes('--check')) {
   writeFileSync(file, JSON.stringify(output, null, 2) + '\n');
   console.log('wrote scripts/compare/rise-set-results.json');
 }
-for (const body of ['sun', 'moon']) for (const k of columns) console.log(body, k, JSON.stringify(output.summary[body][k]));
+for (const body of bodies) for (const k of columns) console.log(body, k, JSON.stringify(output.summary[body][k]));

@@ -1,6 +1,6 @@
 name: Accuracy comparison
 # Run by hand, or when the comparison itself changes. A change to src/ or a version bump
-# makes --check ask for a regenerated result (node scripts/compare/run.mjs), by design.
+# makes --check ask for a regenerated result (node scripts/compare/run.ts), by design.
 on:
   push:
     branches: [main]
@@ -24,7 +24,7 @@ jobs:
       - run: python3 -m venv scripts/compare/.venv
       - run: |
           scripts/compare/.venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/compare/requirements.txt
-      - run: node scripts/compare/run.mjs --check
-      - run: node scripts/compare/rise-set.mjs --check
+      - run: node scripts/compare/run.ts --check
+      - run: node scripts/compare/rise-set.ts --check
       - run: pnpm check
       - run: pnpm docs:check

@@ -44,7 +44,7 @@ VSOP87 は JPL の DE200 に合わせてあるので、今の Horizons と比べ
 | 海王星 | 45″ | 1.6″ | 2.6″ | 3.4″ | 0.7″ | 0.95″ | 19.9″ |
 | 冥王星 | 39″ | 0.05″ | 0.06″ | 0.2″ | 同じ | 同じ | 26.3″ |
 
-1秒角は 1度の 3600分の1 です。最初の列は、このパッケージの出発点 (JPL の近似要素を、5つの基準日で測った値) です。2列目と3列目は、今のコードを5日と60日で測った値です。信用できるのは60日のほうで、5日は回帰テスト用の格子なので、その間の日にはもっと悪くなる惑星があります。最後の列は同じ60日での [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT) です (`node scripts/compare/dense.mjs` で表示できます)。一番悪い日は、400年の両端に近いものが多くなります。経度の補正を加える前の、もとの VSOP87B では、35,080項をすべて使っても、Horizons との差は天王星で2.2秒角、海王星で3.7秒角でした。
+1秒角は 1度の 3600分の1 です。最初の列は、このパッケージの出発点 (JPL の近似要素を、5つの基準日で測った値) です。2列目と3列目は、今のコードを5日と60日で測った値です。信用できるのは60日のほうで、5日は回帰テスト用の格子なので、その間の日にはもっと悪くなる惑星があります。最後の列は同じ60日での [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT) です (`node scripts/compare/dense.ts` で表示できます)。一番悪い日は、400年の両端に近いものが多くなります。経度の補正を加える前の、もとの VSOP87B では、35,080項をすべて使っても、Horizons との差は天王星で2.2秒角、海王星で3.7秒角でした。
 
 級数は1750年から2250年の間で有効で、それより外ではゆっくり悪くなります。
 
@@ -152,7 +152,7 @@ Jacobson が対象とした100年間の別の192の日付で、火星の中心�
 | ニクス | 合わせた軌道 | 1.93° | 0.287° | 0.358° | 0.46° |
 | ヒドラ | 合わせた軌道 | 1.54° | 0.584° | 0.667° | 0.86° |
 
-60の日付では、ガリレオ衛星は astronomy-engine より 6〜11倍近くなります (`node scripts/compare/dense.mjs`: イオ 411″ 対 2,626″、エウロパ 132″ 対 1,403″、ガニメデ 92″ 対 814″、カリスト 52″ 対 379″)。月は 2.47″ 対 207″ です。
+60の日付では、ガリレオ衛星は astronomy-engine より 6〜11倍近くなります (`node scripts/compare/dense.ts`: イオ 411″ 対 2,626″、エウロパ 132″ 対 1,403″、ガニメデ 92″ 対 814″、カリスト 52″ 対 379″)。月は 2.47″ 対 207″ です。
 
 - **ハイペリオン**は、タイタンと4対3の軌道共鳴にあります。1800年から2199年までの Horizons の別の192の日付で比べると、土星の中心から見た方向の最大誤差は、合わせた軌道の14.40°から TASS1.7 の0.82°に下がりました。テストでは、読み込み後の理論の誤差が、これらの日付で1°以内に収まることを確かめます。Orbiter の全項を使った計算との差は、同じ日付で最大0.015°です。任意の表を読み込むまでは合わせた軌道を使います。
 - **ミマス、エンケラドス、ミランダ、ネレイド**は軌道上の位相を補正します。1800年から2199年までの Horizons の768の日付を使い、長期的なずれ（ドリフト）といくつかの周期項を求めました。別の192の日付で測った最大誤差は、順に 0.395°、0.036°、0.306°、2.08° です。ネレイドは離心率が 0.75 と大きく、近点付近ではわずかな時刻のずれも大きな角度差になります。
@@ -319,13 +319,13 @@ pnpm install --frozen-lockfile
 pnpm --dir scripts/compare install --frozen-lockfile --ignore-scripts
 python3 -m venv scripts/compare/.venv
 scripts/compare/.venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/compare/requirements.txt
-node scripts/compare/run.mjs
-node scripts/compare/run.mjs --check
+node scripts/compare/run.ts
+node scripts/compare/run.ts --check
 pnpm check
 pnpm docs:check
 ~~~
 
-Windows の仮想環境は Scripts/python.exe を使います。COMPARE_PYTHON で Python の実行ファイルを明示できます。run.mjs は results.json とこの英日セクションを生成します。--check は生成済みの値と文書が一致するか確認します。test/comparison.test.ts は第三者のインストールなしで、同じ参照日の wakusei の値が公開上限を超えないことを検査します。上限は自動で緩めません。
+Windows の仮想環境は Scripts/python.exe を使います。COMPARE_PYTHON で Python の実行ファイルを明示できます。run.ts は results.json とこの英日セクションを生成します。--check は生成済みの値と文書が一致するか確認します。test/comparison.test.ts は第三者のインストールなしで、同じ参照日の wakusei の値が公開上限を超えないことを検査します。上限は自動で緩めません。
 
 参照ベクトル・APIパラメーター・全ての日付ごとの誤差とワースト日付は scripts/compare/ にあります。新しい地平座標の参照を取得する場合だけ python3 -I scripts/compare/fetch-observer.py を実行します。浮動小数点の丸めによるゼロを避けるため、極小の角度にも acos を使いません。Horizons ベクトルは0.1km単位に丸められています。適合テーブルは同じ Horizons を元に作ったものなので、この表はその参照への一致度を示します。全期間の精度、未知の日付での精度、パッケージ全体の優劣はこの少数の点だけでは証明できません。
 
