@@ -1,16 +1,24 @@
 // The spacecraft page: one craft at a time, its table loaded only when it is chosen. The path is an SVG (no WebGL). The date plays on load and is shown in the reader's zone.
+import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { craftTrack } from "../src/craft-track.ts";
 import { BODIES, type PlanetId } from "../src/facts.ts";
 import { systemOrbit } from "../src/flat/system.ts";
 import { SPACECRAFT, SPACECRAFT_IDS, loadSpacecraft, spacecraftLightTime, spacecraftPosition, spacecraftSpeed, spacecraftSunDistance, type SpacecraftId } from "../src/spacecraft.ts";
+import { WORDS } from "./words.js";
 
 const AU = 149_597_870.7;
 const $ = <T extends Element>(sel: string): T => document.querySelector(sel) as T;
 const lang = (): "en" | "ja" => (document.documentElement.lang === "ja" ? "ja" : "en");
+const address = createAddressState({ defaults: {} });
+const requestedDate = address.get("t");
+const requestedSpeed = address.get("speed");
+const rate = requestedSpeed !== null && Number.isFinite(Number(requestedSpeed)) ? Number(requestedSpeed) : undefined;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let id: SpacecraftId = "voyager1";
-let when = Date.UTC(2026, 10, 12);
-let playing = true;
+const parsedDate = requestedDate === null ? NaN : Date.parse(requestedDate);
+let when = Number.isFinite(parsedDate) ? parsedDate : Date.now();
+let playing = !reduced && rate !== 0 && (address.get("play") === "on" || (address.get("play") === null && (rate !== undefined || requestedDate === null)));
 let wholePath = false;
 const loaded = new Set<SpacecraftId>();
 
@@ -30,6 +38,18 @@ for (const craft of SPACECRAFT_IDS) {
 const whenBox = $<HTMLInputElement>("#when");
 const play = $<HTMLButtonElement>("#play");
 const whole = $<HTMLButtonElement>("#whole-path");
+function showPlay(): void {
+  play.setAttribute("aria-pressed", String(playing));
+  play.textContent = WORDS[lang()][playing ? "cr_pause" : "cr_play"];
+}
+
+function keepClock(): void {
+  address.set("play", playing ? "on" : "off");
+  address.set("t", new Date(when).toISOString());
+  if (playing && rate === 0) address.set("speed", null);
+  address.flush();
+  showPlay();
+}
 whole.addEventListener("click", () => {
   wholePath = !wholePath;
   void show();
@@ -38,13 +58,13 @@ whenBox.addEventListener("input", () => {
   const ms = Date.parse(whenBox.value);
   if (!Number.isFinite(ms)) return;
   playing = false;
-  play.setAttribute("aria-pressed", "false");
   when = ms;
   void show();
+  keepClock();
 });
 play.addEventListener("click", () => {
-  playing = play.getAttribute("aria-pressed") !== "true";
-  play.setAttribute("aria-pressed", String(playing));
+  playing = !playing;
+  keepClock();
   if (playing) schedule();
 });
 
@@ -56,24 +76,30 @@ function localValue(ms: number): string {
 
 // Play runs on the page's frames, and only while it is on and the tab is seen: nothing is scheduled when it is paused or hidden, and a frame asks for the next only while it plays.
 let frame = 0;
+let inView = false;
 let last = 0;
 function schedule(): void {
-  if (frame !== 0 || !playing || document.hidden) return;
+  if (frame !== 0 || !playing || !inView || document.hidden || drawn !== id) return;
   last = performance.now();
   frame = requestAnimationFrame(step);
 }
 /** One frame of play: the date moves on by the time the frame took, at the pace the page always had, a ninetieth of the record in 0.7 s. */
 function step(now: number): void {
   frame = 0;
-  if (!playing || document.hidden) return;
+  if (!playing || !inView || document.hidden || drawn !== id) return;
+  if (now - last < 1000 / 30) {
+    frame = requestAnimationFrame(step);
+    return;
+  }
   const craft = SPACECRAFT[id];
   const span = craft.record.end - craft.record.start;
-  when += (span / 90) * ((now - last) / 700);
+  const speed = rate === undefined || rate === 0 ? span / 63_000 : rate;
+  when += speed * (now - last);
   last = now;
   if (when > craft.record.end) when = craft.record.start;
+  if (when < craft.record.start) when = craft.record.end;
   // the chart, the facts and the events are the craft's, not the moment's: only the marker and the where line move with it
-  if (drawn === id) place();
-  else void show();
+  place();
   frame = requestAnimationFrame(step);
 }
 
@@ -251,6 +277,7 @@ async function show(): Promise<void> {
   chartMap = map;
   chartWords = words;
   place();
+  schedule();
   const status = words === "ja" ? (craft.status === "active" ? "飛行中" : "終了") : craft.status;
   $<HTMLElement>("#facts").textContent = words === "ja"
     ? `${craft.name.ja}（${craft.agency}、${status}）。打上げ: ${new Date(craft.launch.date).toLocaleString()}、${craft.launch.site.ja}、${craft.launch.vehicle}。`
@@ -265,9 +292,17 @@ async function show(): Promise<void> {
   }));
 }
 
-window.addEventListener("wakusei-language", () => void show());
+window.addEventListener("wakusei-language", () => {
+  showPlay();
+  void show();
+});
+const visibility = new IntersectionObserver(([entry]) => {
+  inView = entry?.isIntersecting ?? false;
+  if (inView) schedule();
+});
+visibility.observe($("#chart"));
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) schedule();
 });
 void show();
-schedule();
+showPlay();

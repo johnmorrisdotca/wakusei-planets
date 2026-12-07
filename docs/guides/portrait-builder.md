@@ -9,6 +9,8 @@ description: Put solar system bodies and stars in one picture, compare their siz
 
 ![The Jupiter and the Galileans preset in the portrait builder.](../images/portrait-galileans.png)
 
+A fresh demo opens at the current time. It advances 15 simulated minutes per second, enough to see Jupiter turn at roughly nine degrees per second. Pause keeps the shown date in the link. A shared scene date or a reduced-motion preference starts held, and the top clock has a Play control.
+
 ## Choosing and arranging
 
 Pick bodies on the **Bodies** tab (a button for each; press it again to take the body out), or start from a preset: a family photo, the gas giants, Jupiter and the Galileans, the Earth and the Moon to scale, a giant planet's edge with its main moons in an arc, or every drawn moon beside its planet. A chosen body is drawn at the front and has its own controls under the picture: its place in the order (front to back), its size, its lean and how far you look over its pole, and whether it turns by itself.

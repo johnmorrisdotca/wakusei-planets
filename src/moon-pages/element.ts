@@ -1,10 +1,12 @@
 // <wakusei-moon-pages>: one giant planet's moons in four tabs, each one screen. Orbits: every orbit of /moon-catalogue in SVG, from above, at an angle or from the side, coloured by direction or by family.
 // Map and portrait: <wakusei-plan> and <wakusei-portrait>. Main moons: a card with a picture for each moon drawn in full. Every moon: the whole list in a table that sorts. Every number is worked out from the
-// package's data (moonPage). The hero above the tabs draws the planet and its main moons as soon as the element connects. The other WebGL parts are fetched when their tab is first opened. Nothing runs on a timer; it never writes the page's address: a choice is reflected on its
+// package's data (moonPage). The hero above the tabs draws the planet and its main moons as soon as the element connects. The other WebGL parts are fetched when their tab is first opened. The element never writes the page's address: a choice is reflected on its
 // own attributes and sent as `wakusei-moon-pages-change`, for the page to keep where it likes.
 import { MOONS_OF, type BodyId } from "../facts.ts";
 import { addBody, addMoons, defaultPortrait, encodeScene } from "../portrait/model.ts";
-import { moonPage, MOON_PAGE_HOSTS, type MoonPage, type MoonPageHost, type PageMoon } from "./data.ts";
+import { moonPage, MOON_PAGE_HOSTS, poleBasis, type MoonPage, type MoonPageHost, type PageMoon } from "./data.ts";
+import { catalogueMoonPosition } from "../moon-catalogue.ts";
+import { dot } from "../vec.ts";
 import { HERO_POSE, heroMoons, heroScale, heroSmall, heroZoom } from "./hero.ts";
 import { MOON_PAGE_WORDS } from "./words.ts";
 
@@ -195,6 +197,7 @@ tr:last-child > * { border-bottom: 0; }
       <div class="seg" id="view" role="group" data-w-label="view"><button type="button" data-view="above" data-w="above"></button><button type="button" data-view="tilted" data-w="tilted"></button><button type="button" data-view="side" data-w="side"></button></div>
       <div class="seg" id="reach" role="group" data-w-label="reach"><button type="button" data-reach="all" data-w="all"></button><button type="button" data-reach="inner" data-w="inner"></button></div>
       <div class="seg" id="colour" role="group" data-w-label="colour"><button type="button" data-colour="direction" data-w="direction"></button><button type="button" data-colour="group" data-w="family"></button></div>
+      <div class="seg"><button type="button" id="orbit-play" aria-pressed="false" data-w="orbit_play"></button></div>
     </div>
     <div class="stage">
       <svg id="orbits" class="orbits" role="img" aria-labelledby="orbit-caption"></svg>
@@ -240,7 +243,7 @@ tr:last-child > * { border-bottom: 0; }
  * The `<wakusei-moon-pages>` custom element: one giant planet's moons in four tabs, each one screen.
  *
  * - **Orbits**: every orbit of `/moon-catalogue` in SVG, seen from above the planet's pole, at an angle or from the side, every moon or the inner ones, coloured prograde and retrograde or by family, with the key and a dot
- *   where each moon is on `MOON_PAGE_TIME`; pointing at an orbit, or a press on it, says whose it is.
+ *   where each moon is at `time` (an ISO date, `now`, or `MOON_PAGE_TIME` by default). `speed` is the clock's multiplier, 0 by default. Pointing at or pressing an orbit says whose it is.
  * - **Map and portrait**: `<wakusei-plan>` from above the pole and a `<wakusei-portrait>` of the planet with the moons drawn in full.
  * - **Main moons**: a card with a painted picture for each moon drawn in full, its size (three axes for a shaped one), distance, period, discovery and how its shape is known.
  * - **Every moon**: the whole list in a table that sorts by any column, both ways; a size worked out from brightness is marked ≈, and — is a value no source gives.
@@ -251,8 +254,7 @@ tr:last-child > * { border-bottom: 0; }
  *
  * It never writes the page's address. A choice made in it is reflected on its attribute and sent as `wakusei-moon-pages-change` (bubbling, composed) with `detail` the whole `MoonPagesState`; a page that keeps its
  * address writes the detail there and sets the attributes back from it when it loads. Setting an attribute sends no event. The numbers are `moonPage(planet)`'s, worked out in a few milliseconds. The plan, the
- * portrait and the cards' bodies are fetched only when their tab is first opened. The hero above the tabs is always there: the planet cropped at the right and its main moons in an arc, each a painted sphere, and it loads those looks when the element connects. Nothing runs on a timer; the orbits are drawn
- * again only when a choice, the language or the element's width changes. `data-state` is `ready` once it has drawn.
+ * portrait and the cards' bodies are fetched only when their tab is first opened. The hero above the tabs is always there: the planet cropped at the right and its main moons in an arc, each a painted sphere, and it loads those looks when the element connects. The orbit lines are drawn again when a choice, the language or width changes. While the orbit clock plays in sight, only the dots, their names and the time update. `data-state` is `ready` once it has drawn.
  *
  * @example
  * ```ts no-run
@@ -267,7 +269,7 @@ tr:last-child > * { border-bottom: 0; }
  * ```
  */
 export class WakuseiMoonPages extends HTMLElement {
-  static observedAttributes = [...STATE_KEYS, "lang", "texture-base", "texture-far-base"];
+  static observedAttributes = [...STATE_KEYS, "lang", "texture-base", "texture-far-base", "time", "speed"];
 
   #root!: ShadowRoot;
   #state: MoonPagesState = { ...DEFAULTS };
@@ -286,6 +288,23 @@ export class WakuseiMoonPages extends HTMLElement {
   #watch: MutationObserver | undefined;
   #resize: ResizeObserver | undefined;
   #reflecting = false;
+  #time: number | undefined;
+  #speed = 0;
+  #playRate = 3600;
+  #timer: ReturnType<typeof setTimeout> | undefined;
+  #visibility: IntersectionObserver | undefined;
+  #visible = false;
+  #dots: { id: string; circle: SVGCircleElement; label: SVGTextElement | undefined }[] = [];
+  #clock = (): void => {
+    clearTimeout(this.#timer);
+    if (!this.#visible || document.hidden || this.#state.tab !== "orbits" || this.#speed === 0) return;
+    const then = performance.now();
+    this.#timer = setTimeout(() => {
+      this.#time = (this.#time ?? Date.now()) + (performance.now() - then) * this.#speed;
+      this.#placeDots();
+      this.#clock();
+    }, 125);
+  };
 
   /** What it shows now. */
   get state(): MoonPagesState {
@@ -319,19 +338,45 @@ export class WakuseiMoonPages extends HTMLElement {
     }
     this.#onFull = () => this.#paintFullscreen();
     document.addEventListener("fullscreenchange", this.#onFull);
+    document.addEventListener("visibilitychange", this.#clock);
+    this.#visibility = new IntersectionObserver(([entry]) => {
+      this.#visible = entry?.isIntersecting ?? false;
+      this.#clock();
+    });
+    this.#visibility.observe(this.#$("#orbits"));
+    this.#readClock();
     this.#render();
   }
 
   disconnectedCallback(): void {
     this.#watch?.disconnect();
     this.#resize?.disconnect();
+    this.#visibility?.disconnect();
+    this.#visible = false;
+    clearTimeout(this.#timer);
+    document.removeEventListener("visibilitychange", this.#clock);
     if (this.#onFull !== undefined) document.removeEventListener("fullscreenchange", this.#onFull);
   }
 
   attributeChangedCallback(name: string, before: string | null, after: string | null): void {
     if (this.#reflecting || before === after || this.#root === undefined) return;
     if ((STATE_KEYS as string[]).includes(name)) this.#read();
+    if (name === "time" || name === "speed") {
+      this.#readClock();
+      this.#placeDots();
+      this.#clock();
+      return;
+    }
     this.#render();
+  }
+
+  #readClock(): void {
+    const time = this.getAttribute("time");
+    const parsed = time === "now" ? Date.now() : time === null ? NaN : Date.parse(time);
+    this.#time = Number.isFinite(parsed) ? parsed : undefined;
+    const speed = Number(this.getAttribute("speed"));
+    this.#speed = Number.isFinite(speed) ? speed : 0;
+    if (this.#speed !== 0) this.#playRate = this.#speed;
   }
 
   // --- reading and writing the state --------------------------------------------------------------------------------------------------------------------
@@ -431,6 +476,12 @@ export class WakuseiMoonPages extends HTMLElement {
       });
     }
     const svg = this.#$<SVGSVGElement>("#orbits");
+    this.#$("#orbit-play").addEventListener("click", () => {
+      const time = this.#time ?? Date.now();
+      this.setAttribute("time", new Date(time).toISOString());
+      this.setAttribute("speed", this.#speed === 0 ? String(this.#playRate) : "0");
+      this.dispatchEvent(new CustomEvent("wakusei-moon-clock", { detail: { time, speed: this.#speed }, bubbles: true, composed: true }));
+    });
     svg.addEventListener("pointermove", (event) => {
       if (event.pointerType === "mouse") this.#light(this.#nearest(event.clientX, event.clientY));
     });
@@ -473,13 +524,13 @@ export class WakuseiMoonPages extends HTMLElement {
     if (this.#state.tab === "orbits") {
       this.#drawOrbits();
       this.#drawKey();
-      this.#$("#orbit-caption").textContent = this.#say("orbit_caption", { date: this.#day(data.time) });
     }
     if (this.#state.tab === "views") this.#mountViews();
     if (this.#state.tab === "cards") this.#drawCards();
     if (this.#state.tab === "table") this.#drawTable();
     this.#mountHero();
     this.#paintFullscreen();
+    this.#clock();
     this.setAttribute("data-state", "ready");
   }
 
@@ -671,9 +722,8 @@ export class WakuseiMoonPages extends HTMLElement {
     for (const moon of placed) {
       if (moon.at === null) continue;
       const [sx, sy] = project(moon.at[0], moon.at[1], moon.at[2]);
-      if (Math.abs(sx) > extent || Math.abs(sy) > tall) continue;
       dots.push(`<circle cx="${sx}" cy="${-sy}" r="${(moon.full ? 1.4 : 1) * 2.6 * px}" fill="${colourOf(moon)}" data-id="${moon.id}"/>`);
-      if (moon.full && (this.#state.reach === "inner" || (moon.a ?? 0) / data.unit > extent / 8)) names.push(`<text x="${sx + 5 * px}" y="${-sy - 5 * px}" font-size="${12 * px}">${escape(this.#moonName(moon))}</text>`);
+      if (moon.full && (this.#state.reach === "inner" || (moon.a ?? 0) / data.unit > extent / 8)) names.push(`<text data-id="${moon.id}" x="${sx + 5 * px}" y="${-sy - 5 * px}" font-size="${12 * px}">${escape(this.#moonName(moon))}</text>`);
     }
     const planetR = Math.max(data.radiusKm / data.unit, 4 * px);
     const title = this.#say(`view_${this.#state.view}`, { planet: this.#planetName() });
@@ -682,7 +732,41 @@ export class WakuseiMoonPages extends HTMLElement {
     svg.dataset["reach"] = this.#state.reach;
     svg.dataset["colour"] = this.#state.colour;
     svg.dataset["orbits"] = String(placed.length);
+    const labels = new Map([...svg.querySelectorAll<SVGTextElement>(".names text")].map((label) => [label.dataset["id"], label]));
+    this.#dots = [...svg.querySelectorAll<SVGCircleElement>(".dots circle")].map((circle) => ({ id: circle.dataset["id"]!, circle, label: labels.get(circle.dataset["id"]) }));
+    this.#placeDots();
     this.#light(this.#picked);
+  }
+
+  #placeDots(): void {
+    if (this.#state.tab !== "orbits" || this.#dots.length === 0) return;
+    const data = this.#page();
+    const time = this.#time ?? data.time;
+    const date = new Date(time).toLocaleString(this.#lang(), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
+    this.#$("#orbit-caption").textContent = this.#say("orbit_caption", { date });
+    const play = this.#$("#orbit-play");
+    play.textContent = this.#say(this.#speed === 0 ? "orbit_play" : "orbit_pause");
+    play.setAttribute("aria-pressed", String(this.#speed !== 0));
+    const basis = poleBasis(data.host);
+    const rad = ELEVATION[this.#state.view] * Math.PI / 180;
+    const sin = Math.sin(rad);
+    const cos = Math.cos(rad);
+    const labelOffset = 10 * this.#extent / (this.#width || 600);
+    for (const { id, circle, label } of this.#dots) {
+      const point = catalogueMoonPosition(id, time);
+      if (point === undefined) continue;
+      const x = dot(point, basis[0]) / data.unit;
+      const y = -(dot(point, basis[1]) * sin + dot(point, basis[2]) * cos) / data.unit;
+      const outside = Math.abs(x) > this.#extent || Math.abs(y) > this.#tall;
+      circle.style.visibility = outside ? "hidden" : "visible";
+      circle.setAttribute("cx", String(x));
+      circle.setAttribute("cy", String(y));
+      if (label !== undefined) {
+        label.style.visibility = circle.style.visibility;
+        label.setAttribute("x", String(x + labelOffset));
+        label.setAttribute("y", String(y - labelOffset));
+      }
+    }
   }
 
   /** The orbit under a point of the picture (within 10 CSS pixels), or null. */

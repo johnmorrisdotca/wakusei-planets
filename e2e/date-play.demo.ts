@@ -233,3 +233,27 @@ test.describe("a reader who prefers reduced motion", () => {
     expect((await addressOf(page)).get("play")).toBeNull();
   });
 });
+
+for (const [route, readout, control] of [
+  ["space-full.html", "#when", "#play"],
+  ["portrait.html", "#portrait-clock", "#portrait-play"],
+  ["jupiter.html", "#orbit-caption", "#orbit-play"],
+  ["craft.html", "#where", "#play"],
+  ["flat.html", "#shown-time", '#clock [data-act="pause"]'],
+  ["system.html", "#shown-time", '#clock [data-act="pause"]'],
+] as const) {
+  test(`${route} advances its clock, then keeps a paused time on reload`, async ({ page }) => {
+    await page.goto(`/wakusei-planets/${route}?lang=en`);
+    const clock = page.locator(readout);
+    await expect(clock).not.toHaveText("", { timeout: 30_000 });
+    await clock.scrollIntoViewIfNeeded();
+    const initial = await clock.textContent();
+    await expect.poll(() => clock.textContent(), { timeout: 15_000 }).not.toBe(initial);
+    await page.locator(control).click();
+    await expect.poll(() => new URL(page.url()).searchParams.get("t") ?? new URL(page.url()).searchParams.get("scene")).not.toBeNull();
+    const held = await clock.textContent();
+    await page.reload();
+    await expect(clock).toHaveText(held ?? "", { timeout: 30_000 });
+    await expect(page.locator(control)).toHaveText(/Play/);
+  });
+}

@@ -52,6 +52,8 @@ The element always names the scale in use on its own view: "True distances" or "
 
 ## Time
 
+The space and body demos use one simulated hour per second at present time, the first speed that makes the opening view's rotation clear. Full-screen space also offers Play and Pause. A date alone starts held, and pausing keeps the shown time in the link.
+
 `time` is an ISO date (`2026-11-02T14:00Z`) or `now`; `speed` is game seconds a second: `1` real time, `0` held still, `3600` an hour a second, `86400` a day a second, a negative number runs backwards. Setting `time` points the camera at the same place on the ground again. The Earth turns by its real rotation, the Moon shows its near side to the Earth, and each planet is lit from the Sun, so Venus has its crescent and the Moon its quarter.
 
 `light="lit"` lights every body as if by daylight from the camera's side (the Sun is its own light), so a view of a night side is never a black frame. The bodies keep their true places either way.

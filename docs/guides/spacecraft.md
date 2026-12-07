@@ -17,6 +17,8 @@ console.log("a radio signal takes", (spacecraftLightTime("voyager1", day) / 3600
 console.log("x, y, z in au:", spacecraftPosition("voyager1", day).map((km) => (km / 149597870.7).toFixed(1)).join(", "));
 ```
 
+The spacecraft demo starts from the current time where the selected craft has a trajectory. At the default speed it would play the whole tabulated path in 63 seconds, fast enough for a deep-space craft to move on screen. Pause preserves the time and playback choice in the link. A dated link without a speed and the reduced-motion setting start held.
+
 ## The ten craft
 
 | Id | Craft | Horizons' record | Table, gzipped |

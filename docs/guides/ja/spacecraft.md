@@ -17,6 +17,8 @@ console.log("a radio signal takes", (spacecraftLightTime("voyager1", day) / 3600
 console.log("x, y, z in au:", spacecraftPosition("voyager1", day).map((km) => (km / 149597870.7).toFixed(1)).join(", "));
 ```
 
+探査機の軌道データに現在時刻が含まれる場合は、現在から再生します。既定の速度では軌道データの全期間を63秒で再生するので、深宇宙の探査機でも画面上の移動が見えます。一時停止すると時刻と再生の設定がリンクに残ります。日時だけを指定したリンクや、動きを抑える設定では停止して始まります。
+
 ## 10機の探査機
 
 | ID | 探査機 | Horizons の記録 | 表のサイズ (gzip) |

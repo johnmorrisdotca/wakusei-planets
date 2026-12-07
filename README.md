@@ -262,6 +262,8 @@ Vue, Svelte and Angular components, the Vite and webpack setups and an `<iframe>
 
 ## Light by design
 
+The body, space, portrait, moon orbit, spacecraft and flat-map demos advance from the present at a speed that makes movement visible. Pause saves the shown time in the link. Reduced-motion settings start the clock held.
+
 A page full of bodies stays light: one WebGL context for the page through kazoku-ui's shared renderer (the body in focus is live, the others are pictures), nothing drawn while nothing changes, at most thirty frames a second while it moves, a canvas held to 4096 pixels a side and six million pixels, everything freed when an element leaves, no drawing out of sight or in a hidden tab, a slower turn for a reader who prefers reduced motion (`turn="0"` is the only stop), and a lost WebGL context coming back by itself. The tests count draws, animation frames, contexts and GPU objects at rest and over many changes (`pnpm test:freeze`, and a soak with `pnpm test:soak`).
 
 ## The element
