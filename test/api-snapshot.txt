@@ -1096,12 +1096,13 @@ export interface GreatestElongation { time: Date; elongation: number; side: "eas
 export interface LocalSolarEclipse { kind: "partial" | "annular" | "total"; obscuration: number; partialBegin: EclipseContact; centralBegin: EclipseContact | null; peak: EclipseContact; centralEnd: EclipseContact | null; partialEnd: EclipseContact; }
 export interface LunarApsis { kind: "perigee" | "apogee"; time: Date; distanceKm: number; }
 export interface LunarNode { kind: "ascending" | "descending"; time: Date; }
+export interface LunarOccultation { disappearance: { time: Date; altitude: number; }; peak: { time: Date; altitude: number; }; reappearance: { time: Date; altitude: number; }; }
 export interface MoonLibration { longitude: number; latitude: number; distanceKm: number; angularDiameter: number; }
 export interface MoonPhaseEvent { phase: MoonPhaseName; time: Date; }
 export type MoonPhaseName = "new" | "firstQuarter" | "full" | "lastQuarter";
 export interface PeakMagnitude { time: Date; magnitude: number; }
 export interface SkyAlignment { time: Date; kind: AlignmentKind; side: "east" | "west" | null; inferior: boolean | null; }
-export interface SkyEclipse { type: "solar" | "lunar"; kind: "penumbral" | "partial" | "annular" | "total"; peak: Date; obscuration?: number; magnitude?: number; }
+export interface SkyEclipse { type: "solar" | "lunar"; kind: "penumbral" | "partial" | "annular" | "total"; peak: Date; obscuration?: number; solarPeak?: { latitude: number; longitude: number; }; lunarContacts?: { penumbral: { start: Date; finish: Date; }; partial?: { start: Date; finish: Date; }; total?: { start: Date; finish: Date; }; }; magnitude?: number; }
 export interface SkyHorizonOptions { observer: Observer; within?: { days: number; }; }
 export interface SkyRiseSet { rise: Date | null; transit: Date | null; set: Date | null; horizon: "crosses" | "above" | "below"; }
 export interface SkyRiseSetOptions { observer: Observer; timeZone: string; }
@@ -1112,6 +1113,7 @@ function findEclipses(from: When, to: When) => SkyEclipse[]
 function localSolarEclipse(from: When, options: { observer: Observer; within?: { days: number; } | undefined; }) => LocalSolarEclipse | null
 function lunarApsides(from: When, to: When) => LunarApsis[]
 function lunarNodes(from: When, to: When) => LunarNode[]
+function lunarOccultations(target: "mercury" | "venus" | "mars" | "jupiter" | "saturn" | "uranus" | "neptune" | "pluto" | { rightAscension: number; declination: number; }, from: When, to: When, options: { observer: Observer; }) => LunarOccultation[]
 function moonAge(when: When) => number
 function moonLibration(when: When) => MoonLibration
 function moonLunation(when: When) => number
@@ -1127,6 +1129,7 @@ function nextSolarTransit(body: "mercury" | "venus", from: When) => SolarTransit
 function nextTransit(body: "sun" | "mercury" | "venus" | "mars" | "jupiter" | "saturn" | "uranus" | "neptune" | "pluto" | "moon", from: When, options: SkyHorizonOptions) => Date | null
 function riseSetTimes(body: "sun" | "mercury" | "venus" | "mars" | "jupiter" | "saturn" | "uranus" | "neptune" | "pluto" | "moon", date: When, options: SkyRiseSetOptions) => SkyRiseSet
 function seasons(year: number) => SkySeasons
+function solarTransits(body: "mercury" | "venus", from: When, to: When) => SolarTransit[]
 ## ./suncalc
 export interface MoonIllumination { fraction: number; phase: number; angle: number; waxing: boolean; }
 export interface MoonPosition extends Position { distance: number; parallacticAngle: number; }
