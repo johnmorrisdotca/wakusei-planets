@@ -64,6 +64,11 @@ export function moonEquatorial(ms: number): Equatorial {
   return toEquatorial(eclipticJ2000ToTrueEquatorialOfDate(geometric, T), Math.hypot(geometric[0], geometric[1], geometric[2]));
 }
 
+/** V magnitude from the JPL Horizons lunar phase law, with phase angle in degrees and range in km. */
+export function moonMagnitude(phaseAngle: number, distanceKm: number): number {
+  return -12.73 + 0.026 * phaseAngle + 4e-9 * phaseAngle ** 4 + 5 * Math.log10(distanceKm / 384_400);
+}
+
 /** The apparent sidereal time at Greenwich in degrees, from the UTC instant taken as UT1. */
 export { greenwichSiderealTime };
 

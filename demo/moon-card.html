@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <!--family:header--><!--frame:header-->
+      <section class="fam-panel world-stage" aria-labelledby="moon-date-title">
+        <h1 id="moon-date-title" data-say="mc_title">The Moon on a date</h1>
+        <div class="fam-row">
+          <label><span data-say="when">Date and time</span><input id="moon-date" class="fam-field" type="datetime-local" /></label>
+          <label><span data-say="mc_lat">Observer latitude (°)</span><input id="moon-lat" class="fam-field" type="number" step="any" min="-90" max="90" /></label>
+          <label><span data-say="mc_lon">Observer longitude (° east)</span><input id="moon-lon" class="fam-field" type="number" step="any" min="-180" max="180" /></label>
+        </div>
+        <p class="fam-fine" data-say="mc_help">Leave both coordinates blank to see the Moon from Earth’s centre.</p>
+        <div class="moon-date-card">
+          <div class="moon-date-picture">
+            <wakusei-portrait id="moon-date-view" size="480" controls="none" live="off"></wakusei-portrait>
+            <svg id="moon-date-grid" viewBox="0 0 480 480" aria-hidden="true"><path /></svg>
+          </div>
+          <dl id="moon-date-facts"></dl>
+        </div>
+        <div class="fam-row">
+          <label><span data-say="mc_preset">Image size</span><select id="moon-date-size" class="fam-field">
+            <option value="wide" data-say="mc_wide">Desktop wallpaper · 1920 × 1080</option>
+            <option value="tall" data-say="mc_tall">Phone wallpaper · 1080 × 1920</option>
+            <option value="square" data-say="mc_square">Square · 1080 × 1080</option>
+          </select></label>
+          <div class="group fam-seg" role="group" aria-label="Save image" data-say-label="mc_save">
+            <button type="button" data-moon-save="svg">SVG</button><button type="button" data-moon-save="png">PNG</button><button type="button" data-moon-save="jpeg">JPEG</button>
+          </div>
+        </div>
+        <p id="moon-date-status" role="status"></p>
+        <p class="fam-fine" data-say="mc_credit">Lunar map: NASA’s Scientific Visualization Studio / LRO</p>
+      </section>
+      <!--family:unreviewed-->
+      <!--frame:credits-->
+      <!--family:footer-->
+    </main>
+    <!--family:scripts moon-card.js-->
+  </body>
+</html>

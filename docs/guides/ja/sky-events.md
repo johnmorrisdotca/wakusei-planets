@@ -73,6 +73,14 @@ console.log(`Jupiter opposition ${opposition.time.toISOString().slice(0, 16)}Z`)
 
 [宇宙ビューの日食・月食パネル](https://johnmorrisdotca.github.io/wakusei-planets/space.html?lang=ja#eclipses)では、これからの日食と月食を UTC で確認し、模式図を再生できます。
 
+## 日時を指定して月を見る
+
+`moonCardData(when, { observer })` は、月の見かけの等級、視直径（秒角）、距離（km）、月相と月齢、ブラウン朔望月番号、地球直下点と太陽直下点、北を上にした描画用の姿勢を返します。観測地を指定すると、その地点から見た姿勢と高度・方位角が得られます。省略すると地心からの見え方になります。等級は大気圏外の値で、月食による減光は含みません。
+
+月カードのデモでは、その姿勢と照明で NASA の月面図を描画し、緯度線を5本重ねます。カードは SVG、PNG、JPEG で保存できます。星座の境界判定には hoshi-stars を使います。アプリでも、返された `equatorialJ2000` を hoshi-stars の境界判定に渡せます。
+
+2026年の3時点で、地球直下点・太陽直下点の座標と月の北極の位置角は、NASA の値と 0.01° 以内で一致しました。月の姿勢は地球時で評価した IAU の式に基づきます。[NASA の2026年の値](https://svs.gsfc.nasa.gov/5587/) · [JPL NAIF の惑星定数](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc)
+
 ## 約束事
 
 新しい名前は API の約束事の草案 (リポジトリの docs/design/api-conventions.md) に従います。角度は単位の接尾辞なしの度、長さは単位つき、時刻は `Date`、期間内に起こらない出来事は `null` です。古い `skyBodies` の項目には `Deg` の接尾辞が付いていて、1.0 までは両者が異なったままです。

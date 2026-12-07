@@ -4,7 +4,7 @@
 import { julianCenturies } from "./clock.ts";
 import { heliocentric, heliocentricModel, moonGeocentric, poleOf } from "./ephemeris.ts";
 import { BODIES } from "./facts.ts";
-import { horizontalOf, moonEquatorial, moonPhase, refraction, sunEquatorial, type Equatorial } from "./sky/engine.ts";
+import { horizontalOf, moonEquatorial, moonMagnitude, moonPhase, refraction, sunEquatorial, type Equatorial } from "./sky/engine.ts";
 import { eclipticJ2000ToTrueEquatorialOfDate, trueEquatorialOfDateToEcliptic } from "./sky/frames.ts";
 import { moment } from "./sky/events.ts";
 import { meanObliquityArcseconds } from "./sidereal.ts";
@@ -264,8 +264,7 @@ function bodyAt(id: SkyBodyId, ms: number, observer: Observer | undefined): SkyB
       equatorialJ2000: equatorialOf(j2000),
       distanceAu: distanceKm / AU_KM,
       distanceKm,
-      // the usual phase law of the Moon's V magnitude, at its mean distance of 384,400 km
-      magnitude: -12.73 + 0.026 * phaseAngle + 4e-9 * phaseAngle ** 4 + 5 * Math.log10(distanceKm / 384_400),
+      magnitude: moonMagnitude(phaseAngle, distanceKm),
       angularDiameterArcsec: 2 * Math.asin(facts.radiusKm / distanceKm) * DEG * 3600,
       phaseAngleDeg: phaseAngle,
       illuminatedFraction: phase.fraction,
