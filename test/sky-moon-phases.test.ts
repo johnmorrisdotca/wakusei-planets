@@ -3,6 +3,7 @@
 // (50 phases); nothing was saved or downloaded. The table is to the minute, so its own rounding is up to 30 seconds.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { SearchMoonPhase } from "astronomy-engine";
 import { moonPhases, nextMoonPhase, type MoonPhaseName } from "../src/sky.ts";
 import { getMoonIllumination } from "../src/suncalc.ts";
 
@@ -16,10 +17,10 @@ F 12 17 05 42,U 12 24 01 28,L 12 30 18 59`.replace(/\s*\n\s*/g, "").split(",").m
   const [letter, month, day, hour, minute] = row.trim().split(" ");
   return { phase: NAMES[letter!]!, at: Date.UTC(2026, Number(month) - 1, Number(day), Number(hour), Number(minute)) };
 });
-/** The table gives the minute with the seconds dropped (the engine is 11 to 80 s after the stamp, never before it, over the 50), so a stamp stands for the minute and the half after it: held to 90 seconds of the stamp. */
-const TOLERANCE_MS = 90_000;
+/** The table gives hours and minutes. Compare directly with the printed minute. */
+const TOLERANCE_MS = 60_000;
 
-test("the 50 phases of 2026 are the USNO table's, in order and within 90 seconds, and the worst miss is reported", () => {
+test("the 50 phases of 2026 are the USNO table's, in order and within a minute", () => {
   assert.equal(USNO.length, 50);
   const got = moonPhases(Date.UTC(2026, 0, 1), Date.UTC(2027, 0, 1));
   assert.equal(got.length, 50);
@@ -32,7 +33,7 @@ test("the 50 phases of 2026 are the USNO table's, in order and within 90 seconds
     worst = Math.max(worst, miss);
     assert.ok(miss <= TOLERANCE_MS, `${event.phase} ${event.time.toISOString()} is ${miss / 1000} s from the USNO table`);
   });
-  console.log(`moon phases: worst miss against USNO ${worst / 1000} s over 50 phases (${Math.min(...signed).toFixed(1)} to ${Math.max(...signed).toFixed(1)} s after the stamp)`);
+  console.log(`moon phases: worst miss against USNO ${worst / 1000} s over 50 phases (signed offsets ${Math.min(...signed).toFixed(1)} to ${Math.max(...signed).toFixed(1)} s)`);
 });
 
 test("this package's own Moon agrees: its cycle fraction at each found phase is 0, 0.25, 0.5 or 0.75 to within 0.016 (suncalc's phase is the angle between the Sun and the Moon on the sky, so the Moon's latitude, up to 5.1 degrees or 0.0142 of the cycle, shows at new and full)", () => {
@@ -59,8 +60,21 @@ test("nextMoonPhase gives the next one of the kind, null outside its window, and
   const found = nextMoonPhase(from, { phase: "full" });
   assert.ok(found instanceof Date && Math.abs(found.getTime() - want) <= TOLERANCE_MS);
   assert.equal(nextMoonPhase(new Date(from), { phase: "full" })!.getTime(), found!.getTime());
+  assert.equal(nextMoonPhase(found!, { phase: "full" })!.getTime(), found!.getTime());
+  assert.equal(nextMoonPhase(found!.getTime() + 1, { phase: "full", within: { days: 1 } }), null);
+  assert.equal(nextMoonPhase(found!.getTime() + 1, { phase: "full" })!.getUTCMonth(), 11);
   assert.equal(nextMoonPhase(from, { phase: "full", within: { days: 3 } }), null);
   assert.ok(nextMoonPhase(from, { phase: "full", within: { days: 30 } }) !== null);
   for (const days of [0, -1, Number.NaN]) assert.throws(() => nextMoonPhase(from, { phase: "full", within: { days } }), RangeError);
   assert.throws(() => nextMoonPhase(from, { phase: "gibbous" as MoonPhaseName }), (e: Error) => e instanceof RangeError && /gibbous/.test(e.message));
+});
+
+test("outside the refinement span, both searches keep the astronomy-engine phase time", () => {
+  for (const year of [1799, 2200]) {
+    const from = new Date(Date.UTC(year, 0, 1));
+    const prediction = SearchMoonPhase(0, from, 35)!.date;
+    const time = nextMoonPhase(from, { phase: "new" })!;
+    assert.ok(Math.abs(time.getTime() - prediction.getTime()) < 1000);
+    assert.deepEqual(moonPhases(time, time.getTime() + 1), [{ phase: "new", time }]);
+  }
 });

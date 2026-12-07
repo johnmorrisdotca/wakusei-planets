@@ -219,6 +219,8 @@ This package is the Sun, the planets, the dwarf planets and the moons, and where
 
 Give a body a `time` and it is drawn as the sky shows it then: its pole and rotation, how far the rings are open (Saturn's rings are edge-on in March 2025), the phase of the Moon or Venus, the Sun's direction.
 
+The [sky events guide](docs/guides/sky-events.md) shows how to find the dates of the four principal lunar phases, get a phase name in English or Japanese, and calculate the Moon's age in days.
+
 ```html
 <wakusei-body body="saturn" look="realistic" time="2026-11-02T12:00:00Z"></wakusei-body>
 ```

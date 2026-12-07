@@ -3,7 +3,10 @@
 // A missing peer cannot be caught here: a static import fails before any code runs, with the runtime's own "cannot find package astronomy-engine", which names it. (A top-level await would let this file word its own error, but
 // the package's size measure and any ES2020 bundler refuse top-level await; see the CHANGELOG, "default, for John to confirm".) Everything is experimental during 0.x. Pure: no DOM, no clock read, no three.js.
 import { ApsisKind, Body, Equator, GeoMoon, GeoVector, Horizon, Ecliptic, KM_PER_AU, Libration, MakeTime, MoonPhase, NextGlobalSolarEclipse, NextLunarApsis, NextLunarEclipse, NextMoonNode, NextMoonQuarter, NodeEventKind, Observer as EngineObserver, Search, SearchAltitude, SearchGlobalSolarEclipse, SearchHourAngle, SearchLocalSolarEclipse, SearchLunarApsis, SearchLunarEclipse, SearchMaxElongation, SearchMoonNode, SearchMoonPhase, SearchMoonQuarter, SearchPeakMagnitude, SearchRiseSet, SearchTransit, Seasons, type AstroTime, type EclipseEvent, type FlexibleDateTime } from "astronomy-engine";
+import { julianCenturies } from "./clock.ts";
 import type { SkyBodyId } from "./sky-bodies.ts";
+import { moonEquatorial, sunEquatorial } from "./sky/engine.ts";
+import { trueEquatorialOfDateToEcliptic } from "./sky/frames.ts";
 import type { Observer } from "./sky/types.ts";
 import { moment, type When } from "./when.ts";
 
@@ -76,6 +79,34 @@ export function seasons(year: number): SkySeasons {
 export type MoonPhaseName = "new" | "firstQuarter" | "full" | "lastQuarter";
 
 const PHASES: readonly MoonPhaseName[] = ["new", "firstQuarter", "full", "lastQuarter"];
+const PHASE_PAD_MS = 2 * 3_600_000;
+const PHASE_MODEL_START = Date.UTC(1800, 0, 1);
+const PHASE_MODEL_END = Date.UTC(2200, 0, 1);
+
+function phaseLongitude(ms: number): number {
+  const T = julianCenturies(ms);
+  const moon = moonEquatorial(ms);
+  const sun = sunEquatorial(ms);
+  const lunar = trueEquatorialOfDateToEcliptic(moon.rightAscension, moon.declination, T);
+  const solar = trueEquatorialOfDateToEcliptic(sun.rightAscension, sun.declination, T);
+  return (lunar.longitudeDeg - solar.longitudeDeg + 360) % 360;
+}
+
+/** Refine the engine's phase prediction at the apparent longitude crossing, using the package's Moon and Sun in their tested span. */
+function refinePhase(time: Date, angle: number): Date {
+  const ms = time.getTime();
+  const longitude = ms >= PHASE_MODEL_START && ms < PHASE_MODEL_END ? phaseLongitude : (at: number): number => MoonPhase(new Date(at));
+  const difference = (at: number): number => ((longitude(at) - angle + 540) % 360) - 180;
+  let lo = ms - PHASE_PAD_MS;
+  let hi = ms + PHASE_PAD_MS;
+  if (difference(lo) > 0 || difference(hi) < 0) return time;
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (difference(mid) < 0) lo = mid;
+    else hi = mid;
+  }
+  return new Date(hi);
+}
 
 /**
  * One phase of the Moon at the moment it happens.
@@ -96,6 +127,7 @@ export interface MoonPhaseEvent {
 
 /**
  * Every new, first quarter, full and last quarter Moon from `from` (included) to `to` (not included), in order, as `Date`s. `from` and `to` are a `Date` or milliseconds; an end before the start throws a `RangeError`.
+ * From 1800 through 2199, the apparent ecliptic longitude crossing is refined with ELP2000-82B and VSOP87B. Outside that span the astronomy-engine prediction is used.
  *
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
@@ -112,14 +144,17 @@ export interface MoonPhaseEvent {
 export function moonPhases(from: When, to: When): MoonPhaseEvent[] {
   const [start, end] = interval(from, to);
   const found: MoonPhaseEvent[] = [];
-  for (let quarter = SearchMoonQuarter(new Date(start)); quarter.time.date.getTime() < end; quarter = NextMoonQuarter(quarter)) {
-    found.push({ phase: PHASES[quarter.quarter]!, time: quarter.time.date });
+  if (start === end) return found;
+  for (let quarter = SearchMoonQuarter(new Date(Math.floor(start) - PHASE_PAD_MS)); quarter.time.date.getTime() < end + PHASE_PAD_MS; quarter = NextMoonQuarter(quarter)) {
+    const time = refinePhase(quarter.time.date, quarter.quarter * 90);
+    if (time.getTime() >= start && time.getTime() < end) found.push({ phase: PHASES[quarter.quarter]!, time });
   }
   return found;
 }
 
 /**
  * The next time the Moon is in `phase` at or after `from`, as a `Date`, or `null` when it does not happen within `within.days` (35 days when not given, which always holds one of each phase).
+ * Uses the same model and endpoint rules as `moonPhases`.
  *
  * @param from - Where to start looking, included.
  * @param options - `phase` is required; `within.days` bounds the search (a positive number).
@@ -139,19 +174,26 @@ export function nextMoonPhase(from: When, options: { phase: MoonPhaseName; withi
   if (index < 0) throw new RangeError(`phase must be one of ${PHASES.join(", ")}, got ${String(options.phase)}`);
   const days = options.within?.days ?? 35;
   if (!(days > 0) || !Number.isFinite(days)) throw new RangeError(`within.days must be a positive number, got ${String(days)}`);
-  const found = SearchMoonPhase(index * 90, new Date(start), days);
-  return found === null || found.date.getTime() >= start + days * DAY_MS ? null : found.date;
+  const angle = index * 90;
+  const end = start + days * DAY_MS;
+  let cursor = Math.floor(start) - PHASE_PAD_MS;
+  while (cursor < end + PHASE_PAD_MS) {
+    const found = SearchMoonPhase(angle, new Date(cursor), (end + PHASE_PAD_MS - cursor) / DAY_MS);
+    if (found === null) return null;
+    const time = refinePhase(found.date, angle);
+    if (time.getTime() >= start) return time.getTime() < end ? time : null;
+    cursor = found.date.getTime() + PHASE_PAD_MS;
+  }
+  return null;
 }
 
 /** The eight looks of the Moon, in order from new, each one eighth of the cycle and centred on its mark. */
 const LOOKS = ["new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent"] as const;
 
 /**
- * Japanese names from the National Astronomical Observatory's table of how the Moon looks (https://www.nao.ac.jp/faq/a0201.html): 新月, 三日月, 上弦, 満月, 下弦.
- * The same page gives no single name to the fat waxing Moon, the fat waning Moon, or the thin Moon lit on its eastern side (it says that last one has no special name). Those three are `null`, not a name made up here.
- * 十三夜 is one night, not the whole waxing gibbous, so it is not used (the Observatory's calendar wiki).
+ * Five names and three descriptions of the illuminated shape, following the National Astronomical Observatory's explanation (https://www.nao.ac.jp/faq/a0201.html).
  */
-const LOOKS_JA: readonly (string | null)[] = ["新月", "三日月", "上弦", null, "満月", null, "下弦", null];
+const LOOKS_JA = ["新月", "三日月", "上弦", "満ちていく月", "満月", "欠けていく月", "下弦", "欠けていく細い月"] as const;
 
 /** Which of the eight looks the engine's phase angle falls in: 0 degrees is new, 90 first quarter, 180 full, 270 last quarter, each look 45 degrees wide and centred on its mark. */
 function lookOf(degrees: number): number {
@@ -211,11 +253,11 @@ export function moonLunation(when: When): number {
 
 /**
  * The name of the Moon's look at `when`. English is one of the eight looks (`"new moon"`, `"waxing crescent"`, `"first quarter"`, `"waxing gibbous"`, `"full moon"`, `"waning gibbous"`, `"last quarter"`, `"waning crescent"`).
- * Japanese is the Observatory's name for that look, or `null` when its table gives none. `"ja"` and `"en"` are the only languages.
+ * Japanese uses a name from the National Astronomical Observatory where available and a description for the other looks. `"ja"` and `"en"` are the only languages.
  *
  * @param when - The moment, a `Date` or milliseconds.
  * @param lang - `"en"` or `"ja"`.
- * @returns The name, or `null` for a Japanese look the Observatory does not name.
+ * @returns The localized phase label.
  * @experimental
  * @example
  * ```ts
@@ -225,10 +267,10 @@ export function moonLunation(when: When): number {
  * console.log(name);
  * ```
  */
-export function moonPhaseName(when: When, lang: "en" | "ja"): string | null {
+export function moonPhaseName(when: When, lang: "en" | "ja"): string {
   if (lang !== "en" && lang !== "ja") throw new RangeError(`lang must be en or ja, got ${String(lang)}`);
   const look = lookOf(MoonPhase(new Date(moment(when, "when"))));
-  return lang === "en" ? LOOKS[look]! : (LOOKS_JA[look] ?? null);
+  return (lang === "en" ? LOOKS : LOOKS_JA)[look]!;
 }
 
 /**
