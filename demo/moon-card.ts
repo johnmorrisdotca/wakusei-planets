@@ -5,7 +5,7 @@ import { setThreeLoader, type WakuseiPortrait } from "../src/portrait/element.ts
 import { addBody, defaultPortrait, resolve, setItem, toScreen } from "../src/portrait/model.ts";
 import { moonCardData, type MoonCardData } from "../src/sky.ts";
 import { DEG } from "../src/vec.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 setThreeLoader(() => import("./three-subset.ts"));
 const $ = <T extends Element = HTMLElement>(selector: string): T => document.querySelector<T>(selector)!;

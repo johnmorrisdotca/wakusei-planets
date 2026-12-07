@@ -7,7 +7,7 @@ import { FACT_SHEET_IDS, weightOn, worldAge, type WorldId } from "../src/fact-sh
 import { kidsLayout, kidsSheet, kidsTitle } from "../src/kids/sheet.ts";
 import { KIDS_BODIES, KIDS_SHEETS, type KidsSheet } from "../src/kids/data.ts";
 import { lineSvg } from "../src/line.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 const chooser = (): { lang: "en" | "ja"; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: "en" | "ja"; word(key: string): string | undefined } | undefined;
 const say = (key: string, values: Record<string, string | number> = {}): string => (chooser()?.word(key) ?? WORDS.en[key] ?? key).replace(/\{(\w+)\}/g, (all, name: string) => String(values[name] ?? all));

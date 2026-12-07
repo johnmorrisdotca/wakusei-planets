@@ -10,7 +10,7 @@ import { setThreeLoader, type BodyInfo, type SpacePreset, type WakuseiSpace } fr
 import { BODIES, type BodyId, type HostId } from "../src/facts.ts";
 import { findBody } from "../src/space/bodies.ts";
 import { creditLine } from "../src/door/index.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 import { opensPlaying } from "./opens-playing.ts";
 import { bindBodyLabelRow, readBodyLabelState, renderBodyLabelRow } from "./body-label-row.ts";
 import { bindPlacesRow, readPlacesState, renderPlacesRow } from "./places-row.ts";

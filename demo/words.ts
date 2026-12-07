@@ -1,6 +1,6 @@
 // The demo's words, in English and Japanese. The shared header and footer have their own (family-template.mjs); these are the page's. Every element with data-say="key" is given
 // WORDS[language][key] as text by the family's chooser (never as HTML), and demo.ts reads the same table for the words it draws itself. Proper names are not translated here.
-export const WORDS = {
+export const WORDS: Record<"en" | "ja", Record<string, string>> = {
   en: {
     pitch: "The Sun, the planets and their moons as a clean line drawing, a realistic surface map or the same pictures as a painted look, with real sizes, tilt and rotation.",
     name: "Wakusei (惑星, わくせい) is Japanese for a planet.",

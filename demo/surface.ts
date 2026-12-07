@@ -6,7 +6,7 @@ import { land, leave } from "../src/surface/land.ts";
 import type { WakuseiSurface } from "../src/surface/element.ts";
 import { standSky } from "../src/surface/sky.ts";
 import { siteById, type SurfaceSite } from "../src/surface/site.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 const chooser = (): { lang: "en" | "ja"; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: "en" | "ja"; word(key: string): string | undefined } | undefined;
 const say = (key: string, values: Record<string, string | number> = {}): string => (chooser()?.word(key) ?? WORDS.en[key] ?? key).replace(/\{(\w+)\}/g, (all, name: string) => String(values[name] ?? all));

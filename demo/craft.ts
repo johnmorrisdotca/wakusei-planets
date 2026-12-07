@@ -4,7 +4,7 @@ import { craftTrack } from "../src/craft-track.ts";
 import { BODIES, type PlanetId } from "../src/facts.ts";
 import { systemOrbit } from "../src/flat/system.ts";
 import { SPACECRAFT, SPACECRAFT_IDS, loadSpacecraft, spacecraftLightTime, spacecraftPosition, spacecraftSpeed, spacecraftSunDistance, type SpacecraftId } from "../src/spacecraft.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 const AU = 149_597_870.7;
 const $ = <T extends Element>(sel: string): T => document.querySelector(sel) as T;

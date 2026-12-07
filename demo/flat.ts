@@ -10,7 +10,7 @@ import type { FlatPick, WakuseiFlat } from "../src/flat/define.ts";
 import { ORBITER_FACTS, orbiterNumbers, type OrbiterId } from "../src/orbiters.ts";
 import { localSolarTime, loadPlaces, PLACE_BODIES, type Place, type PlaceBody } from "../src/places.ts";
 import { picturesCredit } from "../src/picture-credits.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 import { startProjections } from "./flat-projections.ts";
 
 type Lang = "en" | "ja";

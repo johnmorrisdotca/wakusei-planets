@@ -8,7 +8,7 @@ import { SPACECRAFT, SPACECRAFT_IDS, type SpacecraftId } from "../src/spacecraft
 import { saySystem, systemColour, systemName, type SystemPick } from "../src/flat/system.ts";
 import "../src/flat/system-define.ts";
 import type { WakuseiFlatSystem } from "../src/flat/system-define.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 type Lang = "en" | "ja";
 const chooser = (): { lang: Lang; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: Lang; word(key: string): string | undefined } | undefined;

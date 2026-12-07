@@ -1,5 +1,5 @@
 import { orbitPoint, orbitSystems, practicePeriod, type ExplorerOrbit } from "./kepler-orbits.ts";
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 
 const SVG = "http://www.w3.org/2000/svg";
 const SECTOR_FRACTION = 1 / 8;

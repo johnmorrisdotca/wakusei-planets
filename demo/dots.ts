@@ -1,5 +1,5 @@
 // The planet's edge, and its moons numbered I to XVI as dots sized by diameter. The moons are not pictures.
-import { WORDS } from "./words.js";
+import { WORDS } from "./words.ts";
 import { setThreeLoader, type WakuseiBody } from "../src/element.ts";
 import "../src/element.ts";
 import "../src/bodies/jupiter.ts";
