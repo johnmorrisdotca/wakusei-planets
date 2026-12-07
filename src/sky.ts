@@ -318,6 +318,9 @@ const LUNAR_ORIENTATION = [
 /**
  * A north-up lunar pose and the readings for a Moon card. Provide an Earth observer for topocentric range, pose, phase and local alt-az; otherwise the view is from Earth's centre.
  * Uses astronomy-engine with IAU lunar pole and meridian terms in terrestrial time. Magnitude is outside the atmosphere, without eclipse darkening. Use `equatorialJ2000` with a constellation boundary lookup.
+ * @param when - A UTC Date or milliseconds since 1970.
+ * @param options - The observer for a topocentric view, if needed.
+ * @returns The phase, position and appearance at the instant.
  * @example
  * ```ts
  * import { moonCardData } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -718,6 +721,8 @@ export function lunarNodes(from: When, to: When): LunarNode[] {
 /**
  * Mean ascending and descending node longitudes on the mean ecliptic of date, in degrees.
  * Uses the ELP-based polynomial in Meeus, Astronomical Algorithms, chapter 47, in terrestrial time.
+ * @param when - A UTC Date or milliseconds since 1970.
+ * @returns The two mean longitudes in degrees from 0 up to 360.
  * @example
  * ```ts
  * import { lunarMeanNode } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -819,6 +824,10 @@ function solarTransitOf(found: TransitInfo): SolarTransit {
 
 /**
  * Transits of Mercury or Venus whose greatest moment falls between `from` (included) and `to` (excluded), as seen from Earth's centre.
+ * @param body - Mercury or Venus.
+ * @param from - Included start of the interval.
+ * @param to - Excluded end of the interval.
+ * @returns Each transit with its contacts, closest moment and angular separation.
  * @example
  * ```ts
  * import { solarTransits } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -856,6 +865,11 @@ export interface LunarOccultation {
 /**
  * Occultations whose maximum coverage of the target centre falls in `[from, to)` at the given site. Use a planet id or the J2000 equatorial direction of a star, in degrees, adjusted for proper motion if needed.
  * Negative altitudes describe contacts below the horizon. Uses astronomy-engine positions with light time, parallax for planets, precession, nutation and annual aberration. The Moon's radius is 1737.4 km.
+ * @param target - A planet or the equatorial direction of a star.
+ * @param from - Included start of the interval.
+ * @param to - Excluded end of the interval.
+ * @param options - The observing site.
+ * @returns The disappearance, maximum and reappearance times and altitudes of each event.
  * @example
  * ```ts
  * import { lunarOccultations } from "@johnmorrisdotca/wakusei-planets/sky";

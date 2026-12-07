@@ -335,17 +335,41 @@ export function skyBody(id: SkyBodyId, when: Date | number, observer?: Observer)
   return bodyAt(id, inRange(when), observer);
 }
 
-/** A planet whose apparent motion can be measured from Earth. */
+/**
+ * A planet whose apparent motion can be measured from Earth.
+ * @example
+ * ```ts
+ * import { planetMotion, type SkyPlanetId } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
+ * const id: SkyPlanetId = "mars";
+ * console.log(planetMotion(id, Date.UTC(2022, 10, 15)).longitudeDeg);
+ * ```
+ */
 export type SkyPlanetId = Exclude<SkyBodyId, "sun" | "moon" | "pluto">;
 
-/** Apparent geocentric longitude of date and its signed rate in degrees per day. */
+/**
+ * Apparent geocentric longitude of date and its signed rate in degrees per day.
+ * @example
+ * ```ts
+ * import { planetMotion, type PlanetMotion } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
+ * const motion: PlanetMotion = planetMotion("mars", Date.UTC(2022, 10, 15));
+ * console.log(motion.longitudeRateDegPerDay);
+ * ```
+ */
 export interface PlanetMotion {
   longitudeDeg: number;
   longitudeRateDegPerDay: number;
   retrograde: boolean;
 }
 
-/** A change in the direction of apparent motion. The kind names the direction after the station. */
+/**
+ * A change in the direction of apparent motion. The kind names the direction after the station.
+ * @example
+ * ```ts
+ * import { planetStations, type PlanetStation } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
+ * const stations: PlanetStation[] = planetStations("mars", Date.UTC(2022, 9, 1), Date.UTC(2023, 1, 1));
+ * console.log(stations.length);
+ * ```
+ */
 export interface PlanetStation {
   time: Date;
   kind: "direct" | "retrograde";
@@ -381,6 +405,9 @@ function longitudeRate(id: SkyPlanetId, ms: number): number {
 
 /**
  * A planet's geocentric apparent ecliptic longitude of date and signed rate, in degrees per day.
+ * @param id - The planet as seen from Earth.
+ * @param when - A UTC Date or milliseconds since 1970 in `SKY_RANGE`.
+ * @returns The longitude, angular rate and retrograde flag.
  * @example
  * ```ts
  * import { planetMotion } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
@@ -396,6 +423,10 @@ export function planetMotion(id: SkyPlanetId, when: Date | number): PlanetMotion
 
 /**
  * Planetary stations in UTC order, from the included start to the excluded end. Dates use the `SKY_RANGE`.
+ * @param id - The planet as seen from Earth.
+ * @param from - Included UTC Date or milliseconds since 1970.
+ * @param to - Excluded UTC Date or milliseconds since 1970.
+ * @returns Each station with its time, longitude and new direction.
  * @example
  * ```ts
  * import { planetStations } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
