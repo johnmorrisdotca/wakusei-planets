@@ -38,10 +38,16 @@ test("the core and every other entry point never reach the peer: each one's impo
   }
 });
 
-test("/sky reaches nothing of rendering or the browser: its own import graph is the time helper and the peer", async () => {
+test("/sky reaches only the coordinate models, time helpers and optional peer", async () => {
   const result = await build({ entryPoints: [join(root, "src/sky.ts")], bundle: true, write: false, metafile: true, format: "esm", platform: "neutral", packages: "external", logLevel: "silent", outdir: "out" });
+  const allowed = new Set([
+    "src/clock.ts", "src/data/lunar.ts", "src/data/vsop.ts", "src/sidereal.ts", "src/sky.ts",
+    "src/sky/engine.ts", "src/sky/frames.ts", "src/theory.ts", "src/vec.ts", "src/when.ts",
+  ]);
   const inputs = Object.keys(result.metafile.inputs);
-  assert.ok(inputs.every((path) => /^src\/(sky|when)\.ts$/.test(path)), `src/sky.ts reaches ${inputs.join(", ")}`);
+  assert.deepEqual(inputs.filter((path) => !allowed.has(path)), []);
+  const externals = new Set(Object.values(result.metafile.outputs).flatMap((output) => output.imports.map((one) => one.path)));
+  assert.deepEqual(externals, new Set(["astronomy-engine"]));
 });
 
 test("with the peer missing, importing /sky fails at once and the error names astronomy-engine", () => {
