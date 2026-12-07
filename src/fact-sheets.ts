@@ -5,7 +5,8 @@
 // Pure: no DOM, no clock reads, no three.js.
 import { DWARF_ELEMENTS } from "./data/dwarf.ts";
 import { MINOR_ELEMENTS } from "./data/minor.ts";
-import { BODIES, DWARF_IDS, MINOR_IDS, type PlanetId } from "./facts.ts";
+import { ORBITS } from "./data/orbits.ts";
+import { BODIES, DWARF_IDS, MINOR_IDS, type MoonId, type PlanetId } from "./facts.ts";
 import { journeyStop } from "./stops.ts";
 import { moment, type When } from "./when.ts";
 
@@ -261,6 +262,7 @@ const MOON_GRAVITY = 1.62;
 const MOON_YEAR_DAYS = 27.3217;
 const DAY_MS = 86_400_000;
 
+
 // The known moons on MOONS_READ_ON (JPL's planetary satellite page); a test holds these to `/moon-catalogue`.
 const MOONS: Record<FactSheetId, number> = { sun: 0, mercury: 0, venus: 0, earth: 1, mars: 2, jupiter: 115, saturn: 293, uranus: 29, neptune: 16, pluto: 5 };
 
@@ -439,7 +441,7 @@ export function minorFact(id: MinorFactId): MinorFact {
 }
 
 /**
- * A body with a physics sheet: a fact-sheet body, or the Moon. The other moons are not here yet.
+ * A fact-sheet body or one of the drawn moons. Some moons have an orbital period without a surface gravity estimate.
  *
  * @example
  * ```ts
@@ -449,15 +451,15 @@ export function minorFact(id: MinorFactId): MinorFact {
  * console.log(weightOn(id, 40) < 40);
  * ```
  */
-export type WorldId = FactSheetId | "moon";
+export type WorldId = FactSheetId | MoonId;
 
 /**
- * How heavy `kilograms` is on that world, in the same units. The gravity is the same figure `/body-physics` holds, so Earth (9.82 m/s²) leaves a kilogram as a kilogram, and the Moon is 1.62 m/s².
+ * An Earth scale's equivalent reading on another world, in kilograms. The Sun, planets, Pluto and Moon use the gravity in `/body-physics`. For other moons the estimate is GM divided by the square of the radius in the journey facts.
  *
- * @param id - A fact-sheet body, or `"moon"`.
+ * @param id - A fact-sheet body or drawn moon with a gravity estimate.
  * @param kilograms - A weight on Earth, zero or more.
  * @returns The weight on that world.
- * @throws {RangeError} For an unknown id, or a weight that is not a finite number of zero or more.
+ * @throws {RangeError} For a body without a gravity estimate, or a weight that is not a finite number of zero or more.
  * @example
  * ```ts
  * import { weightOn } from "@johnmorrisdotca/wakusei-planets/fact-sheets";
@@ -472,9 +474,9 @@ export function weightOn(id: WorldId, kilograms: number): number {
 }
 
 /**
- * An age in that world's years, and the next birthday there. A world's year is its sidereal year; the Moon's is its 27.3217 day revolution about the Earth. The Sun has no year.
+ * An age in that world's years, and the next birthday there. A planet's year is its sidereal year. Each moon uses its mean sidereal period about its host. The Sun has no year.
  *
- * @param id - A fact-sheet body, or `"moon"`.
+ * @param id - A fact-sheet body or drawn moon.
  * @param born - The birthday, a `Date` or milliseconds.
  * @param on - The day the age is asked, a `Date` or milliseconds, not before `born`.
  * @returns The age in that world's years and the next whole year, or `null` for the Sun.
@@ -488,7 +490,7 @@ export function weightOn(id: WorldId, kilograms: number): number {
  * ```
  */
 export function worldAge(id: WorldId, born: When, on: When): { years: number; nextBirthday: Date } | null {
-  const yearDays = id === "moon" ? MOON_YEAR_DAYS : yearOf(id);
+  const yearDays = yearOf(id);
   const start = moment(born, "born");
   const at = moment(on, "on");
   if (yearDays === null) return null;
@@ -502,11 +504,18 @@ export function worldAge(id: WorldId, born: When, on: When): { years: number; ne
 
 function gravityOf(id: WorldId): number {
   if (id === "moon") return MOON_GRAVITY;
-  if (!FACT_SHEET_IDS.includes(id)) throw new RangeError(`There is no world for "${String(id)}"; it has one for ${FACT_SHEET_IDS.join(", ")} and moon.`);
-  return GRAVITY_MS2[id];
+  if (Object.hasOwn(GRAVITY_MS2, id)) return GRAVITY_MS2[id as FactSheetId];
+  if (Object.hasOwn(BODIES, id) && BODIES[id].kind === "moon") {
+    const { gmKm3s2, radiusKm } = journeyStop(id);
+    if (gmKm3s2 !== null) return 1000 * gmKm3s2 / radiusKm ** 2;
+  }
+  throw new RangeError(`There is no surface gravity estimate for "${String(id)}".`);
 }
 
-function yearOf(id: FactSheetId): number | null {
-  if (!FACT_SHEET_IDS.includes(id)) throw new RangeError(`There is no world for "${String(id)}"; it has one for ${FACT_SHEET_IDS.join(", ")} and moon.`);
-  return id === "sun" ? null : YEAR_DAYS[id];
+function yearOf(id: WorldId): number | null {
+  if (id === "moon") return MOON_YEAR_DAYS;
+  if (id === "sun") return null;
+  if (Object.hasOwn(YEAR_DAYS, id)) return YEAR_DAYS[id as Exclude<FactSheetId, "sun">];
+  if (Object.hasOwn(ORBITS, id)) return 360 / Math.abs(ORBITS[id]!.sid);
+  throw new RangeError(`There is no world for "${String(id)}".`);
 }

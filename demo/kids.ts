@@ -2,9 +2,11 @@
 import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import { printCss, printSheet, wordsFor } from "@johnmorrisdotca/kazoku-ui/print";
 import type { PageName } from "@johnmorrisdotca/kazoku-ui/print";
-import { PLANET_IDS } from "../src/facts.ts";
+import { BODIES, MOONS_OF, PLANET_IDS, type HostId } from "../src/facts.ts";
+import { FACT_SHEET_IDS, weightOn, worldAge, type WorldId } from "../src/fact-sheets.ts";
 import { kidsLayout, kidsSheet, kidsTitle } from "../src/kids/sheet.ts";
 import { KIDS_BODIES, KIDS_SHEETS, type KidsSheet } from "../src/kids/data.ts";
+import { lineSvg } from "../src/line.ts";
 import { WORDS } from "./words.js";
 
 const chooser = (): { lang: "en" | "ja"; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: "en" | "ja"; word(key: string): string | undefined } | undefined;
@@ -88,3 +90,69 @@ $("#print").addEventListener("click", () => {
 window.addEventListener("wakusei-language", render);
 window.addEventListener("resize", fit);
 render();
+
+const weightInput = $<HTMLInputElement>("#world-weight");
+const bornInput = $<HTMLInputElement>("#world-born");
+const worldGroup = $<HTMLSelectElement>("#world-group");
+const today = new Date();
+const todayMs = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+bornInput.max = new Date(todayMs).toISOString().slice(0, 10);
+const hosts = Object.keys(MOONS_OF) as HostId[];
+
+function showWorlds(): void {
+  const language = lang();
+  const selected = worldGroup.value;
+  worldGroup.replaceChildren(new Option(say("kd_world_planets"), "planets"), ...hosts.map((host) => new Option(say("kd_world_moons", { name: BODIES[host].name[language] }), host)));
+  worldGroup.value = selected || "planets";
+  const worlds: readonly WorldId[] = worldGroup.value === "planets" ? FACT_SHEET_IDS : MOONS_OF[worldGroup.value as keyof typeof MOONS_OF];
+  const weight = weightInput.valueAsNumber;
+  const born = bornInput.valueAsNumber;
+  const weightValid = Number.isFinite(weight) && weight >= 0;
+  const bornValid = Number.isFinite(born) && born <= todayMs;
+  const invalid = (!weightValid && !weightInput.validity.valid) || (!bornValid && !bornInput.validity.valid);
+  const message = $("#world-message");
+  message.hidden = !invalid;
+  message.textContent = invalid ? say("kd_world_invalid") : "";
+  const reading = new Intl.NumberFormat(language, { maximumSignificantDigits: 3 });
+  const date = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" });
+  const cards = worlds.map((id) => {
+    const card = document.createElement("article");
+    card.className = "world-card";
+    card.dataset["world"] = id;
+    const header = document.createElement("header");
+    const art = document.createElement("span");
+    art.setAttribute("aria-hidden", "true");
+    art.innerHTML = lineSvg(id, { size: 52 });
+    const name = document.createElement("h3");
+    name.textContent = BODIES[id].name[language];
+    header.append(art, name);
+    const data = document.createElement("dl");
+    const row = (key: string, value: string): void => {
+      const label = document.createElement("dt");
+      label.textContent = say(key);
+      const answer = document.createElement("dd");
+      answer.dataset["reading"] = key;
+      answer.textContent = value;
+      data.append(label, answer);
+    };
+    let kilos = "—";
+    if (weightValid) {
+      try { kilos = `${reading.format(weightOn(id, weight))} kg`; }
+      catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+        kilos = say("kd_world_unknown");
+      }
+    }
+    const age = bornValid ? worldAge(id, born, todayMs) : undefined;
+    row("kd_world_scale", kilos);
+    row("kd_world_age", age === undefined ? "—" : age === null ? say("kd_world_no_year") : say("kd_world_years", { years: reading.format(age.years) }));
+    row("kd_world_next", age ? date.format(age.nextBirthday) : "—");
+    card.append(header, data);
+    return card;
+  });
+  $("#world-cards").replaceChildren(...cards);
+}
+
+for (const input of [weightInput, bornInput, worldGroup]) input.addEventListener("change", showWorlds);
+window.addEventListener("wakusei-language", showWorlds);
+showWorlds();

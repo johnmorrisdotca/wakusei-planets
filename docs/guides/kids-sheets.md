@@ -17,6 +17,8 @@ Every sheet is a PDF on A4 and on US Letter, in English and in Japanese, built i
 
 [The colouring sheets page](https://johnmorrisdotca.github.io/wakusei-planets/kids.html) shows a sheet as it prints. Pick the body (or all the planets) and the paper, then press Print / save PDF: the browser's print window saves a PDF too, so there is no PDF library. The page's language (the language button in the header) is the sheet's.
 
+Below the preview, enter your weight on Earth and your birthday to compare scale readings, ages and next birthdays on planets and moons. Choose a host to see its moons. The [fact sheets guide](fact-sheets.md) explains how the readings are calculated.
+
 ## In your own page
 
 ```ts

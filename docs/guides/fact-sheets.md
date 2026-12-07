@@ -45,7 +45,9 @@ console.log(discoveryOf("vesta")!.date?.value, discoveryOf("vesta")!.by?.value.j
 
 ## Your weight and your age
 
-`weightOn(id, kilograms)` is that weight on the body, in the same units. The gravity is the one `/body-physics` already holds, so Earth (9.82 m/s²) leaves a kilogram as a kilogram. `id` may also be `"moon"` (1.62 m/s²). `worldAge(id, born, on)` is the age in that world's years: Earth days lived, divided by the sidereal year. The Moon's year is its 27.3217 day revolution about the Earth, from NASA's Moon fact sheet. `nextBirthday` is the next whole year there, which is today when the age is a whole number. The Sun has no year, so `worldAge("sun", ...)` is `null`. The other moons are not here yet.
+`weightOn(id, kilograms)` gives what an Earth-calibrated scale would read there. The Sun, eight planets, Pluto and the Moon use NASA's gravity values. The other drawn moons use a spherical estimate from the sourced `GM` and radius in `journeyStop`. A moon without a gravity estimate, such as Styx, throws a `RangeError`.
+
+`worldAge(id, born, on)` divides Earth days lived by the world's sidereal orbital period. For moons this is the period around their host, including the Moon's 27.3217 days. `nextBirthday` gives the next whole year, including the current instant if it is a birthday. The Sun has no orbital year and returns `null`. The [children’s demo](https://johnmorrisdotca.github.io/wakusei-planets/kids.html#world-title) compares both readings.
 
 ```ts
 import { weightOn, worldAge } from "@johnmorrisdotca/wakusei-planets/fact-sheets";

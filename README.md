@@ -43,6 +43,8 @@ Wakusei Planets runs in the browser of a phone, a tablet or a computer: nothing 
 
 Wakusei Planets works on a phone or a tablet as well as on a computer, in the browser, and it is free: the code is MIT-licensed, and nothing is installed or signed up for. [The colouring-sheets guide](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/kids-sheets.html) says what each sheet is and how to print it, and [the size line-up guide](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/size-lineup.html) says where each star's radius comes from. Every source is credited in [NOTICE.md](NOTICE.md) and at the foot of each demo page.
 
+Compare your weight, age and next birthday on planets and moons in the [children’s demo](https://johnmorrisdotca.github.io/wakusei-planets/kids.html#world-title).
+
 ## One minute
 
 ```sh

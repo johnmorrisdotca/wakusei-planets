@@ -29,6 +29,22 @@ const readPdf = (bytes: Buffer): { pages: number; boxes: [number, number][] } =>
 };
 const near = (got: number, want: number): boolean => Math.abs(got - want) <= 1.5;
 
+test("children can compare their Earth scale weight and birthday across worlds", async ({ page }) => {
+  await open(page, "lang=en");
+  const earthWeight = page.locator('[data-world="earth"] [data-reading="kd_world_scale"]');
+  await page.getByLabel("Your weight on Earth (kg)").fill("40");
+  await page.getByLabel("Your birthday", { exact: true }).fill("2016-01-01");
+  await expect(earthWeight).toHaveText("40 kg");
+  await expect(page.locator('[data-world="mars"] [data-reading="kd_world_next"]')).not.toHaveText("—");
+  await page.getByLabel("Choose worlds").selectOption("jupiter");
+  await expect(page.locator('[data-world="io"] [data-reading="kd_world_scale"]')).toHaveText("7.32 kg");
+  await page.getByLabel("Choose worlds").selectOption("pluto");
+  await expect(page.locator('[data-world="styx"] [data-reading="kd_world_scale"]')).toHaveText("Gravity estimate unavailable");
+  await expect(page.locator('[data-world="styx"] [data-reading="kd_world_next"]')).not.toHaveText("—");
+  await open(page, "lang=ja");
+  await expect(page.locator("#world-title")).toHaveText("ほかの天体での重さと年れい");
+});
+
 test("the page offers a sheet for every body and the lineup, in clicks in a row, and the sheet shows its name, colours, facts and QR code", async ({ page }) => {
   const errors = await open(page);
   await expect(page.locator("[data-sheet]")).toHaveCount(19);

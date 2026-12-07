@@ -759,7 +759,7 @@ export type MinorFactId = (typeof MINOR_FACT_IDS)[number];
 const SOLAR_SYSTEM_TERMS: readonly ["planet", "dwarf-planet", "moon", "asteroid", "comet", "meteoroid", "meteor", "meteorite"]
 export interface SolarSystemDefinition { term: SolarSystemTerm; name: { en: string; ja: string; }; description: { en: string; ja: string; }; sources: { name: string; url: string; }[]; }
 export type SolarSystemTerm = (typeof SOLAR_SYSTEM_TERMS)[number];
-export type WorldId = FactSheetId | "moon";
+export type WorldId = FactSheetId | MoonId;
 function factSheet(id: "sun" | "mercury" | "venus" | "earth" | "mars" | "jupiter" | "saturn" | "uranus" | "neptune" | "pluto") => FactSheet
 function minorFact(id: "ceres" | "orcus" | "haumea" | "quaoar" | "makemake" | "gonggong" | "eris" | "sedna" | "bennu" | "eros" | "vesta" | "pallas" | "chiron" | "pholus" | "halley" | "arrokoth") => MinorFact
 function solarSystemDefinition(term: "moon" | "planet" | "dwarf-planet" | "asteroid" | "comet" | "meteoroid" | "meteor" | "meteorite") => SolarSystemDefinition
