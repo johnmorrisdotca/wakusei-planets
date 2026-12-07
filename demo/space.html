@@ -276,6 +276,22 @@
       <p class="fam-fine credits" id="place-credit" hidden></p>
       <p class="fam-fine credits" id="door-credit" data-testid="door-credit"></p>
 
+      <section class="fam-panel world-stage" id="eclipses" aria-labelledby="eclipses-title">
+        <h2 id="eclipses-title" data-say="sp_ec_title">Upcoming eclipses</h2>
+        <div class="fam-row">
+          <label><span data-say="sp_ec_pick">Choose an eclipse (UTC)</span>
+            <select id="eclipse-choice" class="fam-field" disabled></select></label>
+          <button type="button" id="eclipse-play" class="fam-button" data-say="sp_ec_play" disabled>Play diagram</button>
+        </div>
+        <p id="eclipse-detail" role="status"></p>
+        <svg id="eclipse-diagram" viewBox="0 0 340 160" aria-hidden="true">
+          <rect width="340" height="160" rx="12" fill="#0c1421" />
+          <circle id="eclipse-disc" cx="170" cy="80" r="40" fill="#ffcc63" />
+          <circle id="eclipse-shadow" cx="170" cy="80" r="41" fill="#29384f" />
+        </svg>
+        <p class="fam-fine" data-say="sp_ec_scale">The diagram shows the geometry. Sizes, tracks and playback time are illustrative.</p>
+      </section>
+
       <!--family:unreviewed-->
       <!--frame:credits-->
       <!--family:footer-->

@@ -6,7 +6,7 @@
 // NASA gives dynamical time (TD); the engine's moments are UT. TD is UT plus delta-T, taken as 69 seconds for the decade (the real figure is 69 to 70 and NASA's 2013 prediction is a little over 70).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findEclipses, type SkyEclipse } from "../src/sky.ts";
+import { findEclipses, lunarOccultations, solarTransits, type SkyEclipse } from "../src/sky.ts";
 
 const DELTA_T_S = 69;
 /** The plan hoped for about a minute; the measured worst (9 and 13 s) is printed. */
@@ -30,6 +30,70 @@ const rows = (text: string) => text.replace(/\s*\n\s*/g, "").split(",").map((row
 const KINDS: Record<string, SkyEclipse["kind"][]> = { T: ["total"], A: ["annular"], H: ["total", "annular"], P: ["partial"], N: ["penumbral"] };
 
 const found = findEclipses(Date.UTC(2021, 0, 1), Date.UTC(2031, 0, 1));
+
+test("the March 2026 lunar contacts and the August 2026 central solar position agree with NASA", () => {
+  // Eclipse Predictions by Fred Espenak, NASA GSFC, the contact figure and Besselian elements table.
+  // https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2026Mar03T.pdf
+  // https://eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2026Aug12Tbeselm.html
+  const contacts = found.find((event) => event.peak.toISOString().startsWith("2026-03-03"))!.lunarContacts!;
+  const expected = { penumbral: ["08:44:22", "14:22:59"], partial: ["09:50:00", "13:17:10"], total: ["11:04:26", "12:02:45"] } as const;
+  for (const phase of ["penumbral", "partial", "total"] as const) {
+    const window = contacts[phase]!;
+    assert.ok(Math.abs(+window.start - Date.parse(`2026-03-03T${expected[phase][0]}Z`)) < 40_000);
+    assert.ok(Math.abs(+window.finish - Date.parse(`2026-03-03T${expected[phase][1]}Z`)) < 40_000);
+  }
+  const centre = found.find((event) => event.peak.toISOString().startsWith("2026-08-12"))!.solarPeak!;
+  assert.ok(Math.abs(centre.latitude - (65 + 13.5 / 60)) < 0.03);
+  assert.ok(Math.abs(centre.longitude + (25 + 13.7 / 60)) < 0.03);
+  assert.equal(found.find((event) => event.kind === "partial" && event.type === "solar")!.solarPeak, undefined);
+  assert.equal(found.find((event) => event.kind === "penumbral")!.lunarContacts!.partial, undefined);
+});
+
+test("a bounded transit list includes the 2004 and 2012 Venus transits in NASA's catalogue", () => {
+  // https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html
+  const dates = ["2004-06-08T08:20:00Z", "2012-06-06T01:29:00Z"];
+  const list = solarTransits("venus", Date.UTC(2000, 0, 1), Date.UTC(2020, 0, 1));
+  assert.equal(list.length, 2);
+  list.forEach((event, index) => assert.ok(Math.abs(+event.peak - Date.parse(dates[index]!)) < 60_000));
+  const peak = list[0]!.peak;
+  assert.equal(solarTransits("venus", peak, +peak + 1).length, 1);
+  assert.deepEqual(solarTransits("venus", +peak - 1, peak), []);
+  assert.deepEqual(solarTransits("venus", peak, peak), []);
+  assert.throws(() => solarTransits("mars" as never, peak, peak), /mercury or venus/);
+});
+
+test("local occultation of Mars from Paris matches IMCCE's contact midpoints", () => {
+  // https://mars2022.imcce.fr/, local Paris P1/O1 midpoint 05:05:08, M 05:34:29, O4/P4 midpoint 06:02:43 UTC.
+  const paris = { observer: { latitude: 48.836, longitude: 2.337, heightM: 65 } };
+  const from = Date.UTC(2022, 11, 8);
+  const to = Date.UTC(2022, 11, 9);
+  const events = lunarOccultations("mars", from, to, paris);
+  assert.equal(events.length, 1);
+  const [event] = events;
+  for (const [key, expected] of [["disappearance", "05:05:08"], ["peak", "05:34:29"], ["reappearance", "06:02:43"]] as const) {
+    assert.ok(Math.abs(+event![key].time - Date.parse(`2022-12-08T${expected}Z`)) < 12_000);
+    assert.ok(event![key].altitude > 0);
+  }
+  assert.equal(lunarOccultations("mars", event!.peak.time, +event!.peak.time + 1, paris).length, 1);
+  assert.deepEqual(lunarOccultations("mars", from, event!.peak.time, paris), []);
+  assert.deepEqual(lunarOccultations("mars", from, to, { observer: { latitude: -33.87, longitude: 151.21 } }), []);
+});
+
+test("the Moon covers Aldebaran from Washington, DC, within a minute of the published IOTA times", () => {
+  // Aldebaran position from the package's Yale bright-star catalogue. IOTA times, in local EST, published by Sky & Telescope:
+  // https://skyandtelescope.org/stargazing-and-observing/aldebaran-occultation-march-4-2017/
+  const star = { rightAscension: 68.98016, declination: 16.5093 };
+  const options = { observer: { latitude: 38.9, longitude: -77.04 } };
+  const from = Date.UTC(2017, 2, 5);
+  const to = Date.UTC(2017, 2, 6);
+  const [event] = lunarOccultations(star, from, to, options);
+  assert.ok(event !== undefined);
+  assert.ok(Math.abs(+event.disappearance.time - Date.UTC(2017, 2, 5, 4, 4)) < 60_000);
+  assert.ok(Math.abs(+event.reappearance.time - Date.UTC(2017, 2, 5, 4, 39)) < 60_000);
+  assert.deepEqual(lunarOccultations(star, from, from, options), []);
+  assert.throws(() => lunarOccultations({ rightAscension: 0, declination: 91 }, from, to, options), /declination/);
+  assert.throws(() => lunarOccultations("moon" as never, from, to, options), /target/);
+});
 
 for (const [type, table] of [["solar", rows(SOLAR)], ["lunar", rows(LUNAR)]] as const) {
   test(`all ${table.length} ${type} eclipses of 2021 to 2030 are found, none more, each of NASA's type and within 30 seconds of its time of greatest eclipse`, () => {

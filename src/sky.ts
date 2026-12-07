@@ -3,6 +3,7 @@
 // A missing peer cannot be caught here: a static import fails before any code runs, with the runtime's own "cannot find package astronomy-engine", which names it. (A top-level await would let this file word its own error, but
 // the package's size measure and any ES2020 bundler refuse top-level await; see the CHANGELOG, "default, for John to confirm".) Everything is experimental during 0.x. Pure: no DOM, no clock read, no three.js.
 import { ApsisKind, Body, Equator, GeoMoon, GeoVector, Horizon, Ecliptic, KM_PER_AU, Libration, MakeTime, MoonPhase, NextGlobalSolarEclipse, NextLunarApsis, NextLunarEclipse, NextMoonNode, NextMoonQuarter, NodeEventKind, Observer as EngineObserver, Search, SearchAltitude, SearchGlobalSolarEclipse, SearchHourAngle, SearchLocalSolarEclipse, SearchLunarApsis, SearchLunarEclipse, SearchMaxElongation, SearchMoonNode, SearchMoonPhase, SearchMoonQuarter, SearchPeakMagnitude, SearchRiseSet, SearchTransit, Seasons, type AstroTime, type EclipseEvent, type FlexibleDateTime } from "astronomy-engine";
+import { AngleBetween, C_AUDAY, HelioState, NextTransit as NextEngineTransit, RotateVector, Rotation_EQJ_EQD, Vector, type TransitInfo } from "astronomy-engine";
 import { julianCenturies } from "./clock.ts";
 import type { SkyBodyId } from "./sky-bodies.ts";
 import { moonEquatorial, sunEquatorial } from "./sky/engine.ts";
@@ -291,6 +292,10 @@ export interface SkyEclipse {
   kind: "penumbral" | "partial" | "annular" | "total";
   peak: Date;
   obscuration?: number;
+  /** Solar eclipses with a central shadow at greatest eclipse: geographic degrees north and east. */
+  solarPeak?: { latitude: number; longitude: number };
+  /** Lunar eclipse contact estimates, from the engine's symmetric phase durations. A phase the eclipse does not reach has no entry. */
+  lunarContacts?: { penumbral: { start: Date; finish: Date }; partial?: { start: Date; finish: Date }; total?: { start: Date; finish: Date } };
   /**
    * Lunar eclipses only: the umbral magnitude at greatest eclipse, as NASA's tables give it: the fraction of the Moon's diameter inside the Earth's umbra (0 when the Moon's edge only touches the umbra, 1 when the Moon's disc just fits in it, more than 1 for a deep total eclipse),
    * and negative for a penumbral eclipse, where the umbra misses the Moon. The umbra is the engine's: the Earth's radius with 88 km of atmosphere.
@@ -318,11 +323,20 @@ export function findEclipses(from: When, to: When): SkyEclipse[] {
   // astronomy-engine searches from the full or new Moon after its start, which can fall just before an eclipse that peaks just after it: start a day early and keep what peaks inside the interval.
   for (let lunar = SearchLunarEclipse(new Date(start - DAY_MS)); lunar.peak.date.getTime() < end; lunar = NextLunarEclipse(lunar.peak)) {
     if (lunar.peak.date.getTime() < start) continue;
-    found.push({ type: "lunar", kind: lunar.kind as SkyEclipse["kind"], peak: lunar.peak.date, magnitude: umbralMagnitude(lunar.peak) });
+    const peak = lunar.peak.date.getTime();
+    const contacts = (minutes: number) => ({ start: new Date(peak - minutes * 60_000), finish: new Date(peak + minutes * 60_000) });
+    const lunarContacts = {
+      penumbral: contacts(lunar.sd_penum),
+      ...(lunar.sd_partial > 0 ? { partial: contacts(lunar.sd_partial) } : {}),
+      ...(lunar.sd_total > 0 ? { total: contacts(lunar.sd_total) } : {}),
+    };
+    found.push({ type: "lunar", kind: lunar.kind as SkyEclipse["kind"], peak: lunar.peak.date, magnitude: umbralMagnitude(lunar.peak), lunarContacts });
   }
   for (let solar = SearchGlobalSolarEclipse(new Date(start - DAY_MS)); solar.peak.date.getTime() < end; solar = NextGlobalSolarEclipse(solar.peak)) {
     if (solar.peak.date.getTime() < start) continue;
-    found.push({ type: "solar", kind: solar.kind as SkyEclipse["kind"], peak: solar.peak.date, ...(solar.obscuration === undefined ? {} : { obscuration: solar.obscuration }) });
+    const solarPeak = solar.latitude === undefined || solar.longitude === undefined || !Number.isFinite(solar.latitude) || !Number.isFinite(solar.longitude)
+      ? {} : { solarPeak: { latitude: solar.latitude, longitude: solar.longitude } };
+    found.push({ type: "solar", kind: solar.kind as SkyEclipse["kind"], peak: solar.peak.date, ...solarPeak, ...(solar.obscuration === undefined ? {} : { obscuration: solar.obscuration }) });
   }
   return found.sort((a, b) => a.peak.getTime() - b.peak.getTime());
 }
@@ -672,8 +686,127 @@ export interface SolarTransit {
  */
 export function nextSolarTransit(body: "mercury" | "venus", from: When): SolarTransit {
   if (body !== "mercury" && body !== "venus") throw new RangeError(`body must be mercury or venus, got ${String(body)}`);
-  const found = SearchTransit(bodyOf(body), new Date(moment(from, "from")));
+  return solarTransitOf(SearchTransit(bodyOf(body), new Date(moment(from, "from"))));
+}
+
+function solarTransitOf(found: TransitInfo): SolarTransit {
   return { start: found.start.date, peak: found.peak.date, finish: found.finish.date, separationArcmin: found.separation };
+}
+
+/**
+ * Transits of Mercury or Venus whose greatest moment falls between `from` (included) and `to` (excluded), as seen from Earth's centre.
+ * @example
+ * ```ts
+ * import { solarTransits } from "@johnmorrisdotca/wakusei-planets/sky";
+ * console.log(solarTransits("venus", Date.UTC(2000, 0, 1), Date.UTC(2020, 0, 1)).length);
+ * ```
+ */
+export function solarTransits(body: "mercury" | "venus", from: When, to: When): SolarTransit[] {
+  if (body !== "mercury" && body !== "venus") throw new RangeError(`body must be mercury or venus, got ${String(body)}`);
+  const [start, end] = interval(from, to);
+  if (start === end) return [];
+  const planet = bodyOf(body);
+  const list: SolarTransit[] = [];
+  for (let transit = SearchTransit(planet, new Date(start - DAY_MS)); transit.peak.date.getTime() < end; transit = NextEngineTransit(planet, transit.peak)) {
+    if (transit.peak.date.getTime() >= start) list.push(solarTransitOf(transit));
+  }
+  return list;
+}
+
+/**
+ * One local occultation by the Moon. The contacts mark when the target centre passes across the Moon's ideal spherical limb. Altitudes are apparent, in degrees.
+ * @example
+ * ```ts
+ * import { lunarOccultations, type LunarOccultation } from "@johnmorrisdotca/wakusei-planets/sky";
+ * const paris = { latitude: 48.836, longitude: 2.337 };
+ * const event: LunarOccultation | undefined = lunarOccultations("mars", Date.UTC(2022, 11, 8), Date.UTC(2022, 11, 9), { observer: paris })[0];
+ * console.log(event?.disappearance.time.toISOString());
+ * ```
+ */
+export interface LunarOccultation {
+  disappearance: { time: Date; altitude: number };
+  peak: { time: Date; altitude: number };
+  reappearance: { time: Date; altitude: number };
+}
+
+/**
+ * Occultations whose maximum coverage of the target centre falls in `[from, to)` at the given site. Use a planet id or the J2000 equatorial direction of a star, in degrees, adjusted for proper motion if needed.
+ * Negative altitudes describe contacts below the horizon. Uses astronomy-engine positions with light time, parallax for planets, precession, nutation and annual aberration. The Moon's radius is 1737.4 km.
+ * @example
+ * ```ts
+ * import { lunarOccultations } from "@johnmorrisdotca/wakusei-planets/sky";
+ * const aldebaran = { rightAscension: 68.98016, declination: 16.5093 };
+ * const observer = { latitude: 38.9, longitude: -77.04 };
+ * console.log(lunarOccultations(aldebaran, Date.UTC(2017, 2, 5), Date.UTC(2017, 2, 6), { observer }).length);
+ * ```
+ */
+export function lunarOccultations(target: Exclude<SkyBodyId, "sun" | "moon"> | { rightAscension: number; declination: number }, from: When, to: When, options: { observer: Observer }): LunarOccultation[] {
+  const [start, end] = interval(from, to);
+  const observer = observerOf(options.observer);
+  const radians = Math.PI / 180;
+  const planet = typeof target === "string" ? bodyOf(target) : undefined;
+  if (planet === Body.Sun || planet === Body.Moon) throw new RangeError("target must be a planet or a star direction");
+  const star = typeof target === "string" ? undefined : target;
+  if (star !== undefined && (!Number.isFinite(star.rightAscension) || !Number.isFinite(star.declination) || Math.abs(star.declination) > 90)) {
+    throw new RangeError("target must have finite J2000 rightAscension and declination in degrees, with declination between -90 and 90");
+  }
+  if (start === end) return [];
+
+  const directions = (at: number) => {
+    const time = MakeTime(new Date(at));
+    const moon = Equator(Body.Moon, time, observer, true, true);
+    if (planet !== undefined) return { time, moon, targetVec: Equator(planet, time, observer, true, true).vec };
+    const ra = star!.rightAscension * radians;
+    const dec = star!.declination * radians;
+    const velocity = HelioState(Body.Earth, time);
+    const vector = new Vector(Math.cos(dec) * Math.cos(ra) + velocity.vx / C_AUDAY, Math.cos(dec) * Math.sin(ra) + velocity.vy / C_AUDAY, Math.sin(dec) + velocity.vz / C_AUDAY, time);
+    return { time, moon, targetVec: RotateVector(Rotation_EQJ_EQD(time), vector) };
+  };
+  const edge = (at: number): number => {
+    const { moon, targetVec } = directions(at);
+    return AngleBetween(moon.vec, targetVec) - Math.asin(MOON_MEAN_RADIUS_KM / (moon.dist * KM_PER_AU)) / radians;
+  };
+  const contact = (at: number) => {
+    const { time, moon } = directions(at);
+    return { time: time.date, altitude: Horizon(time, observer, moon.ra, moon.dec, "normal").altitude };
+  };
+  const hour = 3_600_000;
+  const events: LunarOccultation[] = [];
+  let mid = Math.floor(start / hour) * hour - hour;
+  let left = edge(mid - hour);
+  let middle = edge(mid);
+  for (; mid < end + hour; mid += hour) {
+    const right = edge(mid + hour);
+    if (middle < 2 && middle <= left && middle < right) {
+      let lo = mid - hour;
+      let hi = mid + hour;
+      while (hi - lo > 4) {
+        const a = lo + Math.floor((hi - lo) / 3);
+        const b = hi - Math.floor((hi - lo) / 3);
+        if (edge(a) < edge(b)) hi = b;
+        else lo = a;
+      }
+      const peak = Math.floor((lo + hi) / 2);
+      if (peak >= start && peak < end && edge(peak) < 0) {
+        let before = mid - hour;
+        let after = mid + hour;
+        while (edge(before) < 0) before -= hour;
+        while (edge(after) < 0) after += hour;
+        const root = (a: number, b: number, direction: number): number => {
+          while (b - a > 4) {
+            const probe = Math.floor((a + b) / 2);
+            if (edge(probe) * direction < 0) a = probe;
+            else b = probe;
+          }
+          return Math.floor((a + b) / 2);
+        };
+        events.push({ disappearance: contact(root(before, peak, -1)), peak: contact(peak), reappearance: contact(root(peak, after, 1)) });
+      }
+    }
+    left = middle;
+    middle = right;
+  }
+  return events;
 }
 
 /**

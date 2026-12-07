@@ -20,6 +20,7 @@ import { createMoonControls, moonWord, showMoonCard } from "./moon-controls.ts";
 // chikyu-earth is an optional peer: the demo carries its places layout so a page can lay places on the Earth (`earth-places`)
 import "../src/earth-places.ts";
 import type * as Orbiters from "../src/orbiters.ts";
+import type { SkyEclipse } from "../src/sky.ts";
 
 const chooser = (): { lang: "en" | "ja"; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: "en" | "ja"; word(key: string): string | undefined } | undefined;
 const say = (key: string, values: Record<string, string | number> = {}): string => (chooser()?.word(key) ?? WORDS.en[key] ?? key).replace(/\{(\w+)\}/g, (all, name: string) => String(values[name] ?? all));
@@ -773,3 +774,64 @@ if (new URLSearchParams(location.search).get("data") === "own") space.setAttribu
 if (state.goto !== "earth" && (state.goto as string) !== "") goTo(state.goto);
 render();
 showHop();
+
+const eclipses = document.querySelector<HTMLElement>("#eclipses")!;
+const eclipseChoice = eclipses.querySelector<HTMLSelectElement>("#eclipse-choice")!;
+const eclipsePlay = eclipses.querySelector<HTMLButtonElement>("#eclipse-play")!;
+const eclipseDetail = eclipses.querySelector<HTMLElement>("#eclipse-detail")!;
+const eclipseDisc = eclipses.querySelector<SVGCircleElement>("#eclipse-disc")!;
+const eclipseShadow = eclipses.querySelector<SVGCircleElement>("#eclipse-shadow")!;
+let eclipseList: SkyEclipse[] = [];
+let eclipseAnimation: Animation | undefined;
+let eclipseLoading = false;
+let eclipseFailed = false;
+
+function showEclipse(): void {
+  eclipseAnimation?.cancel();
+  const event = eclipseList[Number(eclipseChoice.value)];
+  if (event === undefined) return;
+  const solar = event.type === "solar";
+  eclipseDisc.setAttribute("fill", solar ? "#ffcc63" : "#4f607d");
+  eclipseShadow.setAttribute("fill", solar ? "#1b2738" : "#eadfd0");
+  eclipseShadow.setAttribute("r", String(solar ? (event.kind === "annular" ? 32 : 42) : 23));
+  eclipseShadow.setAttribute("cy", String(event.kind === "partial" || event.kind === "penumbral" ? 120 : 80));
+  const date = new Intl.DateTimeFormat(chooser()?.lang ?? "en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
+  eclipseDetail.textContent = say(solar ? "sp_ec_solar" : "sp_ec_lunar", { time: date.format(event.peak) });
+}
+
+function listEclipses(): void {
+  if (eclipseFailed) eclipseDetail.textContent = say("sp_ec_unavailable");
+  const selected = eclipseChoice.value;
+  const date = new Intl.DateTimeFormat(chooser()?.lang ?? "en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
+  eclipseChoice.replaceChildren(...eclipseList.map((event, index) => new Option(say(`sp_ec_${event.kind}_${event.type}`, { time: date.format(event.peak) }), String(index))));
+  eclipseChoice.value = selected || "0";
+  showEclipse();
+}
+
+const eclipseVisibility = new IntersectionObserver(([entry]) => {
+  if (!entry?.isIntersecting) {
+    eclipseAnimation?.cancel();
+    return;
+  }
+  if (eclipseLoading || eclipseList.length > 0) return;
+  eclipseLoading = true;
+  void import("../src/sky.ts").then(({ findEclipses }) => {
+    const now = new Date();
+    eclipseList = findEclipses(now, Date.UTC(now.getUTCFullYear() + 3, 0, 1)).slice(0, 8);
+    eclipseChoice.disabled = eclipsePlay.disabled = eclipseList.length === 0;
+    listEclipses();
+  }).catch(() => {
+    eclipseFailed = true;
+    listEclipses();
+  });
+});
+eclipseVisibility.observe(eclipses);
+eclipseChoice.addEventListener("change", showEclipse);
+eclipsePlay.addEventListener("click", () => {
+  eclipseAnimation?.cancel();
+  eclipseAnimation = eclipseShadow.animate([{ transform: "translateX(-135px)" }, { transform: "translateX(135px)" }], { duration: 4600 });
+});
+window.addEventListener("wakusei-language", listEclipses);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) eclipseAnimation?.cancel();
+});
