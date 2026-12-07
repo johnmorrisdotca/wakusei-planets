@@ -56,4 +56,21 @@ The moment must be from 1750-01-01 to 2250-01-01 UTC (`SKY_RANGE`): the years th
 
 ## A star chart takes it as data
 
-A page that draws a star chart passes this list in as plain data: the chart keeps its own input type, it does not import this package, and this package does not import the chart. Rise, set and transit times are not here: they are in [`/suncalc`](suncalc.md).
+A page that draws a star chart passes this list in as plain data. The chart keeps its own input type.
+
+## Plan an observation
+
+Combine these readings with [`/sky`](sky-events.md) for a planet’s rise, transit, set and best viewing time over one local calendar day. The event searches require the optional astronomy-engine peer.
+
+```ts
+import { bestTimeToLook, riseSetTimes } from "@johnmorrisdotca/wakusei-planets/sky";
+import { skyBody } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
+
+const observer = { latitude: 49.28, longitude: -123.12 };
+const options = { observer, timeZone: "America/Vancouver" };
+const evening = Date.UTC(2026, 0, 16, 5); // 21:00 on 15 January in Vancouver
+const times = riseSetTimes("jupiter", evening, options);
+const best = bestTimeToLook("jupiter", evening, options);
+console.log(times, best);
+console.log(skyBody("jupiter", best ?? evening, observer).horizontal?.azimuthDeg);
+```

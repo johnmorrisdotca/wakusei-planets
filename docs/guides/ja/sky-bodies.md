@@ -56,4 +56,21 @@ JPL Horizons (観測者表。2024-03-20、2026-06-21、2030-12-01 の3つの日�
 
 ## 星図にはデータとして渡す
 
-星図を描くページは、このリストをただのデータとして渡します。星図は自分の入力の型を持ち、このパッケージを import せず、このパッケージも星図を import しません。出没や南中の時刻はここにはありません。[`/suncalc`](suncalc.md) にあります。
+星図を描くページは、このリストをデータとして渡します。入力の型は星図側で管理します。
+
+## 観測を計画する
+
+[`/sky`](sky-events.md) と組み合わせると、観測地の暦日ごとに、惑星の出・南中・入りの時刻と観測に適した時刻を調べられます。現象の時刻の計算には、任意の peer である astronomy-engine が必要です。
+
+```ts
+import { bestTimeToLook, riseSetTimes } from "@johnmorrisdotca/wakusei-planets/sky";
+import { skyBody } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
+
+const observer = { latitude: 49.28, longitude: -123.12 };
+const options = { observer, timeZone: "America/Vancouver" };
+const evening = Date.UTC(2026, 0, 16, 5); // バンクーバーの1月15日21時
+const times = riseSetTimes("jupiter", evening, options);
+const best = bestTimeToLook("jupiter", evening, options);
+console.log(times, best);
+console.log(skyBody("jupiter", best ?? evening, observer).horizontal?.azimuthDeg);
+```
