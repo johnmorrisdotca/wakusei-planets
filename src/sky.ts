@@ -716,6 +716,21 @@ export function lunarNodes(from: When, to: When): LunarNode[] {
 }
 
 /**
+ * Mean ascending and descending node longitudes on the mean ecliptic of date, in degrees.
+ * Uses the ELP-based polynomial in Meeus, Astronomical Algorithms, chapter 47, in terrestrial time.
+ * @example
+ * ```ts
+ * import { lunarMeanNode } from "@johnmorrisdotca/wakusei-planets/sky";
+ * console.log(lunarMeanNode(Date.UTC(2026, 0, 1)).ascendingLongitudeDeg);
+ * ```
+ */
+export function lunarMeanNode(when: When): { ascendingLongitudeDeg: number; descendingLongitudeDeg: number } {
+  const T = julianCenturies(when);
+  const ascendingLongitudeDeg = wrap360(125.0445479 + T * (-1934.1362891 + T * (0.0020754 + T * (1 / 467441 - T / 60616000))));
+  return { ascendingLongitudeDeg, descendingLongitudeDeg: wrap360(ascendingLongitudeDeg + 180) };
+}
+
+/**
  * The greatest elongation of Mercury or Venus: the moment, the angle between the planet and the Sun as seen from Earth in degrees, and which side of the Sun it is on (`"east"`: an evening star, `"west"`: a morning star).
  *
  * @experimental

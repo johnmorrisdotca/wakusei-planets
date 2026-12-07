@@ -4,7 +4,17 @@
 //   node:      QUANTITIES 31, 10 min step around 2026-11-17 11:50 UT: the Moon's ecliptic latitude, zero at the node.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { lunarApsides, lunarNodes, moonLibration } from "../src/sky.ts";
+import { ttMinusUtc } from "../src/clock.ts";
+import { lunarApsides, lunarMeanNode, lunarNodes, moonLibration } from "../src/sky.ts";
+
+test("the mean lunar node is evaluated in TT and regresses around the ecliptic", () => {
+  const epoch = Date.UTC(2000, 0, 1, 12);
+  const j2000 = epoch - ttMinusUtc(epoch) * 1000;
+  const { ascendingLongitudeDeg, descendingLongitudeDeg } = lunarMeanNode(j2000);
+  assert.ok(Math.abs(ascendingLongitudeDeg - 125.0445479) < 1e-8);
+  assert.equal(descendingLongitudeDeg - ascendingLongitudeDeg, 180);
+  assert.ok(lunarMeanNode(j2000 + 86_400_000).ascendingLongitudeDeg < ascendingLongitudeDeg);
+});
 
 const AU_KM = 149_597_870.7;
 

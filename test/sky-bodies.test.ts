@@ -6,7 +6,35 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { julianCenturies } from "../src/clock.ts";
 import { trueEquatorialOfDateToEcliptic } from "../src/sky/frames.ts";
-import { SKY_BODY_IDS, SKY_RANGE, skyBodies, skyBody, type SkyBodyId } from "../src/sky-bodies.ts";
+import { planetMotion, planetStations, SKY_BODY_IDS, SKY_RANGE, skyBodies, skyBody, type SkyBodyId, type SkyPlanetId } from "../src/sky-bodies.ts";
+
+test("Mars rates and stations agree with Horizons apparent ecliptic longitude", () => {
+  // JPL Horizons 499, observer 500@399, quantity 31. Extrema are interpolated
+  // at the vertex of three longitudes around each station.
+  const from = Date.UTC(2022, 9, 1);
+  const to = Date.UTC(2023, 1, 1);
+  const stations = planetStations("mars", from, to);
+  const reference = [
+    [Date.UTC(2022, 9, 30, 13, 25, 45), 85.61395],
+    [Date.UTC(2023, 0, 12, 20, 56), 68.12913],
+  ] as const;
+  assert.deepEqual(stations.map((station) => station.kind), ["retrograde", "direct"]);
+  for (const [i, station] of stations.entries()) {
+    assert.ok(Math.abs(station.time.getTime() - reference[i]![0]) < 5 * 60_000);
+    assert.ok(Math.abs(station.longitudeDeg - reference[i]![1]) < 0.0005);
+  }
+  const at = Date.UTC(2022, 10, 15, 12);
+  const motion = planetMotion("mars", new Date(at));
+  const horizonsRate = (83.7409416 - 83.7983315) * 4;
+  assert.ok(Math.abs(motion.longitudeRateDegPerDay - horizonsRate) < 0.00004);
+  assert.equal(motion.longitudeDeg, skyBody("mars", at).eclipticDate.longitudeDeg);
+  assert.equal(motion.retrograde, true);
+  assert.equal(planetMotion("mars", to).retrograde, false);
+  assert.deepEqual(planetStations("mars", stations[0]!.time, stations[1]!.time), stations.slice(0, 1));
+  assert.deepEqual(planetStations("mars", from, from), []);
+  assert.throws(() => planetStations("mars", to, from), RangeError);
+  assert.throws(() => planetMotion("moon" as SkyPlanetId, at), RangeError);
+});
 
 const DATES = [Date.UTC(2024, 2, 20, 12), Date.UTC(2026, 5, 21, 12), Date.UTC(2030, 11, 1, 0)];
 interface Row {

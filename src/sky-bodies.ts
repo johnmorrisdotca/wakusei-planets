@@ -274,8 +274,7 @@ function bodyAt(id: SkyBodyId, ms: number, observer: Observer | undefined): SkyB
     const g = planetGeometry(id, ms);
     geoDirection = unit(g.geo);
     j2000 = j2000Equatorial(g.geo);
-    const dateVector = eclipticJ2000ToTrueEquatorialOfDate(g.aberrated, T);
-    equatorial = { rightAscension: wrap360(Math.atan2(dateVector[1], dateVector[0]) * DEG), declination: Math.asin(dateVector[2] / length(dateVector)) * DEG, distanceKm: g.distanceAu * AU_KM };
+    equatorial = { ...planetEquatorialOfDate(g.aberrated, T), distanceKm: g.distanceAu * AU_KM };
     const earthSun = length(earth);
     const cosPhase = (g.sunAu ** 2 + g.distanceAu ** 2 - earthSun ** 2) / (2 * g.sunAu * g.distanceAu);
     const phaseAngle = Math.acos(Math.max(-1, Math.min(1, cosPhase))) * DEG;
@@ -334,6 +333,104 @@ export function skyBody(id: SkyBodyId, when: Date | number, observer?: Observer)
   if (!(SKY_BODY_IDS as readonly string[]).includes(id)) throw new RangeError(`unknown body: ${String(id)}`);
   checkObserver(observer);
   return bodyAt(id, inRange(when), observer);
+}
+
+/** A planet whose apparent motion can be measured from Earth. */
+export type SkyPlanetId = Exclude<SkyBodyId, "sun" | "moon" | "pluto">;
+
+/** Apparent geocentric longitude of date and its signed rate in degrees per day. */
+export interface PlanetMotion {
+  longitudeDeg: number;
+  longitudeRateDegPerDay: number;
+  retrograde: boolean;
+}
+
+/** A change in the direction of apparent motion. The kind names the direction after the station. */
+export interface PlanetStation {
+  time: Date;
+  kind: "direct" | "retrograde";
+  longitudeDeg: number;
+}
+
+const DAY_MS = 86_400_000;
+const RATE_STEP_MS = 900_000;
+const PLANET_IDS = SKY_BODY_IDS.slice(2, -1) as readonly string[];
+
+function checkPlanet(id: SkyPlanetId): void {
+  if (!PLANET_IDS.includes(id)) throw new RangeError(`unknown planet: ${String(id)}`);
+}
+
+function planetEquatorialOfDate(direction: Vec, centuries: number): { rightAscension: number; declination: number } {
+  const [x, y, z] = eclipticJ2000ToTrueEquatorialOfDate(direction, centuries);
+  return { rightAscension: wrap360(Math.atan2(y, x) * DEG), declination: Math.asin(z / Math.hypot(x, y, z)) * DEG };
+}
+
+function longitudeAt(id: SkyPlanetId, ms: number): number {
+  const { aberrated } = planetGeometry(id, ms);
+  const T = julianCenturies(ms);
+  const { rightAscension, declination } = planetEquatorialOfDate(aberrated, T);
+  return trueEquatorialOfDateToEcliptic(rightAscension, declination, T).longitudeDeg;
+}
+
+function longitudeRate(id: SkyPlanetId, ms: number): number {
+  const left = Math.max(SKY_RANGE.from, ms - RATE_STEP_MS);
+  const right = Math.min(SKY_RANGE.to - 1, ms + RATE_STEP_MS);
+  const delta = wrap360(longitudeAt(id, right) - longitudeAt(id, left) + 180) - 180;
+  return delta * DAY_MS / (right - left);
+}
+
+/**
+ * A planet's geocentric apparent ecliptic longitude of date and signed rate, in degrees per day.
+ * @example
+ * ```ts
+ * import { planetMotion } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
+ * console.log(planetMotion("mars", Date.UTC(2022, 10, 15)).retrograde);
+ * ```
+ */
+export function planetMotion(id: SkyPlanetId, when: Date | number): PlanetMotion {
+  checkPlanet(id);
+  const ms = inRange(when);
+  const longitudeRateDegPerDay = longitudeRate(id, ms);
+  return { longitudeDeg: longitudeAt(id, ms), longitudeRateDegPerDay, retrograde: longitudeRateDegPerDay < 0 };
+}
+
+/**
+ * Planetary stations in UTC order, from the included start to the excluded end. Dates use the `SKY_RANGE`.
+ * @example
+ * ```ts
+ * import { planetStations } from "@johnmorrisdotca/wakusei-planets/sky-bodies";
+ * console.log(planetStations("mars", Date.UTC(2022, 9, 1), Date.UTC(2023, 1, 1)).map((station) => station.kind));
+ * ```
+ */
+export function planetStations(id: SkyPlanetId, from: Date | number, to: Date | number): PlanetStation[] {
+  checkPlanet(id);
+  const start = inRange(from);
+  const end = moment(to);
+  if (end < start || end > SKY_RANGE.to) throw new RangeError("to must be on or after from and within SKY_RANGE");
+  const found: PlanetStation[] = [];
+  if (start === end) return found;
+  // Scan daily, including the previous second so that a station exactly at the start is found.
+  const lastSecond = Math.min(SKY_RANGE.to / 1000 - 1, Math.ceil(end / 1000));
+  let left = Math.max(SKY_RANGE.from / 1000, Math.floor(start / 1000) - 1);
+  let leftRetrograde = longitudeRate(id, left * 1000) < 0;
+  while (left < lastSecond) {
+    const right = Math.min(left + 86_400, lastSecond);
+    const rightRetrograde = longitudeRate(id, right * 1000) < 0;
+    if (leftRetrograde !== rightRetrograde) {
+      let lo = left;
+      let hi = right;
+      while (hi - lo > 1) {
+        const mid = Math.floor((lo + hi) / 2);
+        if ((longitudeRate(id, mid * 1000) < 0) === rightRetrograde) hi = mid;
+        else lo = mid;
+      }
+      const ms = hi * 1000;
+      if (ms >= start && ms < end) found.push({ time: new Date(ms), kind: rightRetrograde ? "retrograde" : "direct", longitudeDeg: longitudeAt(id, ms) });
+    }
+    left = right;
+    leftRetrograde = rightRetrograde;
+  }
+  return found;
 }
 
 /**

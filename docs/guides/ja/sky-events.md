@@ -73,6 +73,8 @@ console.log(`Jupiter opposition ${opposition.time.toISOString().slice(0, 16)}Z`)
 
 [宇宙ビューの日食・月食パネル](https://johnmorrisdotca.github.io/wakusei-planets/space.html?lang=ja#eclipses)では、これからの日食と月食を UTC で確認し、模式図を再生できます。
 
+月の平均昇交点と平均降交点の黄経は `lunarMeanNode(when)` で求められます。Meeus 第47章の ELP に基づく多項式を使い、日付の平均黄道での角度を度で返します。実際に黄道を横切る時刻は `lunarNodes` で求められます。その時刻を `skyBody("moon", time)` に渡すと視黄経を取得できます。
+
 ## 日時を指定して月を見る
 
 `moonCardData(when, { observer })` は、月の見かけの等級、視直径（秒角）、距離（km）、月相と月齢、ブラウン朔望月番号、地球直下点と太陽直下点、北を上にした描画用の姿勢を返します。観測地を指定すると、その地点から見た姿勢と高度・方位角が得られます。省略すると地心からの見え方になります。等級は大気圏外の値で、月食による減光は含みません。
