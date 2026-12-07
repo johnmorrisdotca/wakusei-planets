@@ -1,18 +1,37 @@
 # Roadmap
 
-**Status: planned, not promised. Not a published guide, and not in the README.** Ticket: MODULES-540. A row says where that area stands on main. A measured error lives only in `docs/guides/accuracy.md`, which the tests hold against JPL Horizons. This page adds no new figure.
+Plans are subject to review. MODULES-540 tracks the [API conventions](design/api-conventions.md) and the area drafts below. [日本語の設計概要](design/ja.md)
 
-This package owns the bodies and their positions. A place on the Earth, the horizon and a satellite catalogue belong to chikyu-earth. The stars belong to hoshi-stars. The API shape under discussion is `docs/design/api-conventions.md`. The 1.0 checklist in `docs/design/one-point-oh.md` is a draft whose evidence line is from version 0.60.0, so it is not this table.
+Wakusei-planets owns Solar System bodies and their positions. Chikyu-earth owns Earth places, the local horizon and the artificial satellite catalogue. Use both packages when a page combines their data. Hoshi-stars owns star maps and constellation boundaries.
 
-| Area | Ticket | On main | Still planned |
+| Area and draft | Ticket | Status | Accuracy or verification target |
 |---|---|---|---|
-| Positions and time | 528 | The VSOP87B planets, the ELP Moon, and the time scales. | Naming changes, pending review of the conventions draft. |
-| Sky from a place | 534 | Rise, set and transit, phases, the Moon's age and lunation, eclipses, and the transits of Mercury and Venus. | The Moon covering a planet or a star, and an eclipse list in the demo. |
-| A drop-in for suncalc | 535, 537 | `/suncalc` and `/suncalc/legacy`, with the guides. | suncalc3's extra calls. They are listed in the replacing-suncalc guide and not built. Which of them to build is open. |
-| Fact sheets | 529 | Fact sheets for the Sun, planets and Pluto, and eight sourced solar-system definitions. `/comets` lists some comet–shower associations. | A standalone meteor-shower list. |
-| Comets and asteroids | 529 | `listComets` and `asteroidsOfKind`, from JPL's Small-Body Database. | |
-| Orbital elements on file | 706 | Both JPL spans in the export. Planet positions use VSOP87B. | |
-| interstellar-tools | 530 | Nothing copied and nothing depended on. The decision is `docs/design/interstellar-tools.md`. | |
-| Astrology | 536 | Not in this package. | Houses and ayanamsa would be a new package. It is low priority and has no name yet. |
+| [Time](design/time.md) | 538 | UTC, UT1, TAI, GPS, TT, TDB and calendar conversion ship. | Match IERS leap seconds and Horizons time conventions. |
+| [Positions](design/positions.md) | 528, 706 | VSOP87B planets, the ELP Moon, fitted tables and both JPL element spans ship. | Hold the body-specific Horizons limits in the [accuracy guide](guides/accuracy.md). |
+| [Sky events](design/sky-events.md) | 534, 603, 605, 674, 675 | Event searches and the observing APIs are implemented. Eclipse and Moon card demos are on this branch. | Track each event type against the reference tables in the [sky events guide](guides/sky-events.md). |
+| [SunCalc compatibility](design/suncalc.md) | 535, 537 | Both entries ship. Additional suncalc3 calls remain proposals. | Match both angle conventions and preserve the Horizons and USNO checks. |
+| [Stars and constellations](design/stars.md) | 539, 734 | Bright-star catalogue and proper motion ship. The Moon card uses hoshi-stars for boundaries and this branch accepts spectral designations for rendering. | Check source-catalogue precision and IAU boundary cases. |
+| [Small bodies and fact sheets](design/small-bodies.md) | 529, 673, 1353 | Comets, asteroids, published orbital facts and the scale and birthday features are implemented. A standalone meteor-shower list is planned. | Hold the published Horizons sample limits and credit the source of each fact. |
+| [Space view](design/space-view.md) | 518, 816 | Element and controls ship. The dated demos on this branch add current-time playback. | Verify the projection and controls independently of ephemeris accuracy and pass the freeze gate. |
+| [Ecliptic ephemeris](design/ephemeris-results.md) | 536 | Apparent positions, nodes, apsides and minor bodies are available. Rates, stations and mean node longitudes are on this branch. | Compare stations and true nodes with Horizons, and mean nodes with the published polynomial. |
+| [Interstellar-tools review](design/interstellar-tools.md) | 530 | Catalogue scope and package owners recorded. | Verify every shipped value against its primary source. |
+| Astrology | 536 | Separate package, low priority. | Houses and ayanamsa would need their own published reference checks and a name approved by John. |
 
-Which other package to reach for: `docs/guides/accuracy.md` compares this package with astronomy-engine and suncalc on the same samples. The licence record is `docs/design/ephemeris-survey.md`.
+## Package comparison
+
+Unpacked bytes come from the linked npm releases and include all files in those tarballs. The [accuracy guide](guides/accuracy.md#compared-with-other-packages) gives the measured JavaScript gzip sizes and same-fixture results. That guide’s modern sample covers 1950–2050. The [licence survey](design/ephemeris-survey.md) records repository evidence.
+
+| Package | Unpacked bytes | Types and licence | Horizons comparison |
+|---|---:|---|---|
+| [wakusei-planets 1.0.1](https://registry.npmjs.org/%40johnmorrisdotca%2fwakusei-planets/1.0.1) | 17,233,955 | Built-in declarations, MIT | Modern geometric sample, seven planets plus Earth 0.538–3.839 arcseconds, Moon 0.651 arcseconds. |
+| [SunCalc 2.1.2](https://registry.npmjs.org/suncalc/2.1.2) | 57,762 | Built-in declarations, BSD-2-Clause from upstream repository | Measured for observer Sun and Moon directions over nine instants. |
+| [Astronomy Engine 2.1.19](https://registry.npmjs.org/astronomy-engine/2.1.19) | 1,838,627 | Built-in declarations, MIT | Same modern geometric sample, the nine planet/dwarf entries 1.149–14.934 arcseconds, Moon 10.497 arcseconds. Its Earth and some satellite samples are closer to Horizons than ours. |
+| [Astronomia 4.3.0](https://registry.npmjs.org/astronomia/4.3.0) | 18,984,340 | Built-in declarations, MIT | Pending a matched Horizons run. Includes selected Meeus algorithms and full VSOP87 data. |
+| [Celestine 0.9.0](https://registry.npmjs.org/celestine/0.9.0) | 2,011,902 | Built-in declarations, MIT | Pending a matched Horizons run. Its maintainer reports a separate test series, described in the licence survey. |
+| [Astronomy Bundle core 9.38.0](https://registry.npmjs.org/%40astronomy-bundle%2fcore/9.38.0) | 359,782 | Built-in declarations, MIT in registry metadata | Pending a matched Horizons run. Size is for core. Planet, Moon and eclipse modules are separate. |
+
+## Which package should I use?
+
+Use SunCalc for a small Sun and Moon interface when its measured direction errors meet the application’s needs. Astronomy Engine provides a more compact all-entry bundle for event searches, and is the engine behind this package’s optional event entry. Use wakusei-planets for its tested Solar System positions, catalogue and visual components, or choose an individual subpath to keep the bundle small. Decide between the other libraries using the quantities and dates the application needs; there is no common measured comparison for those three in this repository yet.
+
+SunCalc は小規模な太陽・月の計算に向き、Astronomy Engine は現象の時刻を求める機能をコンパクトにまとめています。惑星の位置・カタログ・描画を併用する場合は wakusei-planets を使い、必要な入口だけを選べます。他の3ライブラリについては、同一条件の測定結果が揃ってから精度を比較します。

@@ -32,6 +32,8 @@ No picture is used by the line and shaded looks: they are drawn from numbers.
 
 **Planet stations and the mean lunar node.** Planet station checks interpolate Mars’s geocentric apparent longitudes (observer quantity 31, Earth centre) from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/manual.html) on 30 October and 15 November 2022 and 12 January 2023. The mean lunar node uses the ELP polynomial published by Jean Meeus, *Astronomical Algorithms*, second edition, chapter 47.
 
+**Catalogue planning reference (MODULES-530).** The MIT-licensed [interstellar-tools](https://github.com/phun-ky/interstellar-tools) by Alexander Vassbotn Røyne-Helgesen (copyright 2025) was consulted as a checklist for catalogue scope. The shipped source and numbers come from the references credited in this notice. The package decisions are recorded in `docs/design/interstellar-tools.md`.
+
 ## The dwarf planets
 
 The package groups Ceres, Pluto, Haumea, Makemake and Eris with four candidates (Orcus, Quaoar, Gonggong and Sedna). [NASA's dwarf planet overview](https://science.nasa.gov/dwarf-planets/) lists the five recognized by the IAU.
