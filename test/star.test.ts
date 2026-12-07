@@ -11,6 +11,7 @@ import { embedCode, embedCredit, EMBED_KINDS, LUMINOSITY_CLASSES, portrait, STAR
 import { registerStarLook, starLookOf } from "../src/scene/look.ts";
 import { STAR_GLOW_FRAGMENT } from "../src/scene/glsl.ts";
 import { prominenceFrame } from "../src/scene/prominence.ts";
+import { addStar, decodeScene, defaultPortrait, encodeScene } from "../src/portrait/model.ts";
 import { turn, type Vec3 } from "../src/vec.ts";
 
 const BETELGEUSE: StarNumbers = { name: "Betelgeuse", temperatureK: 3650, radiusSun: 1057, luminosityClass: "Iab", estimated: ["radiusSun"] };
@@ -20,6 +21,26 @@ const ALTAIR: StarNumbers = { name: "Altair", temperatureK: 7550, radiusSun: 1.7
 const DWARF: StarNumbers = { name: "Sirius B", temperatureK: 25200, radiusSun: 0.0084, luminosityClass: "D" };
 
 const channels = (hex: string): number[] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+test("a spectral designation supplies the drawing's luminosity class", () => {
+  const { luminosityClass, ...base } = BETELGEUSE;
+  const supplied = { ...base, spectralType: "M1-2 Iab" };
+  const made = starLook(supplied);
+  assert.equal(made.luminosityClass, luminosityClass);
+  assert.equal(made.key, starLook(BETELGEUSE).key);
+  assert.equal(starLook({ ...base, spectralType: " g2v " }).luminosityClass, "V");
+  assert.equal(starLook({ ...base, spectralType: "K1.5 III" }).luminosityClass, "III");
+  assert.equal(starLook({ ...base, spectralType: "DA2" }).luminosityClass, "D");
+  assert.equal(starLook({ ...supplied, luminosityClass: "Ib" }).luminosityClass, "Ib");
+  for (const spectralType of ["M2", "M2 III-IV", "unknown", 42]) {
+    assert.throws(() => starLook({ ...base, spectralType: spectralType as string }), /spectralType/);
+  }
+  const scene = addStar(defaultPortrait(), supplied);
+  assert.deepEqual(decodeScene(encodeScene(scene)).items.at(-1)?.star, supplied);
+  const options: EmbedOptions = { body: "sun", star: supplied };
+  assert.match(embedCode(options, "html"), /spectral-type="M1-2 Iab"/);
+  assert.match(embedCode(options, "iframe"), /spectral-type=M1-2\+Iab/);
+});
 
 test("a variable star is 1 at the mean, brighter by its swing a quarter of a period later, and dimmer by it three quarters later", () => {
   assert.equal(starBrightness(10, 0.4, 0), 1);

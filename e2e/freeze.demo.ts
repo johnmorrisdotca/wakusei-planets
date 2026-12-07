@@ -1234,12 +1234,13 @@ test("a star picture below the fold of a scrolling box makes no still until it i
     facts.style.height = "260px";
     const el = document.createElement("wakusei-body");
     el.id = "card-star";
-    for (const [name, value] of Object.entries({ star: JSON.stringify({ name: "Betelgeuse", temperatureK: 3710, radiusSun: 553, estimated: ["temperatureK", "radiusSun"], luminosityClass: "Ia" }), look: "realistic", "span-km": "1154166300", live: "hover", turn: "10" })) el.setAttribute(name, value);
+    for (const [name, value] of Object.entries({ star: JSON.stringify({ name: "Betelgeuse", temperatureK: 3710, radiusSun: 553, estimated: ["temperatureK", "radiusSun"] }), "spectral-type": "M1-2 Ia", look: "realistic", "span-km": "1154166300", live: "hover", turn: "10" })) el.setAttribute(name, value);
     el.style.cssText = "display:block;width:100%;height:240px";
     box.append(facts, el);
     document.body.append(box);
   });
   const card = page.locator("#card-star");
+  expect(await card.evaluate((el) => (el as unknown as { starLook: { luminosityClass: string } }).starLook.luminosityClass)).toBe("Ia");
   await settle(page, 2000);
   const before = await snapshots();
   await settle(page, 1500);
