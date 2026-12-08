@@ -1,6 +1,6 @@
 # Ephemeris package survey: licences and contents (record)
 
-Ticket: MODULES-531. A record of the survey made on 2026-11-07 for MODULES-528 (positions), 529 (sky features) and 530 (umbrella), with every licence re-read on 2026-11-17. It decides nothing: the maintainer's yes or no per package (reference only, depend as an optional peer or dev tool, or leave) is still open.
+Ticket: MODULES-531. A record of the survey made on 2026-11-07 for MODULES-528 (positions), 529 (sky features) and 530 (umbrella), with every licence re-read on 2026-11-17. It decides nothing: John's yes or no per package (reference only, depend as an optional peer or dev tool, or leave) is still open.
 
 Sources of the contents: the survey note on the MODULES-531 ticket (registry metadata and READMEs only; no AGPL or GPL code read in detail or copied), `docs/design/suncalc-forks.md` (the suncalc audit of 2026-11-17) and `docs/design/interstellar-tools.md` (the per-piece decision). Nothing here was installed or run by this record.
 
@@ -56,7 +56,7 @@ Public sources behind what the non-permissive ones hold (so we can build from th
 
 suncalc 2.1.2 BSD-2-Clause (Copyright 2026 Volodymyr Agafonkin); suncalc 1.9.0 BSD-2-Clause; suncalc2, suncalc3 and suncalc-ts carry the same BSD text in their LICENSE files and no `license` field in their npm metadata (audited 2026-11-17 from GitHub). None of the three forks is used, not even as an oracle.
 
-## Open for the maintainer
+## Open for John
 
 1. A yes or no per package: reference only, optional peer or dev tool, or leave (as the ticket says). The hand-offs recommend: astronomy-engine as an optional peer for events; everything else reference only.
 2. astronomy-bundle: a MIT claim in `package.json` with no LICENSE file on the repo.
