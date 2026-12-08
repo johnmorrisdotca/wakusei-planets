@@ -1,6 +1,6 @@
 # The 1.0 criteria (DRAFT 1)
 
-**Status: a draft for John's review. Not published on the docs site.** Built from the conventions draft (`api-conventions.md`, MODULES-540 and 552): its promise is that 1.0 is firm about **positions and time** and ships sky events as experimental. Each item is marked done, partly or not yet, with the evidence in the code at 69b33ca (version 0.60.0). The ticket's own wording of the quality bar was not available to the author of this draft, so the items follow the conventions' rules; John should compare them with the ticket.
+**Status: a draft for the maintainer's review. Not published on the docs site.** Built from the conventions draft (`api-conventions.md`, MODULES-540 and 552): its promise is that 1.0 is firm about **positions and time** and ships sky events as experimental. Each item is marked done, partly or not yet, with the evidence in the code at 69b33ca (version 0.60.0). The ticket's own wording of the quality bar was not available to the author of this draft, so the items follow the conventions' rules; the maintainer should compare them with the ticket.
 
 ## Checklist
 
@@ -31,6 +31,6 @@
 - [x] **done** Coverage floor and size budget in CI (feat/551-test-floors) and the "How we test" guide.
 
 ### Release (1.0 itself)
-- [ ] **not yet** John has settled the conventions and the migration plan; every old name has its alias and its known-answer test; the deprecation notes are in the doc comments.
+- [ ] **not yet** the maintainer has settled the conventions and the migration plan; every old name has its alias and its known-answer test; the deprecation notes are in the doc comments.
 - [ ] **not yet** The first stable promise is written down (positions and time) with the experimental list (events) beside it.
 - [ ] **not yet** A decision on what, if anything, 1.0 removes: nothing is removed before it (rule 11).
