@@ -1,8 +1,8 @@
 # API conventions (DRAFT 3)
 
-**Status: a draft for John to read and change. Not published on the docs site, not in the README, not a promise.** Nothing here is built unless it says "today". Tickets: MODULES-540 and MODULES-552. Where each area stands is `docs/roadmap.md`. Each feature's own design page will name the ticket that builds it.
+**Status: a draft for the maintainer to read and change. Not published on the docs site, not in the README, not a promise.** Nothing here is built unless it says "today". Tickets: MODULES-540 and MODULES-552. Where each area stands is `docs/roadmap.md`. Each feature's own design page will name the ticket that builds it.
 
-**Reviewed by:** John, and a second developer (2026-11-07, two rounds), whose points are built in below and marked (R). Every open question of draft 2 is now answered.
+**Reviewed by:** the maintainer, and a second developer (2026-11-07, two rounds), whose points are built in below and marked (R). Every open question of draft 2 is now answered.
 
 The ambition is one consistent API for the whole sky, so that someone who finds this package rarely needs another. That is a long-term aim. For 1.0 the promise is smaller and firmer: **positions and time** (R). Sky events are designed now, so the foundations are tested against them, and ship as explicitly experimental during 0.x until their search bounds, local-day meaning, missing-event behaviour and accuracy are validated.
 
