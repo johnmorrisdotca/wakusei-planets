@@ -6,7 +6,7 @@ import { pageCreditsHtml, pageHeaderHtml, type PageTexts } from "@johnmorrisdotc
 import { WORDS } from "../demo/words.js";
 import { BODIES, MOONS_OF } from "../src/facts.ts";
 import { MOON_PAGE_HOSTS, moonPage, type MoonPageHost } from "../src/moon-pages/data.ts";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "./family-template.mjs";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 const id = "wakusei-planets";
 /** Where every data credit is written in full. */
