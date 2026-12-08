@@ -966,7 +966,7 @@
     "orbiters:refresh": "python3 -I scripts/make-orbiter-data.py --brief --cache \"$HOME/.cache/wakusei-planets/horizons-orbiters\"",
     "family:readme": "kazoku-family-readme",
     "readme:images": "node scripts/readme-images.mjs",
-    "site": "pnpm build && node scripts/site.ts && kazoku-family-css site",
+    "site": "pnpm build && node scripts/site.ts && kazoku-family-css site && kazoku-parts site",
     "dev": "pnpm site && node scripts/dev.ts",
     "test:demo": "pnpm site && kazoku-docs-site build && node scripts/awake.mjs playwright test --project=chromium-desk --project=chromium-phone --project=webkit-desk --project=webkit-phone",
     "test:demo:one": "pnpm site && kazoku-docs-site build && node scripts/awake.mjs playwright test",
