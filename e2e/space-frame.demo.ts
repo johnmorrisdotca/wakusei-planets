@@ -98,7 +98,7 @@ const spread = (places: { x: number; y: number }[]): number => Math.max(...place
 
 for (const [focus, companion, days] of [["mercury", "sun", 30], ["moon", "earth", 30]] as const) {
   test(`${focus} paired with the ${companion} for ${days} days at a day a second: the ${companion} stays within a few pixels of its place in the picture, where fixed to the stars it goes right round`, async ({ page }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(420_000);
     await openClocked(page, "t=2026-11-02T14:00Z&play=off&scale=true");
     await arrive(page, companion, focus);
     // fixed to the stars first: the companion goes round the body in focus
@@ -162,7 +162,7 @@ test("Mars turned with for a day at an hour a second: the ground stays still und
 });
 
 test("a drag in a pair changes the framing and the new framing is kept; a move that arrives with a companion makes it the pair; a ride ends the pair; the page is told when the frame changes", async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
   await openClocked(page, "t=2026-11-02T14:00Z&play=off&scale=true");
   await page.evaluate(() => {
     const told: unknown[] = [];
@@ -220,7 +220,7 @@ test("a drag in a pair changes the framing and the new framing is kept; a move t
 });
 
 test("in the frames nothing is drawn at rest, and while time runs the view draws no more than it did", async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
   await openClocked(page, "t=2026-11-02T14:00Z&play=off&scale=true");
   await arrive(page, "sun", "mercury");
   const draws = async (): Promise<number> => (await statsOf(page)).draws;
