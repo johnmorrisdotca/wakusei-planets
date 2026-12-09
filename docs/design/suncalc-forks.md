@@ -1,6 +1,6 @@
 # suncalc 1.x and its forks (DRAFT 1)
 
-**Status: a draft for the maintainer to read and change. Not published on the docs site, not a promise.** Ticket: MODULES-537. Read online on 2026-11-17: GitHub pages and raw files only (npmjs.com answered 403 to the fetch tool, so npm metadata is read from the repos' own `package.json` and from npm.io). No code was copied and no package was installed.
+**Status: a draft for John to read and change. Not published on the docs site, not a promise.** Ticket: MODULES-537. Read online on 2026-11-17: GitHub pages and raw files only (npmjs.com answered 403 to the fetch tool, so npm metadata is read from the repos' own `package.json` and from npm.io). No code was copied and no package was installed.
 
 ## The audit: what main has today (69b33ca)
 
@@ -40,7 +40,7 @@ One thing to confirm: a web search on 2026-11-17 reported suncalc on npm at 2.1.
 
 Reading: all three forks carry the upstream BSD-2-Clause text (the licence of a dev-only oracle would be satisfied by keeping the notice) but **none declares a licence in its npm metadata**, so a tool that reads npm (licence checkers, `pnpm licenses`) would flag them as unlicensed. The fetch tool summarised the LICENSE files; it said none names the licence in the file, which is normal for the BSD text. These are readings of a summarised page, and a human check of the three files is cheap.
 
-Recommendation: **do not add suncalc2, suncalc3 or suncalc-ts as oracles.** suncalc2 is suncalc 1 with one change (the nadir moved from past to future, per its changelog); suncalc-ts is suncalc2 retyped; both would give numbers suncalc 1.9.0 already gives, and cost an "unlicensed in metadata" flag. suncalc3 differs mainly in names and extra functions, which the oracle grid would not compare anyway. If the maintainer wants the nadir difference tested, it can be a fixed expectation in our own test, with no package.
+Recommendation: **do not add suncalc2, suncalc3 or suncalc-ts as oracles.** suncalc2 is suncalc 1 with one change (the nadir moved from past to future, per its changelog); suncalc-ts is suncalc2 retyped; both would give numbers suncalc 1.9.0 already gives, and cost an "unlicensed in metadata" flag. suncalc3 differs mainly in names and extra functions, which the oracle grid would not compare anyway. If John wants the nadir difference tested, it can be a fixed expectation in our own test, with no package.
 
 ## What the forks add over suncalc 2.1
 
@@ -66,11 +66,11 @@ The README of suncalc3 contradicts itself on the deprecated names (sunrise maps 
 ## Plan for the missing parts
 
 1. **Oracle grid for legacy (no download).** Extend `test/suncalc.test.ts` with suncalc 1.9.0 (`suncalc1`, already there): legacy Sun azimuth against its azimuth to 0.01 rad, `getMoonPosition` altitude, azimuth and distance to the Moon-theory limit, and `getTimes` solar noon and sunrise within the limit its missing delta T allows (measure first, then loosen a little, as the existing tests do). Same grid of places and days.
-2. **Additions worth making to `/suncalc`**, all pure functions on the same engine, none from the forks' code, each a separate ticket so the maintainer can pick: (a) `getMoonPhases`-style next-phase dates (new, first quarter, full, last quarter), which the Moon theory supports with a root find on the phase angle; (b) the Sun's time at an azimuth; (c) a named phase (eight names) as a plain function, English only, names left to the app for JA. Leave out suncalc3's alias names and `...Degrees` fields.
-3. **Not in `/suncalc/legacy`.** The legacy entry exists so old code changes one import; it should not grow suncalc3's names. If a suncalc3 user is wanted, a third thin entry is possible, but only after (2) and only on the maintainer's yes.
+2. **Additions worth making to `/suncalc`**, all pure functions on the same engine, none from the forks' code, each a separate ticket so John can pick: (a) `getMoonPhases`-style next-phase dates (new, first quarter, full, last quarter), which the Moon theory supports with a root find on the phase angle; (b) the Sun's time at an azimuth; (c) a named phase (eight names) as a plain function, English only, names left to the app for JA. Leave out suncalc3's alias names and `...Degrees` fields.
+3. **Not in `/suncalc/legacy`.** The legacy entry exists so old code changes one import; it should not grow suncalc3's names. If a suncalc3 user is wanted, a third thin entry is possible, but only after (2) and only on John's yes.
 4. **NOTICE.** When oracle step 1 lands, `NOTICE.md` already names suncalc 1.9.0; no change. If a fork were ever used, its licence line would go there.
 
-## What the maintainer must approve
+## What John must approve
 
 - Not adding suncalc2, suncalc3 or suncalc-ts as devDependencies (recommended). Adding any is a download and a new dependency; none was installed.
 - Whether to bump suncalc 2.1.2 to 2.1.4 if that version exists (unchecked).
