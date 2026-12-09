@@ -13,7 +13,7 @@ description: 天体の名前をその球面に書きます。映画のタイト�
 <wakusei-space time="2026-11-02T14:00Z" body-label="etched" body-label-repeat="both" lang="ja"></wakusei-space>
 ```
 
-オンにしたときの既定は、決めた組み合わせです。**Michroma、`painted`、強さは半分、名前は一つ、赤道上、天体とともに回る**。
+オンにしたときの既定は John の選んだ組み合わせです。**Michroma、`painted`、強さは半分、名前は一つ、赤道上、天体とともに回る**。
 
 ## 属性
 
