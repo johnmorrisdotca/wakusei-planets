@@ -359,7 +359,9 @@ test("the page has every control in the page's own style, in both languages, and
     expect(small, `${tab}: every button is a finger wide`).toEqual([]);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
   await page.locator("kazoku-language-picker button", { hasText: "日本語" }).click();
+  await page.keyboard.press("Escape");
   expect(await page.locator("#sel-name").textContent()).toBeTruthy();
   expect(problems).toEqual([]);
 });

@@ -27,7 +27,6 @@ await writeFile(at("site/kazoku-parts.src.js"), `import "@johnmorrisdotca/kazoku
 await build({ entryPoints: [at("site/kazoku-parts.src.js")], outfile: at("site/kazoku-parts.js"), bundle: true, format: "esm", minify: true, logLevel: "silent", absWorkingDir: at("") });
 await rm(at("site/kazoku-parts.src.js"));
 await cp(at("demo/demo.css"), at("site/demo.css"));
-await cp(at("demo/family.css"), at("site/family.css"));
 if (existsSync(at("textures"))) await cp(at("textures"), at("site/textures"), { recursive: true });
 // chikyu-earth's pictures of the Earth (NASA's, public domain: its day, night, clouds and water), for the page that asks for its realistic Earth in the shaded looks (`earth-from=chikyu` in the address, `earth-texture-base` on the body)
 for (const name of ["day", "night", "clouds", "water"]) {

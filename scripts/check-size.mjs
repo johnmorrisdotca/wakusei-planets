@@ -10,7 +10,7 @@
 //   pnpm size:budget:update   measure and rewrite scripts/size-baseline.json: for a growth you mean, in the same commit, with the reason in the CHANGELOG
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { measureBundles } from "./docs-site.mjs";
+import { measureBundles } from "@johnmorrisdotca/kazoku-ui/docs-site";
 
 /** How much an entry may grow over its baseline: 5 per cent. */
 export const MARGIN = 0.05;

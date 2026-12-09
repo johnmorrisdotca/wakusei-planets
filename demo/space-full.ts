@@ -15,10 +15,10 @@ const params = new URLSearchParams(location.search);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 controls.setAttribute("lang", chooser()?.lang ?? "en");
-// links with a date or a speed are respected; otherwise it moves
+// links with a date or a speed are respected; otherwise it moves. The speed is set before the date, so the date is never moved on by the speed the page's markup starts with.
+space.speed = params.has("speed") ? Number(params.get("speed")) || 0 : reduced ? 0 : 3600;
 if (params.has("t")) space.setAttribute("time", params.get("t")!);
 if (params.has("scale")) space.setAttribute("scale", params.get("scale")!);
-space.speed = params.has("speed") ? Number(params.get("speed")) || 0 : reduced ? 0 : 3600;
 
 /** The moment shown, in the device's own time. */
 const local = (ms: number): string => new Date(ms).toLocaleString(chooser()?.lang === "ja" ? "ja-JP" : "en-CA", { dateStyle: "medium", timeStyle: "medium" });

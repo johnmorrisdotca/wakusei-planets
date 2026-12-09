@@ -6,6 +6,7 @@ const URL = "/wakusei-planets/";
 
 test("the page has the family's header, ten bodies, and draws the chosen one", async ({ page }) => {
   await page.goto(`${URL}?look=line&body=saturn`);
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
   await expect(page.locator("kazoku-language-picker")).toBeVisible();
   await expect(page.locator("kazoku-theme-switch")).toBeVisible();
   await expect(page.locator("#tiles .tile")).toHaveCount(10);
