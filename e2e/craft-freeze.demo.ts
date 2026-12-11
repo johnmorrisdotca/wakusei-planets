@@ -65,8 +65,15 @@ test("playing, a frame is asked for each page frame and the page changes with ea
   expect(await seen(page), "nothing asked for and nothing changed while paused").toEqual({ frames: 0, craft: 0, mutations: 0 });
   // play again: it starts again from the button
   await page.locator("#play").click();
-  await advance(page, 500);
-  expect((await seen(page)).craft, "playing again asks for frames again").toBeGreaterThan(20);
+  // on a phone the button is below the chart, and the page runs only while its chart is on the screen
+  await page.locator("#chart").scrollIntoViewIfNeeded();
+  // the page learns that the chart is back on the screen a few frames later, in real time
+  await expect
+    .poll(async () => {
+      await advance(page, 100);
+      return (await seen(page)).craft;
+    }, "playing again asks for frames again")
+    .toBeGreaterThan(20);
 });
 
 test("a hidden tab asks for no frames, and the page plays again when it is seen", async ({ page }) => {

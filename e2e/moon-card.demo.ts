@@ -18,6 +18,8 @@ test("the dated Moon card updates its phase and local readings", async ({ page }
 test("the Moon card saves the three wallpaper formats", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "capture the painted card in software GL");
   await page.goto("/wakusei-planets/moon-card.html?lang=en&t=2026-06-26T12:00:00Z");
+  // the card draws its still once it is on the screen, and on a phone it starts below the fold
+  await page.locator("#moon-date-view").scrollIntoViewIfNeeded();
   await expect(page.locator("#moon-date-view")).toHaveAttribute("data-state", /still|live/, { timeout: 60_000 });
   await page.locator("#moon-date-size").selectOption("tall");
   const save = async (format: string): Promise<Buffer> => {
