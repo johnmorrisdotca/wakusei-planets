@@ -32,6 +32,9 @@ async function openHeld(page: Page): Promise<void> {
   });
   await page.goto("/wakusei-planets/craft.html?lang=en");
   await expect(page.locator("#where")).toContainText("au", { timeout: 30_000 });
+  await page.locator("#chart").scrollIntoViewIfNeeded();
+  // IntersectionObserver delivers visibility independently of the page's clock.
+  await expect.poll(async () => (await seen(page)).craft).toBeGreaterThan(0);
   await page.clock.pauseAt(new Date(Date.now() + 1000));
 }
 /** Let `ms` of the page's time pass, a frame at a time. */
