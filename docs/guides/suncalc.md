@@ -31,6 +31,7 @@ console.log(Object.keys(getMoonTimes(noon, vancouver.lat, vancouver.lng, -480)))
 | `getPosition(date, lat, lng)` | the Sun's `azimuth` (degrees clockwise from north) and apparent `altitude` (degrees, refraction included) |
 | `getTimes(date, lat, lng, height?, utcOffset?)` | `nadir`, `nightEnd`, `nauticalDawn`, `dawn`, `sunrise`, `sunriseEnd`, `goldenHourEnd`, `solarNoon`, `goldenHour`, `sunsetStart`, `sunset`, `dusk`, `nauticalDusk`, `night` as `Date`s, `null` for one that does not happen, and `alwaysUp` or `alwaysDown` at the poles |
 | `addTime(angle, riseName, setName)` and `times` | your own times, when the Sun reaches an altitude |
+| `getEquationOfTime(date)` | the equation of time in minutes: how far a sundial is ahead of a clock keeping mean solar time (positive when the Sun crosses the meridian before mean noon), the same at every place, between about -14.2 in early February and +16.4 in early November |
 | `getMoonPosition(date, lat, lng)` | `azimuth`, `altitude`, `distance` (km) and `parallacticAngle` |
 | `getMoonIllumination(date?)` | `fraction` lit, `phase` (0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter), `angle` of the bright limb and `waxing` |
 | `getMoonTimes(date, lat, lng, utcOffset?)` | `rise`, `set`, `transit` and `lowerTransit`, each absent on a day without it, and `alwaysUp` or `alwaysDown` |

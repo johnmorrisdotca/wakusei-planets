@@ -1,7 +1,7 @@
 // The sun and moon from a place, with the names, arguments and results of suncalc 2 (degrees, azimuth clockwise from north), written from the public methods on this package's own positions:
 // the Sun from VSOP87B, the Moon from ELP2000-82B, with parallax, refraction and the Earth's turn. Its rise and set times are within half a second of JPL Horizons for both,
 // where suncalc 2.1.2 is within 5 to 7 seconds (scripts/compare/rise-set.ts). Pure: no DOM, no three.js. `import { getTimes } from "@johnmorrisdotca/wakusei-planets/suncalc"` instead of from "suncalc" changes nothing else.
-import { horizontalOf, moonEquatorial, moonPhase, refraction, sunEquatorial } from "./sky/engine.ts";
+import { equationOfTime, horizontalOf, moonEquatorial, moonPhase, refraction, sunEquatorial } from "./sky/engine.ts";
 import { dayWindow, moment, moonDay, place, sunDay } from "./sky/events.ts";
 
 /**
@@ -187,6 +187,23 @@ export function getMoonPosition(date: Date | number, lat: number, lng: number): 
   const moon = moonEquatorial(ms);
   const h = horizontalOf(moon, ms, place(lat, lng));
   return { azimuth: h.azimuth, altitude: h.altitude + refraction(h.altitude), distance: moon.distanceKm, parallacticAngle: h.parallacticAngle };
+}
+
+/**
+ * The equation of time: how far a sundial is ahead of a clock keeping mean solar time, in minutes. It is the same everywhere on the Earth on a given moment, between about -14.2 (early February) and +16.4 (early November).
+ *
+ * @param date - The moment, as a `Date` (or milliseconds since 1970).
+ * @returns Minutes, positive when the Sun crosses the meridian before mean noon.
+ *
+ * @example
+ * ```ts
+ * import { getEquationOfTime } from "@johnmorrisdotca/wakusei-planets/suncalc";
+ *
+ * console.log(getEquationOfTime(new Date(Date.UTC(2026, 10, 3, 12))).toFixed(1));
+ * ```
+ */
+export function getEquationOfTime(date: Date | number): number {
+  return equationOfTime(moment(date));
 }
 
 /**

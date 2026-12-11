@@ -31,6 +31,7 @@ console.log(Object.keys(getMoonTimes(noon, tokyo.lat, tokyo.lng, 540)));
 | `getPosition(date, lat, lng)` | 太陽の `azimuth` (北から時計回りの度) と見かけの `altitude` (度。大気差を含む) |
 | `getTimes(date, lat, lng, height?, utcOffset?)` | `nadir`、`nightEnd`、`nauticalDawn`、`dawn`、`sunrise`、`sunriseEnd`、`goldenHourEnd`、`solarNoon`、`goldenHour`、`sunsetStart`、`sunset`、`dusk`、`nauticalDusk`、`night` を `Date` で返します。その日に起きないものは `null` で、極では `alwaysUp` か `alwaysDown` が付きます |
 | `addTime(angle, riseName, setName)` と `times` | 太陽がある高度になる時刻を、自分で足せます |
+| `getEquationOfTime(date)` | 均時差 (分)。日時計が、平均太陽時で動く時計より何分進んでいるか (太陽が平均太陽時の正午より前に南中するときが正)。どの場所でも同じ値で、2月はじめの約 -14.2 から 11月はじめの約 +16.4 まで変わる |
 | `getMoonPosition(date, lat, lng)` | `azimuth`、`altitude`、`distance` (km)、`parallacticAngle` |
 | `getMoonIllumination(date?)` | 光っている割合 `fraction`、`phase` (0 が新月、0.25 が上弦、0.5 が満月、0.75 が下弦)、明るい縁の向き `angle`、満ちていくか `waxing` |
 | `getMoonTimes(date, lat, lng, utcOffset?)` | `rise`、`set`、`transit`、`lowerTransit`。ない日はそのキーがありません。月が出ずっぱり、沈みっぱなしの日は `alwaysUp` か `alwaysDown` |

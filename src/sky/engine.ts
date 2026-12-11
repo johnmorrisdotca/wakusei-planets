@@ -55,6 +55,15 @@ export function sunEquatorial(ms: number): Equatorial {
   return toEquatorial(eclipticJ2000ToTrueEquatorialOfDate(aberrated, T), distanceAu * AU_KM);
 }
 
+/** The equation of time in minutes (Meeus ch. 28): the Sun's mean longitude less its apparent right ascension, with the nutation put back. Positive when a sundial is ahead of a clock. */
+export function equationOfTime(ms: number): number {
+  const T = julianCenturies(ms);
+  const n = nutation(T);
+  const meanLongitude = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  const degrees = meanLongitude - 0.0057183 - sunEquatorial(ms).rightAscension + n.longitude * Math.cos(n.meanObliquity + n.obliquity) * DEG;
+  return ((((degrees + 180) % 360) + 360) % 360 - 180) * 4;
+}
+
 /** The Moon as seen from the Earth's centre: the apparent place of date, with the light time (the Moon is about 1.3 seconds away) and nutation. */
 export function moonEquatorial(ms: number): Equatorial {
   const T = julianCenturies(ms);
