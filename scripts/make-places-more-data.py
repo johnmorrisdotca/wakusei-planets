@@ -195,7 +195,7 @@ SITES = {
         dict(name="MASCOT", ja="マスコット", gcat="MASCOT", kind="landing", outcome="soft", note="the German-French lander, which worked for about 17 hours"),
     ],
     "bennu": [
-        dict(name="OSIRIS-REx", ja="オサイリス・レックス", gcat="OSIRIS-REx", kind="landing", outcome="soft", site="Nightingale", note="touch-and-go sampling"),
+        dict(name="OSIRIS-REx", ja="オシリス・レックス", gcat="OSIRIS-REx", kind="landing", outcome="soft", site="Nightingale", note="touch-and-go sampling"),
     ],
     "dimorphos": [
         dict(name="DART", ja="DART", gcat="DART", kind="impact", outcome="impact", note="the kinetic impactor, at 6.14 km/s",

@@ -35,7 +35,7 @@ TYPE_WORDS = {
     "Fossa, fossae": ("trough", "溝"), "Labes, labēs": ("landslide", "地すべり"), "Labyrinthus, labyrinthi": ("labyrinth", "迷路地形"), "Lacus, lacūs": ("lake", "湖"), "Landing site name": ("landing site", "着陸地点"),
     "Lingula, lingulae": ("lobe", "舌状地形"), "Mare, maria": ("sea", "海"), "Mensa, mensae": ("mesa", "台地"), "Mons, montes": ("mountain", "山"), "Oceanus, oceani": ("ocean", "大洋"),
     "Palus, paludes": ("marsh", "沼"), "Patera, paterae": ("patera", "パテラ"), "Planitia, planitiae": ("plain", "平原"), "Planum, plana": ("plateau", "高原"), "Promontorium, promontoria": ("cape", "岬"),
-    "Rima, rimae": ("rille", "リル"), "Rupes, rupēs": ("scarp", "崖"), "Scopulus, scopuli": ("scarp", "崖"), "Serpens, serpentes": ("serpent", "蛇行地形"), "Sinus, sinūs": ("bay", "入り江"),
+    "Rima, rimae": ("rille", "リル"), "Rupes, rupēs": ("scarp", "断崖"), "Scopulus, scopuli": ("scarp", "崖"), "Serpens, serpentes": ("serpent", "蛇行地形"), "Sinus, sinūs": ("bay", "入り江"),
     "Sulcus, sulci": ("furrows", "溝状地形"), "Terra, terrae": ("land", "大陸"), "Tholus, tholi": ("dome", "ドーム"), "Unda, undae": ("dunes", "砂丘"), "Macula, maculae": ("spot", "斑"), "Astronaut-named features": ("feature named for an astronaut", "宇宙飛行士にちなんだ地形"), "Statio": ("landing site", "着陸地点"), "Vallis, valles": ("valley", "谷"), "Vastitas, vastitates": ("lowland", "低地"),
 }
 # The names a page shows for GCAT's technical object names, from the catalogue's own comments, pieces and site names (the lunar module of Apollo 11 is "LM 5 DS" there); anything else keeps GCAT's name
@@ -68,13 +68,13 @@ JA_NAMES = {
 DISPLAY.update({"ALS Luna-7": "Luna 7", "ALS Luna-8": "Luna 8", "E-6 No 10 SA (Luna-5)": "Luna 5", "Luna-15 KT (E-8-5 No. 401)": "Luna 15", "Luna-18 KT (E-8-5 No. 407)": "Luna 18", "Ranger Capsule 13": "Ranger 4", "Lunar Orbiter I": "Lunar Orbiter 1", "Luna-25": "Luna 25"})
 # More Japanese names (ours) for the missions that have a usual one; the rest keep the English name
 JA_NAMES.update({
-    "Ranger 6": "レインジャー6号", "Ranger 7": "レインジャー7号", "Ranger 8": "レインジャー8号", "Ranger 9": "レインジャー9号", "Surveyor 2": "サーベイヤー2号", "Surveyor 4": "サーベイヤー4号",
-    "Lunar Orbiter 1": "ルナ・オービター1号", "Ranger 4": "レインジャー4号", "Lunar Orbiter 2": "ルナ・オービター2号", "Lunar Orbiter 3": "ルナ・オービター3号", "Lunar Orbiter 4": "ルナ・オービター4号", "Lunar Orbiter 5": "ルナ・オービター5号",
+    "Ranger 6": "レンジャー6号", "Ranger 7": "レンジャー7号", "Ranger 8": "レンジャー8号", "Ranger 9": "レンジャー9号", "Surveyor 2": "サーベイヤー2号", "Surveyor 4": "サーベイヤー4号",
+    "Lunar Orbiter 1": "ルナ・オービター1号", "Ranger 4": "レンジャー4号", "Lunar Orbiter 2": "ルナ・オービター2号", "Lunar Orbiter 3": "ルナ・オービター3号", "Lunar Orbiter 4": "ルナ・オービター4号", "Lunar Orbiter 5": "ルナ・オービター5号",
     "Luna 5": "ルナ5号", "Luna 7": "ルナ7号", "Luna 8": "ルナ8号", "Luna 15": "ルナ15号", "Luna 18": "ルナ18号", "Luna 25": "ルナ25号",
-    "Hiten": "ひてん", "Lunar Prospector": "ルナ・プロスペクター", "SMART-1": "スマート1号", "Chang'e-1": "嫦娥1号", "Okina": "おきな", "Kaguya": "かぐや", "B'reshit": "ベレシート", "Longjiang 2": "龍江2号",
+    "Hiten": "ひてん", "Lunar Prospector": "ルナ・プロスペクター", "SMART-1": "スマート1", "Chang'e-1": "嫦娥1号", "Okina": "おきな", "Kaguya": "かぐや", "B'reshit": "ベレシート", "Longjiang 2": "龍江2号",
     "Vikram": "ヴィクラム (チャンドラヤーン2号)", "Hakuto-R M1": "HAKUTO-R ミッション1", "Resilience": "レジリエンス", "Beagle 2": "ビーグル2", "Mars Polar Lander": "マーズ・ポーラー・ランダー",
     "Intrepid": "インテピッド", "Antares": "アンタレス", "Falcon": "ファルコン", "Challenger": "チャレンジャー", "Apollo 16 Subsatellite": "アポロ16号 子衛星", "Chang'e-5 Shangsheng Qi": "嫦娥5号 上昇機", "Chang'e-6 Shangsheng Qi": "嫦娥6号 上昇機",
-    "DS2 Scott Probe": "ディープ・スペース2 (スコット)", "DS2 Amundsen Probe": "ディープ・スペース2 (アムンゼン)", "Schiaparelli": "スキアパレッリ", "PROP-M": "PROP-M",
+    "DS2 Scott Probe": "ディープ・スペース2 (スコット)", "DS2 Amundsen Probe": "ディープ・スペース2 (アムンセン)", "Schiaparelli": "スキアパレッリ", "PROP-M": "PROP-M",
 })
 # Named corrections to GCAT's comments: the catalogue's row for Challenger Memorial Station (Opportunity's lander) has lost the first letter ("ander delivered rover to surface"), and Curiosity's reads "Rover, still active",
 # which goes stale the day the rover stops; the table says what a place is, not what it is doing now (an end date is in `until` where the catalogue has one)

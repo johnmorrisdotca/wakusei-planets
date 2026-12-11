@@ -42,7 +42,7 @@ export const SEARCH_TYPES: readonly (readonly [string, string, string])[] = [["A
 ["Promontorium, promontoria","cape","岬"],
 ["Regio, regiones","region","領域"],
 ["Rima, rimae","rille","リル"],
-["Rupes, rupēs","scarp","崖"],
+["Rupes, rupēs","scarp","断崖"],
 ["Satellite Feature","satellite crater","付随クレーター"],
 ["Saxum, saxa","boulder","岩塊"],
 ["Scopulus, scopuli","scarp","崖"],
