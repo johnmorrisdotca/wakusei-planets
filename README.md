@@ -670,11 +670,13 @@ console.log(pose.pole.length);
 
 ```sh
 pnpm install
-pnpm check         # lint, types, unit tests, the build and the packed package
+pnpm lint          # Biome
+pnpm test:coverage # Vitest with coverage floors
+pnpm check         # lint, strict TypeScript, coverage, build and package checks
 pnpm test:readme   # every ts block of the README, type-checked and run against the packed package
 pnpm test:usage    # every way of using it in the README and the guides, built and opened
 pnpm docs:check    # the reference site's checks
-pnpm test:demo     # the demo and the docs site in a real browser
+pnpm test:demo     # Playwright with screenshots and axe for the demo and docs
 pnpm dev           # the demo on http://127.0.0.1:8225/wakusei-planets/
 ```
 

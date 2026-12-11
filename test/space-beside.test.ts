@@ -1,6 +1,6 @@
 // The view from beside a moon (the camera beyond the moon and off the line to its planet): the moon is large, the planet is in view behind it and never hidden by it, in both scales and in any shape of view.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { besideMoon, BESIDE_RADII, type BesideInput } from "../src/space/index.ts";
 import { add, cross, dot, length, RAD, scale, unit, type Vec3 } from "../src/vec.ts";
 

@@ -1,7 +1,7 @@
 // The places on any body in the space view, without a browser: the list keyed by body read as `earth-places` is, the layout of several bodies in one draw on chikyu-earth's layout, the rows of a search list made into beams, and the ids a
 // favourites page saved turned back into rows. (The element's drawing, the press and the cover are the e2e test's: e2e/space-body-places.demo.ts.)
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { layoutPlaces, readPlaces } from "@johnmorrisdotca/chikyu-earth/markers";
 import { readBodyPlaces } from "../src/earth-places.ts";
 import { hitToBodyPlace, loadPlaceHits, loadPlaceSearch } from "../src/places/search.ts";

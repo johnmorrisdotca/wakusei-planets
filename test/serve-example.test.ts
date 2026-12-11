@@ -3,10 +3,10 @@ import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
 import { createServer } from "node:net";
-import { test } from "node:test";
+import { test } from "vitest";
 
 test("the self-hosted example answers queries and rejects bad input", async () => {
-  const port = 8248;
+  const port = Number(process.env.SERVE_TEST_PORT ?? 8248);
   const probe = createServer();
   await new Promise<void>((resolve, reject) => { probe.once("error", reject); probe.listen(port, "127.0.0.1", resolve); });
   await new Promise<void>((resolve, reject) => probe.close((error) => error ? reject(error) : resolve()));

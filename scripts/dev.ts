@@ -18,7 +18,7 @@ const types: Record<string, string> = {
 createServer((req, res) => {
   void (async () => {
     let url = (req.url ?? "/").split("?")[0].replace(/^\/wakusei-planets\/?/, "/");
-    if (url === "/") url = "/index.html";
+    if (url.endsWith("/")) url += "index.html";
     const path = join(root, normalize(url));
     try {
       const body = await readFile(path);

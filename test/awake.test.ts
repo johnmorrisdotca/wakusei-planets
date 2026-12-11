@@ -1,7 +1,7 @@
 // A long local browser check holds the Mac awake (MODULES-572): an idle-sleep assertion on macOS, and the same command everywhere else.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import { test } from "vitest";
 import { awakeCommand } from "../scripts/awake.ts";
 
 test("a Mac wraps the command in an idle-sleep assertion and nowhere else changes it", () => {

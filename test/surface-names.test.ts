@@ -1,6 +1,6 @@
 // Names written on a body: fame first, then size, only the side facing the camera, and more of them as the body grows on the screen.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { marksToShow, placeRank, readSurfaceNames, surfacePoint, type SurfaceView } from "../src/place-marks.ts";
 import { PLACES_MARS } from "../src/data/places-mars.ts";
 import { PLACES_MOON } from "../src/data/places-moon.ts";

@@ -8,5 +8,5 @@
     "esbuild": "0.25.12",
     "suncalc": "2.1.2"
   },
-  "packageManager": "pnpm@10.28.0"
+  "packageManager": "pnpm@10.34.10"
 }

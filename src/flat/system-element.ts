@@ -87,7 +87,7 @@ interface Mk {
 }
 type Chosen = { kind: "mark"; id: string } | { kind: "belt"; id: string; index: number };
 
-const escape = (text: string): string => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+const escapeMarkup = (text: string): string => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const flag = (value: string | null): boolean => value !== null && !/^(off|false|no|0)$/i.test(value.trim());
 const finite = (value: string | null, fallback: number): number => (value === null || value.trim() === "" || !Number.isFinite(Number(value)) ? fallback : Number(value));
 const readTime = (value: string | null): number | "now" => {
@@ -1120,21 +1120,21 @@ export class WakuseiFlatSystem extends HTMLElement {
     (this.shadowRoot!.querySelector("#help") as HTMLElement).textContent = `${saySystem(lang, "help")} ${saySystem(lang, this.#spacing === "squeezed" ? "scaleNoteSqueezed" : "scaleNoteTrue", { rings: SYSTEM_RINGS.filter((au) => au <= 100).join(", ") })}`;
     bar.setAttribute("role", "toolbar");
     bar.setAttribute("aria-label", saySystem(lang, "controls"));
-    const button = (act: string, label: string, extra = ""): string => `<button type="button" data-act="${act}"${extra}>${escape(label)}</button>`;
+    const button = (act: string, label: string, extra = ""): string => `<button type="button" data-act="${act}"${extra}>${escapeMarkup(label)}</button>`;
     const rows: string[] = [];
     const first: string[] = [];
     if (wants.has("centre"))
-      for (const id of ["sun", "earth"]) first.push(button("centre", saySystem(lang, id), ` data-id="${id}" aria-label="${escape(saySystem(lang, "centreOn", { where: saySystem(lang, id) }))}" aria-pressed="false"`));
+      for (const id of ["sun", "earth"]) first.push(button("centre", saySystem(lang, id), ` data-id="${id}" aria-label="${escapeMarkup(saySystem(lang, "centreOn", { where: saySystem(lang, id) }))}" aria-pressed="false"`));
     first.push(`<span class="gap"></span>`);
-    if (wants.has("zoom")) first.push(button("zoomout", "−", ` aria-label="${escape(saySystem(lang, "zoomOut"))}"`), button("zoomin", "+", ` aria-label="${escape(saySystem(lang, "zoomIn"))}"`));
+    if (wants.has("zoom")) first.push(button("zoomout", "−", ` aria-label="${escapeMarkup(saySystem(lang, "zoomOut"))}"`), button("zoomin", "+", ` aria-label="${escapeMarkup(saySystem(lang, "zoomIn"))}"`));
     if (wants.has("orbits")) first.push(button("orbits", saySystem(lang, "orbits"), ` aria-pressed="false"`));
     if (wants.has("track")) first.push(button("track", saySystem(lang, "track"), ` aria-pressed="false"`));
     if (wants.has("scale")) first.push(button("scale", saySystem(lang, "scaleSqueezed"), ` aria-pressed="false"`));
     if (first.length > 1) rows.push(`<div class="row">${first.join("")}</div>`);
     if (wants.has("chips")) {
       const counts: Record<SystemLayer, number> = { planets: 9, dwarfs: SYSTEM_DWARFS.length, belts: BELT_TOTAL_SAMPLE, comets: COMET_COUNT, craft: SPACECRAFT_IDS.length };
-      const chip = (layer: SystemLayer): string => `<button type="button" class="chip" data-act="layer" data-layer="${layer}" aria-pressed="false"><span class="swatch" data-layer="${layer}"></span>${escape(saySystem(lang, layer))} <span class="n">${counts[layer].toLocaleString(lang)}</span></button>`;
-      rows.push(`<div class="row chips" role="group" aria-label="${escape(saySystem(lang, "layersFilter"))}">${SYSTEM_LAYERS.map(chip).join("")}</div>`);
+      const chip = (layer: SystemLayer): string => `<button type="button" class="chip" data-act="layer" data-layer="${layer}" aria-pressed="false"><span class="swatch" data-layer="${layer}"></span>${escapeMarkup(saySystem(lang, layer))} <span class="n">${counts[layer].toLocaleString(lang)}</span></button>`;
+      rows.push(`<div class="row chips" role="group" aria-label="${escapeMarkup(saySystem(lang, "layersFilter"))}">${SYSTEM_LAYERS.map(chip).join("")}</div>`);
     }
     bar.innerHTML = rows.join("");
     // colours go on through the CSS object model: an inline style attribute in the markup would be refused by a strict Content-Security-Policy

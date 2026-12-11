@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonCardData } from "../src/sky.ts";
 
 // NASA SVS Moon Phase and Libration 2026, https://svs.gsfc.nasa.gov/5587/.

@@ -1,6 +1,6 @@
 // The Roadster is one of the spacecraft list: its facts, its path (the same as /roadster), and a search that finds it by its other names.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { ROADSTER, roadsterPosition } from "../src/roadster.ts";
 import { findSpacecraft, loadSpacecraft, SPACECRAFT, SPACECRAFT_IDS, spacecraftPosition } from "../src/spacecraft.ts";
 

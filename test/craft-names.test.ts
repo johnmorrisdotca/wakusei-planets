@@ -1,6 +1,6 @@
 // The craft names: no id or name is a body's, and a search finds every craft by every listed name, however it is spaced or punctuated.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODIES } from "../src/facts.ts";
 import { findSpacecraft, SPACECRAFT, SPACECRAFT_IDS } from "../src/spacecraft.ts";
 

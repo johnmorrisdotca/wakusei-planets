@@ -1,7 +1,7 @@
 // Map projections for the painted maps: every projection round-trips, the shapes and the poles are right, the graticule is cut where it has to be, and the resampler wraps across the seam and holds at the poles.
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { PROJECTED_BODIES } from "../demo/flat-projections.ts";
 import { MERCATOR_LIMIT, PROJECTIONS, fitMap, graticule, isProjection, mapExtent, mapOutline, mapPixels, mapSun, projectMap, resampleMap, unprojectMap, type ProjectionId } from "../src/flat/index.ts";
 

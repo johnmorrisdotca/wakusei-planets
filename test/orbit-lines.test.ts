@@ -1,6 +1,6 @@
 // How faint the space view draws its orbit lines, and which line is under the pointer.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { FAR_LOSS, FAR_RADII, FEW_LINES, LEAST_KEEP, NEAR_RADII, lineAlpha, lineKeep, linesInView, nearestLine, outnessOf, type ScreenLine } from "../src/space/orbit-lines.ts";
 
 test("outness: none within 30 radii, all from 30000, the log of the distance between, rising", () => {

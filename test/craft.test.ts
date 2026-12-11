@@ -1,7 +1,7 @@
 // Eros is drawn as the mesh NASA published, with that model's own picture on its faces.
 import assert from "node:assert/strict";
 import { existsSync, statSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { ARROKOTH_CRAFT } from "../src/data/shapes/arrokoth-craft.ts";
 import { BENNU_CRAFT } from "../src/data/shapes/bennu-craft.ts";
 import { EROS_CRAFT } from "../src/data/shapes/eros-craft.ts";

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { catalogueMoonsOf } from "../src/moon-catalogue.ts";
 import { jupiterMoonChart } from "../src/jupiter-chart.ts";
 

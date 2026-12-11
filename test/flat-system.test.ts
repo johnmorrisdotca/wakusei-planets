@@ -1,6 +1,6 @@
 // The flat solar system: the squeezed scale (the plan's), the view geometry, where the planets, comets, craft and belts are, and the words. The element is played in a real browser (e2e/flat-system.demo.ts); here is everything that is numbers.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { beltPositions, loadBeltBodies } from "../src/belts/index.ts";
 import { toJulianDate } from "../src/clock.ts";
 import { planAt, planRadius } from "../src/plan/index.ts";

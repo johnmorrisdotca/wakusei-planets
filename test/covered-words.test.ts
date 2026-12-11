@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { coveredArrowLabel, COVERED_ARROW_WORDS } from "../src/space/covered-words.ts";
 
 test("a covered arrow's screen-reader words come from the string table", () => {

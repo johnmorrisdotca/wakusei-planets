@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import {
   APPROACH_ALBEDO,

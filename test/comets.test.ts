@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import { COMET_TABLE } from "../src/data/comets.ts";
 import { COMET_ACCURACY, cometDistance, cometFromElements, cometOrbit, cometPerihelia, cometPosition, cometTrust, findComet, listComets } from "../src/comets.ts";

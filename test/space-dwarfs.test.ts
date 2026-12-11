@@ -1,6 +1,6 @@
 // The dwarf planets in the space view: each has a place in the frame, in both scales, and lies on its own orbit line like the planets.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric } from "../src/ephemeris.ts";
 import { frameAt, orbitLine, placeBodies, planetOrbit, radiusIn, SPACE_DWARFS, type ScaleMode } from "../src/space/index.ts";
 import { moonDistance } from "../src/space/scale.ts";

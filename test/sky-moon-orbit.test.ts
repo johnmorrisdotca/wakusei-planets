@@ -3,7 +3,7 @@
 //   perigee:   the same, QUANTITIES 20, 5 min step around 2026-11-25 21:00 UT; apogee: 10 min step around 2026-11-13 18:00 UT: the apsis is where the range rate is zero.
 //   node:      QUANTITIES 31, 10 min step around 2026-11-17 11:50 UT: the Moon's ecliptic latitude, zero at the node.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { ttMinusUtc } from "../src/clock.ts";
 import { lunarApsides, lunarMeanNode, lunarNodes, moonLibration } from "../src/sky.ts";
 

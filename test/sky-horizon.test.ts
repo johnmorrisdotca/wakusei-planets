@@ -3,7 +3,7 @@
 // for an observer at 35.6895 N, 139.6917 E, 0 m (Tokyo), 8 and 9 November 2026 UT, one planet per page (https://ssd.jpl.nasa.gov/api/horizons.api, COMMAND 199, 299, 499, 599, 699, 799 and 899), read on 2026-11-17 and typed in by hand below
 // (42 events); nothing was saved or downloaded. Horizons stamps an event with the first whole minute after it, so an event is in the minute before its stamp.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { nextRise, nextSet, nextTransit } from "../src/sky.ts";
 import { getTimes } from "../src/suncalc.ts";
 import type { SkyBodyId } from "../src/sky-bodies.ts";

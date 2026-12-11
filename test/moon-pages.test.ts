@@ -1,6 +1,6 @@
 // The moon pages' numbers: worked out from the package's data, the same object for the same planet, every catalogue moon there, the cards nearest first.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { MOONS_OF } from "../src/facts.ts";
 import { catalogueMoonsOf, moonCounts } from "../src/moon-catalogue.ts";
 import { moonPage, MOON_PAGE_HOSTS, MOON_PAGE_TIME } from "../src/moon-pages/index.ts";

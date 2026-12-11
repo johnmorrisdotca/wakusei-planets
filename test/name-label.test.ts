@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as THREE from "three";
 import { BODIES } from "../src/index.ts";
 import { nameClearYaw, nameLabelKey, nameLabelLook, nameLabelText, nameTone, readNameLabel } from "../src/scene/name-label.ts";

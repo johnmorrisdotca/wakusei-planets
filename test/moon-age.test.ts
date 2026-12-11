@@ -2,7 +2,7 @@
 // (暦象年表 令和8年 / 2026, the January Moon table, column 月齢, read from the published PDF). moonPhaseName uses the same office's table of looks (https://www.nao.ac.jp/faq/a0201.html):
 // 新月, 三日月, 上弦, 満月, 下弦. The other three labels describe the shape using the same explanation.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonAge, moonPhaseName, moonPhases } from "../src/sky.ts";
 
 /** Noon in Japan on a day of January 2026, and the almanac's noon age. */

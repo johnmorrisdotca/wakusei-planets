@@ -1,6 +1,6 @@
 // The Moon comes from ELP2000-82B (540 terms): it must stay finite, keep a real Moon's distance and latitude, and move smoothly, from 1800 to 2200 and a long way outside.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonGeocentric } from "../src/ephemeris.ts";
 import { length, sub } from "../src/vec.ts";
 

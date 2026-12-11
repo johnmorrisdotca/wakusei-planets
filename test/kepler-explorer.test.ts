@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { orbitPoint, orbitSystems, practicePeriod } from "../demo/kepler-orbits.ts";
 import { asteroidList } from "../src/asteroids.ts";
 import { listComets } from "../src/comets.ts";

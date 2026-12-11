@@ -1,7 +1,7 @@
 // Every snippet the "Put it in your page" configurator writes is built, parsed or run here, for every kind and for the choices that change them (a shaded look loads the body's own entry; a time and moons add attributes).
 import assert from "node:assert/strict";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { parseTemplate } from "@angular/compiler";
 import { build } from "esbuild";
 import { compile } from "svelte/compiler";

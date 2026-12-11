@@ -3,7 +3,7 @@
 // the package is held to, about half as much again as the worst it measured, and the docs' accuracy page gives the same numbers. A limit may only be raised with a reason.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric, moonGeocentric, moonVector } from "../src/ephemeris.ts";
 import "../src/tables/all.ts";
 import { ORBITS } from "../src/data/orbits.ts";

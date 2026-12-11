@@ -1,6 +1,6 @@
 // The rule a way on is taken by (`betterThan` in src/space/travel.ts): one test for each clause, with faults made up, so that dropping any one of them is found.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { betterThan, total, type Faults } from "../src/space/travel.ts";
 
 const was: Faults = { empty: 5, lost: 4, drift: 3, driftWorst: 0.2, step: 2, pace: 1, planet: 0, held: 0 };

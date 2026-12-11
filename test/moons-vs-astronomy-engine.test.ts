@@ -1,6 +1,6 @@
 // The Galilean moons against an independent library (astronomy-engine, MIT, a dev dependency only): the same moon, the same minute, within a few hundredths of Jupiter's radius's worth of angle.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { JupiterMoons, Body, HelioVector, MakeTime } from "astronomy-engine";
 import { heliocentric } from "../src/index.ts";
 import { moonVector } from "../src/ephemeris.ts";

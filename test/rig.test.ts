@@ -1,6 +1,6 @@
 // A rover model's rig, without a browser: the measures a drive step takes from where a model's wheel nodes are, the angles the wheels and pivots are set to, and a drive with a rig of another size.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { driveStep, driveView, ROVER, startDrive } from "../src/surface/drive.ts";
 import { fromModelFrame, MODEL_NODES, modelPose, modelShadowParts, rigOf } from "../src/surface/rig.ts";
 

@@ -6,7 +6,7 @@
 //   Sydney (33.8688 S, 151.2093 E), 2026-10-04, tz 10 (the day they go forward there: 23 hours, 14:00 UT the day before to 13:00 UT)
 //   Tromso (69.6492 N, 18.9553 E), 2026-06-21, tz 2 and 2026-12-21, tz 1 (the Sun continuously above the horizon, continuously below it; and the Moon continuously above it on the second)
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { riseSetTimes } from "../src/sky.ts";
 
 type Row = { rise?: string; transit?: string; set?: string };

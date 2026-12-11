@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as THREE from "three";
 import { SHAPE_JANUS } from "../src/data/shapes/janus.ts";
 import { SHAPE_EPIMETHEUS } from "../src/data/shapes/epimetheus.ts";

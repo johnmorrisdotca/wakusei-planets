@@ -1,7 +1,7 @@
 // The names of the craft in the space view give way (MODULES-1535): a body's name always wins, craft names give way to each other (the chosen one, then a favourite, then the nearer to the body in view), a name goes round its dot before it
 // is left out, and a page's keep-out rectangles are never written under. Pure: the layout is checked here, with no browser.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { chooseLabels, craftRank, craftSize, nameAlternates, nameSpot, placeLabels, type KeepOut, type LabelBox } from "../src/space/index.ts";
 
 const box = (id: string, x: number, y: number, rank: number, size = 1, width = 40): LabelBox => ({ id, x, y, width, height: 16, rank, size });

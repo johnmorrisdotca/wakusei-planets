@@ -1,7 +1,7 @@
 // A view that tumbles about all three axes keeps a body whose pole is tipped in the picture moving smoothly. The controller (kazoku-ui) turns its orientation in small steps and reports it as yaw, tilt and roll, which fold at a pole;
 // the pose drawn from those numbers must not jump where they fold.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { eulerFromQuat, quatIdentity, spinLocal } from "@johnmorrisdotca/kazoku-ui/view-controls";
 import type { Pose } from "../src/ephemeris.ts";
 import { viewPose } from "../src/scene/tumble.ts";

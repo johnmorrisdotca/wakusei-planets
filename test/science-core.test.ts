@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import { meanObliquity, type CoordinateObserver, type EquatorialCoordinates } from "../src/coordinates.ts";
 import { julianCenturies } from "../src/clock.ts";
@@ -32,6 +32,7 @@ test("unused heliocentric metadata does not retain position tables in a pole-onl
 });
 
 // The public aliases retain their structural contracts; lengths keep their units.
+// biome-ignore lint/suspicious/noExportsInTest: TypeScript checks this function without Vitest executing it.
 export function observerAndPositionContracts(observer: CoordinateObserver, engine: Equatorial, coordinates: EquatorialCoordinates): void {
   const sameObserver: Observer = observer;
   const sameCoordinatesObserver: CoordinateObserver = sameObserver;

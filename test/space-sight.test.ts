@@ -1,6 +1,6 @@
 // Where a body is for the picture: in view, or beyond which edge and where along it, for bodies in front of the camera and behind it; and when the page is told again.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { SIGHT_STEP_PX, sightChanged, sightOf, type Sight } from "../src/space/index.ts";
 
 const W = 800;

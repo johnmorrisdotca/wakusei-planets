@@ -107,7 +107,7 @@ interface Custom {
 }
 type Chosen = { kind: "orbiter"; id: OrbiterId } | { kind: "place"; id: string } | { kind: "mark"; id: string };
 
-const escape = (text: string): string => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+const escapeMarkup = (text: string): string => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const flag = (value: string | null): boolean => value !== null && !/^(off|false|no|0)$/i.test(value.trim());
 const finite = (value: string | null, fallback: number): number => (value === null || value.trim() === "" || !Number.isFinite(Number(value)) ? fallback : Number(value));
 const readTime = (value: string | null): number | "now" => {
@@ -1854,17 +1854,17 @@ export class WakuseiFlat extends HTMLElement {
     (this.shadowRoot!.querySelector("#help") as HTMLElement).textContent = say(lang, "help");
     bar.setAttribute("role", "toolbar");
     bar.setAttribute("aria-label", say(lang, "controls"));
-    const button = (act: string, label: string, extra = ""): string => `<button type="button" data-act="${act}"${extra}>${escape(label)}</button>`;
+    const button = (act: string, label: string, extra = ""): string => `<button type="button" data-act="${act}"${extra}>${escapeMarkup(label)}</button>`;
     const rows: string[] = [];
     const first: string[] = [];
     if (wants.has("centre")) {
-      this.#info.centres.forEach((c, i) => first.push(button("centre", say(lang, c.say), ` data-lon="${c.lon}" data-i="${i}" aria-label="${escape(say(lang, "centreOn", { where: say(lang, c.say) }))}" aria-pressed="false"`)));
-      if (Number.isFinite(finite(this.getAttribute("home-lon"), Number.NaN))) first.push(button("home", say(lang, "myPlace"), ` aria-label="${escape(say(lang, "centreHome"))}" aria-pressed="false"`));
+      this.#info.centres.forEach((c, i) => first.push(button("centre", say(lang, c.say), ` data-lon="${c.lon}" data-i="${i}" aria-label="${escapeMarkup(say(lang, "centreOn", { where: say(lang, c.say) }))}" aria-pressed="false"`)));
+      if (Number.isFinite(finite(this.getAttribute("home-lon"), Number.NaN))) first.push(button("home", say(lang, "myPlace"), ` aria-label="${escapeMarkup(say(lang, "centreHome"))}" aria-pressed="false"`));
     }
     // the look's own pair of buttons, beside the centre buttons: not among the defaults, so a page that has not asked for it sees no new button
-    if (wants.has("look")) first.push(`<span class="pair" role="group" aria-label="${escape(say(lang, "lookGroup"))}">${button("look-map", say(lang, "lookMap"), ` aria-pressed="false"`)}${button("look-photo", say(lang, "lookPhoto"), ` aria-pressed="false"`)}</span>`);
+    if (wants.has("look")) first.push(`<span class="pair" role="group" aria-label="${escapeMarkup(say(lang, "lookGroup"))}">${button("look-map", say(lang, "lookMap"), ` aria-pressed="false"`)}${button("look-photo", say(lang, "lookPhoto"), ` aria-pressed="false"`)}</span>`);
     first.push(`<span class="gap"></span>`);
-    if (wants.has("zoom")) first.push(button("zoomout", "−", ` aria-label="${escape(say(lang, "zoomOut"))}"`), button("zoomin", "+", ` aria-label="${escape(say(lang, "zoomIn"))}"`));
+    if (wants.has("zoom")) first.push(button("zoomout", "−", ` aria-label="${escapeMarkup(say(lang, "zoomOut"))}"`), button("zoomin", "+", ` aria-label="${escapeMarkup(say(lang, "zoomIn"))}"`));
     // a footprint and a ground track belong to an orbiter: a body with none has neither button
     const craft = this.#info.orbiters.some((id) => orbiterElements(id) !== undefined);
     const moons = moonsOfBody(this.#body).length;
@@ -1874,13 +1874,13 @@ export class WakuseiFlat extends HTMLElement {
     if (wants.has("chips")) {
       const counts = new Map<PlaceLayer, number>();
       for (const place of this.#places) counts.set(layerOf(place.kind), (counts.get(layerOf(place.kind)) ?? 0) + 1);
-      const chip = (act: string, key: string, label: string, n: number): string => `<button type="button" class="chip" data-act="layer" data-layer="${act}" aria-pressed="false"><span class="swatch" data-key="${key}"></span>${escape(label)} <span class="n">${n.toLocaleString(lang)}</span></button>`;
+      const chip = (act: string, key: string, label: string, n: number): string => `<button type="button" class="chip" data-act="layer" data-layer="${act}" aria-pressed="false"><span class="swatch" data-key="${key}"></span>${escapeMarkup(label)} <span class="n">${n.toLocaleString(lang)}</span></button>`;
       const chips = craft ? [chip("orbiters", "orbiters", say(lang, "orbiters"), this.#info.orbiters.filter((id) => orbiterElements(id) !== undefined).length)] : [];
       if (moons > 0) chips.push(chip("moons", "moons", say(lang, "moons"), moons));
       // while a body's places are on their way every chip is there (so the row does not jump); once they are in, only the kinds the body has
       const waiting = !this.#placesLoaded && (PLACE_BODIES as readonly string[]).includes(this.#body);
       for (const layer of ["landing", "crash", "planned", "feature"] as const) if ((counts.get(layer) ?? 0) > 0 || waiting) chips.push(chip(layer, LAYER_WORD[layer], say(lang, layer), counts.get(layer) ?? 0));
-      if (chips.length > 0) rows.push(`<div class="row chips" role="group" aria-label="${escape(say(lang, "layersFilter"))}">${chips.join("")}</div>`);
+      if (chips.length > 0) rows.push(`<div class="row chips" role="group" aria-label="${escapeMarkup(say(lang, "layersFilter"))}">${chips.join("")}</div>`);
     }
     bar.innerHTML = rows.join("");
     this.#showCredit();

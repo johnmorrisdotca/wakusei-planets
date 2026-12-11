@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 const readme = readFileSync("README.md", "utf8");
 const version = (JSON.parse(readFileSync("package.json", "utf8")) as { version: string }).version;

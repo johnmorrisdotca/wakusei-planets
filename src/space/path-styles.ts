@@ -243,7 +243,7 @@ export function nearestPath(lines: readonly PathScreen[], pointer: { x: number; 
       const ay = p[i + 1]!;
       const bx = p[i + 2]!;
       const by = p[i + 3]!;
-      if (ax !== ax || bx !== bx || ay !== ay || by !== by) continue;
+      if (Number.isNaN(ax) || Number.isNaN(bx) || Number.isNaN(ay) || Number.isNaN(by)) continue;
       const dx = bx - ax;
       const dy = by - ay;
       const len2 = dx * dx + dy * dy;

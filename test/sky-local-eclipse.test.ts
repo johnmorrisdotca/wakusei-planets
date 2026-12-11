@@ -4,7 +4,7 @@
 // Its predictions use delta-T 71.4 s (a UT time does not depend on it) and leave out the lunar limb profile, which NASA says can change a duration by 1 to 3 seconds. So the positions are NASA's own: no city position is used.
 // The only rows used are the six at 18:22 to 18:32 UT over the Atlantic and Spain. The earlier try with city tables (https://science.nasa.gov/eclipses/future-eclipses/total-solar-eclipse-on-august-12-2026/, whole local minutes, no coordinates) was dropped for that reason.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { localSolarEclipse } from "../src/sky.ts";
 
 const DAY = Date.UTC(2026, 7, 12);

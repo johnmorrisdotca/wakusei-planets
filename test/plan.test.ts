@@ -1,6 +1,6 @@
 // The top-down plan: the solar system from above and one planet's moons from above its pole. Positions are the package's own; the spacing, the marks, the edge and the SVG are checked here.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric, MOONS_OF, PLANET_IDS, type MoonId } from "../src/index.ts";
 import { PLAN_AU_KM, PLAN_SYSTEMS, planAt, planName, planRadius, planSunExtent, planSvg, planText, type Plan, type PlanDot } from "../src/plan/index.ts";
 

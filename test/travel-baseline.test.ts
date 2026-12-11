@@ -6,7 +6,7 @@
 // the two bodies inside 0.95 of the way to the edge of the picture in the turn (`AIM_EDGE`).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { travelPlan } from "../src/space/index.ts";
 import { baselineMoves, faultCounts, turnEdge, walk, type BaselineEntry } from "./travel-harness.ts";
 

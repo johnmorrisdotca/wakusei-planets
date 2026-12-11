@@ -1,7 +1,7 @@
 // The equation of time (`getEquationOfTime` in `/suncalc`): against the worked example of Meeus (Astronomical Algorithms, example 28.a), against astronomy-engine's apparent hour angle of the Sun taken from the mean solar
 // time of a place (an independent route), and the facts of the curve: its four zero crossings and its extremes in the days they fall.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as Astronomy from "astronomy-engine";
 import { getEquationOfTime } from "../src/suncalc.ts";
 

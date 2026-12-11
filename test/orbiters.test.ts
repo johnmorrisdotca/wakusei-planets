@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { ORBITER_FITS } from "../src/data/orbiters.ts";
 import { BODIES } from "../src/facts.ts";
 import { ORBITER_DIM_SHARE, ORBITER_FACTS, ORBITER_IDS, orbiterCentre, orbiterDim, orbiterElements, orbiterGround, orbiterGroundTrack, orbiterNextPass, orbiterFacts, orbiterNumbers, orbiterPath, orbiterPosition, orbiterSpeed, orbiterStatus, type OrbiterId } from "../src/orbiters.ts";

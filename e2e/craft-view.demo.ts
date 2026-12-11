@@ -47,7 +47,9 @@ test("deep-space craft are drawn, Voyager 1 is beyond the Earth's view, a press 
   const viewBefore = await view();
   const clicked = space.evaluate((el) => new Promise((resolve) => {
     el.addEventListener("wakusei-body-click", (event) => resolve((event as CustomEvent<{ kind: string; id: string }>).detail), { once: true });
-    (el.shadowRoot?.querySelector('.sp-label[data-body="voyager1"]') as HTMLButtonElement).click();
+    const button = el.shadowRoot?.querySelector<HTMLButtonElement>('.sp-label[data-body="voyager1"]');
+    if (!button) throw new Error("Voyager 1 has no label to click");
+    button.click();
   }));
   await expect.poll(() => clicked).toMatchObject({ id: "voyager1", kind: "spacecraft" });
   expect(await view(), "a pick does not move the camera").toBe(viewBefore);

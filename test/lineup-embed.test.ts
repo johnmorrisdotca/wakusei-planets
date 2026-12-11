@@ -1,7 +1,7 @@
 // Every snippet the size line-up's "Put it in your page" writes is built, parsed or run here, for every kind and for the choices that change them.
 import assert from "node:assert/strict";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { parseTemplate } from "@angular/compiler";
 import { build } from "esbuild";
 import { compile } from "svelte/compiler";

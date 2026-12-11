@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { poleOf } from "../src/ephemeris.ts";
 import { BODIES, BODY_IDS, DWARF_IDS, heliocentric, PLANET_IDS, type HostId } from "../src/index.ts";
 import { cross, DEG, dot, length, sub } from "../src/vec.ts";

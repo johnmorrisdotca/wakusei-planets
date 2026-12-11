@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { apparent, BODIES, BODY_IDS, heliocentric, moonGeocentric, orbitPath, system } from "../src/index.ts";
 import { cross, dot, length } from "../src/vec.ts";
 

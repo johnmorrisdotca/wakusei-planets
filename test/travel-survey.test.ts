@@ -1,7 +1,7 @@
 // The survey of a move's faults (test/travel-harness.ts, printed by scripts/travel-table.ts): it counts every fault, not the first six, names the stage each starts in, and reports the same numbers each time.
 // It states no limit on the planner: the planner's own rules are in space-travel.test.ts.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { travelPlan } from "../src/space/index.ts";
 import { moveOf, SAMPLES, SHAPES, SIDES, survey, surveyTable, walk, type FaultKind } from "./travel-harness.ts";
 

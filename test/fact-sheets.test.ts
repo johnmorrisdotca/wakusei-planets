@@ -1,6 +1,6 @@
 // The fact sheets: every number is held to the package's own data or to a published figure, and the moon counts to `/moon-catalogue`, which they are read from.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { MOON_CATALOGUE_FETCHED, moonCounts } from "../src/moon-catalogue.ts";
 import { DWARF_ELEMENTS } from "../src/data/dwarf.ts";
 import { MINOR_ELEMENTS } from "../src/data/minor.ts";

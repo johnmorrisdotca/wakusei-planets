@@ -1,6 +1,6 @@
 // Estimated rocks for the moons the package does not draw in full: the slim table matches the catalogue, the shape is stable and the right size, and a full moon is left alone.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODIES } from "../src/facts.ts";
 import { MOON_CATALOGUE, catalogueMoonsOf } from "../src/moon-catalogue.ts";
 import { ESTIMATED_SURFACE, albedoTone, estimatedRock, estimatedRockLine, rockSpread } from "../src/scene/estimated-rock.ts";

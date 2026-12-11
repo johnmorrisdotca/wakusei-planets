@@ -1,7 +1,7 @@
 // The places on the space view's Earth, without a browser: a body as a view draws it made into a picture for chikyu-earth's layout (flat or in perspective), the point the Sun is over, the layout agreeing with chikyu-earth's own
 // on a picture drawn straight on, and the entry point handing the views chikyu-earth's reading and layout.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { orthoView, layoutPlaces, type Place } from "@johnmorrisdotca/chikyu-earth/markers";
 import { layEarthPlaces, readEarthPlaceLayers, readEarthPlaces, shownEarthPlaces } from "../src/earth-places.ts";
 import { pointUnder, spotView, type SurfaceSpot, type SurfaceView } from "../src/place-marks.ts";

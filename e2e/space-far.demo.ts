@@ -160,7 +160,7 @@ test("far names are drawn at half strength and the system in the middle at full;
   await expect.poll(() => hovered(page)).toBe("sun");
   await expect.poll(() => isFar(page, "earth")).toBe(true);
   expect(await isFar(page, "sun")).toBe(false);
-  expect(((await heard(page)).at(-1)?.detail["system"] as { moons: string[] }).moons).toEqual([]);
+  expect(((await heard(page)).at(-1)?.detail["system"] as { moons: string[] } | undefined)?.moons).toEqual([]);
 });
 
 test("a finger on a body lights its system and tells the page while it is down; lifting it ends that", async ({ page }, testInfo) => {

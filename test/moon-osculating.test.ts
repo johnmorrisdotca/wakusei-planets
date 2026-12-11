@@ -2,7 +2,7 @@
 // was not set from (test/data/moon-osculating-horizons.json: Horizons' own places for a sample of every group, at 30, 60 and 120 days either side), where the mean orbit is tens of degrees off; outside the window it is the mean orbit.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { catalogueMoonPosition, findCatalogueMoon, MOON_CATALOGUE, MOON_OSCULATING_DAYS, MOON_OSCULATING_EPOCH_JD } from "../src/moon-catalogue.ts";
 import { dot, length, type Vec3 } from "../src/vec.ts";
 

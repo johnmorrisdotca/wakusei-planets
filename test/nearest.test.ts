@@ -2,7 +2,7 @@
 // scripts/fetch-horizons-approach.py, so no network), against a brute-force scan of the same positions, and against the distances in the Horizons vector tables the accuracy tests use.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric, heliocentricCentre, moonVector } from "../src/ephemeris.ts";
 import "../src/tables/all.ts";
 import { BODIES, BODY_IDS, type BodyId } from "../src/facts.ts";
@@ -40,7 +40,7 @@ function horizonsMinimum(w: Window, half: number): { ms: number; angle: number }
 /** What the test holds the search to for each tabulated event: seconds of time and arc-seconds of angle. Measured 2026-11-08: 270 s and 0.3″ (Jupiter-Saturn, whose minimum is flat: they close at 0.01″ a second), 23 s and 0.5″, and 1 to 8 s and 0.3 to 1.5″ for the Moon. */
 const LIMITS: Array<[RegExp, number, number]> = [[/Jupiter-Saturn/, 400, 0.5], [/Venus and Jupiter/, 40, 1], [/the Moon/, 15, 2.5]];
 
-test("the closest approaches agree with JPL Horizons to seconds of time and arc-seconds", (t) => {
+test("the closest approaches agree with JPL Horizons to seconds of time and arc-seconds", () => {
   assert.equal(horizons.events.length, 9);
   for (const w of horizons.events) {
     const [, seconds, arcseconds] = LIMITS.find(([name]) => name.test(w.label))!;
@@ -48,7 +48,7 @@ test("the closest approaches agree with JPL Horizons to seconds of time and arc-
     const reference = horizonsMinimum(w, w.stepSeconds === 60 ? 25 : 24);
     const late = (mine.time.getTime() - reference.ms) / 1000;
     const off = (mine.angle! - reference.angle) * 3600;
-    t.diagnostic(`${w.label}: Horizons ${new Date(reference.ms).toISOString()} ${reference.angle.toFixed(5)} deg; here ${mine.time.toISOString()} ${mine.angle!.toFixed(5)} deg; ${late.toFixed(1)} s, ${off.toFixed(2)} arcsec`);
+    console.log(`${w.label}: Horizons ${new Date(reference.ms).toISOString()} ${reference.angle.toFixed(5)} deg; here ${mine.time.toISOString()} ${mine.angle!.toFixed(5)} deg; ${late.toFixed(1)} s, ${off.toFixed(2)} arcsec`);
     assert.equal(mine.atEdge, false, w.label);
     assert.ok(Math.abs(late) <= seconds, `${w.label}: ${late.toFixed(1)} s from Horizons, the limit is ${seconds}`);
     assert.ok(Math.abs(off) <= arcseconds, `${w.label}: ${off.toFixed(2)} arcsec from Horizons, the limit is ${arcseconds}`);
@@ -336,7 +336,7 @@ function vertex(w: Extreme, pick: (...values: number[]) => number): { ms: number
   return { ms: t0 + x * 86_400_000, km: c0 + c1 * x + c2 * x * x };
 }
 
-test("the least and greatest distances of three pairs of planets from 1900 to 2100 agree with JPL Horizons", (t) => {
+test("the least and greatest distances of three pairs of planets from 1900 to 2100 agree with JPL Horizons", () => {
   assert.equal(distances.pairs.length, 3);
   for (const pair of distances.pairs) {
     const found = distanceRange(pair.a, pair.b, { from: Date.UTC(1900, 0, 1), to: Date.UTC(2100, 0, 1) });
@@ -346,7 +346,7 @@ test("the least and greatest distances of three pairs of planets from 1900 to 21
       const mine = found[name];
       const seconds = (mine.time.getTime() - reference.ms) / 1000;
       const km = mine.distanceKm - reference.km;
-      t.diagnostic(`${pair.a}-${pair.b} ${name}: Horizons ${new Date(reference.ms).toISOString()} ${(reference.km / AU_KM).toFixed(5)} au; here ${mine.time.toISOString()} ${mine.distanceAu.toFixed(5)} au; ${seconds.toFixed(0)} s, ${km.toFixed(0)} km`);
+      console.log(`${pair.a}-${pair.b} ${name}: Horizons ${new Date(reference.ms).toISOString()} ${(reference.km / AU_KM).toFixed(5)} au; here ${mine.time.toISOString()} ${mine.distanceAu.toFixed(5)} au; ${seconds.toFixed(0)} s, ${km.toFixed(0)} km`);
       assert.ok(Math.abs(km) <= mine.uncertaintyKm, `${pair.a}-${pair.b} ${name}: ${km.toFixed(0)} km from Horizons, expected within ${mine.uncertaintyKm.toFixed(0)}`);
       assert.ok(Math.abs(seconds) < 86_400, `${pair.a}-${pair.b} ${name}: ${seconds.toFixed(0)} s from Horizons`);
     }

@@ -1,6 +1,6 @@
 // The freeze tests' bound on a running clock: at most one draw a screen refresh, counted in the same window (MODULES-1740). The old fixed bound, 2 x 61 draws in 2 s, was over by one on a hosted runner.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { atMostOnePerRefresh } from "../e2e/refresh-bound.ts";
 
 const OLD_BOUND = (draws: number): boolean => draws <= 2 * 61;

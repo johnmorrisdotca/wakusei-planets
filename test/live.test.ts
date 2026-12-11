@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODIES, BODY_IDS } from "../src/facts.ts";
 import { createLive, defaultTurn, type LiveRequest } from "../src/live.ts";
 import { dot, length } from "../src/vec.ts";

@@ -1,7 +1,7 @@
 // Julian dates and the step from UTC to terrestrial time. The Julian date values are Meeus's own worked examples; the time-scale step is checked at the leap seconds' edges and, as a second opinion that is never
 // shipped, against astronomy-engine's delta T over 1800 to 2005 (after that its delta T is a forecast and the real value, exact from the leap seconds, differs by several seconds).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { MakeTime } from "astronomy-engine";
 import { fromJulianDate, fromJulianDayAndMilliseconds, modifiedJulianDate, toJulianDate, toJulianDay, toMillisecondsInJulianDay, toTerrestrialTime, ttMinusUtc } from "../src/time.ts";
 

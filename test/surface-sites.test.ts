@@ -1,7 +1,7 @@
 // The standing view's sites on the Moon and Mars: every site the landing table says can be stood at is in the standing view's table at the same point, Mars has its own gravity and sky, and a site with no height model
 // is a flat stand-in that says so and carries no relief.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { LANDING_SITES } from "../src/landing-sites.ts";
 import { driveStep, startDrive } from "../src/surface/drive.ts";
 import { DustField } from "../src/surface/dust.ts";

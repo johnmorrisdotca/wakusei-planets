@@ -1,7 +1,7 @@
 // Every body has a revision, counted by `pnpm revisions` from the fingerprint of its line drawing: it moves when the drawing does, and for nothing else.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { describe, test } from "node:test";
+import { describe, test } from "vitest";
 import { BODIES, BODY_IDS, lineSvg, RENAMED_IDS, type RevisionsFile } from "../src/index.ts";
 import { LEDGER, NEXT, currentOf, hashOf, readLedger, shippedText, updateLedger } from "../scripts/revisions.ts";
 

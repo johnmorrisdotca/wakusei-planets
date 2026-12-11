@@ -1,7 +1,7 @@
 // The copy-paste snippet and the texture addresses name VERSION, so a release that bumps package.json only would ship the old package.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { VERSION } from "../src/version.ts";
 
 test("VERSION matches package.json", () => {

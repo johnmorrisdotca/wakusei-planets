@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { tellBodyClick } from "../src/space/body-click.ts";
 
 test("a press tells the page, and preventDefault takes it so the view does not go", () => {

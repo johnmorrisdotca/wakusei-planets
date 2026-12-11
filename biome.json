@@ -1,0 +1,45 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": { "includes": ["**", "!examples/**/*.svelte"] },
+  "linter": {
+    "domains": { "react": "none", "test": "none" },
+    "rules": {
+      "complexity": { "useLiteralKeys": "off" },
+      "style": { "noNonNullAssertion": "off" },
+      "suspicious": {
+        "noAssignInExpressions": "warn",
+        "useIterableCallbackReturn": { "level": "error", "options": { "checkForEach": false } }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.jsx", "**/*.tsx"],
+      "linter": { "domains": { "react": "recommended" } }
+    },
+    {
+      "includes": ["examples/**/react/*.d.ts"],
+      "linter": { "rules": { "style": { "noNamespace": "off" } } }
+    },
+    {
+      "includes": ["test/*.test.ts"],
+      "linter": {
+        "domains": { "test": "recommended" },
+        "rules": { "suspicious": { "noEmptyBlockStatements": "warn" } }
+      }
+    },
+    {
+      "includes": ["demo/*.html"],
+      "linter": { "rules": { "a11y": { "useSemanticElements": "off" } } }
+    },
+    {
+      "includes": ["demo/portrait.html", "demo/space.html"],
+      "linter": { "rules": { "a11y": { "noNoninteractiveTabindex": "off" } } }
+    },
+    {
+      "includes": ["src/space/element.ts", "src/surface/element.ts"],
+      "linter": { "rules": { "correctness": { "noVoidTypeReturn": "warn" } } }
+    }
+  ]
+}

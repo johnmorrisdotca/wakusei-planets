@@ -1,6 +1,6 @@
 // The physics sheets (MODULES-1553): every figure is a fact read from NASA's NSSDC planetary fact sheets on 2026-11-18, with the page and the day it was read. The numbers below are the ones the pages print, checked by hand against the saved copies.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { bodyPhysics, PHYSICS_IDS } from "../src/body-physics.ts";
 
 test("there is a sheet for the Sun, the eight planets, Pluto and the Moon, and none for anything else", () => {

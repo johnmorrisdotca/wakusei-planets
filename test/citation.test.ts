@@ -1,7 +1,7 @@
 // The citation file is what GitHub's "Cite this repository" button reads: its version must be the package's, and what it names must be where it says.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 const cff = readFileSync("CITATION.cff", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { name: string; version: string };

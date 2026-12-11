@@ -2,7 +2,7 @@
 // Source: USNO Astronomical Applications Department, "Phases of the Moon" data service, https://aa.usno.navy.mil/api/moon/phases/year?year=2026, read on 2026-11-17 in one page and typed in by hand below
 // (50 phases); nothing was saved or downloaded. The table is to the minute, so its own rounding is up to 30 seconds.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { SearchMoonPhase } from "astronomy-engine";
 import { moonPhases, nextMoonPhase, type MoonPhaseName } from "../src/sky.ts";
 import { getMoonIllumination } from "../src/suncalc.ts";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as THREE from "three";
 import { OWN_SOURCES } from "../src/door/own.ts";
 import { mercuryTilesCredit, PICTURE_CREDITS, picturesCredit } from "../src/picture-credits.ts";

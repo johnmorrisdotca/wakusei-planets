@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as THREE from "three";
 import { MAX_RECORDS, TILE_BUDGET_BYTES, creditLine, validateSource, type Credit, type RecordSource } from "../src/data-door.ts";
 import { PICTURE_CREDITS, picturesCredit } from "../src/picture-credits.ts";

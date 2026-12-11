@@ -1,6 +1,6 @@
 // Where a floating name goes, and that it stays inside the view (MODULES-1144).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { nameSpot } from "../src/space/labels.ts";
 
 const frame = { width: 400, height: 300 };

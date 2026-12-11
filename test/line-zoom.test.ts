@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { bodyHandsOn, passLineView } from "../src/body-hands.ts";
 import { LINE_PORTRAIT_LIMITS, linePortraitLimits } from "../src/portrait/zoom-range.ts";
 

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { orientation } from "../src/scene/orient.ts";
 import { cross, dot, RAD, unit as unitOf, type Vec3 } from "../src/vec.ts";
 import { besideFace, besideMoon, faceView, facingPoint, frameAt, groundDirection, subCameraPoint, surfaceDirection } from "../src/space/index.ts";

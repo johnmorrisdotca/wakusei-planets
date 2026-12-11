@@ -1,6 +1,6 @@
 // nextSolarTransit is Mercury or Venus seen against the Sun. The closest moments are held to the minute NASA prints.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { nextSolarTransit } from "../src/sky.ts";
 
 const MINUTE = 60_000;

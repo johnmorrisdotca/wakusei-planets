@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonSizeFactor } from "../src/space/scale.ts";
 
 test("true distances ignore moon size, and a squeezed view keeps the real order while it clamps", () => {

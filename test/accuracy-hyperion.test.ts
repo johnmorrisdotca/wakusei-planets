@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonTheoryOf } from "../src/data/theories.ts";
 import { moonVector } from "../src/ephemeris.ts";
 import { distance } from "../src/nearest.ts";

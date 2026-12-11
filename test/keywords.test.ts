@@ -1,7 +1,7 @@
 // The npm keywords tell search what the package does, so they stay true: lower case, no repeats, and nothing from another kind of package (astrology, other libraries' own names).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 
 const keywords = (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { keywords: string[] }).keywords;
 const LEFT_OUT = [

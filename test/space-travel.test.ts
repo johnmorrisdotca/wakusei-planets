@@ -2,7 +2,7 @@
 // (`besideMoon` for a moon, a whole-body view otherwise), and every move is sampled at 240 moments in both scales and three picture shapes. The rules are the owner's: never an empty picture, the destination
 // in view and growing from the end of the turn, one turn that is never undone, nothing passed close, and a bounded pace. Set TRAVEL_TABLE=1 to print the numbers for every pair.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { type BodyId } from "../src/facts.ts";
 import { regionOrbits, regionView, SUN_REGIONS, travelArrival, travelPlan, travelPose, hostOf, type TravelBody, type TravelInput, type TravelSample, type TravelView } from "../src/space/index.ts";
 import { cross, dot, length, RAD, scale, sub, type Vec3 } from "../src/vec.ts";

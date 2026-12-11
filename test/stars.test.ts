@@ -1,7 +1,7 @@
 // The bright-star table against published values: positions from SIMBAD and the Yale catalogue's own rows (J2000, to the catalogue's 0.1 s and 1 arc-second), counts by magnitude, proper motion over decades,
 // and the colour of the hot and cool ends. The table is read, never fitted.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { blackBodyColour, starByHr, starByName, starColour, starDistanceLightYears, starPosition, starTemperatureK, stars } from "../src/stars.ts";
 
 function hms(h: number, m: number, s: number): number {

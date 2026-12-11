@@ -3234,7 +3234,7 @@ export class WakuseiSpace extends HTMLElement {
     let drawing = false;
     for (let i = 0; i + 1 < line.xy.length; i += 2) {
       const x = line.xy[i]!;
-      if (x !== x) {
+      if (Number.isNaN(x)) {
         drawing = false;
         continue;
       }
@@ -3282,7 +3282,7 @@ export class WakuseiSpace extends HTMLElement {
         const x = point.behind ? Number.NaN : point.x;
         const y = point.behind ? Number.NaN : point.y;
         xy.push(x, y);
-        if (x !== x || y !== y) {
+        if (Number.isNaN(x) || Number.isNaN(y)) {
           pen = false;
           continue;
         }

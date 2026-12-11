@@ -51,6 +51,8 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 
 ## This repo
 
+Use `pnpm lint` for Biome and `pnpm test:coverage` for Vitest. The line, branch, function and statement coverage floors only rise. `pnpm check` also runs strict TypeScript, the build, the package and size checks, and the family standard. `pnpm test:demo` runs Playwright with screenshot comparisons and axe checks.
+
 The Sun, the planets and their moons in three looks: `line` (an SVG string), `realistic` (a shader drawn from the body's real colours and features, three.js, optional peer) and `painted` (public-domain surface maps). Facts are IAU and NASA; planet positions JPL's approximate elements; moons JPL's mean elements and Meeus. Draw from numbers; never copy artwork. Imagery only from public-domain NASA/USGS/JPL sources, each file's licence checked and credited in `NOTICE.md`. No brand names in theme names, and no SPX, SPXN or SPXIS marks beyond the SpaceProgramX keywords and README line.
 
 Performance is a hard requirement: live 3D goes through kazoku-ui's shared renderer (one WebGL context for the page), draws only on demand at 30 fps at most, caps the canvas at 4096 pixels a side and 6 MP, frees everything, pauses out of sight, honours reduced motion, recovers a lost context, and works out the sky at about 1 Hz (`src/live.ts`). `pnpm test:freeze` proves it and a release does not go out without it. Tests draw in software, one headless browser at a time.

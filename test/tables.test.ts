@@ -1,6 +1,6 @@
 // A dwarf planet's fitted table is optional: without it `heliocentric` still answers with the approximate elements, and importing the entry point makes it accurate.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric, heliocentricModel } from "../src/ephemeris.ts";
 import { registerTable, tableOf } from "../src/data/tables.ts";
 import { length, sub } from "../src/vec.ts";

@@ -1,6 +1,6 @@
 // The size budget does not fail on a different zlib: the same minified bytes gzip to 5667 B on one Node and 5987 B on another.
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import { overBudget } from "../scripts/check-size.ts";
 
 test("the same minified bundle passes whichever zlib gzipped it, and a bundle that grew still fails", () => {

@@ -6,7 +6,7 @@ Wakusei Planets is a small TypeScript package: the Sun, the planets and their mo
 
 ```sh
 pnpm install
-pnpm check        # lint, typecheck, unit tests, build, package check
+pnpm check        # Biome, strict TypeScript, Vitest coverage, build and package checks
 ```
 
 Work in a git worktree from `origin/main`, one branch per change. Ports: this package owns **8225–8249**, its own block (8225 the demo, 8226 the tests, 8227 the picture scripts); check a port is free before you use it, and stop only your own processes by PID.
@@ -23,12 +23,13 @@ Work in a git worktree from `origin/main`, one branch per change. Ports: this pa
 ## Checks
 
 ```sh
-pnpm check        # lint, typecheck, unit tests, build, package check
+pnpm check        # Biome, strict TypeScript, Vitest coverage, build and package checks
+pnpm test:coverage  # report Vitest coverage; floors only rise
 pnpm test:readme  # every ts block of the README, type-checked and run against the packed package
 pnpm test:usage   # every way of using it in the README and the guides, built and opened
 pnpm test:usage --no-browser  # run packed examples and builds that can run without opening a page
 pnpm docs:check   # the reference site's checks: every export documented with a running example, every guide with its Japanese twin
-pnpm test:demo    # the demo and the docs site in a real browser (needs: pnpm exec playwright install chromium webkit)
+pnpm test:demo    # Playwright, including axe and screenshot checks (needs: pnpm exec playwright install chromium webkit)
 pnpm test:demo:one --project=webkit-phone  # one of the four (chromium-desk, chromium-phone, webkit-desk, webkit-phone): CI runs them as four jobs
 pnpm test:freeze  # draws, frames, contexts and GPU objects at rest and over a run of changes
 pnpm revisions    # counts each body's revision from its line drawing, and keeps scripts/revisions.json and src/data/revisions.data.ts
@@ -36,6 +37,10 @@ pnpm revisions --release  # at a release only: as pnpm revisions, and stamps the
 ```
 
 The demo runs at `pnpm dev` → http://127.0.0.1:8225/wakusei-planets/.
+
+Use `TEST_PORT` to select a free port in the package's block for Playwright and `SERVE_TEST_PORT` for the self-hosted example test in Vitest. Generate and compare the screenshot baselines with Chromium in the Linux x64 Playwright image used by CI. Run `pnpm test:demo:one --project=chromium-desk --project=chromium-phone e2e/quality.demo.ts --update-snapshots` there after a deliberate visual change and review the resulting images.
+
+The tile script's self-test runs when Python has Pillow and NumPy. Install them with `python3 -m venv .cache/venv && .cache/venv/bin/pip install pillow numpy`.
 
 ## Refreshing data
 

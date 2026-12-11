@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODY_IDS } from "../src/facts.ts";
 import { PLANET_KEPLER } from "../src/data/planet-kepler.ts";
 import { DWARF_ELEMENTS } from "../src/data/dwarf.ts";

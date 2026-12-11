@@ -1,6 +1,6 @@
 // The colouring sheets: every sheet draws, in both languages and on every paper, with thick lines, three facts worked out from the package's numbers, and text that fits its room.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { PAGE_NAMES, TYPE_PRESETS } from "@johnmorrisdotca/kazoku-ui/print";
 import { BODIES } from "../src/facts.ts";
 import { KIDS_BODIES, KIDS_SHEETS, LINEUP_IDS, SWATCHES, earthsWide, kidsFacts, kidsName, lineupFacts, moonPeriodDays, widthKm, yearDays } from "../src/kids/data.ts";

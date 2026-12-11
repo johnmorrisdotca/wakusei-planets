@@ -2,7 +2,7 @@
 // Horizons gives the angle at a series of moments, not the maximum: the maximum is the vertex of the parabola through the three rows around it.
 //   Mercury: COMMAND 199, 6 hour step around 2026-02-19 17:00 UT.   Venus: COMMAND 299, 1 day step around 2026-08-15 06:00 UT.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { nextGreatestElongation } from "../src/sky.ts";
 
 /** The vertex of the parabola through three equally spaced samples: [time offset from the middle one in steps, value]. */

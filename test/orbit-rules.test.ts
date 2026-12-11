@@ -1,6 +1,6 @@
 // Which orbit lines a close view keeps and which part it lets go (MODULES-1569). The Moon's ring round the Earth does not pass through the Earth, so it is not faded near it: in the squeezed scale it is 4 to 5 Earth radii out, inside the band the fade takes away.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { fadesNearBody, isOwnLine, nearBodyKeep } from "../src/space/orbit-rules.ts";
 
 test("a body's own line is kept when it is close, and the Moon's ring is kept for the Earth and the Moon; no other line is", () => {

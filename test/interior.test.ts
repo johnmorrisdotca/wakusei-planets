@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as THREE from "three";
 import { lineSvg } from "../src/line.ts";
 import { createCutaway } from "../src/scene/cutaway.ts";

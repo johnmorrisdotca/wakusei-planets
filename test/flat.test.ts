@@ -1,7 +1,7 @@
 // The flat maps: the geometry shared with the Earth's flat map, the Sun's place, the orbiters over the ground, the night's shading, coverage circles, ground tracks and the words.
 // The element is played in a real browser (e2e/flat.demo.ts); here is everything that is numbers.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import {
   FLAT_BODIES,
   FLAT_WORDS,

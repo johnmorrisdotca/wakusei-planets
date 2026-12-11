@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { solveFraming, type FramingInput } from "../src/space/framing.ts";
 
 function framing(radiusAt: (zoom: number) => number, beside = false): FramingInput {

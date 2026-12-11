@@ -1,7 +1,7 @@
 // The star look: numbers in, a colour, a surface, a turn and an honest list of what is measured out; the line drawing; the code that puts a star in a page.
 import assert from "node:assert/strict";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { parseTemplate } from "@angular/compiler";
 import { build } from "esbuild";
 import { compile } from "svelte/compiler";

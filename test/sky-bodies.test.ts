@@ -3,7 +3,7 @@
 //  - R.A. and DEC (ICRF): the astrometric place in the J2000 frame; R.A. and DEC (a-appar): the airless apparent place of date; APmag; Illu%; Ang-diam (arcseconds); S-O-T and its /T (trailing the Sun: east) or /L.
 //  - Azi and Elev (a-app): airless apparent azimuth and elevation for the site; the site's RA and DEC (a-appar) for the Moon's parallax.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { julianCenturies } from "../src/clock.ts";
 import { trueEquatorialOfDateToEcliptic } from "../src/sky/frames.ts";
 import { planetMotion, planetStations, SKY_BODY_IDS, SKY_RANGE, skyBodies, skyBody, type SkyBodyId, type SkyPlanetId } from "../src/sky-bodies.ts";

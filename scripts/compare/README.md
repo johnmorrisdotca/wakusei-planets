@@ -6,7 +6,6 @@ From the repository root:
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm --dir scripts/compare install --frozen-lockfile --ignore-scripts
 python3 -m venv scripts/compare/.venv
 scripts/compare/.venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/compare/requirements.txt
 node scripts/compare/run.ts

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { DAY_MS, fromJulianDate, toTerrestrialTime } from "../src/clock.ts";
 import { moonTheoryOf } from "../src/data/theories.ts";
 import { moonVector } from "../src/ephemeris.ts";

@@ -1,6 +1,6 @@
 // The frames the camera holds its direction in while time runs (src/space/hold.ts), walked without a browser: fixed to the stars, turning with the body in focus, and turning with a pair.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODIES, type BodyId } from "../src/facts.ts";
 import { bodyBasis, carry, controlsFor, directionBetween, FRAMES, hasRotation, holdSite, keepClear, pairAxis, pairBasis, readFrame } from "../src/space/hold.ts";
 import { heldAim, newSpaceModel } from "../src/space/scene.ts";
