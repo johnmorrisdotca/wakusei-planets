@@ -184,13 +184,16 @@ test("watching the landing: seeking through the descent and back leaves no more 
   // stopped at the touchdown: nothing is drawn (that nothing happens: a wait to say so)
   await seek(725);
   await settledCounts(page);
+  // stopped means the state says so: no glide on its way, no animation frame asked for and not yet run, and no GL draw call for four reads in a row (a frame a loaded machine ran late once came after a wait of time)
   let held = -1;
   let same = 0;
   await expect
     .poll(
       async () => {
-        const now = await page.locator("#test-surface").evaluate((el) => (el as Landing).stats.renderer.draws);
-        same = now === held ? same + 1 : 0;
+        const gliding = await page.locator("#test-surface").evaluate((el) => (el as Landing & { stats: { gliding: boolean } }).stats.gliding);
+        const counts = await readCounts(page);
+        const now = counts.draws;
+        same = now === held && !gliding && counts.rafRequests === counts.rafCallbacks ? same + 1 : 0;
         held = now;
         return same;
       },
