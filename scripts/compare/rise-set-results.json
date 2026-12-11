@@ -36,7 +36,7 @@
     "moon": {
       "wakusei": {
         "matched": 80,
-        "medianSeconds": 0.072,
+        "medianSeconds": 0.073,
         "maxSeconds": 0.442,
         "missed": 0,
         "wrong": 0
@@ -121,8 +121,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T02:40:18.932Z",
-          "errorSeconds": 0.379
+          "utc": "2000-01-01T02:40:18.920Z",
+          "errorSeconds": 0.367
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -147,8 +147,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T13:12:30.438Z",
-          "errorSeconds": 0.393
+          "utc": "2000-01-01T13:12:30.433Z",
+          "errorSeconds": 0.388
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -225,8 +225,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T06:16:07.946Z",
-          "errorSeconds": 0.107
+          "utc": "2026-03-20T06:16:07.940Z",
+          "errorSeconds": 0.101
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -251,8 +251,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T20:34:44.962Z",
-          "errorSeconds": 0.079
+          "utc": "2026-03-20T20:34:44.926Z",
+          "errorSeconds": 0.043
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -329,8 +329,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T11:39:57.531Z",
-          "errorSeconds": 0.099
+          "utc": "2026-06-21T11:39:57.500Z",
+          "errorSeconds": 0.068
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -355,8 +355,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T23:45:25.207Z",
-          "errorSeconds": 0.078
+          "utc": "2026-06-21T23:45:25.201Z",
+          "errorSeconds": 0.072
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -433,8 +433,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T16:50:08.751Z",
-          "errorSeconds": 0.009
+          "utc": "2026-09-23T16:50:08.744Z",
+          "errorSeconds": 0.002
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -459,8 +459,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T01:38:31.903Z",
-          "errorSeconds": 0.044
+          "utc": "2026-09-23T01:38:31.872Z",
+          "errorSeconds": 0.013
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -537,8 +537,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T06:23:16.095Z",
-          "errorSeconds": -0.01
+          "utc": "2026-11-08T06:23:16.063Z",
+          "errorSeconds": -0.042
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -563,8 +563,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T15:24:55.420Z",
-          "errorSeconds": -0.047
+          "utc": "2026-11-08T15:24:55.411Z",
+          "errorSeconds": -0.056
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -641,8 +641,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T13:08:32.818Z",
-          "errorSeconds": -0.06
+          "utc": "2026-12-21T13:08:32.804Z",
+          "errorSeconds": -0.074
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -667,8 +667,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T05:06:23.823Z",
-          "errorSeconds": -0.057
+          "utc": "2026-12-21T05:06:23.786Z",
+          "errorSeconds": -0.094
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -763,8 +763,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T12:09:34.240Z",
-          "errorSeconds": -0.084
+          "utc": "2040-07-01T12:09:34.193Z",
+          "errorSeconds": -0.131
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -841,8 +841,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T07:58:46.748Z",
-          "errorSeconds": 0.352
+          "utc": "2000-01-01T07:58:46.737Z",
+          "errorSeconds": 0.341
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -867,8 +867,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T18:50:34.735Z",
-          "errorSeconds": 0.356
+          "utc": "2000-01-01T18:50:34.729Z",
+          "errorSeconds": 0.35
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -945,8 +945,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T11:49:45.924Z",
-          "errorSeconds": 0.064
+          "utc": "2026-03-20T11:49:45.913Z",
+          "errorSeconds": 0.053
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -971,8 +971,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T00:34:50.782Z",
-          "errorSeconds": 0.052
+          "utc": "2026-03-20T00:34:50.751Z",
+          "errorSeconds": 0.021
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1049,8 +1049,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T17:12:31.806Z",
-          "errorSeconds": 0.055
+          "utc": "2026-06-21T17:12:31.778Z",
+          "errorSeconds": 0.027
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1075,8 +1075,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T04:51:54.135Z",
-          "errorSeconds": 0.047
+          "utc": "2026-06-21T04:51:54.126Z",
+          "errorSeconds": 0.038
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1153,8 +1153,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T21:54:19.526Z",
-          "errorSeconds": -0.027
+          "utc": "2026-09-23T21:54:19.516Z",
+          "errorSeconds": -0.037
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1179,8 +1179,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T07:34:48.859Z",
-          "errorSeconds": 0.003
+          "utc": "2026-09-23T07:34:48.830Z",
+          "errorSeconds": -0.026
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1257,8 +1257,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T11:31:49.612Z",
-          "errorSeconds": -0.044
+          "utc": "2026-11-08T11:31:49.584Z",
+          "errorSeconds": -0.072
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1283,8 +1283,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T21:14:37.038Z",
-          "errorSeconds": -0.073
+          "utc": "2026-11-08T21:14:37.026Z",
+          "errorSeconds": -0.085
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1361,8 +1361,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T19:11:09.567Z",
-          "errorSeconds": -0.089
+          "utc": "2026-12-21T19:11:09.548Z",
+          "errorSeconds": -0.108
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1387,8 +1387,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T10:07:54.475Z",
-          "errorSeconds": -0.089
+          "utc": "2026-12-21T10:07:54.441Z",
+          "errorSeconds": -0.123
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1465,8 +1465,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T05:16:37.146Z",
-          "errorSeconds": -0.116
+          "utc": "2040-07-01T05:16:37.132Z",
+          "errorSeconds": -0.13
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1491,8 +1491,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T17:41:32.990Z",
-          "errorSeconds": -0.116
+          "utc": "2040-07-01T17:41:32.948Z",
+          "errorSeconds": -0.158
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1569,8 +1569,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T17:33:53.756Z",
-          "errorSeconds": 0.34
+          "utc": "2000-01-01T17:33:53.745Z",
+          "errorSeconds": 0.329
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1595,8 +1595,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T04:06:43.489Z",
-          "errorSeconds": 0.349
+          "utc": "2000-01-01T04:06:43.483Z",
+          "errorSeconds": 0.343
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1673,8 +1673,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T21:35:33.532Z",
-          "errorSeconds": 0.047
+          "utc": "2026-03-20T21:35:33.518Z",
+          "errorSeconds": 0.033
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1699,8 +1699,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T10:18:37.007Z",
-          "errorSeconds": 0.039
+          "utc": "2026-03-20T10:18:36.978Z",
+          "errorSeconds": 0.01
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1777,8 +1777,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T01:57:05.538Z",
-          "errorSeconds": 0.049
+          "utc": "2026-06-21T01:57:05.512Z",
+          "errorSeconds": 0.023
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1803,8 +1803,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T14:23:38.797Z",
-          "errorSeconds": 0.047
+          "utc": "2026-06-21T14:23:38.786Z",
+          "errorSeconds": 0.036
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1881,8 +1881,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T06:48:22.339Z",
-          "errorSeconds": -0.013
+          "utc": "2026-09-23T06:48:22.326Z",
+          "errorSeconds": -0.026
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1907,8 +1907,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T17:39:22.246Z",
-          "errorSeconds": -0.005
+          "utc": "2026-09-23T17:39:22.220Z",
+          "errorSeconds": -0.031
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -1985,8 +1985,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T21:00:39.232Z",
-          "errorSeconds": -0.048
+          "utc": "2026-11-08T21:00:39.205Z",
+          "errorSeconds": -0.075
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2011,8 +2011,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T06:40:24.952Z",
-          "errorSeconds": -0.071
+          "utc": "2026-11-08T06:40:24.938Z",
+          "errorSeconds": -0.085
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2089,8 +2089,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T04:34:30.806Z",
-          "errorSeconds": -0.103
+          "utc": "2026-12-21T04:34:30.788Z",
+          "errorSeconds": -0.121
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2115,8 +2115,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T19:34:52.170Z",
-          "errorSeconds": -0.098
+          "utc": "2026-12-21T19:34:52.138Z",
+          "errorSeconds": -0.13
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2193,8 +2193,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T14:49:58.249Z",
-          "errorSeconds": -0.127
+          "utc": "2040-07-01T14:49:58.231Z",
+          "errorSeconds": -0.145
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2219,8 +2219,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T02:24:52.275Z",
-          "errorSeconds": -0.134
+          "utc": "2040-07-01T02:24:52.236Z",
+          "errorSeconds": -0.173
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2297,8 +2297,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T07:13:40.748Z",
-          "errorSeconds": 0.362
+          "utc": "2000-01-01T07:13:40.740Z",
+          "errorSeconds": 0.354
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2323,8 +2323,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T19:35:04.459Z",
-          "errorSeconds": 0.348
+          "utc": "2000-01-01T19:35:04.450Z",
+          "errorSeconds": 0.339
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2401,8 +2401,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T12:27:50.686Z",
-          "errorSeconds": 0.054
+          "utc": "2026-03-20T12:27:50.665Z",
+          "errorSeconds": 0.033
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2427,8 +2427,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T00:01:42.921Z",
-          "errorSeconds": 0.067
+          "utc": "2026-03-20T00:01:42.900Z",
+          "errorSeconds": 0.046
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2505,8 +2505,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T17:03:34.364Z",
-          "errorSeconds": 0.051
+          "utc": "2026-06-21T17:03:34.345Z",
+          "errorSeconds": 0.032
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2531,8 +2531,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T04:40:56.442Z",
-          "errorSeconds": 0.063
+          "utc": "2026-06-21T04:40:56.424Z",
+          "errorSeconds": 0.045
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2609,8 +2609,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T20:59:01.353Z",
-          "errorSeconds": -0.012
+          "utc": "2026-09-23T20:59:01.333Z",
+          "errorSeconds": -0.032
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2635,8 +2635,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T08:36:03.421Z",
-          "errorSeconds": 0.004
+          "utc": "2026-09-23T08:36:03.401Z",
+          "errorSeconds": -0.016
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2713,8 +2713,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T10:12:03.713Z",
-          "errorSeconds": -0.053
+          "utc": "2026-11-08T10:12:03.693Z",
+          "errorSeconds": -0.073
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2739,8 +2739,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T22:35:09.920Z",
-          "errorSeconds": -0.053
+          "utc": "2026-11-08T22:35:09.900Z",
+          "errorSeconds": -0.073
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2817,8 +2817,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T20:55:40.053Z",
-          "errorSeconds": -0.092
+          "utc": "2026-12-21T20:55:40.027Z",
+          "errorSeconds": -0.118
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2843,8 +2843,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T08:23:03.302Z",
-          "errorSeconds": -0.085
+          "utc": "2026-12-21T08:23:03.277Z",
+          "errorSeconds": -0.11
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2921,8 +2921,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T05:08:37.659Z",
-          "errorSeconds": -0.111
+          "utc": "2040-07-01T05:08:37.630Z",
+          "errorSeconds": -0.14
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -2947,8 +2947,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T17:30:03.047Z",
-          "errorSeconds": -0.123
+          "utc": "2040-07-01T17:30:03.019Z",
+          "errorSeconds": -0.151
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3025,8 +3025,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T15:38:47.149Z",
-          "errorSeconds": 0.381
+          "utc": "2000-01-01T15:38:47.142Z",
+          "errorSeconds": 0.374
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3051,8 +3051,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T04:15:18.772Z",
-          "errorSeconds": 0.355
+          "utc": "2000-01-01T04:15:18.761Z",
+          "errorSeconds": 0.344
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3129,8 +3129,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T22:04:47.378Z",
-          "errorSeconds": 0.056
+          "utc": "2026-03-20T22:04:47.349Z",
+          "errorSeconds": 0.027
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3155,8 +3155,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T08:33:47.349Z",
-          "errorSeconds": 0.084
+          "utc": "2026-03-20T08:33:47.336Z",
+          "errorSeconds": 0.071
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3233,8 +3233,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T01:24:58.715Z",
-          "errorSeconds": 0.052
+          "utc": "2026-06-21T01:24:58.703Z",
+          "errorSeconds": 0.04
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3259,8 +3259,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T13:38:53.043Z",
-          "errorSeconds": 0.086
+          "utc": "2026-06-21T13:38:53.018Z",
+          "errorSeconds": 0.061
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3337,8 +3337,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T04:24:45.282Z",
-          "errorSeconds": 0.009
+          "utc": "2026-09-23T04:24:45.256Z",
+          "errorSeconds": -0.017
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3363,8 +3363,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T18:11:35.571Z",
-          "errorSeconds": 0.003
+          "utc": "2026-09-23T18:11:35.558Z",
+          "errorSeconds": -0.01
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3441,8 +3441,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T18:14:02.055Z",
-          "errorSeconds": -0.052
+          "utc": "2026-11-08T18:14:02.040Z",
+          "errorSeconds": -0.067
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3467,8 +3467,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T07:36:28.955Z",
-          "errorSeconds": -0.038
+          "utc": "2026-11-08T07:36:28.929Z",
+          "errorSeconds": -0.064
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3545,8 +3545,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T06:05:50.460Z",
-          "errorSeconds": -0.087
+          "utc": "2026-12-21T06:05:50.429Z",
+          "errorSeconds": -0.118
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3571,8 +3571,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-12-21T16:12:59.845Z",
-          "errorSeconds": -0.067
+          "utc": "2026-12-21T16:12:59.824Z",
+          "errorSeconds": -0.088
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3649,8 +3649,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T14:09:31.694Z",
-          "errorSeconds": -0.089
+          "utc": "2040-07-01T14:09:31.656Z",
+          "errorSeconds": -0.127
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3675,8 +3675,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T01:47:38.259Z",
-          "errorSeconds": -0.117
+          "utc": "2040-07-01T01:47:38.240Z",
+          "errorSeconds": -0.136
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3737,8 +3737,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2000-01-01T02:22:09.732Z",
-          "errorSeconds": 0.397
+          "utc": "2000-01-01T02:22:09.714Z",
+          "errorSeconds": 0.379
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3841,8 +3841,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T04:09:00.738Z",
-          "errorSeconds": 0.165
+          "utc": "2026-03-20T04:09:00.749Z",
+          "errorSeconds": 0.176
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3867,8 +3867,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-03-20T20:42:52.676Z",
-          "errorSeconds": 0.105
+          "utc": "2026-03-20T20:42:52.616Z",
+          "errorSeconds": 0.045
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3929,8 +3929,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T10:17:49.171Z",
-          "errorSeconds": 0.16
+          "utc": "2026-06-21T10:17:49.124Z",
+          "errorSeconds": 0.113
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -3955,8 +3955,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-06-21T22:13:39.105Z",
-          "errorSeconds": 0.109
+          "utc": "2026-06-21T22:13:39.113Z",
+          "errorSeconds": 0.117
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -4033,8 +4033,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-09-23T17:08:58.624Z",
-          "errorSeconds": 0.028
+          "utc": "2026-09-23T17:08:58.637Z",
+          "errorSeconds": 0.041
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -4129,8 +4129,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T07:31:03.384Z",
-          "errorSeconds": 0.08
+          "utc": "2026-11-08T07:31:03.316Z",
+          "errorSeconds": 0.012
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -4155,8 +4155,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2026-11-08T11:31:54.445Z",
-          "errorSeconds": -0.069
+          "utc": "2026-11-08T11:31:54.471Z",
+          "errorSeconds": -0.043
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -4289,8 +4289,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T22:37:00.363Z",
-          "errorSeconds": -0.061
+          "utc": "2040-07-01T22:37:00.371Z",
+          "errorSeconds": -0.053
         },
         "astronomyEngine": {
           "outcome": "matched",
@@ -4315,8 +4315,8 @@
       "results": {
         "wakusei": {
           "outcome": "matched",
-          "utc": "2040-07-01T10:51:07.258Z",
-          "errorSeconds": -0.042
+          "utc": "2040-07-01T10:51:07.189Z",
+          "errorSeconds": -0.111
         },
         "astronomyEngine": {
           "outcome": "matched",
