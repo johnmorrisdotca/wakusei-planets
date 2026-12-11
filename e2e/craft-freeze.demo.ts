@@ -45,6 +45,13 @@ test("playing, a frame is asked for each page frame and the page changes with ea
   await openHeld(page);
   // it plays on load
   await expect(page.locator("#play")).toHaveAttribute("aria-pressed", "true");
+  // the page starts its frames when it learns that the chart is on the screen, a little after it was drawn
+  await expect
+    .poll(async () => {
+      await advance(page, 100);
+      return (await seen(page)).craft;
+    }, "the craft loop has started")
+    .toBeGreaterThan(0);
   await reset(page);
   await advance(page, 1000);
   const playing = await seen(page);
