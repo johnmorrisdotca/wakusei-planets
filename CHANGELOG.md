@@ -10,7 +10,7 @@
 - Refined lunar phase times with ELP2000-82B and VSOP87B and supplied Japanese labels for all eight phases (MODULES-603). The refinement adds about 10 kB gzipped to `/sky`. / ELP2000-82B と VSOP87B で月相の時刻を精密化し、8つすべての月相に日本語表記を用意しました。`/sky` の gzip 圧縮サイズは約10 kB 増えます。
 - The star drawing accepts a spectral designation such as `M1-2 Iab` and uses its luminosity class (MODULES-734). / 恒星の描画で `M1-2 Iab` などのスペクトル型を指定すると、その光度階級が使われます。
 - Converted package scripts and the demo dictionary to TypeScript. / パッケージのスクリプトとデモの用語集を TypeScript に移行しました。
-
+- **Spacecraft facts checked against the agencies' pages** (MODULES-1019). Pioneer 10 launched on 3 March 1972 UTC (8:49 pm EST on the 2nd), not the 2nd; Galileo's launch time is the Space Shuttle's liftoff (16:54 UTC), not the deployment from the cargo bay; Solar Orbiter's flyby in September 2030 is its eighth Venus flyby, not its sixth; Psyche's Mars flyby distance is the measured 4,609 km, not the planned 4,500 km.
 - Documented the New Horizons size estimates for Styx and Kerberos and how they compare with the spherical drawings. / ニュー・ホライズンズの観測に基づくステュクスとケルベロスの寸法の推定値と、球として描いた姿との違いを追記しました。
 
 ## [1.0.1] - 2026-12-06

@@ -207,7 +207,7 @@ export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
     id: "pioneer10",
     name: { en: "Pioneer 10", ja: "パイオニア10号" },
     agency: "NASA",
-    launch: { date: T(1972, 2, 2, 1, 49, 4), precision: "minute", site: { en: "Cape Canaveral, Florida (Launch Complex 36A)", ja: "ケープカナベラル 36A発射施設 (フロリダ州)" }, vehicle: "Atlas-Centaur" },
+    launch: { date: T(1972, 2, 3, 1, 49, 4), precision: "minute", site: { en: "Cape Canaveral, Florida (Launch Complex 36A)", ja: "ケープカナベラル 36A発射施設 (フロリダ州)" }, vehicle: "Atlas-Centaur" },
     end: T(2003, 0, 23, 12),
     status: "ended",
     url: "https://science.nasa.gov/mission/pioneer-10/",
@@ -215,7 +215,7 @@ export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
     record: { start: 68_436_241_001, end: 2_524_607_931_001 },
     joins: [{ date: 70_284_612_001, km: 6_500 }, { date: 125_539_174_001, km: 19_400 }, { date: 424_224_010_001, km: 126_400 }, { date: 631_238_409_001, km: 31_900 }],
     events: [
-      ev("launch", T(1972, 2, 2, 1, 49, 4), "minute", "Launch", "打ち上げ"),
+      ev("launch", T(1972, 2, 3, 1, 49, 4), "minute", "Launch", "打ち上げ"),
       flyby(T(1973, 11, 4, 2, 26), "minute", "Jupiter flyby", "木星フライバイ", "jupiter", 130_354),
       ev("end", T(2003, 0, 23, 12), "day", "Last signal received", "最後の電波を受信"),
     ],
@@ -266,7 +266,7 @@ export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
     id: "galileo",
     name: { en: "Galileo", ja: "ガリレオ" },
     agency: "NASA",
-    launch: { date: T(1989, 9, 18, 23, 15), precision: "minute", site: { en: "Kennedy Space Center, Florida", ja: "ケネディ宇宙センター (フロリダ州)" }, vehicle: "Space Shuttle Atlantis (STS-34)" },
+    launch: { date: T(1989, 9, 18, 16, 54), precision: "minute", site: { en: "Kennedy Space Center, Florida", ja: "ケネディ宇宙センター (フロリダ州)" }, vehicle: "Space Shuttle Atlantis (STS-34)" },
     end: noon(2003, 9, 21),
     status: "ended",
     url: "https://science.nasa.gov/mission/galileo/",
@@ -274,7 +274,7 @@ export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
     record: { start: 624_763_718_076, end: 1_064_923_135_076 },
     joins: [],
     events: [
-      ev("launch", T(1989, 9, 18, 23, 15), "minute", "Launch", "打ち上げ"),
+      ev("launch", T(1989, 9, 18, 16, 54), "minute", "Launch", "打ち上げ"),
       flyby(noon(1990, 2, 10), "day", "Venus flyby", "金星フライバイ", "venus", 16_000),
       flyby(noon(1990, 12, 8), "day", "Earth flyby", "地球フライバイ", "earth", 960),
       flyby(noon(1991, 10, 29), "day", "Flyby of asteroid Gaspra", "小惑星ガスプラ フライバイ", undefined, 1_601),
@@ -380,7 +380,7 @@ export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
     horizons: "-255",
     record: { start: 1_697_210_508_955, end: 1_866_668_591_955 },
     joins: [{ date: 1_803_902_406_955, km: 1_968_170 }],
-    events: [ev("launch", T(2023, 9, 13, 14, 19), "minute", "Launch", "打ち上げ"), flyby(noon(2026, 5, 15), "day", "Mars flyby", "火星フライバイ", "mars", 4_500)],
+    events: [ev("launch", T(2023, 9, 13, 14, 19), "minute", "Launch", "打ち上げ"), flyby(noon(2026, 5, 15), "day", "Mars flyby", "火星フライバイ", "mars", 4_609)],
   },
   europaclipper: {
     id: "europaclipper",
@@ -497,7 +497,7 @@ export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
       flyby(noon(2022, 9, 4), "day", "Third Venus flyby", "3回目の金星フライバイ", "venus"),
       flyby(noon(2025, 2, 18), "day", "Fourth Venus flyby", "4回目の金星フライバイ", "venus", 379),
       flyby(noon(2026, 12, 24), "day", "Fifth Venus flyby", "5回目の金星フライバイ", "venus"),
-      flyby(noon(2030, 9, 3), "day", "Sixth Venus flyby", "6回目の金星フライバイ", "venus"),
+      flyby(noon(2030, 9, 3), "day", "Eighth Venus flyby", "8回目の金星フライバイ", "venus"),
     ],
   },
   roadster: {
