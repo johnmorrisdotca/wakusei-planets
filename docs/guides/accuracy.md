@@ -202,7 +202,7 @@ A planet is drawn within a few arc-seconds, and a moon within a degree or two on
 
 We passed the same instants to each package and measured its direction error against JPL Horizons. These are **agreements on this sparse sample**, not guarantees over a whole date range or proof against physical observations. Smaller is better. A dash means unsupported or not measured, never zero error.
 
-Measured wakusei code: package.json version 0.78.0, **source revision [9da1c38](https://github.com/johnmorrisdotca/wakusei-planets/tree/9da1c3837c2337a2ed96c17c02305fb07a96753c)**, the last commit that changed src/. A later release of the same version label with a different src/ is not covered.
+Measured wakusei code: package.json version 1.0.1, **source revision [29fac24](https://github.com/johnmorrisdotca/wakusei-planets/tree/29fac244823afc934a581653a1ab73c55452845d)**, the last commit that changed src/. A later release of the same version label with a different src/ is not covered.
 
 ### Shared samples from 1950–2050
 
@@ -221,14 +221,14 @@ A full-range maximum can be dominated by out-of-range calls or calendar bugs. St
 | pluto | 0.037 | 0.300 | 4.869 | 52.455 | — |
 | ceres | 0.159 | 0.300 | — | 2665.961† | — |
 | eris | 0.010 | 0.100 | — | 129.397† | — |
-| moon | 0.651 | 2.880 | 10.497 | 165.958 | — |
+| moon | 0.385 | 2.880 | 10.497 | 165.958 | — |
 | io | 129.160 | 288.000 | 96.969 | — | — |
 | europa | 79.052 | 108.000 | 97.804 | — | — |
 | ganymede | 56.424 | 79.200 | 86.120 | — | — |
 | callisto | 19.976 | 28.800 | 61.012 | — | — |
 | sun | 1.464 | 2.200 | 1.149 | 10.375 | — |
 | sun (horizon) | 3.925 | 6.000 | 4.502 | — | 30.927 |
-| moon (horizon) | 4.839 | 8.000 | 10.560 | — | 34.195 |
+| moon (horizon) | 4.720 | 8.000 | 10.560 | — | 34.195 |
 
 **Astronomy Engine wins some comparisons.** In this subset it has smaller maximum errors for Earth, the geocentric Sun and Io. Across the full fixture it wins only Earth and the geocentric Sun, by under 0.05 arc-second. Wakusei has smaller maxima for the other eight planet/Pluto rows, Earth's Moon, and Europa, Ganymede and Callisto (and Io across the full fixture), but does not win at every individual date. It is not the smallest package, either.
 
@@ -255,31 +255,31 @@ Every error is in arcseconds. Planets use 5 dates across 1800–2050; dwarfs 6 a
 | gonggong | 0.007 | 0.100 | — | — | — |
 | eris | 0.020 | 0.100 | — | 345.847† | — |
 | sedna | 0.003 | 0.100 | — | — | — |
-| moon | 1.832 | 2.880 | 78.289 | 53144.774 | — |
+| moon | 0.462 | 2.880 | 78.289 | 53144.774 | — |
 | phobos | 1237.289 | 1800.000 | — | — | — |
-| deimos | 1190.130 | 1620.000 | — | — | — |
+| deimos | 1025.915 | 1620.000 | — | — | — |
 | io | 201.808 | 288.000 | 901.772 | — | — |
 | europa | 79.052 | 108.000 | 504.853 | — | — |
 | ganymede | 56.797 | 79.200 | 339.079 | — | — |
 | callisto | 19.976 | 28.800 | 129.411 | — | — |
-| mimas | 2655.281 | 3600.000 | — | — | — |
-| enceladus | 832.344 | 1152.000 | — | — | — |
+| mimas | 588.662 | 3600.000 | — | — | — |
+| enceladus | 73.493 | 1152.000 | — | — | — |
 | tethys | 144.408 | 216.000 | — | — | — |
 | dione | 308.090 | 540.000 | — | — | — |
 | rhea | 290.012 | 540.000 | — | — | — |
 | titan | 61.695 | 90.000 | — | — | — |
 | iapetus | 56.637 | 90.000 | — | — | — |
-| miranda | 4146.993 | 5760.000 | — | — | — |
+| miranda | 415.474 | 5760.000 | — | — | — |
 | ariel | 728.735 | 1080.000 | — | — | — |
 | umbriel | 302.326 | 468.000 | — | — | — |
 | titania | 641.514 | 900.000 | — | — | — |
 | oberon | 1541.954 | 2160.000 | — | — | — |
 | triton | 192.912 | 360.000 | — | — | — |
-| nereid | 9004.499 | 12960.000 | — | — | — |
+| nereid | 3502.591 | 12960.000 | — | — | — |
 | proteus | 370.863 | 540.000 | — | — | — |
 | charon | 70.477 | 180.000 | — | — | — |
-| nix | 5586.882 | 8640.000 | — | — | — |
-| hydra | 5666.466 | 8640.000 | — | — | — |
+| nix | 994.582 | 8640.000 | — | — | — |
+| hydra | 2144.372 | 8640.000 | — | — | — |
 | sun | 1.464 | 2.200 | 1.418 | 7344.329 | — |
 
 Planets and dwarfs are heliocentric; moons are relative to their parent (Nix/Hydra to the Pluto-system barycentre); the Sun is geocentric. The reference is geometric J2000 mean ecliptic. For Jupiter through Pluto the Horizons target is the planetary-system barycentre, not the isolated planet centre; unexposed native centre conventions may contribute to small differences. Radius/distance errors are not ranked. Wakusei loads every optional table except tables/vsop (the finer planet series). Astronomy Engine's HelioVector, GeoMoon and JupiterMoons are rotated from J2000 equatorial axes by the fixed obliquity. Python solarsystem uses precession=False; mean ecliptic-of-date directions are rotated to J2000 with IAU 1976 precession and mean obliquity. We measure the stable atan2 angle between normalized 3D vectors, not just longitude differences that discard latitude.
@@ -295,7 +295,7 @@ SunCalc's public API returns apparent horizontal directions, so it is not mixed 
 | Body | wakusei (arcsec) | Limit | astronomy-engine | solarsystem | suncalc |
 |---|---:|---:|---:|---:|---:|
 | sun (horizon) | 3.925 | 6.000 | 4.502 | — | 1140.685 |
-| moon (horizon) | 4.839 | 8.000 | 77.952 | — | 13159.151 |
+| moon (horizon) | 4.720 | 8.000 | 77.952 | — | 13159.151 |
 
 SunCalc 2.1.2's TT−UT polynomial targets approximately 1900–2150; 1800 is outside it. Its full-range values above include that extrapolation and must not be advertised as normal-period accuracy. The shared 1950–2050 results are in the first table. Only directions are tested: these numbers do not establish rise/set, eclipse or phase accuracy.
 
@@ -303,12 +303,12 @@ SunCalc 2.1.2's TT−UT polynomial targets approximately 1900–2150; 1800 is ou
 
 | Package/version | Measured code | Gzip bytes | Licence |
 |---|---|---:|---|
-| wakusei 0.78.0 | All main exports + all /suncalc exports + every optional table (not the finer planet series, tables/vsop) | 145,089 | MIT |
-| astronomy-engine 2.1.19 | All ESM entry exports | 43,912 | MIT |
+| wakusei 1.0.1 | All main exports + all /suncalc exports + every optional table (not the finer planet series, tables/vsop) | 157,267 | MIT |
+| astronomy-engine 2.1.19 | All ESM entry exports | 43,971 | MIT |
 | solarsystem 0.1.8 | All Python module source (see caveat) | 11,351 | MIT |
-| suncalc 2.1.2 | All ESM entry exports | 3,908 | BSD-2-Clause |
+| suncalc 2.1.2 | All ESM entry exports | 3,893 | BSD-2-Clause |
 
-JavaScript sizes bundle every export as ESM with esbuild 0.25.12, minify, then gzip at level 9. The wakusei profile includes the optional data used by these rows, /suncalc, and the main entry's SVG/facts API. Python is a gzip of all .py module source, concatenated in filename order; it is not directly comparable to a JS bundle. Every size excludes language runtimes, installation metadata and images. Gzip can vary slightly with Python/Node versions. Root dependencies and src/ are unchanged. Sizes were recorded with Node v24.22.1 (zlib 1.3.2.1-motley-285e94b) and Python 3.14.4 (zlib 1.2.12). Reproduction requires identical minified bytes and code fingerprints; it reports compressed-size differences without treating compressor variation as a scientific regression.
+JavaScript sizes bundle every export as ESM with esbuild 0.25.12, minify, then gzip at level 9. The wakusei profile includes the optional data used by these rows, /suncalc, and the main entry's SVG/facts API. Python is a gzip of all .py module source, concatenated in filename order; it is not directly comparable to a JS bundle. Every size excludes language runtimes, installation metadata and images. Gzip can vary slightly with Python/Node versions. Sizes were recorded with Node v24.24.0 (zlib 1.2.12) and Python 3.14.4 (zlib 1.2.12). Reproduction requires identical minified bytes and code fingerprints; it reports compressed-size differences without treating compressor variation as a scientific regression.
 
 Each package receives the same UTC instant. Wakusei runs its theories in TT; Astronomy Engine uses its own Delta-T model; SunCalc uses its TT−UT polynomial; Python solarsystem uses UT day counts directly in its theory. Historical Horizons UT is not identical to modern UTC; UT1/Earth-orientation handling and future Delta-T differences also enter the errors. We do not adjust input clocks to improve a competitor's score. Equal UTC inputs do not imply identical internal TT assumptions.
 
