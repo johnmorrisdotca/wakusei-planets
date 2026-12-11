@@ -2,6 +2,8 @@
 // The page's clock is the test's: installed before the page, held once it has loaded and stepped by the test, so two seconds are two seconds of the page's time and not of this machine's.
 import { expect, test, type Page } from "@playwright/test";
 
+test.use({ reducedMotion: "no-preference" });
+
 test.beforeEach(({ page }, testInfo) => {
   void page;
   test.skip(!["chromium-desk", "chromium-phone", "webkit-desk", "webkit-phone"].includes(testInfo.project.name), "the four browsers");

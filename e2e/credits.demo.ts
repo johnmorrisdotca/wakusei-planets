@@ -41,7 +41,7 @@ for (const lang of ["en", "ja"] as const) {
 
 test("the code builder links to every credit and back to the demo, in its footer", async ({ page }) => {
   await page.goto("/wakusei-planets/builder.html");
-  const footer = page.locator("footer");
+  const footer = page.locator("main > footer");
   await expect(footer.locator(`a[href="${NOTICE}"]`)).toBeVisible();
   await expect(footer.locator('a[href="./"]')).toBeVisible();
 });
