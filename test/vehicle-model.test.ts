@@ -38,7 +38,7 @@ test("the rover loader reads the model's four wheels and renders with the ground
   assert.deepEqual(model.rig.seat, [-0.5, 2, 0]);
   assert.equal(model.shadowClouds.length, 4);
 
-  const state = { ...startDrive(10, 20, 0, 0), steer: 0.3, spin: [1, 2, 3, 4] as const };
+  const state = { ...startDrive(10, 20, 0, 0), steer: 0.3, spin: [1, 2, 3, 4] };
   model.place(state, [0, 1, 0], 0.5);
   assert.equal(model.angles["wheel-rr"], 4);
   assert.equal(model.angles["steer-fl"], -0.3);
