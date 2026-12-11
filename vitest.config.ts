@@ -9,7 +9,7 @@ export default defineConfig({
       provider: "v8",
       include: ["src/**/*.ts"],
       reporter: ["text-summary", "html"],
-      thresholds: { lines: 51, branches: 43, functions: 55, statements: 51 },
+      thresholds: { lines: 53, branches: 44, functions: 57, statements: 53 },
     },
   },
 });
