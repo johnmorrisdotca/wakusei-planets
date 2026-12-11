@@ -28,6 +28,7 @@ console.log(mars.description.en);
 | `knownMoons`, `moonsReadOn` | the number of known moons and the date it was read: the count grows as moons are found. It is the count of `/moon-catalogue` |
 | `nasaPage` | NASA's own page about the body |
 | `gravityMs2` | the mean surface gravity in m/s², the same figure as `/body-physics` (for Jupiter, Saturn, Uranus and Neptune, the mean at the 1 bar level; for the Sun, the equatorial surface gravity). NASA's fact sheets, read 2026-11-18 |
+| `picture` | the body's painted picture: `body` (its id) and `look` (`painted`), as `<wakusei-body>` takes them. The credit for the map is `picturesCredit([id], lang)`. The demo's fact-sheet page (`facts.html`) shows each sheet beside its picture |
 | `description` | a short description in our own words, `en` and `ja` |
 
 ## Orbits of the dwarf planets and the minor bodies

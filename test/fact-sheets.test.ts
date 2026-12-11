@@ -5,6 +5,7 @@ import { MOON_CATALOGUE_FETCHED, moonCounts } from "../src/moon-catalogue.ts";
 import { DWARF_ELEMENTS } from "../src/data/dwarf.ts";
 import { MINOR_ELEMENTS } from "../src/data/minor.ts";
 import { BODIES, DWARF_IDS, MINOR_IDS, MOONS_OF } from "../src/facts.ts";
+import { PICTURE_CREDITS } from "../src/picture-credits.ts";
 import { journeyStop } from "../src/stops.ts";
 import { bodyPhysics } from "../src/body-physics.ts";
 import { FACT_SHEET_IDS, MINOR_FACT_IDS, MOONS_READ_ON, SOLAR_SYSTEM_TERMS, factSheet, minorFact, solarSystemDefinition, weightOn, worldAge } from "../src/fact-sheets.ts";
@@ -165,4 +166,16 @@ test("an age is Earth days divided by that world's year, and the next birthday i
   assert.equal(worldAge("sun", born, on), null);
   assert.ok(weightOn("sun", 40) > 1000);
   assert.throws(() => worldAge("earth", on, born), /on must not be before born/);
+});
+
+test("each sheet's picture names its own body in the painted look, and that body has a credited map", () => {
+  for (const id of FACT_SHEET_IDS) {
+    const sheet = factSheet(id);
+    assert.deepEqual(sheet.picture, { body: id, look: "painted" });
+    assert.ok(PICTURE_CREDITS.some((row) => row.id === sheet.picture.body), `${id} has a picture credit`);
+  }
+  const mars = factSheet("mars");
+  mars.picture.look = "painted";
+  (mars.picture as { body: string }).body = "changed";
+  assert.equal(factSheet("mars").picture.body, "mars");
 });

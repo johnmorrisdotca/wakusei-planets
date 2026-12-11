@@ -114,6 +114,9 @@ export const renderAll = (): string =>
 /** The moon-count grid: nine painted planets and the catalogue's count for each. */
 export const renderCounts = (): string =>
   render("counts.html", "Wakusei Planets 惑星: who has the most moons", "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, each painted, with how many moons the catalogue gives it. English and Japanese.");
+/** The fact sheets: the Sun, the planets and Pluto, one at a time, with the painted picture. */
+export const renderFacts = (): string =>
+  render("facts.html", "Wakusei Planets 惑星: the Sun, the planets and Pluto", "A fact sheet for the Sun, each planet and Pluto, with the painted picture: radius, distance from the Sun, year, day, known moons and surface gravity. English and Japanese.");
 /** The planet's edge with its moons I to XVI as dots sized by diameter. */
 export const renderDots = (): string =>
   render("dots.html", "Wakusei Planets 惑星: moons by distance", "A giant planet's edge, and the moons numbered I to XVI as dots sized by their diameters, nearest at the top. English and Japanese. The moons are not photographs.");

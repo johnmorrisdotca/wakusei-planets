@@ -204,7 +204,7 @@ export interface Length {
  * `radius` is the equatorial radius. `distanceFromSun` is the mean distance (zero for the Sun). `yearDays` is the sidereal year in Earth days (the time to go once round the Sun; `null` for the Sun) and
  * `rotationHours` the time to turn once on its axis against the stars (as distinct from the time between successive solar noons), with `retrograde` true for a body
  * that turns backwards (Venus, Uranus and Pluto). `knownMoons` is the number of moons known on `moonsReadOn` (a date: the count moves as moons are found). `nasaPage` is NASA's own page about the body.
- * `description` is a short description in our own words. `gravityMs2` is the mean surface gravity in metres per second squared, the same figure `/body-physics` holds (for the giant planets, the mean at the 1 bar level; for the Sun, the equatorial surface gravity).
+ * `picture` names the body's painted picture (the id and the look a page draws it with). `description` is a short description in our own words. `gravityMs2` is the mean surface gravity in metres per second squared, the same figure `/body-physics` holds (for the giant planets, the mean at the 1 bar level; for the Sun, the equatorial surface gravity).
  *
  * @example
  * ```ts
@@ -228,6 +228,8 @@ export interface FactSheet {
   nasaPage: string;
   /** Mean surface gravity, m/s², the same figure as `/body-physics`. Giant planets: the mean at 1 bar. The Sun: equatorial. */
   gravityMs2: number;
+  /** The picture a page shows beside the sheet: the body drawn in the `painted` look, as `<wakusei-body body="{id}" look="painted">` takes it; its credit is `picturesCredit([id], lang)`. */
+  picture: { body: FactSheetId; look: "painted" };
   description: { en: string; ja: string };
 }
 
@@ -286,7 +288,7 @@ const DESCRIPTION: Record<FactSheetId, { en: string; ja: string }> = {
   },
   mercury: {
     en: "The smallest planet and the nearest to the Sun. It is a dry, cratered rock with almost no air, so its days are scorching and its nights bitterly cold.",
-    ja: "いちばん小さく、太陽にいちばん近い惑星です。クレーターだらけの乾いた岩の星で、空気がほとんどないため、昼は灼熱、夜は極寒になります。",
+    ja: "いちばん小さく、太陽にいちばん近い惑星です。クレーターだらけの乾いた岩の星で、空気がほとんどないため、昼はとても暑く、夜はとても寒くなります。",
   },
   venus: {
     en: "A rocky planet almost the size of the Earth, wrapped in thick clouds and a heavy carbon dioxide atmosphere that makes it the hottest planet. It turns backwards, very slowly.",
@@ -302,7 +304,7 @@ const DESCRIPTION: Record<FactSheetId, { en: string; ja: string }> = {
   },
   jupiter: {
     en: "The largest planet, a giant ball of hydrogen and helium with bands of cloud and a storm bigger than the Earth that has raged for centuries. It has a faint ring and a great many moons.",
-    ja: "最大の惑星で、水素とヘリウムでできた巨大なガスの球です。雲の縞模様と、何百年も続く地球より大きな嵐があります。かすかな環と、たくさんの衛星を持っています。",
+    ja: "最大の惑星で、水素とヘリウムでできた巨大なガスの球です。雲の縞模様と、地球より大きく、何百年も続く嵐があります。かすかな環と、たくさんの衛星を持っています。",
   },
   saturn: {
     en: "A giant planet of hydrogen and helium, famous for its wide, bright rings of ice. It is light enough that it would float in a big enough bath, and it has more known moons than any other planet.",
@@ -310,7 +312,7 @@ const DESCRIPTION: Record<FactSheetId, { en: string; ja: string }> = {
   },
   uranus: {
     en: "A cold blue-green giant that spins on its side, as if rolling round the Sun. Its air of hydrogen, helium and methane gives it its colour, and it has faint rings and many moons.",
-    ja: "冷たい青緑色の巨大な惑星で、横倒しになって、転がるように太陽のまわりを回ります。水素、ヘリウム、メタンの大気がその色を生みます。かすかな環と多くの衛星があります。",
+    ja: "冷たい青緑色の巨大な惑星で、横倒しになって、転がるように太陽のまわりを回ります。水素とヘリウム、メタンの大気が、この色のもとです。かすかな環と多くの衛星があります。",
   },
   neptune: {
     en: "The farthest planet from the Sun, a deep blue giant with the fastest winds known on any planet. It takes about 165 years to go once round the Sun and has faint rings and many moons.",
@@ -318,7 +320,7 @@ const DESCRIPTION: Record<FactSheetId, { en: string; ja: string }> = {
   },
   pluto: {
     en: "A small, icy dwarf planet in the Kuiper belt beyond Neptune, with a heart-shaped bright plain, a thin air that freezes and falls as snow when it moves away from the Sun, and five known moons.",
-    ja: "海王星より外側のカイパーベルトにある、小さく氷でできた準惑星です。ハート形の明るい平原があり、薄い大気は太陽から遠ざかると凍って雪になります。知られている衛星は5つです。",
+    ja: "海王星より外側のカイパーベルトにある、小さな氷の準惑星です。ハート形の明るい平原があり、薄い大気は太陽から遠ざかると凍って雪になって降ります。知られている衛星は5つです。",
   },
 };
 
@@ -355,6 +357,7 @@ export function factSheet(id: FactSheetId): FactSheet {
     moonsReadOn: MOONS_READ_ON,
     nasaPage: NASA[id],
     gravityMs2: GRAVITY_MS2[id],
+    picture: { body: id, look: "painted" },
     description: { ...DESCRIPTION[id] },
   };
 }

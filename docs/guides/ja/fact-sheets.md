@@ -28,6 +28,7 @@ console.log(mars.description.ja);
 | `knownMoons`、`moonsReadOn` | 知られている衛星の数と、その数を読み取った日付。衛星が見つかるたびに数は増えます。`/moon-catalogue` と同じ数です |
 | `nasaPage` | その天体についての NASA の公式ページ |
 | `gravityMs2` | 平均の表面重力 (m/s²)。`/body-physics` と同じ値。木星、土星、天王星、海王星は 1 bar の高さでの平均。太陽は赤道での表面重力。NASA のファクトシートから、2026-11-18 に読んだ値 |
+| `picture` | その天体の地図つきの絵。`body` (id) と `look` (`painted`) で、`<wakusei-body>` にそのまま渡せます。地図の出典は `picturesCredit([id], lang)` で得られます。デモの `facts.html` は、各データシートをこの絵と並べて表示します |
 | `description` | 私たち自身の言葉による短い説明。`en` と `ja` |
 
 ## 準惑星と小天体の軌道

@@ -309,6 +309,14 @@ a.count[data-most="true"] { box-shadow: inset 0 0 0 2px #f2d48a; }
 .count-globe { width: min(100%, 220px); aspect-ratio: 1; }
 .counts-source { margin: 12px 0 0; color: var(--muted); font-size: .9rem; }
 .count-globe wakusei-body { display: block; width: 100%; height: 100%; --wakusei-size: 100%; }
+.facts-sheet { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 20px; margin-top: 16px; align-items: start; }
+@media (max-width: 700px) { .facts-sheet { grid-template-columns: minmax(0, 1fr); } }
+.facts-globe { width: min(100%, 320px); aspect-ratio: 1; margin: 0 auto; background: #070b14; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+.facts-globe wakusei-body { display: block; width: 100%; height: 100%; --wakusei-size: 100%; }
+.facts-text h3 { margin: 0 0 6px; }
+.facts-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 12px 0; }
+.facts-list dt { color: var(--muted); }
+.facts-list dd { margin: 0; }
 .count-name { font-size: 1rem; }
 .count-n { color: #d7d2c6; font-size: .95rem; }
 .count-most { color: #f2d48a; font-size: .8rem; }
