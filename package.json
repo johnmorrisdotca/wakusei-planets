@@ -1023,7 +1023,7 @@
   },
   "packageManager": "pnpm@10.34.10",
   "dependencies": {
-    "@johnmorrisdotca/kazoku-ui": "^1.4.0"
+    "@johnmorrisdotca/kazoku-ui": "^1.6.0"
   },
   "peerDependencies": {
     "@johnmorrisdotca/chikyu-earth": ">=0.10.0",
