@@ -1,7 +1,7 @@
 // The Sun's line drawing is the same markup it was before the star look was added: the hashes were taken from the code before it.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { test } from "node:test";
+import { test } from "vitest";
 import { lineSvg, type LineOptions } from "../src/line.ts";
 
 const SETS: readonly (readonly [string, LineOptions, string])[] = [

@@ -1,6 +1,6 @@
 // The side an arrival stands on: a companion in the picture, and the body at least half lit. Synthetic places, so each rule is one arrangement.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { arrivalSide } from "../src/space/travel.ts";
 import { cross, dot, length, scale, sub, unit, type Vec3 } from "../src/vec.ts";
 

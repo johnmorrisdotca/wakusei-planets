@@ -1310,12 +1310,13 @@ export function createSpaceItem(model: SpaceModel, deps: SpaceDeps): Item3D<Thre
             const { width: frameWidth, height: frameHeight } = size;
             const { moonSize, view: { roll } } = model;
             const drawnUp: Vec3 = [e2[4]!, e2[5]!, e2[6]!];
-            let sites: Map<BodyId, { at: Vec3; radius: number; cap: number; factor: number }> | undefined;
+            type Site = { at: Vec3; radius: number; cap: number; factor: number };
+            let sites: Map<BodyId, Site> | undefined;
             const siteOf = (id: BodyId) => {
               sites ??= new Map();
               const held = sites.get(id);
               if (held !== undefined) return held;
-              let site;
+              let site: Site;
               if ((SPACE_BODIES as readonly BodyId[]).includes(id)) {
                 site = { at: pos[id as SpaceBody], radius: radiusOf(id as SpaceBody), cap: Infinity, factor: 1 };
               } else {

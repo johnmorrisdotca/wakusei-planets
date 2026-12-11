@@ -74,7 +74,11 @@
           <p class="flat-card-name" id="card-name"></p>
           <dl class="flat-facts" id="card-facts"></dl>
           <p class="fam-fine" id="card-about"></p>
-          <p class="fam-fine"><a id="card-source" href="#" rel="noopener" hidden></a></p>
+          <p class="fam-fine">
+            <!-- biome-ignore lint/a11y/useAnchorContent: The link stays hidden until a source supplies its localized text. -->
+            <!-- biome-ignore lint/a11y/useValidAnchor: The same source supplies the destination before the link appears. -->
+            <a id="card-source" rel="noopener" hidden></a>
+          </p>
           <button type="button" class="fam-button" id="make-home" data-say="fl_makeHome" hidden>Make this my place</button>
         </div>
       </section>

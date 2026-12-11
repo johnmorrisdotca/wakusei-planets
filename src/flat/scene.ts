@@ -274,7 +274,7 @@ export function trackPieces(points: readonly GroundPoint[]): [GroundPoint, Groun
  * console.log(moonsOfBody("mars").join(", "), moonsOfBody("venus").length);
  * ```
  */
-export const moonsOfBody = (body: FlatBodyId): readonly MoonId[] => (Object.prototype.hasOwnProperty.call(MOONS_OF, body) ? MOONS_OF[body as keyof typeof MOONS_OF] : []);
+export const moonsOfBody = (body: FlatBodyId): readonly MoonId[] => (Object.hasOwn(MOONS_OF, body) ? MOONS_OF[body as keyof typeof MOONS_OF] : []);
 
 /**
  * One moon as the flat map of its planet shows it at a moment: the place on the planet's ground that it is straight above, and how far it is from the planet's centre.

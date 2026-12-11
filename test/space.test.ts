@@ -1,7 +1,7 @@
 // The space view's maths: the places of the Sun, the Moon and the planets against an independent library (astronomy-engine, MIT, a dev dependency only), the two scales, and the track that
 // looks the sky up about once a second and interpolates between.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { Body, GeoVector, HelioVector, MakeTime } from "astronomy-engine";
 import { greenwichMeanSiderealTime } from "../src/time.ts";
 import { AU_IN_EARTH_RADII, blend, chooseLabels, compress, createTrack, frameAt, moonOrbit, groundDirection, MOON_COMPRESSED, moonDistance, orbitLine, placeAround, placeBodies, placeMoon, placeSun, planetOrbit, radiusIn, RIDE_FOV, ridePose, SPACE_PLANETS, SUN_COMPRESSED, truePosition, type ScaleMode } from "../src/space/index.ts";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODY_IDS } from "../src/index.ts";
 import { lookOf } from "../src/scene/look.ts";
 import "../src/bodies/all.ts";

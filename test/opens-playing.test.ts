@@ -1,6 +1,6 @@
 // A bare page opens with the clock running. A dated link, a speed, or reduced motion stays still.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { opensPlaying } from "../demo/opens-playing.ts";
 
 const bare = { play: null, time: null, speed: null };

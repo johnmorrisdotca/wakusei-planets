@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { allMoonPoster, ALL_MOON_SHOW } from "../src/all-moons.ts";
 import { catalogueMoonsOf } from "../src/moon-catalogue.ts";
 import { estimatedRock } from "../src/scene/estimated-rock.ts";

@@ -2,7 +2,7 @@
 // a dynamic import) the component's own chunk stays at its old size and each theory is a chunk of its own.
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import { moonTheoryOf } from "../src/data/theories.ts";
 import { loadMoonTheory } from "../src/tables/lazy.ts";

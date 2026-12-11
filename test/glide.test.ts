@@ -1,7 +1,7 @@
 // The smooth move of the standing view's camera (MODULES-1561): the curve, the blend of two poses, and that the element starts one when the watched descent ends, when the rover starts and when the watch's camera changes, and not otherwise.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { blendPose, easeInOut, GLIDE_MS, type Pose } from "../src/surface/glide.ts";
 
 const flat = (): number => 100;

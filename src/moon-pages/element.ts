@@ -68,7 +68,7 @@ const LOOKS: Record<MoonPageHost, () => Promise<unknown>> = {
   neptune: () => Promise.all([import("../bodies/neptune.ts"), import("../bodies/moons-neptune.ts")]),
 };
 
-const escape = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escapeMarkup = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ink = (name: string, light: string, dark: string): string => `var(--${name}, light-dark(${light}, ${dark}))`;
 
 const TEMPLATE = `<style>
@@ -723,11 +723,11 @@ export class WakuseiMoonPages extends HTMLElement {
       if (moon.at === null) continue;
       const [sx, sy] = project(moon.at[0], moon.at[1], moon.at[2]);
       dots.push(`<circle cx="${sx}" cy="${-sy}" r="${(moon.full ? 1.4 : 1) * 2.6 * px}" fill="${colourOf(moon)}" data-id="${moon.id}"/>`);
-      if (moon.full && (this.#state.reach === "inner" || (moon.a ?? 0) / data.unit > extent / 8)) names.push(`<text data-id="${moon.id}" x="${sx + 5 * px}" y="${-sy - 5 * px}" font-size="${12 * px}">${escape(this.#moonName(moon))}</text>`);
+      if (moon.full && (this.#state.reach === "inner" || (moon.a ?? 0) / data.unit > extent / 8)) names.push(`<text data-id="${moon.id}" x="${sx + 5 * px}" y="${-sy - 5 * px}" font-size="${12 * px}">${escapeMarkup(this.#moonName(moon))}</text>`);
     }
     const planetR = Math.max(data.radiusKm / data.unit, 4 * px);
     const title = this.#say(`view_${this.#state.view}`, { planet: this.#planetName() });
-    svg.innerHTML = `<title>${escape(title)}</title><g class="lines" fill="none" stroke-linejoin="round">${back.join("")}</g><circle class="planet" cx="0" cy="0" r="${planetR}" fill="${data.colour}"/><g class="lines" fill="none" stroke-linejoin="round">${front.join("")}</g><g class="dots">${dots.join("")}</g><g class="names" fill="currentColor">${names.join("")}</g><g class="lit" fill="none"></g>`;
+    svg.innerHTML = `<title>${escapeMarkup(title)}</title><g class="lines" fill="none" stroke-linejoin="round">${back.join("")}</g><circle class="planet" cx="0" cy="0" r="${planetR}" fill="${data.colour}"/><g class="lines" fill="none" stroke-linejoin="round">${front.join("")}</g><g class="dots">${dots.join("")}</g><g class="names" fill="currentColor">${names.join("")}</g><g class="lit" fill="none"></g>`;
     svg.dataset["view"] = this.#state.view;
     svg.dataset["reach"] = this.#state.reach;
     svg.dataset["colour"] = this.#state.colour;
@@ -814,7 +814,7 @@ export class WakuseiMoonPages extends HTMLElement {
   #drawKey(): void {
     this.#$("#key").innerHTML = this.#page()
       .key[this.#state.colour].filter((entry) => entry.count > 0)
-      .map((entry) => `<li data-key="${entry.id}"><span class="swatch" style="background:${entry.color}"></span><span>${escape(entry.names[this.#lang()])}</span> <b>${this.#number(entry.count)}</b></li>`)
+      .map((entry) => `<li data-key="${entry.id}"><span class="swatch" style="background:${entry.color}"></span><span>${escapeMarkup(entry.names[this.#lang()])}</span> <b>${this.#number(entry.count)}</b></li>`)
       .join("");
   }
 
@@ -896,8 +896,8 @@ export class WakuseiMoonPages extends HTMLElement {
       ];
       const other = this.#lang() === "ja" ? card.name.en : card.name.ja;
       item.querySelector(".words")!.innerHTML =
-        `<h3>${escape(card.name[this.#lang()])} <span class="fine">${escape(other)}</span></h3><dl>${rows.map(([k, v]) => `<dt>${escape(k)}</dt><dd>${escape(v)}</dd>`).join("")}</dl>` +
-        (card.shape === null ? "" : `<p class="fine">${escape(card.shape[this.#lang()])}</p>`);
+        `<h3>${escapeMarkup(card.name[this.#lang()])} <span class="fine">${escapeMarkup(other)}</span></h3><dl>${rows.map(([k, v]) => `<dt>${escapeMarkup(k)}</dt><dd>${escapeMarkup(v)}</dd>`).join("")}</dl>` +
+        (card.shape === null ? "" : `<p class="fine">${escapeMarkup(card.shape[this.#lang()])}</p>`);
     }
   }
 
@@ -906,7 +906,7 @@ export class WakuseiMoonPages extends HTMLElement {
     const { sort } = this.#state;
     const down = this.#state.order === "down";
     const familyName = (id: string): string => data.families.find((f) => f.id === id)?.names[this.#lang()] ?? id;
-    const valueOf = (m: PageMoon): string | number | null => {
+    const sortValueOf = (m: PageMoon): string | number | null => {
       switch (sort) {
         case "name": return this.#moonName(m);
         case "family": return data.families.findIndex((f) => f.id === m.family);
@@ -921,8 +921,8 @@ export class WakuseiMoonPages extends HTMLElement {
     };
     const collator = new Intl.Collator(this.#lang() === "ja" ? "ja" : "en", { numeric: true, sensitivity: "base" });
     const rows = [...data.moons].sort((p, q) => {
-      const a = valueOf(p);
-      const b = valueOf(q);
+      const a = sortValueOf(p);
+      const b = sortValueOf(q);
       if (a === null || b === null) return a === b ? 0 : a === null ? 1 : -1;
       const c = typeof a === "number" && typeof b === "number" ? a - b : collator.compare(String(a), String(b));
       return (down ? -c : c) || (p.a ?? Infinity) - (q.a ?? Infinity);
@@ -930,12 +930,12 @@ export class WakuseiMoonPages extends HTMLElement {
     this.#$("#rows").innerHTML = rows
       .map((m) => {
         const size = m.r === null ? NONE : `${m.est ? "≈ " : ""}${this.#diameter(m.r)}`;
-        const direction = m.retro === null ? NONE : `<span class="swatch" style="background:${m.colour.direction}"></span>${escape(this.#say(m.retro === 1 ? "retrograde" : "prograde"))}`;
-        const name = escape(this.#moonName(m));
+        const direction = m.retro === null ? NONE : `<span class="swatch" style="background:${m.colour.direction}"></span>${escapeMarkup(this.#say(m.retro === 1 ? "retrograde" : "prograde"))}`;
+        const name = escapeMarkup(this.#moonName(m));
         return (
-          `<tr data-id="${m.id}"${m.full ? ' data-full=""' : ""}><th scope="row">${m.full ? `<b>${name}</b>` : name}</th><td>${escape(familyName(m.family))}</td>` +
+          `<tr data-id="${m.id}"${m.full ? ' data-full=""' : ""}><th scope="row">${m.full ? `<b>${name}</b>` : name}</th><td>${escapeMarkup(familyName(m.family))}</td>` +
           `<td data-number="true"${m.est ? ' data-estimate=""' : ""}>${size}</td><td data-number="true">${m.a === null ? NONE : this.#number(m.a)}</td><td data-number="true">${m.p === null ? NONE : this.#period(m.p)}</td>` +
-          `<td data-number="true">${m.year ?? NONE}</td><td>${escape(m.where ?? NONE)}</td><td>${escape(m.by ?? NONE)}</td><td>${direction}</td></tr>`
+          `<td data-number="true">${m.year ?? NONE}</td><td>${escapeMarkup(m.where ?? NONE)}</td><td>${escapeMarkup(m.by ?? NONE)}</td><td>${direction}</td></tr>`
         );
       })
       .join("");

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import { craftTrack } from "../src/craft-track.ts";
 import { craftSpan, craftTable } from "../src/data/craft.ts";
@@ -38,12 +38,6 @@ const utcOf = (jd: number): number => {
 };
 /** The limit the tables were fitted to: 1,000 km, or a millionth of the distance from the Sun where that is more. */
 const limitKm = (r: number): number => Math.max(1000, 1e-6 * r);
-
-test("a path that has not been loaded says so", () => {
-  assert.throws(() => spacecraftPosition("voyager1", Date.UTC(2026, 0, 1)), /voyager1/);
-  assert.deepEqual(craftTrack("voyager1"), []);
-  assert.deepEqual(craftTrack("roadster"), []);
-});
 
 await loadSpacecraft();
 

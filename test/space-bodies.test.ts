@@ -1,6 +1,6 @@
 // The order a hopper goes through the bodies, and reading a body from what a reader types: every body once, the planets in order from the Sun with each one's moons after it, names in any case and in Japanese.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODY_IDS, BODIES, MOONS_OF } from "../src/facts.ts";
 import { bodyKindOf, findBody, HOP_ORDER, hopFrom, hostOf, inHopKind, systemOf } from "../src/space/index.ts";
 

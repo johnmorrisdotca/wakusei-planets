@@ -1,6 +1,6 @@
 // The minor bodies: Vesta, Pallas, Chiron, Pholus and Halley's comet as bodies with the facts of one, placed from tables fitted to JPL Horizons (accuracy is in accuracy.test.ts), in the space view's frame.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric, heliocentricModel, poleOf } from "../src/ephemeris.ts";
 import { BODIES, BODY_IDS, lineSvg, MINOR_IDS } from "../src/index.ts";
 import { tableOf } from "../src/data/tables.ts";

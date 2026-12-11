@@ -2,7 +2,7 @@
 // The step is 2437 days, so no date sits on a planet's period. The limits are about a quarter more than the worst measured, and the docs' accuracy page gives the same numbers.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric, moonGeocentric, moonVector } from "../src/ephemeris.ts";
 import { distance } from "../src/nearest.ts";
 import "../src/tables/all.ts";

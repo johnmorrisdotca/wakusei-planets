@@ -3,7 +3,7 @@
 // Horizons has no event search, so the moment is where the longitude difference body minus Sun crosses the target (0, 180 or 270 degrees), found on the polynomial through the rows (the difference is smooth, a few hundredths of a degree of curvature over the five days).
 // Peak magnitude: COMMAND 299 (Venus), QUANTITIES 9 (the apparent magnitude, APmag), a one-day step, 14 to 30 September 2026, typed in below; the peak is the vertex of the parabola through the five rows around the minimum.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { nextAlignment, nextMoonPhase, nextPeakMagnitude } from "../src/sky.ts";
 
 /** Each case: the first row's date (00:00 UT, one row a day), then the body's and the Sun's longitudes on those rows. */

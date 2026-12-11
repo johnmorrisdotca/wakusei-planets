@@ -12,7 +12,7 @@ const RINGS: readonly { ratio: number; en: string; ja: string }[] = [
 ];
 
 const n = (v: number): string => (Math.round(v * 100) / 100).toString();
-const escape = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escapeMarkup = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** A star's own disc, drawn at the radius supplied by its caller. */
 export function starBodyGroup(star: StarLook, pose: Pose, frame: Frame, hair: number, clip: string, options: Pick<LineOptions, "stroke" | "paper"> = {}): string {
@@ -60,12 +60,12 @@ export function starLineSvg(star: StarNumbers | StarLook, options: LineOptions =
     const y = frame.cy + r * Math.SQRT1_2;
     rings.push(
       `<circle cx="${n(frame.cx)}" cy="${n(frame.cy)}" r="${n(r)}" fill="none" stroke="${stroke}" stroke-opacity="0.5" stroke-width="${n(hair)}" stroke-dasharray="${n(hair * 4)} ${n(hair * 4)}"/>` +
-        (x < size - 4 && y < size - 14 ? `<text x="${n(x)}" y="${n(y)}" font-size="${n(size / 38)}" fill="${stroke}" fill-opacity="0.85" font-family="system-ui,sans-serif">${escape(text)}</text>` : ""),
+        (x < size - 4 && y < size - 14 ? `<text x="${n(x)}" y="${n(y)}" font-size="${n(size / 38)}" fill="${stroke}" fill-opacity="0.85" font-family="system-ui,sans-serif">${escapeMarkup(text)}</text>` : ""),
     );
   }
   const radius = made.radiusSun >= 10 ? Math.round(made.radiusSun).toLocaleString("en-US") : String(Number(made.radiusSun.toPrecision(3)));
   const caption = lang === "ja" ? `太陽の${radius}倍 · ${Math.round(made.temperatureK).toLocaleString("en-US")} K · ${made.luminosityClass}` : `${radius} × Sun · ${Math.round(made.temperatureK).toLocaleString("en-US")} K · ${made.luminosityClass}`;
-  const text = `<text x="${n(size / 2)}" y="${n(size - size / 40)}" text-anchor="middle" font-size="${n(size / 34)}" fill="${stroke}" fill-opacity="0.85" font-family="system-ui,sans-serif">${escape(caption)}</text>`;
+  const text = `<text x="${n(size / 2)}" y="${n(size - size / 40)}" text-anchor="middle" font-size="${n(size / 34)}" fill="${stroke}" fill-opacity="0.85" font-family="system-ui,sans-serif">${escapeMarkup(caption)}</text>`;
   const group = starBodyGroup(made, pose, frame, hair, `wk-star-${[...made.key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36)}`, options);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(size)} ${n(size)}" width="${n(size)}" height="${n(size)}" role="img" aria-label="${escape(label)}"><title>${escape(label)}</title>${rings.join("")}${group}${text}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(size)} ${n(size)}" width="${n(size)}" height="${n(size)}" role="img" aria-label="${escapeMarkup(label)}"><title>${escapeMarkup(label)}</title>${rings.join("")}${group}${text}</svg>`;
 }

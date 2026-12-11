@@ -1,7 +1,7 @@
 // The public API is held still: every export of every published entry point, with its signature, is in test/api-snapshot.txt. A change that was not meant fails here; one that is meant is recorded with `pnpm api:update`.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { surfaceOf } from "../scripts/api-surface.ts";
 
 test("the public API is what test/api-snapshot.txt records", () => {

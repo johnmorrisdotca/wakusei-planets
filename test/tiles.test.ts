@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import "../src/bodies/saturn.ts";
 import { BODIES } from "../src/facts.ts";
 import { lookOf } from "../src/scene/look.ts";

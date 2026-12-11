@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { moonCounts } from "../src/moon-catalogue.ts";
 import { MOON_CATALOGUE_FETCHED } from "../src/moon-catalogue.ts";
 import { MOON_COUNT_IDS, MOON_COUNT_READ, moonCountGrid, moonCountHref } from "../src/moon-counts.ts";

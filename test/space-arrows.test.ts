@@ -1,7 +1,7 @@
 // The arrows on an orbit line and the spin arrow of the help mode: the arrows point the way the body goes round, the spin axis is right for the Earth, Venus, Uranus and a moon that keeps one face to its planet,
 // and the shapes are what the screen needs.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonOffset } from "../src/scene/orient.ts";
 import { arrowCount, arrowSites, MAX_ARROWS_PER_ORBIT, chevron, frameAt, helpSpin, moonOrbit, orbitLine, placeAround, placeMoon, placeSun, planetOrbit, readHelpPlace, spinArrow, spinAxis, ARROWS_PER_ORBIT, type ScaleMode } from "../src/space/index.ts";
 import { cross, dot, length, unit, type Vec3 } from "../src/vec.ts";

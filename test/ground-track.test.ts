@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { coverageAngleRad, splitDateLine, splitTrail, trackSteps } from "../src/ground-track.ts";
 import { createPaintTrail } from "../src/paint/trail.ts";
 

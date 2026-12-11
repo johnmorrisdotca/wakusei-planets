@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODIES, type BodyId } from "../src/facts.ts";
 import { builtTiles, GUIDE, GUIDE_JA, guideTable, rows, table } from "../scripts/zoom-table.ts";
 
@@ -24,7 +24,8 @@ test("the guide's table of how far each body zooms is what the code gives, for e
   assert.equal(guideTable(readFileSync(GUIDE_JA, "utf8")), table(list, "ja"), "and the Japanese guide's");
 });
 
-test("the tile sets the guide names are the ones the script makes", { skip: builtTiles() === undefined ? "no tile set is built (pnpm tiles)" : false }, () => {
+// Run after pnpm tiles has built a local tile set.
+test.runIf(builtTiles() !== undefined)("the tile sets the guide names are the ones the script makes", () => {
   assert.deepEqual(tilesNamedByTheGuide(), builtTiles());
 });
 

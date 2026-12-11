@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { kepler, moonVector } from "../src/ephemeris.ts";
 import { BODIES, BODY_IDS, DWARF_IDS, heliocentric, lineSvg, MOONS_OF } from "../src/index.ts";
 import { portrait, silhouette } from "../src/pose.ts";

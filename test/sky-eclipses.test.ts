@@ -5,7 +5,7 @@
 // The umbral magnitude is NASA's column of that name (negative for a penumbral eclipse).
 // NASA gives dynamical time (TD); the engine's moments are UT. TD is UT plus delta-T, taken as 69 seconds for the decade (the real figure is 69 to 70 and NASA's 2013 prediction is a little over 70).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { findEclipses, lunarOccultations, solarTransits, type SkyEclipse } from "../src/sky.ts";
 
 const DELTA_T_S = 69;

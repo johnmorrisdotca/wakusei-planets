@@ -1,7 +1,7 @@
 // The painter with a camera: a body that is big in the view reads the tile set, fetches the tiles of the part in view once each, and lays the window over its map; a body told of no camera, or a small one, does none of it.
 // three.js is real; the network and the 2D canvas are faked (no tile is downloaded from anywhere).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as THREE from "three";
 import { createPainter } from "../src/scene/painter.ts";
 import { forgetManifests } from "../src/scene/detail.ts";

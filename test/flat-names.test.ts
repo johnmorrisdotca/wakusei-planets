@@ -1,7 +1,7 @@
 // MODULES-1873: a moving moon's dot was painted on the canvas above the map, so it covered a place's name. The names are painted after those dots.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { paintFlatLabels, type FlatLabel } from "../src/flat/namePaint.ts";
 
 test("a name is stroked and then filled, and an empty list paints nothing", () => {

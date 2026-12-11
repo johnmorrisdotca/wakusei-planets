@@ -1,6 +1,6 @@
 // The space view's game clock keeps up with the page's clock, however few frames the machine draws (MODULES-797): a machine that draws 5 frames a second shows the same speed as one that draws 60.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { createGameClock, type ClockSource } from "../src/space/clock.ts";
 
 const DAY = 86_400_000;

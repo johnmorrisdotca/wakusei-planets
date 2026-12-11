@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import { PLACE_ID_ALIASES } from "../src/data/places-aliases.ts";
 import { SEARCH_TYPES } from "../src/data/places-search-types.ts";

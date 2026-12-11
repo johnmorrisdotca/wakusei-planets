@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { bodyFragment, MICRO_DETAIL, PAINTED_SURFACE, PAINTED_SURFACE_WINDOWED, RING_FRAGMENT, RING_FRAGMENT_DETAIL } from "../src/scene/glsl.ts";
 import { atmosphereTint, detailOf, lookOf } from "../src/scene/look.ts";
 import "../src/bodies/pluto.ts";
@@ -12,7 +12,8 @@ const venv = `${root}.cache/venv/bin/python`;
 const python = existsSync(venv) ? venv : "python3";
 const hasPillow = spawnSync(python, ["-I", "-c", "import PIL, numpy"]).status === 0;
 
-test("the tile script cuts a made-up map: the pyramid's shape, the base's colour, the source's detail, no seam", { skip: hasPillow ? false : "Pillow and numpy are not installed (python3 -m venv .cache/venv && .cache/venv/bin/pip install pillow numpy)" }, () => {
+// Needs Pillow and numpy (see CONTRIBUTING.md).
+test.runIf(hasPillow)("the tile script cuts a made-up map: the pyramid's shape, the base's colour, the source's detail, no seam", () => {
   const run = spawnSync(python, ["-I", `${root}scripts/make-body-tiles.py`, "selftest"], { encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr || run.stdout);
   assert.match(run.stdout, /selftest ok/);

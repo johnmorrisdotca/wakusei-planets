@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as A from "astronomy-engine";
 import * as helpers from "../scripts/compare/math.ts";
 import * as ours from "../scripts/compare/our.ts";

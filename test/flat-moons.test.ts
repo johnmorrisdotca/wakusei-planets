@@ -1,6 +1,6 @@
 // The moons on their planet's flat map: which bodies have moons, the point on the ground each is straight above (checked against the Sun's phase of the Moon), the moons of the giants over their equators, and the tracks.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { apparent } from "../src/ephemeris.ts";
 import { MOONS_OF } from "../src/facts.ts";
 import { FLAT_BODIES, flatMoonTrackHalf, flatMoonTracks, flatMoons, flatSun, moonsOfBody, wrapLongitude } from "../src/flat/index.ts";

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import { angleBetween, findPlace, PLACES_CREDITS, isDaylight, listPlaces, loadPlaces, localSolarTime, nearestPlace, PLACE_BODIES, placeDistance, placeDistanceKm, placesNear, placesOfKind, subSolarPoint, terminator, type Place, type PlaceBody, type PlaceKind } from "../src/places.ts";
 import { BODIES } from "../src/facts.ts";

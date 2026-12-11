@@ -2,7 +2,7 @@
 // large on one side and the destination small on the other; bodies near the way are passed, never flown through; a move begun while another is going starts from where the camera is; and the body left stays in the
 // picture on the way, or, where it cannot, it is at the back left or right of the destination at the end. All walked without a browser, as in space-travel.test.ts. Set TRAVEL_TABLE=1 to print the numbers.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { type BodyId } from "../src/facts.ts";
 import { hostOf, TRAVEL_CLEARANCE, travelArrival, travelPlan, travelPose, type TravelBody, type TravelInput, type TravelView } from "../src/space/index.ts";
 import { dot, length, RAD, sub, unit, type Vec3 } from "../src/vec.ts";

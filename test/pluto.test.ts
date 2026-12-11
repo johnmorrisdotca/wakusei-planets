@@ -1,6 +1,6 @@
 // Pluto's and the dwarf planets' tables are Chebyshev segments: the position must not jump where one ends and the next begins, and it must agree with JPL's approximate elements (which it replaces) to within their own error.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric } from "../src/ephemeris.ts";
 import { tableOf } from "../src/data/tables.ts";
 import "../src/tables/all.ts";

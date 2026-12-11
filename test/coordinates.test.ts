@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
 import { cartesianToSpherical, sphericalToCartesian, eclipticToEquatorial, equatorialToEcliptic, equatorialToHorizontal, meanObliquity, type CoordinateContext } from "../src/coordinates.ts";
@@ -118,6 +118,7 @@ test("coordinates import graph stays pure and below 4 KiB minified gzip", async 
 });
 
 // Compile-time contracts: angles are named, lengths have units, and frames match the conversion.
+// biome-ignore lint/suspicious/noExportsInTest: TypeScript checks this function without Vitest executing it.
 export function coordinateTypeContracts(): void {
   // @ts-expect-error Cartesian components carry AU units, never bare x/y/z.
   cartesianToSpherical({ ...base, x: 1, y: 0, z: 0 });

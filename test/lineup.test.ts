@@ -1,6 +1,6 @@
 // The size line-up: the table of radii (every row cited, and every radius checked against the angular diameter and distance it comes from), the layout and the camera, and the words and labels.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODIES } from "../src/facts.ts";
 import { LINEUP_SETS, LINEUP_STARS, lineupBodies, SUN_RADIUS_KM, type RadiusRow } from "../src/lineup/data.ts";
 import { lineupKm, lineupLabels, lineupLabelsSvg, lineupText } from "../src/lineup/labels.ts";

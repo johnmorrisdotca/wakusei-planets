@@ -1,6 +1,6 @@
 // The landing sites as data: every site is a real one with a source and a flag code, its point is in range and is the place table's point, the counts are the ones the guide gives, Apollo 17 leads to the standing view, and the flag code of a country.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { flagCode, isFlagCode } from "@johnmorrisdotca/hata";
 import { findLandingSite, flagCodeOf, LANDING_SITES, landingSitesOf } from "../src/landing-sites.ts";
 import { findPlace } from "../src/places.ts";

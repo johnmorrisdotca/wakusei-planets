@@ -1,7 +1,7 @@
 // A planet's moons by family (`moonFamilies`), the key to the orbit colours (`moonOrbitKey`), an orbit as a line (`catalogueMoonOrbit`), the space view's choice of planets that show every moon (`moons`, `moons-of`), and the
 // moon layer that draws the dots and the orbits: once for a scale, a colouring and a month, and only moved after that.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import {
   MOON_CATALOGUE,
   catalogueMoonOrbit,

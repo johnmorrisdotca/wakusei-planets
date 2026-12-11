@@ -2,7 +2,7 @@
 // Source: USNO Astronomical Applications Department, "Earth's Seasons - Equinoxes, Solstices, Perihelion, and Aphelion" data service, https://aa.usno.navy.mil/api/seasons?year=<year> (tz 0), read on 2026-11-17 one year at a time
 // (1900, 2000, 2026 and 2050) and typed in by hand below; nothing was saved or downloaded. The table is to the minute, so its own rounding is up to 30 seconds.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { seasons } from "../src/sky.ts";
 
 /** [year, then month-day hour:minute UT of the March equinox, June solstice, September equinox and December solstice]. */

@@ -30,7 +30,6 @@ jobs:
         run: python3 -m venv .cache/venv && .cache/venv/bin/pip install pillow numpy
       - name: Lint, types, unit tests with the coverage floor, build, package, size budget
         run: pnpm check
-      - run: node scripts/check-standard.mjs
   package:
     if: ${{ github.event.inputs.soak_only != 'true' }}
     runs-on: ${{ matrix.os }}

@@ -1,7 +1,7 @@
 // The finer planets' series, `tables/vsop` (VSOP87B cut at 3e-7 instead of 3e-6): the same 60 dates from 1800 to 2200 as accuracy-dense.test.ts, with tighter limits. Pluto is a fitted table and does not change.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { heliocentric, heliocentricModel } from "../src/ephemeris.ts";
 import { planetSeriesOf } from "../src/data/theories.ts";
 import { length, RAD, type Vec3 } from "../src/vec.ts";

@@ -1,6 +1,6 @@
 // The portrait builder's scene: the layout, the camera, hit tests, snapping, order, undo and the text kept in the address. All pure, so all here.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { MOONS_OF, ringReach } from "../src/facts.ts";
 import { BODIES } from "../src/index.ts";
 import { addBody, addMoons, addStar, auto, centreCamera, createHistory, decodeScene, defaultPortrait, encodeScene, fitAll, freeze, hitTest, moveInOrder, PRESETS, removeBody, removeItem, rescale, resolve, setItem, setPortrait, sizesFor, snap, toScreen, fromScreen, type Portrait } from "../src/portrait/model.ts";

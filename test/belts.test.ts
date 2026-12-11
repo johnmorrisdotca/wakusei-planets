@@ -1,6 +1,6 @@
 // The belts as data (MODULES-558): seven belts of numbered small bodies from NASA/JPL's Small-Body Database, a source for the data door, positions, counts, density by distance, the honest spacing, and the flight through a belt.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as THREE from "three";
 import {
   BELT_EPOCH,

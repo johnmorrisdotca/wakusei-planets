@@ -1,6 +1,6 @@
 // The discovery records (/discovery): one for every planet, dwarf planet and moon the package draws, each fact with a source that is listed, dates that are dates, and the moons' designations, numbers and years the same as /moon-catalogue's (the same JPL page).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODIES, BODY_IDS } from "../src/facts.ts";
 import { findCatalogueMoon } from "../src/moon-catalogue.ts";
 import { DISCOVERIES, DISCOVERY_IDS, DISCOVERY_METHODS, DISCOVERY_SOURCES, discoveryOf, type Discovery } from "../src/discovery.ts";

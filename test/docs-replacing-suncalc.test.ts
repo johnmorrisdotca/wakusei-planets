@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { test } from "node:test";
+import { test } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 const PACKAGE = "@johnmorrisdotca/wakusei-planets/suncalc";

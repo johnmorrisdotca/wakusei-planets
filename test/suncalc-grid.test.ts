@@ -4,7 +4,7 @@
 // at any depth and we fade it out; and suncalc 1 has no delta T and a mean-element Moon, so the legacy limits are loose where its own error is large (its times drift by minutes, near the poles by half an hour).
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { test } from "node:test";
+import { test } from "vitest";
 import * as SunCalc from "suncalc";
 import legacyDefault, * as legacy from "../src/suncalc-legacy.ts";
 import oursDefault, * as ours from "../src/suncalc.ts";

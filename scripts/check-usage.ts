@@ -615,7 +615,7 @@ await step("lineup-angular", async () => {
 });
 
 try {
-  await browser?.then((running) => running.close(), () => {});
+  await browser?.then((running) => running.close(), () => { /* A usage step already reported the launch failure. */ });
 } finally {
   lock?.release();
 }

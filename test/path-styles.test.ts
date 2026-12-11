@@ -1,6 +1,6 @@
 // Styled orbits (MODULES-1328): a page names a few bodies and a look, and the looks differ by width and dash as well as colour.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import {
   BUILT_IN_PATH_STYLES,
   MAX_PATHS,

@@ -1,6 +1,6 @@
 // bestTimeToLook is the highest moment of a calendar day while the body is up and the Sun's centre is at least 6 degrees down.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { bestTimeToLook, riseSetTimes } from "../src/sky.ts";
 
 const VANCOUVER = { observer: { latitude: 49.28, longitude: -123.12 }, timeZone: "America/Vancouver" };

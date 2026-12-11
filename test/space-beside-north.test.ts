@@ -2,7 +2,7 @@
 // spread through one whole orbit of each moon, in both scales. North here is the planet's own north pole (the scene hands it to `besideMoon` as `north`): a regular moon keeps the camera near its planet's equator,
 // so that pole stays near square to the line of sight at every point of the orbit, where the scene's +y leans towards and away from the camera once a lap for the tilted and the sideways systems.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODIES, MOONS_OF, type MoonId } from "../src/facts.ts";
 import { moonOffset, orientation } from "../src/scene/orient.ts";
 import { besideMoon, frameAt, moonDistance, placeBodies, radiusIn, type BesideCamera, type BesideInput, type ScaleMode, type SpaceDwarf, type SpacePlanet } from "../src/space/index.ts";

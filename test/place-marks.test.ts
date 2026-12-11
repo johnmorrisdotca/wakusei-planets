@@ -1,6 +1,6 @@
 // The marks of places over a view, without a browser: the layers an attribute asks for, a place's point on a body's ellipsoid, which marks face the viewer and are kept, and the turn that brings a place to the middle.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { layerOf, MARK_RULES, placeMarks, readPlaceLayers, surfacePoint, turnToPlace, type SurfaceView } from "../src/place-marks.ts";
 import { findPlace, type Place } from "../src/places.ts";
 import { PLACES_MARS } from "../src/places/mars.ts";

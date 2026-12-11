@@ -3,7 +3,7 @@
 // two bodies than the larger of the distance between them and the distance it began at (it does not back off to a view of the whole system and in again), the rules of the walk all hold, and the Earth is passed, not left from afar.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { type TravelInput } from "../src/space/index.ts";
 import { length, sub } from "../src/vec.ts";
 import { out, walk, type Move } from "./travel-harness.ts";

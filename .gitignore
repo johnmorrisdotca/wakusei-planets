@@ -1,4 +1,7 @@
 node_modules/
+coverage/
+.env*
+!.env.example
 dist/
 site/
 test-results/

@@ -1,7 +1,7 @@
 // The Regulus occultation of 29 March 2026 against the British Astronomical Association's published prediction: disappearance and reappearance in UT to the second at twelve places in Britain and Ireland.
 // The places' coordinates are the cities' own, to a hundredth of a degree: a few kilometres is a few seconds on the limb.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { lunarOccultations } from "../src/sky.ts";
 import { starByName, starPosition } from "../src/stars.ts";
 

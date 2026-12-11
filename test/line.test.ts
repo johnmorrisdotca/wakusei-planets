@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BODY_IDS, lineSvg, mix, ringOpacity, ringStrip, BODIES, portrait } from "../src/index.ts";
 
 test("every body draws as one SVG with a title, in both languages", () => {

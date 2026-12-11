@@ -2,7 +2,7 @@
 // The element itself, its attributes included, is played in a real browser (e2e/flat-look.demo.ts); here is everything that is numbers, and the readers its attributes go through.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { PICTURE_CREDITS, picturesCredit } from "../src/picture-credits.ts";
 import {
   FLAT_BODIES,

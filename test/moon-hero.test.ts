@@ -1,6 +1,6 @@
 // The hero's arc: the main moons, farthest first, discs in diameter order, the arc running down toward the planet.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonPage } from "../src/moon-pages/index.ts";
 import { HERO_ARC, HERO_POSE, HERO_SMALL, heroMoons, heroScale, heroSmall, heroZoom } from "../src/moon-pages/hero.ts";
 

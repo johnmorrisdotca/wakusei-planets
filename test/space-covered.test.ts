@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { COVER_ARROW_GAP, COVER_MIN_PX, coverArrows, coveredBy, coverOf } from "../src/space/index.ts";
 
 const rank = (id: string): number => (id === "earth" ? 0 : id === "uranus" ? 2 : 4);

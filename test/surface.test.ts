@@ -3,7 +3,7 @@
 // src/surface/detail.ts; the pinned craters below are what both must give, so a change to one is a change to the other.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test } from "vitest";
 import { apparent } from "../src/ephemeris.ts";
 import { driveParts, driveStep, driveView, ROVER, startDrive, type DriveState } from "../src/surface/drive.ts";
 import { DustField } from "../src/surface/dust.ts";

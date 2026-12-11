@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Adopted the family Biome config, Vitest coverage floors, Playwright screenshots and axe checks, and pnpm's release-age and build-script controls (MODULES-2127). / 共通のBiome設定、Vitestのカバレッジ下限、Playwrightの画像比較とaxeによる検査、pnpmの公開後待機期間とビルドスクリプトの制限を導入しました。
 - Added apparent planet speeds and stations and mean lunar node longitudes (MODULES-536). / 惑星の見かけの運動速度と留、月の平均交点の黄経を追加しました。
 - Added a dated Moon card with real libration and lighting, bilingual readings and SVG, PNG and JPEG wallpaper exports (MODULES-605). / 日時に応じた秤動と照明、日英の観測値、SVG・PNG・JPEG の壁紙出力を備えた月カードを追加しました。
 - Started the portrait, moon orbits, spacecraft and flat maps moving at the current time, with clocks that can pause and preserve the link (MODULES-816). / 集合写真、衛星の軌道、探査機、平面地図を現在時刻から動かし、一時停止した時刻をリンクに保存できるようにしました。

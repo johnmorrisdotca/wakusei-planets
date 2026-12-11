@@ -2,7 +2,7 @@
 // ephemeris, JPL-calibrated), which sweeps 191.8 degrees round the Earth between 2026-10-26 14:00 and 2026-11-09 14:00 UTC (the mean 360 / 27.32 a day would say 184.5: the Moon is nearer perigee and faster in this
 // fortnight), at 364,397 to 398,601 km from the Earth's centre.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonOffset } from "../src/scene/orient.ts";
 
 const DAY = 86_400_000;

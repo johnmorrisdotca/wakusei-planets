@@ -1,7 +1,7 @@
 // The moon theories are optional: without them `moonVector` answers with the fitted orbit, and importing the entry point makes the moon follow the theory.
 // The two ports are checked against the values their authors publish: TASS1.7's example (IMCCE, tass17.f) and L1.2's (IMCCE, TestL1.2.res).
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonVector } from "../src/ephemeris.ts";
 import { moonTheoryOf } from "../src/data/theories.ts";
 import { galileanPosition } from "../src/theories/galilean.ts";

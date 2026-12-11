@@ -65,7 +65,7 @@ export function linesInView(lines: readonly ScreenLine[], width: number, height:
     for (let i = 0; i + 3 < p.length; i += 2) {
       const ax = p[i]!;
       const bx = p[i + 2]!;
-      if (ax !== ax || bx !== bx) continue;
+      if (Number.isNaN(ax) || Number.isNaN(bx)) continue;
       const ay = p[i + 1]!;
       const by = p[i + 3]!;
       if (Math.max(ax, bx) >= 0 && Math.min(ax, bx) <= width && Math.max(ay, by) >= 0 && Math.min(ay, by) <= height) {
@@ -109,7 +109,7 @@ export function nearestLine(lines: readonly ScreenLine[], pointer: { x: number; 
       const ay = p[i + 1]!;
       const bx = p[i + 2]!;
       const by = p[i + 3]!;
-      if (ax !== ax || bx !== bx) continue;
+      if (Number.isNaN(ax) || Number.isNaN(bx)) continue;
       const dx = bx - ax;
       const dy = by - ay;
       const length = dx * dx + dy * dy;

@@ -1,6 +1,6 @@
 // moonLunation is Brown's count of new moons, with the new moon of 17 January 1923 as number 1.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { moonLunation } from "../src/sky.ts";
 
 test("Brown's lunation number counts from the new moon of 17 January 1923", () => {

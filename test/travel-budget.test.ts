@@ -2,7 +2,7 @@
 // test runs so); with one the planner stops looking when the time is up and keeps the best way so far, which is never worse than the first way it made. The fitted aim turn is not part of the looking: it is
 // quick, and is tried on the ways made so far whatever the time.
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { TRAVEL_BUDGET_MS, travelPlan } from "../src/space/index.ts";
 import { faultCounts, moveOf, SHAPES, SIDES, walk, type Move } from "./travel-harness.ts";
 

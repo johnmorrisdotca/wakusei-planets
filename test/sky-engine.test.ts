@@ -1,7 +1,7 @@
 // The engine behind /suncalc: the apparent places of the Sun and the Moon and the Earth's turn, against astronomy-engine, and the size of the entry points.
 import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
-import { test } from "node:test";
+import { test } from "vitest";
 import { build } from "esbuild";
 import * as Astronomy from "astronomy-engine";
 import { greenwichSiderealTime, moonEquatorial, refraction, sunEquatorial } from "../src/sky/engine.ts";
