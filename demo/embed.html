@@ -15,7 +15,8 @@
       #frame > wakusei-body[data-stellar-cut] { aspect-ratio: auto; }
       #frame:has(> wakusei-body[data-stellar-cut]) > kazoku-view-controls { display: block; margin: 8px auto 12px; max-width: max-content; }
       /* the family's credit line is kept out of the flex row (it would squeeze the frame): the corner credit (frame-credit.ts) is what a reader sees, this one is for a screen reader */
-      kazoku-page-credits { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      kazoku-page-credits, #frame-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      #frame-heading { margin: 0; }
       wakusei-body:focus-visible, wakusei-portrait:focus-visible { outline: 3px solid #6cd0ff; outline-offset: -3px; }
       #frame.portrait { width: 100vw; height: auto; max-height: 100vh; }
       #frame.lineup { width: 100vw; height: auto; max-height: 100vh; }
@@ -26,8 +27,10 @@
     </style>
   </head>
   <body>
-    <div id="frame" data-testid="frame"></div>
-    <script type="module" src="embed.js"></script>
+    <main id="frame" data-testid="frame">
+      <h1 id="frame-heading">Wakusei Planets embed</h1>
       <!--frame:credits-->
+    </main>
+    <script type="module" src="embed.js"></script>
   </body>
 </html>
