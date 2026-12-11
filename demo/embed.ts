@@ -25,7 +25,12 @@ import { MOON_FILTER_ATTRIBUTES } from "../src/moon-filters.ts";
 setThreeLoader(() => import("./three-subset.ts"));
 const query = new URLSearchParams(location.search);
 const frame = document.getElementById("frame")!;
-frameCredit(query.get("lang") === "ja");
+const japanese = query.get("lang") === "ja";
+if (japanese) {
+  document.documentElement.lang = "ja";
+  document.getElementById("frame-heading")!.textContent = "Wakusei Planets 惑星の埋め込み表示";
+}
+frameCredit(frame, japanese);
 
 function portrait(): void {
   const view = document.createElement("wakusei-portrait");
@@ -78,7 +83,7 @@ else body();
 
 // the element carries the drag, pinch, wheel and keys; the bar adds the + and - buttons and keeps the view in the address, and takes the hands over while it is there. A frame under 240 pixels has no room for the bar: the hands alone.
 // The bar is added once the element has drawn (its first draw is the next microtask), so the picture is what it was and the bar's own work does not delay it.
-const view = query.has("lineup") ? null : (frame.firstElementChild as (HTMLElement & { setView(view: Partial<ViewChangeDetail>): void }) | null);
+const view = frame.querySelector<HTMLElement & { setView(view: Partial<ViewChangeDetail>): void }>("wakusei-body, wakusei-portrait");
 if (view !== null) {
   view.id = "view";
   view.tabIndex = 0;
