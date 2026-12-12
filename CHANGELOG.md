@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Saving a picture (`toPng` and `toSvg` of the portrait and the line-up, and the Moon card's wallpapers) draws it on demand through kazoku-ui's `view.capture()`, so it works while the element is scrolled out of sight, and the scroll-into-view workarounds are gone (MODULES-2148). / 画像の保存（集合写真と大きさ比べの `toPng`・`toSvg`、月カードの壁紙）は、kazoku-ui の `view.capture()` を使い、保存するときにその場で描くようになりました。スクロールで画面の外に出ていても保存できるので、要素を画面内へスクロールしていた以前の回避策は取り除きました (MODULES-2148)。
+
 ## [1.1.0] - 2026-12-12
 
 - Added apparent planet speeds and stations and mean lunar node longitudes (MODULES-536). / 惑星の見かけの運動速度と留、月の平均交点の黄経を追加しました。

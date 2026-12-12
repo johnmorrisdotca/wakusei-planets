@@ -103,7 +103,6 @@ async function save(format: string): Promise<void> {
   const [width, height] = sizes[$<HTMLSelectElement>("#moon-date-size").value as keyof typeof sizes];
   const vertical = width < 1500;
   try {
-    view.scrollIntoView({ block: "nearest" });
     const portrait = await view.toPng(2);
     if (card !== selected) return;
     const href = await new Promise<string>((done, reject) => {

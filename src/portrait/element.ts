@@ -577,40 +577,28 @@ export class WakuseiPortrait extends HTMLElement {
   // --- exporting ----------------------------------------------------------------------------------------------------------------------------------------
 
   async #drawCanvasOnto(ctx: CanvasRenderingContext2D, width: number, height: number): Promise<void> {
-    await this.#capturePixels((c) => ctx.drawImage(c, 0, 0, width, height));
+    const bitmap = await createImageBitmap(await this.#capturePixels());
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close();
   }
 
   async #glDataUrl(): Promise<string> {
-    let url = "";
-    await this.#capturePixels((c) => {
-      url = c.toDataURL("image/png");
+    const blob = await this.#capturePixels();
+    return new Promise((done, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => done(String(reader.result));
+      reader.onerror = () => reject(new Error("the picture could not be read"));
+      reader.readAsDataURL(blob);
     });
-    return url;
   }
 
-  async #capturePixels(use: (canvas: HTMLCanvasElement) => void): Promise<void> {
-    if (this.#view?.live !== true && !(await this.goLive())) throw new Error("the 3D picture is not available here");
-    await new Promise<void>((done, reject) => {
-      const view = this.#view;
-      const scene = view?.scene as (PortraitScene & { afterDraw?: (fn: () => void) => void }) | undefined;
-      const canvas = this.#stage.querySelector("canvas");
-      if (view === undefined || scene?.afterDraw === undefined || canvas === null) {
-        reject(new Error("the 3D picture is not available here"));
-        return;
-      }
-      const timeout = setTimeout(() => reject(new Error("the picture was not drawn")), 8000);
-      scene.afterDraw(() => {
-        clearTimeout(timeout);
-        try {
-          use(canvas);
-          done();
-        } catch (error) {
-          reject(error instanceof Error ? error : new Error("the picture could not be read"));
-        }
-      });
-      this.#sync();
-      view.invalidate();
-    });
+  /** The 3D picture as a PNG drawn now by the shared renderer, in sight or not. */
+  async #capturePixels(): Promise<Blob> {
+    await this.#ensureView();
+    this.#sync();
+    const blob = await this.#view?.capture();
+    if (blob === undefined) throw new Error("the 3D picture is not available here");
+    return blob;
   }
 
   #svgImage(svg: string, width: number, height: number): Promise<HTMLImageElement> {

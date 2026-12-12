@@ -33,8 +33,6 @@ export interface LineupDraw {
 
 export interface LineupScene extends Scene3D {
   apply(state: LineupDraw): void;
-  /** Call `fn` right after the next draw, in the same task, while the canvas still holds the picture (it does not keep it after). */
-  afterDraw(fn: () => void): void;
   /** The ids of the bodies drawn at the last draw: in the picture and at least a fifth of a pixel across. */
   readonly drawn: readonly string[];
 }
@@ -122,7 +120,6 @@ export function createLineupItem(options: LineupItemOptions): Item3D<ThreeParts>
       let viewWidth = width;
       let viewHeight = height;
       let latest: LineupDraw = options.state();
-      let after: (() => void)[] = [];
       let shown: string[] = [];
       let moving = false;
       const light = [-0.6, 0.2, 0.77] as const;
@@ -200,20 +197,12 @@ export function createLineupItem(options: LineupItemOptions): Item3D<ThreeParts>
         get drawn() {
           return shown;
         },
-        afterDraw(fn: () => void) {
-          after.push(fn);
-        },
         resize(w: number, h: number) {
           viewWidth = w;
           viewHeight = h;
           apply(latest);
         },
         update(dt: number) {
-          if (after.length > 0) {
-            const run = after;
-            after = [];
-            queueMicrotask(() => run.forEach((fn) => fn()));
-          }
           if (!moving) return false;
           for (const [id, item] of items) if (item.group.visible && id !== latest.holding) item.angle = (item.angle + item.rate * dt) % 360;
           apply(latest);

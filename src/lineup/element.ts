@@ -638,43 +638,17 @@ export class WakuseiLineup extends HTMLElement {
 
   // --- reading the picture ------------------------------------------------------------------------------------------------------------------------------
 
-  /** The canvas as a PNG address, taken right after a draw, in the same task, while it still holds the picture. */
+  /** The 3D picture as a PNG address, drawn now by the shared renderer, in sight or not. */
   async #pixels(): Promise<string> {
-    // the shared renderer draws nothing out of sight, so a picture asked for while the element is scrolled away brings it into view for the moment it takes, and puts the page back
-    const [x, y] = [window.scrollX, window.scrollY];
-    const away = !this.#visible;
-    if (away) {
-      this.scrollIntoView({ block: "center", behavior: "instant" });
-      for (let i = 0; i < 40 && !this.#visible; i += 1) await new Promise((resolve) => setTimeout(resolve, 50));
-    }
-    try {
-      return await this.#readPixels();
-    } finally {
-      if (away) window.scrollTo(x, y);
-    }
-  }
-
-  async #readPixels(): Promise<string> {
-    if (this.#view?.live !== true && !(await this.goLive())) throw new Error("the 3D picture is not available here");
+    await this.#ensureView();
+    this.#sync();
+    const blob = await this.#view?.capture();
+    if (blob === undefined) throw new Error("the 3D picture is not available here");
     return new Promise<string>((done, reject) => {
-      const view = this.#view;
-      const scene = view?.scene as LineupScene | undefined;
-      const canvas = this.#stage.querySelector("canvas");
-      if (view === undefined || scene?.afterDraw === undefined || canvas === null) {
-        reject(new Error("the 3D picture is not available here"));
-        return;
-      }
-      const timeout = setTimeout(() => reject(new Error("the picture was not drawn")), 8000);
-      scene.afterDraw(() => {
-        clearTimeout(timeout);
-        try {
-          done(canvas.toDataURL("image/png"));
-        } catch (error) {
-          reject(error instanceof Error ? error : new Error("the picture could not be read"));
-        }
-      });
-      this.#sync();
-      view.invalidate();
+      const reader = new FileReader();
+      reader.onload = () => done(String(reader.result));
+      reader.onerror = () => reject(new Error("the picture could not be read"));
+      reader.readAsDataURL(blob);
     });
   }
 

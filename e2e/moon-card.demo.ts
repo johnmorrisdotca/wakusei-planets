@@ -17,14 +17,19 @@ test("the dated Moon card updates its phase and local readings", async ({ page }
 
 test("the Moon card saves the three wallpaper formats", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "capture the painted card in software GL");
+  // the card is below the screen and never in sight: the picture is drawn when it is saved
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const spacer = document.createElement("div");
+      spacer.style.height = "6000px";
+      document.body.prepend(spacer);
+    });
+  });
   await page.goto("/wakusei-planets/moon-card.html?lang=en&t=2026-06-26T12:00:00Z");
-  // the card draws its still once it is on the screen, and on a phone it starts below the fold
-  await page.locator("#moon-date-view").scrollIntoViewIfNeeded();
-  await expect(page.locator("#moon-date-view")).toHaveAttribute("data-state", /still|live/, { timeout: 60_000 });
   await page.locator("#moon-date-size").selectOption("tall");
   const save = async (format: string): Promise<Buffer> => {
     const pending = page.waitForEvent("download");
-    await page.getByRole("button", { name: format, exact: true }).click();
+    await page.getByRole("button", { name: format, exact: true }).evaluate((button) => (button as HTMLButtonElement).click());
     const download = await pending;
     expect(download.suggestedFilename()).toBe(`wakusei-moon.${format.toLowerCase()}`);
     const stream = (await download.createReadStream())!;
@@ -36,6 +41,7 @@ test("the Moon card saves the three wallpaper formats", async ({ page, browserNa
   expect(svg).toContain('width="1080" height="1920"');
   expect(svg).toContain("Phase and illumination");
   expect(svg).toContain("data:image/png;base64,");
+  expect(await page.locator("#moon-date-view").evaluate((el) => el.getBoundingClientRect().top > innerHeight), "the card was out of sight").toBe(true);
   const png = await save("PNG");
   expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1920]);

@@ -28,8 +28,6 @@ export interface PortraitDraw {
 
 export interface PortraitScene extends Scene3D {
   apply(state: PortraitDraw): void;
-  /** Call `fn` right after the next draw, in the same task, while the canvas still holds the picture (it does not keep it after). */
-  afterDraw(fn: () => void): void;
   /** The paintings the scene holds now. */
   readonly bodies: number;
   /** What the windows of finer map tiles on the bodies are doing, summed: tile fetches made, tiles being fetched, windows and the finest level on a body now (`null` for none), and windows or tiles that failed. */
@@ -81,7 +79,6 @@ export function createPortraitItem(options: PortraitItemOptions): Item3D<ThreePa
       let viewWidth = width;
       let viewHeight = height;
       let latest: PortraitDraw = options.state();
-      let after: (() => void)[] = [];
       const ratio = (): number => Math.min(2, globalThis.devicePixelRatio || 1);
 
       const drop = (id: string): void => {
@@ -177,20 +174,12 @@ export function createPortraitItem(options: PortraitItemOptions): Item3D<ThreePa
           }
           return { requested, loading, failed, shown };
         },
-        afterDraw(fn: () => void) {
-          after.push(fn);
-        },
         resize(w: number, h: number) {
           viewWidth = w;
           viewHeight = h;
           apply(latest);
         },
         update() {
-          if (after.length > 0) {
-            const run = after;
-            after = [];
-            queueMicrotask(() => run.forEach((fn) => fn()));
-          }
           return false;
         },
         dispose() {
