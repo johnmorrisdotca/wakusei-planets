@@ -202,7 +202,7 @@ Jacobson が対象とした100年間の別の192の日付で、火星の中心�
 
 同じ日時を各パッケージに渡し、JPL Horizons との方向のずれを測定しました。以下は**この少数の日付での一致度**であり、全期間での保証でも、観測そのものに対する精度の証明でもありません。小さい値ほど良い結果です。未対応・未測定は「—」で、ゼロ誤差という意味ではありません。
 
-測定した wakusei は package.json 上の版 1.1.0、**ソースのリビジョン [50d8c34](https://github.com/johnmorrisdotca/wakusei-planets/tree/50d8c3467eb31bb70c9cb6f467c9f771225f296b)**（src/ を最後に変更したコミット）です。同じ版番号でも src/ が違う後のリリースは対象外です。
+測定した wakusei は package.json 上の版 1.2.0、**ソースのリビジョン [0824e8f](https://github.com/johnmorrisdotca/wakusei-planets/tree/0824e8fff3ffdcedc3a761652079e8ddb7c4a4a2)**（src/ を最後に変更したコミット）です。同じ版番号でも src/ が違う後のリリースは対象外です。
 
 ### 共有できる 1950–2050 年のサンプル
 
@@ -303,7 +303,7 @@ SunCalc 2.1.2 の TT−UT 多項式は約1900–2150年を対象とし、1800年
 
 | パッケージ・版 | 測定したコード | gzip（バイト） | ライセンス |
 |---|---|---:|---|
-| wakusei 1.1.0 | メイン全出力＋/suncalc 全出力＋全ての任意テーブル（より細かい惑星級数 tables/vsop を除く） | 157,267 | MIT |
+| wakusei 1.2.0 | メイン全出力＋/suncalc 全出力＋全ての任意テーブル（より細かい惑星級数 tables/vsop を除く） | 157,267 | MIT |
 | astronomy-engine 2.1.19 | ESM エントリーの全出力 | 43,971 | MIT |
 | solarsystem 0.1.8 | Python 全モジュールのソース（下記参照） | 11,351 | MIT |
 | suncalc 2.1.2 | ESM エントリーの全出力 | 3,893 | BSD-2-Clause |

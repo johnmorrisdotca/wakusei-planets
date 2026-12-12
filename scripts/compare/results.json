@@ -25,12 +25,12 @@
   },
   "packages": {
     "wakusei": {
-      "version": "1.1.0",
-      "sourceRevision": "50d8c3467eb31bb70c9cb6f467c9f771225f296b",
+      "version": "1.2.0",
+      "sourceRevision": "0824e8fff3ffdcedc3a761652079e8ddb7c4a4a2",
       "license": "MIT",
       "minifiedBytes": 402076,
       "gzipBytes": 157267,
-      "bundleSha256": "ac1d17bce18e8fc9172f08effde25541c567360097efbb4613ba51fa45ee214e"
+      "bundleSha256": "c6dd785006a4c2fa8ddfebc9a23af36289a542d60c83ebdbb2ce09aae0664608"
     },
     "astronomyEngine": {
       "version": "2.1.19",

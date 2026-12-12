@@ -202,7 +202,7 @@ A planet is drawn within a few arc-seconds, and a moon within a degree or two on
 
 We passed the same instants to each package and measured its direction error against JPL Horizons. These are **agreements on this sparse sample**, not guarantees over a whole date range or proof against physical observations. Smaller is better. A dash means unsupported or not measured, never zero error.
 
-Measured wakusei code: package.json version 1.1.0, **source revision [50d8c34](https://github.com/johnmorrisdotca/wakusei-planets/tree/50d8c3467eb31bb70c9cb6f467c9f771225f296b)**, the last commit that changed src/. A later release of the same version label with a different src/ is not covered.
+Measured wakusei code: package.json version 1.2.0, **source revision [0824e8f](https://github.com/johnmorrisdotca/wakusei-planets/tree/0824e8fff3ffdcedc3a761652079e8ddb7c4a4a2)**, the last commit that changed src/. A later release of the same version label with a different src/ is not covered.
 
 ### Shared samples from 1950–2050
 
@@ -303,7 +303,7 @@ SunCalc 2.1.2's TT−UT polynomial targets approximately 1900–2150; 1800 is ou
 
 | Package/version | Measured code | Gzip bytes | Licence |
 |---|---|---:|---|
-| wakusei 1.1.0 | All main exports + all /suncalc exports + every optional table (not the finer planet series, tables/vsop) | 157,267 | MIT |
+| wakusei 1.2.0 | All main exports + all /suncalc exports + every optional table (not the finer planet series, tables/vsop) | 157,267 | MIT |
 | astronomy-engine 2.1.19 | All ESM entry exports | 43,971 | MIT |
 | solarsystem 0.1.8 | All Python module source (see caveat) | 11,351 | MIT |
 | suncalc 2.1.2 | All ESM entry exports | 3,893 | BSD-2-Clause |
