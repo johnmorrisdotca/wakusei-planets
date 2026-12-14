@@ -207,6 +207,9 @@ test("the marks a page adds: kept in order, a bad one dropped, the longitude wra
   assert.equal(markName({ en: "Io", ja: "イオ" }, "en"), "Io");
   assert.equal(markName({ en: "Io" }, "ja"), "Io");
   assert.equal(markName("Io", "ja"), "Io");
+  assert.equal(markName({ en: "Mount Olympus", fr: "Mont Olympe" }, "fr"), "Mont Olympe");
+  assert.equal(markName({ en: "Io", ja: "イオ" }, "fr"), "Io");
+  assert.equal(markName("Io", "fr"), "Io");
   assert.equal(markName(undefined, "en"), "");
   assert.ok(MARK_SHAPES.includes("star") && MARK_SHAPES.length === 6);
 });
@@ -218,6 +221,12 @@ test("the grid's labels: degrees with their hemisphere, in both languages, the e
   assert.equal(gridText("en", "lon", 150), "150°E");
   assert.equal(gridText("ja", "lat", -30), "南緯30°");
   assert.equal(gridText("ja", "lon", 90), "東経90°");
+  assert.equal(gridText("fr", "lat", 30), "30°N");
+  assert.equal(gridText("fr", "lat", -60), "60°S");
+  assert.equal(gridText("fr", "lon", -60), "60°O");
+  assert.equal(gridText("fr", "lon", 150), "150°E");
+  assert.equal(gridText("fr", "lon", 0), "0°");
+  assert.equal(gridText("fr", "lon", -180), "180°");
   assert.equal(gridText("en", "lat", 0), "0°");
   assert.equal(gridText("en", "lon", 0), "0°");
   assert.equal(gridText("en", "lon", -180), "180°");
@@ -225,6 +234,7 @@ test("the grid's labels: degrees with their hemisphere, in both languages, the e
 
 test("the words of the look, the key and the credit: both languages, the same keys as chikyu-earth's flat map where it has them", () => {
   assert.deepEqual(Object.keys(FLAT_WORDS.ja).sort(), Object.keys(FLAT_WORDS.en).sort());
+  assert.deepEqual(Object.keys(FLAT_WORDS.fr).sort(), Object.keys(FLAT_WORDS.en).sort());
   // the wording a page keeps when it swaps this map for the Earth's
   assert.equal(FLAT_WORDS.en.lookGroup, "Look of the map");
   assert.equal(FLAT_WORDS.en.lookMap, "Map");
@@ -234,8 +244,14 @@ test("the words of the look, the key and the credit: both languages, the same ke
   assert.equal(FLAT_WORDS.ja.lookPhoto, "写真");
   assert.equal(FLAT_WORDS.en.key, "Key");
   assert.equal(FLAT_WORDS.ja.key, "凡例");
+  assert.equal(FLAT_WORDS.fr.lookGroup, "Apparence de la carte");
+  assert.equal(FLAT_WORDS.fr.lookMap, "Carte");
+  assert.equal(FLAT_WORDS.fr.lookPhoto, "Photo");
+  assert.equal(FLAT_WORDS.fr.key, "Légende");
   assert.equal(FLAT_WORDS.en.keyShow, "Show the key to the map");
   assert.equal(say("en", "creditWide", { body: "Mars", who: creditWho("mars"), licence: creditLicence("mars", "en") }), "Mars: NASA / USGS (public domain)");
   assert.equal(say("ja", "creditShort", { body: "木星", who: creditWho("jupiter") }), "木星：Nestaeric");
+  assert.equal(say("fr", "creditWide", { body: "Mars", who: creditWho("mars"), licence: creditLicence("mars", "fr") }), "Mars\u00a0: NASA / USGS (domaine public)");
+  assert.equal(creditLicence("jupiter", "fr"), "CC BY 4.0");
   assert.equal(say("ja", "announceMark", { name: "イオ", lat: "北緯1.00°", lon: "東経2.00°" }), "イオ、北緯1.00°、東経2.00°");
 });

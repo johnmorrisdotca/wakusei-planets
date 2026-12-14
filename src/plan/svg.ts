@@ -6,7 +6,7 @@ import { SPACECRAFT, type SpacecraftId } from "../spacecraft-facts.ts";
 import type { Plan, PlanDot, PlanKind } from "./layout.ts";
 
 /**
- * A language the plan's words can be in: `en` or `ja`.
+ * A language the plan's words can be in: `en`, `ja` or `fr`.
  *
  * @example
  * ```ts
@@ -16,7 +16,7 @@ import type { Plan, PlanDot, PlanKind } from "./layout.ts";
  * console.log(lang);
  * ```
  */
-export type PlanLang = "en" | "ja";
+export type PlanLang = "en" | "ja" | "fr";
 
 /**
  * The words a plan says besides names: its label for a screen reader and the line saying how distances are drawn.
@@ -36,6 +36,9 @@ export interface PlanText {
   scale: string;
 }
 
+/** "de Jupiter", "d'Uranus", "de la Terre": the French name with the "of" in front of it. */
+const de = (name: string): string => (name === "Terre" || name === "Lune" ? `de la ${name}` : /^[AEIOUYÉ]/.test(name) ? `d'${name}` : `de ${name}`);
+
 /** What each language says. The plan's own words are a handful: the rest are each body's name from the package's facts. */
 const WORDS = {
   en: {
@@ -54,6 +57,14 @@ const WORDS = {
     au: "au",
     radii: (planet: string): string => `${planet}半径`,
   },
+  fr: {
+    sun: (marked: string | undefined): string => `Le système solaire vu du dessus${marked === undefined ? "" : `, repère\u00a0: ${marked}`}`,
+    moons: (planet: string, marked: string | undefined): string => `Lunes ${de(planet)} vues du dessus de son pôle Nord${marked === undefined ? "" : `, repère\u00a0: ${marked}`}`,
+    squeezed: (reach: string): string => `Échelle comprimée (log) jusqu'à ${reach}`,
+    true: (reach: string): string => `Échelle réelle jusqu'à ${reach}`,
+    au: "ua",
+    radii: (planet: string): string => `rayons ${de(planet)}`,
+  },
 } as const;
 
 const nameOf = (id: string, lang: PlanLang): string => {
@@ -67,14 +78,14 @@ const nameOf = (id: string, lang: PlanLang): string => {
  * What a body is called on the plan, in a language: its name from the package's facts, or a craft's from `/spacecraft`; any other id is returned as it is.
  *
  * @param id - A body's id.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The name.
  *
  * @example
  * ```ts
  * import { planName } from "@johnmorrisdotca/wakusei-planets/plan";
  *
- * console.log(planName("jupiter", "en"), planName("jupiter", "ja"), planName("voyager1", "en"));
+ * console.log(planName("jupiter", "en"), planName("jupiter", "ja"), planName("jupiter", "fr"), planName("voyager1", "en"));
  * ```
  */
 export function planName(id: string, lang: PlanLang = "en"): string {
@@ -93,7 +104,7 @@ const reachOf = (plan: Plan, lang: PlanLang): string => {
  * The words a plan says besides names, in a language.
  *
  * @param plan - The plan.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The label for a screen reader and the scale line.
  *
  * @example

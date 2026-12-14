@@ -77,7 +77,7 @@ export function paintBackground(ctx: CanvasRenderingContext2D, bg: Background, w
 const labelSize = (width: number): number => Math.max(11, Math.min(15, width / 60));
 
 /** The orbit rings and the names for a picture of this size, and the selected body's outline and the guides when asked. */
-export function shapesOf(p: Portrait, resolved: Resolved, width: number, height: number, lang: "en" | "ja" = "en", edit?: { selected?: number; guides?: readonly Guide[] }): Shapes {
+export function shapesOf(p: Portrait, resolved: Resolved, width: number, height: number, lang: "en" | "ja" | "fr" = "en", edit?: { selected?: number; guides?: readonly Guide[] }): Shapes {
   const at = toScreen(resolved.camera, width, height);
   const out: Shapes = { circles: [], lines: [], texts: [] };
   if (p.orbits) {
@@ -186,7 +186,7 @@ export function drawShapes(ctx: CanvasRenderingContext2D, s: Shapes, ratio = 1):
  * The portrait in the line look: one SVG, the bodies drawn one over another in the order of the list, each as a nested picture sized so its disc has the radius the layout gave it.
  * Anything a body's rings or glow need past the disc is inside its own picture.
  */
-export function lineScene(p: Portrait, resolved: Resolved, width: number, height: number, poses: readonly import("../ephemeris.ts").Pose[], lang: "en" | "ja" = "en"): string {
+export function lineScene(p: Portrait, resolved: Resolved, width: number, height: number, poses: readonly import("../ephemeris.ts").Pose[], lang: "en" | "ja" | "fr" = "en"): string {
   const at = toScreen(resolved.camera, width, height);
   const dark = p.bg !== "transparent";
   const stroke = dark ? undefined : "#33415c";

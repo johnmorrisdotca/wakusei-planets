@@ -1,7 +1,7 @@
 // The top-down plan: the solar system from above and one planet's moons from above its pole. Positions are the package's own; the spacing, the marks, the edge and the SVG are checked here.
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { heliocentric, MOONS_OF, PLANET_IDS, type MoonId } from "../src/index.ts";
+import { BODIES, heliocentric, MOONS_OF, PLANET_IDS, type MoonId } from "../src/index.ts";
 import { PLAN_AU_KM, PLAN_SYSTEMS, planAt, planName, planRadius, planSunExtent, planSvg, planText, type Plan, type PlanDot } from "../src/plan/index.ts";
 
 const T = Date.UTC(2026, 10, 11, 12);
@@ -199,6 +199,10 @@ test("names: Japanese on request, none but the marked one's when off, and no two
   assert.ok(ja.includes(">地球</text>"));
   assert.ok(ja.includes("対数で圧縮、縁は50 au"));
   assert.ok(ja.includes('aria-label="真上から見た太陽系(地球に印)"'));
+  const fr = planSvg(plan, { size: 240, lang: "fr" });
+  assert.ok(fr.includes(`>${BODIES.earth.name.fr}</text>`));
+  assert.ok(fr.includes("Échelle comprimée (log) jusqu'à 50 ua"));
+  assert.ok(fr.includes(`aria-label="Le système solaire vu du dessus, repère\u00a0: ${BODIES.earth.name.fr}"`));
   const quiet = planSvg(plan, { size: 240, names: false });
   assert.equal((quiet.match(/<text class="t/g) ?? []).length, 1, "only the marked body is named");
   assert.ok(quiet.includes(">Earth</text>"));
@@ -222,6 +226,11 @@ test("planSvg draws a moon system and a craft; true spacing says so", () => {
   const ja = planText(planAt(T, { system: "jupiter", mark: "io" }), "ja");
   assert.equal(ja.label, "木星の北極の真上から見た衛星(イオに印)");
   assert.equal(planName("io", "ja"), "イオ");
+  const fr = planText(planAt(T, { system: "jupiter", mark: "io", spacing: "true" }), "fr");
+  assert.equal(fr.label, `Lunes de ${BODIES.jupiter.name.fr} vues du dessus de son pôle Nord, repère\u00a0: ${BODIES.io.name.fr}`);
+  assert.equal(fr.scale, `Échelle réelle jusqu'à 29 rayons de ${BODIES.jupiter.name.fr}`);
+  assert.match(planText(planAt(T, { system: "earth" }), "fr").label, /Lunes de la Terre/);
+  assert.equal(planName("io", "fr"), BODIES.io.name.fr);
   assert.equal(planName("not-a-body"), "not-a-body");
 });
 

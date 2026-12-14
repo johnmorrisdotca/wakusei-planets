@@ -9,7 +9,7 @@ export type MoonCountId = (typeof MOON_COUNT_IDS)[number];
 
 export interface MoonCountRow {
   id: MoonCountId;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   /** Moons in the catalogue. Zero when the host has no entry. */
   total: number;
   /** True for every row that shares the highest count, and only when that count is at least one. */
@@ -21,7 +21,7 @@ export function moonCountGrid(): MoonCountRow[] {
   const counts = moonCounts();
   const rows = MOON_COUNT_IDS.map((id) => ({
     id,
-    name: { en: BODIES[id].name.en, ja: BODIES[id].name.ja },
+    name: { en: BODIES[id].name.en, ja: BODIES[id].name.ja, fr: BODIES[id].name.fr },
     total: counts[id as HostId]?.total ?? 0,
     most: false,
   }));

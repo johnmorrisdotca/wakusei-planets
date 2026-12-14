@@ -1,6 +1,7 @@
 // The two looks of the flat map, as numbers: the photo (the body's own painted picture) and the line map (the same picture turned into a few dark tones with a line where one tone meets the next), the widths of the pictures a body has, and the short credit.
 // Pure: no DOM. The element reads the picture's pixels and hands them here.
 import type { FlatBodyId } from "./bodies.ts";
+import type { FlatLang } from "./words.ts";
 
 /**
  * The two looks of the flat map: `photo`, the real surface picture the package already holds for the body, and `map`, a line map drawn from that same picture (dark tones, a line where one tone meets the next, a grid, the names).
@@ -130,21 +131,21 @@ export const creditWho = (body: FlatBodyId): string => WHO[body];
 const CC_BY: readonly FlatBodyId[] = ["mercury", "jupiter", "saturn", "uranus", "neptune"];
 
 /**
- * The licence of a body's picture, in a language, for the credit line: `public domain` or `CC BY 4.0`.
+ * The licence of a body's picture, in a language, for the credit line: `public domain` (`domaine public` in French) or `CC BY 4.0`.
  *
  * @param body - The body.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The licence's name.
  *
  * @example
  * ```ts
  * import { creditLicence } from "@johnmorrisdotca/wakusei-planets/flat";
  *
- * console.log(creditLicence("mars", "en"), "|", creditLicence("mars", "ja"), "|", creditLicence("jupiter", "en"));
+ * console.log(creditLicence("mars", "en"), "|", creditLicence("mars", "ja"), "|", creditLicence("mars", "fr"), "|", creditLicence("jupiter", "en"));
  * ```
  */
-export function creditLicence(body: FlatBodyId, lang: "en" | "ja"): string {
-  return CC_BY.includes(body) ? "CC BY 4.0" : lang === "ja" ? "パブリックドメイン" : "public domain";
+export function creditLicence(body: FlatBodyId, lang: FlatLang): string {
+  return CC_BY.includes(body) ? "CC BY 4.0" : lang === "ja" ? "パブリックドメイン" : lang === "fr" ? "domaine public" : "public domain";
 }
 
 /**

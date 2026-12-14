@@ -7,9 +7,10 @@ import { test } from "vitest";
 import { build } from "esbuild";
 import { PLACE_ID_ALIASES } from "../src/data/places-aliases.ts";
 import { SEARCH_TYPES } from "../src/data/places-search-types.ts";
+import { PLACE_NAMES_FR, TYPE_WORDS_FR } from "../src/data/places-fr.data.ts";
 import { layerOf } from "../src/place-marks.ts";
-import { loadPlaces, PLACE_BODIES, PLACES_CREDITS, type Place } from "../src/places.ts";
-import { hitToPlace, loadPlaceSearch, PLACE_KIND_WORDS, PLACE_SEARCH_BODIES, placeHitUrl, readPlaceHits, resolvePlaceId, searchPlaces, SEARCH_SOURCE_IDS, type PlaceHit } from "../src/places/search.ts";
+import { loadPlaces, PLACE_BODIES, PLACES_CREDITS, placeName, placeTypeWord, type Place, type PlaceKind } from "../src/places.ts";
+import { hitToBodyPlace, hitToPlace, loadPlaceSearch, PLACE_KIND_WORDS, PLACE_SEARCH_BODIES, placeHitUrl, readPlaceHits, resolvePlaceId, searchPlaces, SEARCH_SOURCE_IDS, type PlaceHit } from "../src/places/search.ts";
 
 const frozen = JSON.parse(readFileSync(new URL("./fixtures/places-ids-0.66.0.json", import.meta.url), "utf8")) as Record<string, [string, number, number]>;
 const lists = new Map<string, readonly PlaceHit[]>();
@@ -141,7 +142,7 @@ test("the hardware: GCAT's rows, the new kind, in the search lists only, each wi
     assert.equal(hit.source.id, "gcat-landercat", hit.id);
     assert.equal(hit.source.read, "2026-11-18", hit.id);
     assert.ok(hit.date !== undefined && /^\d{4}-\d{2}-\d{2}/.test(hit.date), hit.id);
-    assert.deepEqual(hit.typeWord, { en: "hardware", ja: "機器・部品" });
+    assert.deepEqual(hit.typeWord, { en: "hardware", ja: "機器・部品", fr: "équipement ou pièce" });
   }
   const at = (id: string) => hardware.find((hit) => hit.id === id) as PlaceHit;
   const parachute = at("mars/perseverance-parachute");
@@ -243,4 +244,40 @@ test("the lists are lazy: a page that imports the loader does not carry a body's
   assert.ok(!moon.text.includes("Tycho A"), "the plain Moon list holds no lettered crater");
   const places = await bundle(`export * from "./src/places.ts";`, true);
   assert.ok(!(places.find((file) => !/\/chunk-/.test(file.path)) as (typeof lazy)[number]).text.includes("Tranquillitatis"), "/places holds no table");
+});
+
+test("French: a word for every feature type and kind, a name for every site that has words to translate, and the lookups use them", () => {
+  const types = new Set(SEARCH_TYPES.map((type) => type[1]));
+  types.add("landing site");
+  assert.deepEqual([...types].filter((en) => !Object.hasOwn(TYPE_WORDS_FR, en)), [], "every English type word has a French one");
+  assert.deepEqual(Object.keys(TYPE_WORDS_FR).filter((en) => !types.has(en)), [], "and the table holds no word no type uses");
+  for (const [en, fr] of Object.entries(TYPE_WORDS_FR)) assert.ok(fr !== "" && /^[^\s]/.test(fr), en);
+  for (const en of ["crater", "valley", "plain", "mountain", "land", "ridge", "trough", "hollow", "chaos", "hills", "sea", "lake", "bay", "cape", "scarp", "dome"]) assert.notEqual(TYPE_WORDS_FR[en], en, en);
+  assert.equal(TYPE_WORDS_FR.crater, "cratère");
+  assert.equal(TYPE_WORDS_FR.valley, "vallée");
+  assert.equal(TYPE_WORDS_FR.sea, "mer");
+  for (const kind of Object.keys(PLACE_KIND_WORDS) as PlaceKind[]) assert.ok(PLACE_KIND_WORDS[kind].fr !== "" && PLACE_KIND_WORDS[kind].fr !== PLACE_KIND_WORDS[kind].en, kind);
+  const ids = new Map(all.map((hit) => [hit.id, hit]));
+  for (const [id, fr] of Object.entries(PLACE_NAMES_FR)) {
+    const hit = ids.get(id);
+    assert.ok(hit !== undefined && hit.kind !== "feature", `${id} is a site of the lists`);
+    assert.ok(fr !== hit.name.en, `${id} is not just the English name`);
+    assert.equal(fr.trim(), fr);
+  }
+  assert.ok(Object.keys(PLACE_NAMES_FR).length > 100);
+  const moon = lists.get("moon") as readonly PlaceHit[];
+  const at = (id: string) => moon.find((hit) => hit.id === id) as PlaceHit;
+  assert.equal(placeName(at("moon/apollo-11-lunar-module"), "fr"), "module lunaire d'Apollo 11");
+  assert.equal(placeName(at("moon/apollo-11-lunar-module"), "en"), "Apollo 11 lunar module");
+  assert.equal(placeName(at("moon/apollo-11-lunar-module"), "ja"), at("moon/apollo-11-lunar-module").name.ja);
+  assert.equal(placeName(at("moon/tycho"), "fr"), "Tycho", "a feature keeps its IAU name");
+  assert.equal(placeName(at("moon/luna-9"), "fr"), "Luna 9", "a name French writes the same is not repeated");
+  assert.equal(placeTypeWord(at("moon/tycho").typeWord, "fr"), "cratère");
+  assert.equal(placeTypeWord(at("moon/tycho").typeWord, "ja"), "クレーター");
+  assert.equal(placeTypeWord(at("moon/luna-9").typeWord, "fr"), "atterrisseur", "a site's word is its kind's");
+  assert.equal(placeTypeWord({ en: "something new", ja: "新しい" }, "fr"), "something new", "an unknown word stays English");
+  assert.equal(hitToBodyPlace(at("moon/apollo-11-lunar-module"), { lang: "fr" }).label, "module lunaire d'Apollo 11");
+  assert.equal(hitToBodyPlace(at("moon/apollo-11-lunar-module")).label, "Apollo 11 lunar module");
+  assert.equal(searchPlaces(moon, "module lunaire d'apollo 11")[0]?.id, "moon/apollo-11-lunar-module");
+  assert.equal(searchPlaces(moon, "Module lunaire d'Apollo 11", { kinds: ["crewed"] }).length, 1);
 });

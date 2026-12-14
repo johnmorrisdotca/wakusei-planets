@@ -59,6 +59,7 @@ export interface PageMoon {
   id: string;
   en: string;
   ja: string | null;
+  fr: string | null;
   family: string;
   /** Radius in km, or null when no source gives one; `est` when it is worked out from the brightness. */
   r: number | null;
@@ -101,7 +102,7 @@ export interface PageCard {
   date: string | null;
   where: string | null;
   by: string | null;
-  shape: { en: string; ja: string } | null;
+  shape: { en: string; ja: string; fr: string } | null;
 }
 
 /**
@@ -175,6 +176,7 @@ export function moonPage(host: MoonPageHost): MoonPage {
       id: m.id,
       en: m.label,
       ja: m.ja,
+      fr: m.fr,
       family: familyOf.get(m.id) ?? "",
       r: m.radiusKm,
       est: m.radiusFrom === "derived",
@@ -209,7 +211,7 @@ export function moonPage(host: MoonPageHost): MoonPage {
         date: record?.date?.value ?? (row?.discovery.year === null || row === undefined ? null : String(row.discovery.year)),
         where: record?.place?.value ?? null,
         by: record?.by?.value.join(", ") ?? row?.discovery.by ?? null,
-        shape: basisOf === undefined ? null : { en: shapeNote(id as BodyId, "en"), ja: shapeNote(id as BodyId, "ja") },
+        shape: basisOf === undefined ? null : { en: shapeNote(id as BodyId, "en"), ja: shapeNote(id as BodyId, "ja"), fr: shapeNote(id as BodyId, "fr") },
       };
     });
   const direction = moonOrbitKey("direction", [host]);

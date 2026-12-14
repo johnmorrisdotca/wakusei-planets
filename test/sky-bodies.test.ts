@@ -233,6 +233,8 @@ test("the list is the ten bodies in order with their names, kinds and fields; th
   assert.deepEqual(list.map((body) => body.kind), ["star", "moon", "planet", "planet", "planet", "planet", "planet", "planet", "planet", "dwarf"]);
   assert.equal(list[0]!.name.en, "Sun");
   assert.equal(list[1]!.name.ja, "月");
+  assert.equal(list[0]!.name.fr, "Soleil");
+  assert.equal(list[1]!.name.fr, "Lune");
   assert.equal(list[0]!.elongationDeg, undefined, "no elongation for the Sun");
   assert.equal(list[0]!.east, undefined);
   assert.ok(list.every((body) => body.horizontal === undefined && body.aboveHorizon === undefined), "no place, no horizontal");

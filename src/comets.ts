@@ -2,6 +2,7 @@
 // Small-Body Database (scripts/make-comet-data.py, src/data/comets.ts), run as two-body motion round the Sun, and only this entry point imports the table. Positions are heliocentric, in astronomical units, in the J2000
 // ecliptic frame, like `heliocentric` (which gives the planets in the same axes). Pure: no DOM, no clock reads, no three.js.
 import { COMET_TABLE } from "./data/comets.ts";
+import { COMET_NAMES_FR, SHOWER_NAMES_FR } from "./data/comets-fr.data.ts";
 import { DAY_MS, UNIX_EPOCH_JD, toTerrestrialTime, ttMinusUtc } from "./clock.ts";
 import { heliocentric } from "./ephemeris.ts";
 import { length, RAD, sub, type Vec3 } from "./vec.ts";
@@ -37,7 +38,7 @@ export type CometKind = "periodic" | "long-period" | "interstellar";
  * import { findComet } from "@johnmorrisdotca/wakusei-planets/comets";
  *
  * const shower = findComet("1P")!.showers[0]!;
- * console.log(shower.code, shower.en, shower.ja);
+ * console.log(shower.code, shower.en, shower.ja, shower.fr);
  * ```
  */
 export interface CometShower {
@@ -47,6 +48,8 @@ export interface CometShower {
   en: string;
   /** The shower's name in Japanese. */
   ja: string;
+  /** The shower's name in French. */
+  fr?: string;
 }
 
 /**
@@ -70,8 +73,8 @@ export interface CometRecord {
   designation: string;
   /** The database's full name for it: `1P/Halley`, `C/1995 O1 (Hale-Bopp)`. */
   fullName: string;
-  /** The name of the comet in English and in Japanese. */
-  name: { en: string; ja: string };
+  /** The name of the comet in English, Japanese and French. `fr` is set on every comet of the set (the English name where French writes it the same way) and left empty on a comet made with `cometFromElements` that was given none. */
+  name: { en: string; ja: string; fr?: string };
   /** What kind of comet it is. */
   kind: CometKind;
   /** The eccentricity: under 1 a closed orbit, 1 a parabola, over 1 an open one. */
@@ -138,7 +141,11 @@ export const COMET_ACCURACY = {
   note: "The orbit is two-body motion on the elements of one epoch: the planets' pull and a comet's own jets move the real orbit away from it, so a position is good near the epoch and drifts away from it, by days or years later a comet's closest approach to the Sun may be off. A long-period comet is good only near its epoch; a periodic comet's last and next perihelion are JPL's own dates inside the span they cover and are repeated from the osculating period outside it. For a close look at one date use JPL Horizons.",
 } as const;
 
-const RECORDS: readonly CometRecord[] = COMET_TABLE;
+const RECORDS: readonly CometRecord[] = COMET_TABLE.map((comet) => ({
+  ...comet,
+  name: { ...comet.name, fr: COMET_NAMES_FR[comet.id] ?? comet.name.en },
+  showers: comet.showers.map((shower) => ({ ...shower, fr: SHOWER_NAMES_FR[shower.code] ?? shower.en })),
+}));
 const BY_KEY = new Map<string, CometRecord>();
 for (const record of RECORDS) {
   BY_KEY.set(record.id, record);
@@ -175,7 +182,7 @@ export function listComets(kind?: CometKind): CometRecord[] {
  * import { findComet } from "@johnmorrisdotca/wakusei-planets/comets";
  *
  * const comet = findComet("c/1995 o1");
- * console.log(comet?.name.en, comet?.name.ja);
+ * console.log(comet?.name.en, comet?.name.ja, comet?.name.fr);
  * ```
  */
 export function findComet(key: string): CometRecord | undefined {
@@ -450,8 +457,8 @@ export interface CometElementsInput {
   designation: string;
   /** The id, lower case with hyphens; made from the designation when left out. */
   id?: string;
-  /** The names; `ja` is left empty when not given. */
-  name?: { en: string; ja?: string };
+  /** The names; `ja` and `fr` are left empty when not given. */
+  name?: { en: string; ja?: string; fr?: string };
   /** The eccentricity, 0 or more (1 is a parabola). */
   e: number;
   /** The perihelion distance in astronomical units, more than 0. */
@@ -515,7 +522,7 @@ export function cometFromElements(input: CometElementsInput): CometRecord {
     id: input.id ?? designation.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
     designation,
     fullName: input.name?.en === undefined ? designation : `${designation} (${input.name.en})`,
-    name: { en: input.name?.en ?? designation, ja: input.name?.ja ?? "" },
+    name: { en: input.name?.en ?? designation, ja: input.name?.ja ?? "", fr: input.name?.fr ?? "" },
     kind,
     e,
     q,

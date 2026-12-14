@@ -27,6 +27,22 @@ test("Jupiter's picture is Nestaeric's, under CC BY 4.0, and the Moon and Mars n
   assert.match(marsJa, /火星/);
   assert.match(marsJa, /パブリックドメイン/);
   assert.doesNotMatch(marsJa, /CC BY/);
+  const marsFr = picturesCredit(["Mars"], "fr");
+  assert.ok(marsFr.startsWith("Cartes de surface\u00a0: "), marsFr);
+  assert.match(marsFr, /domaine public/);
+  assert.doesNotMatch(marsFr, /CC BY/);
+  assert.match(picturesCredit(["Moon"], "fr"), /Altitudes polaires de l'équipe LOLA \(NASA\/GSFC\), via le NASA PDS/);
+  assert.equal(picturesCredit(["月"], "fr"), "");
+});
+
+test("every picture credit has a French credit, a French change note where it has changes, and the placeholders of the English", () => {
+  for (const row of PICTURE_CREDITS) {
+    assert.ok(row.credit.fr !== "", row.id);
+    assert.deepEqual(row.credit.fr.match(/https?:\/\/[^\s)]+/g), row.credit.en.match(/https?:\/\/[^\s)]+/g), `${row.id}: the same links`);
+    if (row.changes !== undefined) assert.ok(row.changes.fr !== "" && row.changes.fr !== row.changes.en, row.id);
+    if (row.also !== undefined) assert.ok(row.also.fr !== "" && row.also.fr !== row.also.en, row.id);
+    if (row.licence === "CC BY 4.0") assert.match(picturesCredit([row.id], "fr"), /CC BY 4.0.*Modifications apportées\u00a0: /, row.id);
+  }
 });
 
 test("every CC BY 4.0 picture names its author and the changes, and a public-domain picture does not", () => {
@@ -46,6 +62,7 @@ test("every CC BY 4.0 picture names its author and the changes, and a public-dom
   assert.equal(picturesCredit([], "en"), "");
   assert.match(mercuryTilesCredit("en"), /CC BY 4.0/);
   assert.match(mercuryTilesCredit("ja"), /CC BY 4.0/);
+  assert.match(mercuryTilesCredit("fr"), /CC BY 4.0/);
 });
 
 test("the painter credits the pictures it has made, every picture before that, and the tile row only while tiles are shown", () => {

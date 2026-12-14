@@ -159,7 +159,8 @@ test("the facts hold together", () => {
     const table = craftTable(id)!;
     const [first, last] = craftSpan(table);
     assert.equal(craft.id, id);
-    assert.ok(craft.name.en.length > 0 && /[぀-ヿ]/.test(craft.name.ja), `${id} has an English and a Japanese name`);
+    assert.ok(craft.name.en.length > 0 && /[぀-ヿ]/.test(craft.name.ja) && craft.name.fr.length > 0, `${id} has an English, a Japanese and a French name`);
+    assert.ok(craft.launch.site.fr.length > 0 && craft.launch.site.fr !== craft.launch.site.en, `${id} has a French launch site`);
     assert.match(craft.url, /^https:\/\/(science\.nasa\.gov\/mission|www\.esa\.int\/Science_Exploration\/Space_Science|www\.hayabusa2\.jaxa\.jp|ssd\.jpl\.nasa\.gov)\//);
     const startUtc = first - ttMinusUtc(first) * 1000;
     const endUtc = last - ttMinusUtc(last) * 1000;
@@ -174,7 +175,12 @@ test("the facts hold together", () => {
     assert.equal(craft.events[0]!.kind, "launch");
     assert.equal(craft.events[0]!.date, launch);
     assert.equal(craft.status === "ended", craft.end !== undefined || id === "cassini");
-    for (const event of craft.events) assert.ok(/[぀-ヿ一-鿿]/.test(event.name.ja), `${id}: ${event.name.en} has a Japanese name`);
+    for (const event of craft.events) {
+      assert.ok(/[぀-ヿ一-鿿]/.test(event.name.ja), `${id}: ${event.name.en} has a Japanese name`);
+      assert.ok(event.name.fr.length > 0 && !/[぀-ヿ一-鿿]/.test(event.name.fr), `${id}: ${event.name.en} has a French name`);
+      if (event.kind !== "launch") assert.ok(event.name.fr !== event.name.en, `${id}: ${event.name.en} is not left in English`);
+      assert.equal(event.name.fr.match(/\d+/g)?.join(","), event.name.en.match(/\d+/g)?.join(","), `${id}: ${event.name.en} keeps its numbers`);
+    }
     assert.ok(craft.events.some((e) => e.kind === "flyby" || e.kind === "orbit-insertion" || e.kind === "arrival"));
   }
 });

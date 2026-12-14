@@ -19,6 +19,16 @@ test("the hopper's order holds every body once, the Sun first, and each planet i
   assert.ok(at("jupiter") < at("saturn") && at("saturn") < at("uranus") && at("uranus") < at("neptune") && at("neptune") < at("pluto") && at("pluto") < at("eris"));
 });
 
+test("a body is read from its English, Japanese or French name in any case", () => {
+  assert.equal(findBody("Saturn"), "saturn");
+  assert.equal(findBody("土星"), "saturn");
+  assert.equal(findBody("Saturne"), "saturn");
+  assert.equal(findBody("vénus"), "venus");
+  assert.equal(findBody("Soleil"), "sun");
+  assert.equal(findBody("Déimos"), "deimos");
+  assert.equal(findBody("nothing"), undefined);
+});
+
 test("a hop goes to the next body and round: the last goes to the Sun, the Sun back to the last; a body the view cannot reach is passed over", () => {
   assert.equal(hopFrom("earth", 1), "moon");
   assert.equal(hopFrom("moon", -1), "earth");

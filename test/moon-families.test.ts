@@ -90,6 +90,7 @@ test("a family names which way its moons go, and has its names in both languages
   for (const family of HOSTS.flatMap((h) => moonFamilies(h))) {
     assert.match(family.names.en, /^[A-Z]/);
     assert.match(family.names.ja, /[\u3040-\u30ff\u4e00-\u9fff]/, `${family.id} has Japanese`);
+    assert.ok(family.names.fr.length > 0 && family.names.fr !== family.names.en, `${family.id} has French`);
     assert.match(family.color, /^#[0-9a-f]{6}$/);
   }
 });

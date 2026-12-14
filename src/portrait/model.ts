@@ -878,7 +878,7 @@ export function decodeScene(text: string): Portrait {
 // --- presets --------------------------------------------------------------------------------------------------------------------------------------------
 
 /**
- * A ready-made scene with its name in English and Japanese.
+ * A ready-made scene with its name in English, Japanese and French.
  *
  * @example
  * ```ts
@@ -890,7 +890,7 @@ export function decodeScene(text: string): Portrait {
  */
 export interface Preset {
   id: string;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   scene: Portrait;
 }
 
@@ -989,15 +989,15 @@ function posterGroups(): Portrait {
  * ```
  */
 export const PRESETS: readonly Preset[] = [
-  { id: "family", name: { en: "Family photo", ja: "家族写真" }, scene: fromList(["sun", ...PLANET_IDS], { arrange: "arc", scale: "readable", moons: "manual", orbits: false }) },
-  { id: "giants", name: { en: "Gas giants", ja: "巨大ガス惑星" }, scene: fromList(["jupiter", "saturn", "uranus", "neptune"], { arrange: "row", scale: "true", moons: "manual", bg: "gradient" }) },
-  { id: "galileans", name: { en: "Jupiter and the Galileans", ja: "木星とガリレオ衛星" }, scene: fromList(["jupiter", "io", "europa", "ganymede", "callisto"], { arrange: "row", scale: "readable", moons: "auto", orbits: true }) },
-  { id: "earthmoon", name: { en: "Earth and Moon to scale", ja: "地球と月 (大きさと距離の比)" }, scene: fromList(["earth", "moon"], { arrange: "orbit", scale: "true", moons: "auto", orbits: true }) },
-  { id: "marsmoons", name: { en: "Mars and its moons at true distance", ja: "火星と衛星 (本当の距離)" }, scene: fromList(["mars", "phobos", "deimos"], { arrange: "orbit", scale: "readable", moons: "auto", orbits: true }) },
-  { id: "orrery", name: { en: "The inner planets round the Sun", ja: "太陽と内側の惑星 (本当の距離)" }, scene: fromList(["sun", "mercury", "venus", "earth", "mars"], { arrange: "orbit", scale: "readable", moons: "auto", orbits: true, bg: "black" }) },
-  { id: "jupiter-edge", name: { en: "Jupiter's edge", ja: "木星の縁" }, scene: posterEdge("jupiter") },
-  { id: "saturn-edge", name: { en: "Saturn's edge", ja: "土星の縁" }, scene: posterEdge("saturn") },
-  { id: "uranus-edge", name: { en: "Uranus's edge", ja: "天王星の縁" }, scene: posterEdge("uranus") },
-  { id: "neptune-edge", name: { en: "Neptune's edge", ja: "海王星の縁" }, scene: posterEdge("neptune") },
-  { id: "moons-by-planet", name: { en: "Moons beside their planet", ja: "惑星のそばの衛星" }, scene: posterGroups() },
+  { id: "family", name: { en: "Family photo", ja: "家族写真", fr: "Photo de famille" }, scene: fromList(["sun", ...PLANET_IDS], { arrange: "arc", scale: "readable", moons: "manual", orbits: false }) },
+  { id: "giants", name: { en: "Gas giants", ja: "巨大ガス惑星", fr: "Planètes géantes gazeuses" }, scene: fromList(["jupiter", "saturn", "uranus", "neptune"], { arrange: "row", scale: "true", moons: "manual", bg: "gradient" }) },
+  { id: "galileans", name: { en: "Jupiter and the Galileans", ja: "木星とガリレオ衛星", fr: "Jupiter et les lunes galiléennes" }, scene: fromList(["jupiter", "io", "europa", "ganymede", "callisto"], { arrange: "row", scale: "readable", moons: "auto", orbits: true }) },
+  { id: "earthmoon", name: { en: "Earth and Moon to scale", ja: "地球と月 (大きさと距離の比)", fr: "La Terre et la Lune à l'échelle" }, scene: fromList(["earth", "moon"], { arrange: "orbit", scale: "true", moons: "auto", orbits: true }) },
+  { id: "marsmoons", name: { en: "Mars and its moons at true distance", ja: "火星と衛星 (本当の距離)", fr: "Mars et ses lunes à leur vraie distance" }, scene: fromList(["mars", "phobos", "deimos"], { arrange: "orbit", scale: "readable", moons: "auto", orbits: true }) },
+  { id: "orrery", name: { en: "The inner planets round the Sun", ja: "太陽と内側の惑星 (本当の距離)", fr: "Les planètes intérieures autour du Soleil" }, scene: fromList(["sun", "mercury", "venus", "earth", "mars"], { arrange: "orbit", scale: "readable", moons: "auto", orbits: true, bg: "black" }) },
+  { id: "jupiter-edge", name: { en: "Jupiter's edge", ja: "木星の縁", fr: "Le bord de Jupiter" }, scene: posterEdge("jupiter") },
+  { id: "saturn-edge", name: { en: "Saturn's edge", ja: "土星の縁", fr: "Le bord de Saturne" }, scene: posterEdge("saturn") },
+  { id: "uranus-edge", name: { en: "Uranus's edge", ja: "天王星の縁", fr: "Le bord d'Uranus" }, scene: posterEdge("uranus") },
+  { id: "neptune-edge", name: { en: "Neptune's edge", ja: "海王星の縁", fr: "Le bord de Neptune" }, scene: posterEdge("neptune") },
+  { id: "moons-by-planet", name: { en: "Moons beside their planet", ja: "惑星のそばの衛星", fr: "Les lunes à côté de leur planète" }, scene: posterGroups() },
 ];

@@ -692,3 +692,16 @@ test("the credit line names each credit once, in the order met, and keeps a comm
   assert.equal(joinCredits(undefined, ""), "", "nothing to say");
   assert.match(readFileSync("src/surface/element.ts", "utf8"), /joinCredits\(m\.credit, m\.picture\?\.credit\)/, "the page's line is made of the heights' and the picture's credits through it");
 });
+
+test("the descent's moments and the things at the site are in French too, with the same figures as the English", () => {
+  const figures = (text: string): string[] => (text.match(/\d[\d\s ,.:]*\d|\d/g) ?? []).map((n) => n.replace(/[\s ,]/g, ""));
+  for (const callout of CALLOUTS) {
+    assert.ok(callout.fr.length > 0 && callout.fr !== callout.en, callout.id);
+    assert.deepEqual(figures(callout.fr), figures(callout.en), `${callout.id}'s figures`);
+  }
+  for (const object of objectsOf("apollo-17")) {
+    assert.ok(object.name.fr !== undefined && object.name.fr !== object.name.en, object.id);
+  }
+  assert.equal(objectsOf("apollo-17").find((o) => o.id === "flag")!.name.fr, "Le drapeau");
+  assert.ok(objectsOf("apollo-17").find((o) => o.id === "lm")!.name.fr!.startsWith("Module lunaire Challenger"));
+});

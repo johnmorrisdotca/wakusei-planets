@@ -12,6 +12,7 @@ describe("moonCountGrid", () => {
     for (const row of rows) {
       assert.equal(row.total, counts[row.id]?.total ?? 0);
     }
+    assert.deepEqual(rows.map((row) => row.name.fr), ["Mercure", "Vénus", "Terre", "Mars", "Jupiter", "Saturne", "Uranus", "Neptune", "Pluton"]);
     assert.equal(rows.find((row) => row.id === "mercury")!.total, 0);
     assert.equal(rows.find((row) => row.id === "venus")!.total, 0);
     assert.ok(rows.find((row) => row.id === "saturn")!.total > rows.find((row) => row.id === "jupiter")!.total);

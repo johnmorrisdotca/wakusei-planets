@@ -10,6 +10,12 @@ const NO_MASS = ["orcus", "quaoar", "gonggong", "sedna", "chiron", "pholus", "ha
 
 const apart = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 
+test("every body has a French name, the French astronomy name where French has its own", () => {
+  const french: Record<string, string> = { sun: "Soleil", mercury: "Mercure", venus: "Vénus", earth: "Terre", moon: "Lune", jupiter: "Jupiter", saturn: "Saturne", pluto: "Pluton", ceres: "Cérès", eris: "Éris", haumea: "Hauméa", europa: "Europe", ganymede: "Ganymède", enceladus: "Encelade", iapetus: "Japet", phoebe: "Phœbé", oberon: "Obéron", deimos: "Déimos", charon: "Charon", nereid: "Néréide", kerberos: "Cerbère", hiiaka: "Hiʻiaka" };
+  for (const [id, name] of Object.entries(french)) assert.equal(BODIES[id as keyof typeof BODIES].name.fr, name, id);
+  for (const id of BODY_IDS) assert.ok(BODIES[id].name.fr.trim().length > 0, id);
+});
+
 test("every body is a stop, and the fields are filled or honestly empty", () => {
   assert.equal(JOURNEY_STOPS.length, BODY_IDS.length);
   assert.deepEqual(JOURNEY_STOPS.map((stop) => stop.id), [...BODY_IDS]);
@@ -22,6 +28,8 @@ test("every body is a stop, and the fields are filled or honestly empty", () => 
     assert.equal(stop.radiusKm, facts.radiusKm, id);
     assert.equal(stop.name.en, facts.name.en, id);
     assert.equal(stop.name.ja, facts.name.ja, id);
+    assert.equal(stop.name.fr, facts.name.fr, id);
+    assert.ok(facts.name.fr.length > 0, id);
     assert.equal(stop.parent, facts.parent, id);
     assert.equal(stop.massKg === null, stop.gmKm3s2 === null, id);
     assert.equal(stop.escapeKmS === null, stop.gmKm3s2 === null, id);

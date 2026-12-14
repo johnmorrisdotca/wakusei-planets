@@ -2,6 +2,7 @@
 // where it is on a date from two-body motion. The records (scripts/make-asteroids-data.py, src/data/asteroids.ts) are imported by this entry point only. Positions are heliocentric, in the J2000 ecliptic frame, in kilometres
 // (`asteroidPosition`) or astronomical units (`asteroidPositionAu`, the unit `heliocentric` gives the planets in). The Kepler solver is the package's own. Pure: no DOM, no clock reads, no three.js.
 import { ASTEROID_FETCHED, ASTEROID_TABLE } from "./data/asteroids.ts";
+import { ASTEROID_NAMES_FR } from "./data/asteroids-fr.data.ts";
 import { toTerrestrialTime } from "./clock.ts";
 import { madeHere } from "./door/made.ts";
 import type { SmallBody, SmallBodySource } from "./door/small-bodies.ts";
@@ -58,14 +59,14 @@ export const ASTEROID_KINDS: readonly AsteroidKind[] = ["near-earth", "main-belt
 export type AsteroidGroup = "Atira" | "Aten" | "Apollo" | "Amor";
 
 /**
- * The names of a body in English and Japanese.
+ * The names of a body in English, Japanese and French.
  *
  * @example
  * ```ts
  * import { findAsteroid, type AsteroidName } from "@johnmorrisdotca/wakusei-planets/asteroids";
  *
  * const name: AsteroidName = findAsteroid("Itokawa")!.name;
- * console.log(name.en, name.ja);
+ * console.log(name.en, name.ja, name.fr);
  * ```
  */
 export interface AsteroidName {
@@ -73,6 +74,8 @@ export interface AsteroidName {
   en: string;
   /** The name in Japanese (the usual katakana of the name), or the designation where the body has no name yet. */
   ja: string;
+  /** The name in French: the English name where French writes it the same way. Set on every body of the set, and to the given name on a body made with `asteroidFromElements`. */
+  fr?: string;
 }
 
 /**
@@ -194,7 +197,7 @@ export interface AsteroidRecord {
  * console.log(ASTEROIDS.length, "bodies;", ASTEROIDS.filter((a) => a.missions.length > 0).length, "visited or to be visited");
  * ```
  */
-export const ASTEROIDS: readonly AsteroidRecord[] = ASTEROID_TABLE;
+export const ASTEROIDS: readonly AsteroidRecord[] = ASTEROID_TABLE.map((body) => ({ ...body, name: { ...body.name, fr: ASTEROID_NAMES_FR[body.id] ?? body.name.en } }));
 
 /**
  * The day the records were read from the Small-Body Database, "2026-11-11". Orbits are refined as bodies are observed, so a later read gives slightly different elements.
@@ -252,9 +255,9 @@ function plain(text: string): string {
 }
 
 /**
- * Finds a body by its id, minor-planet number, designation or name (English or Japanese, ignoring case, accents and spaces). Nothing matches a string that is not one of them.
+ * Finds a body by its id, minor-planet number, designation or name (English, Japanese or French, ignoring case, accents and spaces). Nothing matches a string that is not one of them.
  *
- * @param query - "itokawa", "25143", 25143, "1998 SF36", "2024 YR4", "Šteins" or "イトカワ".
+ * @param query - "itokawa", "25143", 25143, "1998 SF36", "2024 YR4", "Šteins", "イトカワ" or "Junon".
  * @returns The record, or `undefined`.
  *
  * @example
@@ -268,7 +271,7 @@ export function findAsteroid(query: string | number): AsteroidRecord | undefined
   if (typeof query === "number") return ASTEROIDS.find((a) => a.number === query);
   const key = plain(query);
   if (key === "") return undefined;
-  return ASTEROIDS.find((a) => plain(a.id) === key || plain(a.name.en) === key || a.name.ja === query.trim() || plain(a.designation) === key || (a.number !== undefined && String(a.number) === key));
+  return ASTEROIDS.find((a) => plain(a.id) === key || plain(a.name.en) === key || a.name.ja === query.trim() || (a.name.fr !== undefined && plain(a.name.fr) === key) || plain(a.designation) === key || (a.number !== undefined && String(a.number) === key));
 }
 
 /**
@@ -483,7 +486,7 @@ export function asteroidFromElements(name: string, elements: Omit<AsteroidElemen
   return {
     id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
     designation: name,
-    name: { en: name, ja: name },
+    name: { en: name, ja: name, fr: name },
     kind,
     ...(group === undefined ? {} : { group }),
     orbitClass: "",

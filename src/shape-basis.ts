@@ -16,9 +16,9 @@ import type { BodyId } from "./facts.ts";
 export type ShapeBasis = "shape-and-map" | "shape" | "craft";
 
 const NOTE = {
-  shape: { en: "shape measured; colour from its measured brightness", ja: "形は測定したもの。色は測定した明るさから" },
-  "shape-and-map": { en: "shape and surface measured by spacecraft", ja: "形も表面も探査機が測定したもの" },
-  craft: { en: "shape measured by spacecraft; colour from its photograph, not a map", ja: "形は探査機が測定したもの。色は写真からで、地面の地図ではない" },
+  shape: { en: "shape measured; colour from its measured brightness", ja: "形は測定したもの。色は測定した明るさから", fr: "forme mesurée; couleur tirée de sa luminosité mesurée" },
+  "shape-and-map": { en: "shape and surface measured by spacecraft", ja: "形も表面も探査機が測定したもの", fr: "forme et surface mesurées par des sondes spatiales" },
+  craft: { en: "shape measured by spacecraft; colour from its photograph, not a map", ja: "形は探査機が測定したもの。色は写真からで、地面の地図ではない", fr: "forme mesurée par une sonde spatiale; couleur tirée de sa photographie, non d'une carte" },
 } as const;
 
 // The moons drawn with a measured shape (their looks carry `shape`), and whether a mission map is drawn on them too. test/shape.test.ts holds this table to the looks.
@@ -51,7 +51,7 @@ export function shapeBasis(id: BodyId): ShapeBasis | undefined {
  * An empty string for any other body.
  *
  * @param id - The body.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The line.
  *
  * @example
@@ -61,7 +61,7 @@ export function shapeBasis(id: BodyId): ShapeBasis | undefined {
  * console.log(shapeNote("hydra", "en"));
  * ```
  */
-export function shapeNote(id: BodyId, lang: "en" | "ja"): string {
+export function shapeNote(id: BodyId, lang: "en" | "ja" | "fr"): string {
   const basis = shapeBasis(id);
   return basis === undefined ? "" : NOTE[basis][lang];
 }

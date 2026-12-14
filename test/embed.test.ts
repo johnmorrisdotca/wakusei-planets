@@ -131,6 +131,10 @@ test("stellar cutaway snippets carry the model, cut size and legend language", (
   }
   assert.match(iframe, /width="320"\s+height="640"/);
   assert.doesNotMatch(embedCode({ ...options, star: { ...example.numbers, name: "Custom" } }), /cutaway|lang="ja"/);
+  const french = { ...options, lang: "fr" } as const;
+  assert.ok(embedCode(french, "html").includes('lang="fr"'));
+  assert.equal(new URL(/src="([^"]+)"/.exec(embedCode(french, "iframe"))![1]!.replace(/&amp;/g, "&")).searchParams.get("lang"), "fr");
+  assert.doesNotMatch(embedCode({ ...french, lang: "en" }, "html"), /lang=/);
 });
 
 test("there is a snippet for every kind, and the credit names what is used", () => {
@@ -162,11 +166,12 @@ test("filtered moon settings survive both the element and iframe forms", () => {
 });
 
 for (const id of BODY_IDS) {
-  test(`the embed credit for ${id} names that body's picture, in English and Japanese`, () => {
+  test(`the embed credit for ${id} names that body's picture, in English, Japanese and French`, () => {
     const row = PICTURE_CREDITS.find((one) => one.id === id);
     for (const look of ["painted", "realistic"] as const) {
       const en = embedCredit({ body: id, look, lang: "en" });
       const ja = embedCredit({ body: id, look, lang: "ja" });
+      const fr = embedCredit({ body: id, look, lang: "fr" });
       if (row === undefined) {
         assert.doesNotMatch(en, /Surface pictures/);
         assert.doesNotMatch(en, /CC BY/);
@@ -175,6 +180,7 @@ for (const id of BODY_IDS) {
       } else {
         assert.ok(en.includes(picturesCredit([id], "en")), en);
         assert.ok(ja.includes(picturesCredit([id], "ja")), ja);
+        assert.ok(fr.includes(picturesCredit([id], "fr")) && fr.includes("Tailles, inclinaison et rotation"), fr);
         if (row.licence === "CC BY 4.0") {
           assert.match(en, /CC BY 4.0/);
           assert.match(en, /Changes made/);

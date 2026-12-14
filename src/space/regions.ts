@@ -9,7 +9,7 @@ import type { TravelView } from "./travel.ts";
 type Orbiter = "earth" | SpacePlanet | SpaceDwarf | SpaceMinor;
 
 /**
- * The stages a view steps out through from the Sun, nearest first: each has an `id`, a name in English and Japanese for a button or a step, and the bodies whose orbits make it. The inner planets are Mercury
+ * The stages a view steps out through from the Sun, nearest first: each has an `id`, a name in English, Japanese and French for a button or a step, and the bodies whose orbits make it. The inner planets are Mercury
  * to Mars; the asteroid belt is Vesta, Ceres and Pallas, whose orbits reach its outer edge; the outer planets are Jupiter to Neptune; the Kuiper belt is Pluto and the dwarf planets out to Eris; the whole
  * system is every orbit the space view draws, Sedna's and Halley's among them.
  *
@@ -17,16 +17,16 @@ type Orbiter = "earth" | SpacePlanet | SpaceDwarf | SpaceMinor;
  * ```ts
  * import { SUN_REGIONS } from "@johnmorrisdotca/wakusei-planets/space";
  *
- * console.log(SUN_REGIONS.map((region) => `${region.id}: ${region.name.en} / ${region.name.ja}`).join("\n"));
+ * console.log(SUN_REGIONS.map((region) => `${region.id}: ${region.name.en} / ${region.name.ja} / ${region.name.fr}`).join("\n"));
  * ```
  */
 export const SUN_REGIONS = [
-  { id: "inner-planets", name: { en: "Inner planets", ja: "内太陽系" }, bodies: ["mercury", "venus", "earth", "mars"] },
-  { id: "asteroid-belt", name: { en: "Asteroid belt", ja: "小惑星帯" }, bodies: ["vesta", "ceres", "pallas"] },
-  { id: "outer-planets", name: { en: "Outer planets", ja: "外太陽系" }, bodies: ["jupiter", "saturn", "uranus", "neptune"] },
-  { id: "kuiper-belt", name: { en: "Kuiper belt", ja: "カイパーベルト" }, bodies: ["pluto", "orcus", "haumea", "quaoar", "makemake", "gonggong", "eris"] },
-  { id: "whole-system", name: { en: "Whole solar system", ja: "太陽系全体" }, bodies: ["earth", ...SPACE_PLANETS, ...SPACE_DWARFS, ...SPACE_MINORS] },
-] as const satisfies readonly { id: string; name: { en: string; ja: string }; bodies: readonly Orbiter[] }[];
+  { id: "inner-planets", name: { en: "Inner planets", ja: "内太陽系", fr: "Planètes internes" }, bodies: ["mercury", "venus", "earth", "mars"] },
+  { id: "asteroid-belt", name: { en: "Asteroid belt", ja: "小惑星帯", fr: "Ceinture d'astéroïdes" }, bodies: ["vesta", "ceres", "pallas"] },
+  { id: "outer-planets", name: { en: "Outer planets", ja: "外太陽系", fr: "Planètes externes" }, bodies: ["jupiter", "saturn", "uranus", "neptune"] },
+  { id: "kuiper-belt", name: { en: "Kuiper belt", ja: "カイパーベルト", fr: "Ceinture de Kuiper" }, bodies: ["pluto", "orcus", "haumea", "quaoar", "makemake", "gonggong", "eris"] },
+  { id: "whole-system", name: { en: "Whole solar system", ja: "太陽系全体", fr: "Tout le système solaire" }, bodies: ["earth", ...SPACE_PLANETS, ...SPACE_DWARFS, ...SPACE_MINORS] },
+] as const satisfies readonly { id: string; name: { en: string; ja: string; fr: string }; bodies: readonly Orbiter[] }[];
 
 /**
  * The `id` of one of the stages in `SUN_REGIONS`.

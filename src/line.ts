@@ -49,7 +49,7 @@ export interface LineOptions extends PortraitOptions {
   /** Write the names of the moons. Default true. */
   labels?: boolean;
   /** The language of the names and the description. Default `en`. */
-  lang?: "en" | "ja";
+  lang?: "en" | "ja" | "fr";
   /** The colour of the lines. Default: a pale tint of the body's colour. */
   stroke?: string;
   /** The colour of the disc. Default: a dark tint of the body's colour. */
@@ -220,7 +220,7 @@ function rays(frame: Frame, stroke: string, hair: number): string {
   return `<path d="${out.join("")}" fill="none" stroke="${stroke}" stroke-width="${n(hair * 1.2)}" stroke-linecap="round" stroke-opacity="0.8"/>`;
 }
 
-const describe = (facts: BodyFacts, lang: "en" | "ja", tail: string): string => (lang === "ja" ? `${facts.name.ja}の線画${tail}` : `Line drawing of ${facts.name.en}${tail}`);
+const describe = (facts: BodyFacts, lang: "en" | "ja" | "fr", tail: string): string => (lang === "ja" ? `${facts.name.ja}の線画${tail}` : lang === "fr" ? `${facts.name.fr}, dessin au trait${tail}` : `Line drawing of ${facts.name.en}${tail}`);
 
 const orbitMemo = new Map<string, Float32Array>();
 /** A moon's orbit path as it is in the hour of `time`, kept so a moving picture does not work it out again. */
@@ -289,7 +289,7 @@ export function lineSvg(id: BodyId, options: LineOptions = {}): string {
     const cx = (size / 2) * (1 - (options.panX ?? 0));
     const cy = (size / 2) * (1 + (options.panY ?? 0));
     const radius = (size / 2) * (options.fill ?? 0.89) * (options.zoom ?? 1);
-    const label = lang === "ja" ? `${facts.name.ja}の断面` : `${facts.name.en} cross-section`;
+    const label = lang === "ja" ? `${facts.name.ja}の断面` : lang === "fr" ? `${facts.name.fr}, coupe` : `${facts.name.en} cross-section`;
     return `${head(label)}${interiorRings(interior, size, cx, cy, radius, options.cutawaySeconds ?? 0)}</svg>`;
   }
   if (options.moons === true && facts.parent === undefined && id !== "sun") return systemSvg(id as HostId, options, size, stroke, paper, hair, head);
@@ -342,7 +342,7 @@ function systemSvg(planet: HostId, options: LineOptions, size: number, stroke: s
       .map(({ m, px, py }) => {
         const mf = BODIES[m.id];
         const r = moonPx(m.id);
-        const label = options.labels === false ? "" : `<text x="${n(px + r + hair * 3)}" y="${n(py + size / 90)}" font-size="${n(size / 34)}" fill="${stroke}" fill-opacity="0.85" font-family="system-ui,sans-serif">${lang === "ja" ? mf.name.ja : mf.name.en}</text>`;
+        const label = options.labels === false ? "" : `<text x="${n(px + r + hair * 3)}" y="${n(py + size / 90)}" font-size="${n(size / 34)}" fill="${stroke}" fill-opacity="0.85" font-family="system-ui,sans-serif">${mf.name[lang]}</text>`;
         names.push(mf.name[lang]);
         return `<circle cx="${n(px)}" cy="${n(py)}" r="${n(r)}" fill="${mix(mf.colour, NAVY, 0.25)}" stroke="${stroke}" stroke-width="${n(hair)}"/>${label}`;
       })
@@ -350,6 +350,6 @@ function systemSvg(planet: HostId, options: LineOptions, size: number, stroke: s
   const behind = placed.filter(({ m }) => m.z < 0);
   const inFront = placed.filter(({ m }) => m.z >= 0);
   parts.push(dots(false), draw(behind), bodyGroup(planet, pose, frame, { stroke, paper }, hair, 1), draw(inFront), dots(true));
-  const label = lang === "ja" ? `${facts.name.ja}と衛星の線画 (${names.length})` : `Line drawing of ${facts.name.en} and its moons`;
+  const label = lang === "ja" ? `${facts.name.ja}と衛星の線画 (${names.length})` : lang === "fr" ? `${facts.name.fr} et ses lunes, dessin au trait` : `Line drawing of ${facts.name.en} and its moons`;
   return `${head(label)}${parts.join("")}</svg>`;
 }

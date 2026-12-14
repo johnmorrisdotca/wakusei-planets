@@ -110,7 +110,7 @@ export interface JourneyStop {
   kind: BodyFacts["kind"];
   /** The body a moon goes round. */
   parent?: HostId;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   /** Equatorial radius in kilometres, the same number as `BODIES` (a moon's mean radius). */
   radiusKm: number;
   /** Mean distance from the Sun in astronomical units. `0` for the Sun. A moon uses its parent's. */

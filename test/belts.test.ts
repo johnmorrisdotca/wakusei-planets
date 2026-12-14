@@ -37,7 +37,7 @@ test("a few thousand numbered bodies in seven belts, each carrying the belt it i
     assert.equal(counts[id], BELT_SAMPLE[id], id);
     assert.equal(BELTS[id].sample, counts[id]);
     assert.ok(BELTS[id].known >= BELTS[id].sample, `${id}: the database knows at least what is carried`);
-    assert.ok(BELTS[id].name.en.length > 0 && BELTS[id].name.ja.length > 0 && BELTS[id].about.en.length > 0 && BELTS[id].about.ja.length > 0);
+    assert.ok(BELTS[id].name.en.length > 0 && BELTS[id].name.ja.length > 0 && BELTS[id].about.en.length > 0 && BELTS[id].about.ja.length > 0 && BELTS[id].name.fr.length > 0 && BELTS[id].about.fr.length > 0);
   }
   // what the database held when it was read: about 1.58 million asteroids and about 8,300 trans-Neptunian objects
   assert.ok(BELT_TOTALS.all > 1_500_000 && BELT_TOTALS.all < 2_000_000);
@@ -132,6 +132,7 @@ test("the sentence on the view says how many are known, how far apart they are i
   const spacing = beltSpacing("main", bodies, BELT_EPOCH);
   const en = beltNote("main", spacing, "en");
   const ja = beltNote("main", spacing, "ja");
+  const fr = beltNote("main", spacing, "fr");
   assert.match(en, /1,429,419 bodies are known/);
   assert.match(en, /Moon distances/);
   assert.match(en, /1,300 drawn are only the brightest/);
@@ -139,6 +140,9 @@ test("the sentence on the view says how many are known, how far apart they are i
   assert.match(ja, /約[0-9,]+万km/);
   assert.match(ja, /月までの距離/);
   assert.match(ja, /1,300個/);
+  assert.match(fr, /^Ceinture principale\u00a0: 1\u00a0429\u00a0419 corps sont connus/);
+  assert.match(fr, /fois la distance de la Lune/);
+  assert.match(fr, /Les 1\u00a0300 corps dessinés sont seulement les plus brillants/);
   assert.equal(OORT.innerAu, 2000);
   assert.ok(OORT.outerAu > OORT.innerAu * 10);
 });
@@ -235,10 +239,10 @@ test("status, parts, filters and tiers come from the rows already carried (MODUL
 
 /** The distances a belt's sentence states, in astronomical units. "2.1 to 3.3 au" is a pair; "5.2 au from the Sun" is one distance, so both edges are that. */
 function statedAu(text: string): [number, number] | undefined {
-  const pair = text.match(/(\d+(?:\.\d+)?) to (\d+(?:\.\d+)?) au/) ?? text.match(/(\d+(?:\.\d+)?)〜(\d+(?:\.\d+)?)天文単位/);
-  if (pair) return [Number(pair[1]), Number(pair[2])];
-  const one = text.match(/(\d+(?:\.\d+)?) au from the Sun/) ?? text.match(/太陽から(\d+(?:\.\d+)?)天文単位/);
-  if (one) return [Number(one[1]), Number(one[1])];
+  const pair = text.match(/(\d+(?:\.\d+)?) to (\d+(?:\.\d+)?) au/) ?? text.match(/(\d+(?:\.\d+)?)〜(\d+(?:\.\d+)?)天文単位/) ?? text.match(/(\d+(?:,\d+)?) à (\d+(?:,\d+)?) ua/);
+  if (pair) return [Number(pair[1]!.replace(",", ".")), Number(pair[2]!.replace(",", "."))];
+  const one = text.match(/(\d+(?:\.\d+)?) au from the Sun/) ?? text.match(/太陽から(\d+(?:\.\d+)?)天文単位/) ?? text.match(/à (\d+(?:,\d+)?) ua du Soleil/);
+  if (one) return [Number(one[1]!.replace(",", ".")), Number(one[1]!.replace(",", "."))];
   return undefined;
 }
 
@@ -249,6 +253,7 @@ test("each belt's inner and outer distance is the range its sentences state, and
     const ja = statedAu(belt.about.ja);
     assert.deepEqual(en, [belt.innerAu, belt.outerAu], `${id} English`);
     assert.deepEqual(ja, [belt.innerAu, belt.outerAu], `${id} Japanese`);
+    assert.deepEqual(statedAu(belt.about.fr), [belt.innerAu, belt.outerAu], `${id} French`);
     assert.equal(belt.about.ja.includes("載せる"), false, id);
     assert.ok(belt.innerAu > 0 && belt.innerAu <= belt.outerAu, id);
   }
@@ -256,6 +261,7 @@ test("each belt's inner and outer distance is the range its sentences state, and
   assert.match(BELTS.scattered.about.en, /with orbits 30 to 2687 au in size \(half the long axis\)/);
   assert.match(BELTS.scattered.about.ja, /軌道の大きさ \(長半径\) は30〜2687天文単位/);
   assert.match(BELTS.scattered.about.ja, /収録している天体/);
+  assert.match(BELTS.scattered.about.fr, /orbites de 30 à 2687 ua de taille \(demi-grand axe\)/);
   // `all` is every asteroid the database held, not a partition into the seven belts
   const seven = BELT_IDS.reduce((n, id) => n + BELT_TOTALS[id], 0);
   assert.notEqual(seven, BELT_TOTALS.all);

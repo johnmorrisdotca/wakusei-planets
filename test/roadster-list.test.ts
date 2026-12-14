@@ -10,6 +10,7 @@ test("the Roadster is in the list once, with its names, and every id and English
   const car = SPACECRAFT.roadster;
   assert.equal(car.name.en, "Starman");
   assert.equal(car.name.ja, "スターマン");
+  assert.equal(car.name.fr, "Starman");
   assert.equal(car.kind, "other");
   assert.deepEqual(car.otherNames, ["Tesla Roadster", "Starman", "Tesla"]);
   assert.equal(car.horizons, "-143205");

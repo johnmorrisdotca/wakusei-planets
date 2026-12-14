@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "vitest";
 import { MOONS_OF, ringReach } from "../src/facts.ts";
 import { BODIES } from "../src/index.ts";
+import { itemName } from "../src/portrait/stars.ts";
 import { addBody, addMoons, addStar, auto, centreCamera, createHistory, decodeScene, defaultPortrait, encodeScene, fitAll, freeze, hitTest, moveInOrder, PRESETS, removeBody, removeItem, rescale, resolve, setItem, setPortrait, sizesFor, snap, toScreen, fromScreen, type Portrait } from "../src/portrait/model.ts";
 import { shapesOf, shapesSvg } from "../src/portrait/overlay.ts";
 import { poseOf } from "../src/portrait/pose.ts";
@@ -240,6 +241,7 @@ test("every preset is a real scene that lays out inside its camera and survives 
   for (const preset of PRESETS) {
     assert.ok(preset.scene.items.length >= 2, preset.id);
     assert.match(preset.name.ja, /\S/);
+    assert.ok(preset.name.fr !== "" && preset.name.fr !== preset.name.en, preset.id);
     const { placed } = resolve(preset.scene);
     assert.equal(placed.length, preset.scene.items.length);
     assert.deepEqual(decodeScene(encodeScene(preset.scene)).items.map((i) => i.body), preset.scene.items.map((i) => i.body));
@@ -316,6 +318,10 @@ test("the names and the orbit rings are drawn only when asked, names that would 
   assert.match(shapesSvg(picked), /<circle/);
   const ja = shapesOf(p, resolve(p), 800, 450, "ja");
   assert.ok(ja.texts.some((t) => /[぀-ヿ一-鿿]/.test(t.text)));
+  const fr = shapesOf(p, resolve(p), 800, 450, "fr");
+  assert.equal(itemName({ body: "jupiter" }, "fr"), BODIES.jupiter.name.fr);
+  assert.equal(itemName({ body: "sun", star: { name: "  " } as never }, "fr"), "Étoile");
+  assert.ok(fr.texts.length >= 1 && fr.texts.every((t) => [BODIES.jupiter, BODIES.io, BODIES.europa, BODIES.ganymede, BODIES.callisto].some((b) => b.name.fr === t.text)));
 });
 
 test("the surface follows the hand: less spin moves the middle of the surface right, less pitch moves it up", () => {

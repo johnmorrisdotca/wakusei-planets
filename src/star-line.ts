@@ -5,10 +5,10 @@ import { bodyGroup, mix, NAVY, type Frame, type LineOptions } from "./line.ts";
 import { starLook, type StarLook, type StarNumbers } from "./star.ts";
 
 /** What a star's size is drawn beside: the Sun, the Earth's orbit and Jupiter's orbit, in solar radii (one astronomical unit is 215.03). */
-const RINGS: readonly { ratio: number; en: string; ja: string }[] = [
-  { ratio: 1, en: "Sun", ja: "太陽" },
-  { ratio: 215.03, en: "Earth's orbit", ja: "地球の軌道" },
-  { ratio: 1118, en: "Jupiter's orbit", ja: "木星の軌道" },
+const RINGS: readonly { ratio: number; en: string; ja: string; fr: string }[] = [
+  { ratio: 1, en: "Sun", ja: "太陽", fr: "Soleil" },
+  { ratio: 215.03, en: "Earth's orbit", ja: "地球の軌道", fr: "Orbite de la Terre" },
+  { ratio: 1118, en: "Jupiter's orbit", ja: "木星の軌道", fr: "Orbite de Jupiter" },
 ];
 
 const n = (v: number): string => (Math.round(v * 100) / 100).toString();
@@ -49,13 +49,13 @@ export function starLineSvg(star: StarNumbers | StarLook, options: LineOptions =
   const fit = options.fill === undefined ? 0.94 / 1.08 : options.fill;
   const zoom = options.zoom ?? 1;
   const frame: Frame = { cx: (size / 2) * (1 - (options.panX ?? 0)), cy: (size / 2) * (1 + (options.panY ?? 0)), r: (size / 2) * fit * zoom };
-  const label = lang === "ja" ? `${made.facts.name.ja}の線画 (数字から描いた絵)` : `Line drawing of ${made.facts.name.en}, drawn from its numbers`;
+  const label = lang === "ja" ? `${made.facts.name.ja}の線画 (数字から描いた絵)` : lang === "fr" ? `${made.facts.name.fr}\u00a0: dessin au trait, fait à partir de ses chiffres` : `Line drawing of ${made.facts.name.en}, drawn from its numbers`;
   const rings: string[] = [];
   for (const ring of RINGS) {
     const r = (ring.ratio / made.radiusSun) * frame.r;
     // the star's own edge is drawn already; a ring too small to see or far outside the picture is left out
     if (Math.abs(ring.ratio / made.radiusSun - 1) < 0.04 || r < 3 || r > size * 1.5) continue;
-    const text = lang === "ja" ? ring.ja : ring.en;
+    const text = ring[lang];
     const x = frame.cx + r * Math.SQRT1_2;
     const y = frame.cy + r * Math.SQRT1_2;
     rings.push(
@@ -64,7 +64,8 @@ export function starLineSvg(star: StarNumbers | StarLook, options: LineOptions =
     );
   }
   const radius = made.radiusSun >= 10 ? Math.round(made.radiusSun).toLocaleString("en-US") : String(Number(made.radiusSun.toPrecision(3)));
-  const caption = lang === "ja" ? `太陽の${radius}倍 · ${Math.round(made.temperatureK).toLocaleString("en-US")} K · ${made.luminosityClass}` : `${radius} × Sun · ${Math.round(made.temperatureK).toLocaleString("en-US")} K · ${made.luminosityClass}`;
+  const radiusFr = made.radiusSun >= 10 ? Math.round(made.radiusSun).toLocaleString("fr-CA") : radius.replace(".", ",");
+  const caption = lang === "ja" ? `太陽の${radius}倍 · ${Math.round(made.temperatureK).toLocaleString("en-US")} K · ${made.luminosityClass}` : lang === "fr" ? `${radiusFr} ${made.radiusSun < 2 ? "rayon solaire" : "rayons solaires"} · ${Math.round(made.temperatureK).toLocaleString("fr-CA")} K · ${made.luminosityClass}` : `${radius} × Sun · ${Math.round(made.temperatureK).toLocaleString("en-US")} K · ${made.luminosityClass}`;
   const text = `<text x="${n(size / 2)}" y="${n(size - size / 40)}" text-anchor="middle" font-size="${n(size / 34)}" fill="${stroke}" fill-opacity="0.85" font-family="system-ui,sans-serif">${escapeMarkup(caption)}</text>`;
   const group = starBodyGroup(made, pose, frame, hair, `wk-star-${[...made.key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36)}`, options);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(size)} ${n(size)}" width="${n(size)}" height="${n(size)}" role="img" aria-label="${escapeMarkup(label)}"><title>${escapeMarkup(label)}</title>${rings.join("")}${group}${text}</svg>`;

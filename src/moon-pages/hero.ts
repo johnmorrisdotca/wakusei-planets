@@ -42,7 +42,7 @@ export interface HeroMoon {
 }
 
 /** The hero's moons for one planet, farthest first, in the arc from the upper left down toward the planet's limb. A moon that is not drawn is left out. */
-export function heroMoons(cards: readonly PageCard[], host: MoonPageHost, lang: "en" | "ja"): HeroMoon[] {
+export function heroMoons(cards: readonly PageCard[], host: MoonPageHost, lang: "en" | "ja" | "fr"): HeroMoon[] {
   const byId = new Map(cards.map((card) => [card.id, card]));
   const chosen = HERO_ARC[host].flatMap((id) => {
     const card = byId.get(id);
@@ -58,7 +58,7 @@ export function heroMoons(cards: readonly PageCard[], host: MoonPageHost, lang: 
     const share = card.radiusKm / max;
     return {
       id: card.id,
-      name: lang === "ja" ? card.name.ja : card.name.en,
+      name: card.name[lang],
       px: Math.max(64, Math.round(largest * share)),
       left: Math.round((16 + even * 12) * 10) / 10,
       top: Math.round((10 + t * 62) * 10) / 10,
@@ -67,7 +67,7 @@ export function heroMoons(cards: readonly PageCard[], host: MoonPageHost, lang: 
 }
 
 /** The second row, in list order. Disc sizes follow diameter, with a floor so a small rock stays a disc. Every one is marked estimated: the package has no photo map for these. */
-export function heroSmall(cards: readonly PageCard[], host: MoonPageHost, lang: "en" | "ja"): HeroMoon[] {
+export function heroSmall(cards: readonly PageCard[], host: MoonPageHost, lang: "en" | "ja" | "fr"): HeroMoon[] {
   const byId = new Map(cards.map((card) => [card.id, card]));
   const chosen = HERO_SMALL[host].flatMap((id) => {
     const card = byId.get(id);
@@ -76,7 +76,7 @@ export function heroSmall(cards: readonly PageCard[], host: MoonPageHost, lang: 
   const max = Math.max(1, ...chosen.map((card) => card.radiusKm));
   return chosen.map((card) => ({
     id: card.id,
-    name: `${lang === "ja" ? card.name.ja : card.name.en}*`,
+    name: `${card.name[lang]}*`,
     px: Math.round(28 * Math.max(0.45, card.radiusKm / max)),
     left: 0,
     top: 0,

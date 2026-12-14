@@ -23,7 +23,7 @@ test("thirteen orbiters, six round the Moon and seven round Mars, each with its 
   for (const id of ORBITER_IDS) {
     const facts = orbiterFacts(id);
     assert.equal(facts.centre, orbiterCentre(id), id);
-    assert.ok(facts.name.en.length > 0 && facts.name.ja.length > 0 && facts.about.en.length > 20 && facts.about.ja.length > 10, `${id} is named and described in both languages`);
+    assert.ok(facts.name.en.length > 0 && facts.name.ja.length > 0 && facts.about.en.length > 20 && facts.about.ja.length > 10 && facts.name.fr.length > 0 && facts.about.fr.length > 20 && facts.about.fr !== facts.about.en, `${id} is named and described in all three languages`);
     assert.ok(/^\d{4}-\d{2}(-\d{2})?/.test(facts.launch.date), `${id} has a launch date`);
     assert.equal(ORBITER_FACTS[id], facts);
   }
@@ -220,7 +220,7 @@ test("a page draws dim a modelled path, and a predicted one only when it misses 
 test("each craft has a short name, and the data file's pole and prime meridian are the package's own", () => {
   for (const id of ORBITER_IDS) {
     const facts = orbiterFacts(id);
-    assert.ok(facts.short.en.length > 0 && facts.short.en.length <= 14 && facts.short.ja.length > 0, `${id} has a short name`);
+    assert.ok(facts.short.en.length > 0 && facts.short.en.length <= 14 && facts.short.ja.length > 0 && facts.short.fr.length > 0, `${id} has a short name`);
     const fit = ORBITER_FITS[id] as unknown as { center: "moon" | "mars"; pole?: readonly number[]; prime?: readonly number[] };
     if (orbiterElements(id) === undefined) continue;
     const body = BODIES[fit.center];

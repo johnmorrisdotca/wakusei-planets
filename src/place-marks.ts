@@ -1,5 +1,6 @@
 // Where the places of a body fall on the screen, for the marks `<wakusei-body>` and `<wakusei-space>` lay over it: a place's point on the body's surface (an ellipsoid, the body's own axes), whether it faces
 // the viewer, and which marks to show so that they never crowd. Pure: the caller hands over the body's axes and a projection, and gets back points in CSS pixels.
+import { placeName } from "./data/places-fr.data.ts";
 import type { Place, PlaceKind } from "./places.ts";
 import { dot, type Vec3 } from "./vec.ts";
 
@@ -176,7 +177,7 @@ export const MARK_RULES = { fromPx: 40, featureFromPx: 14, gapPx: 12, sharePx: 4
  * @param layers - The layers to show.
  * @param view - The body as drawn.
  * @param radiusKm - The body's radius in kilometres, to tell a feature's size on the screen.
- * @param options - `limit` caps how many marks, `gapPx` is how far apart they stay, and `label` writes the name, `avoid` lists boxes a name keeps clear of (dots, other names) `lang` is the language the name is written in, and `nudge` lets a name move a little off its place (by up to 24 pixels) to find room. All may be left out.
+ * @param options - `limit` caps how many marks, `gapPx` is how far apart they stay, and `label` writes the name, `avoid` lists boxes a name keeps clear of (dots, other names) `lang` is the language the name is written in (`en`, `ja` or `fr`), and `nudge` lets a name move a little off its place (by up to 24 pixels) to find room. All may be left out.
  * @returns The marks, in the order they were chosen.
  *
  * @example
@@ -189,7 +190,7 @@ export const MARK_RULES = { fromPx: 40, featureFromPx: 14, gapPx: 12, sharePx: 4
  * console.log(placeMarks(PLACES_MOON, ["landing"], view, 1737.4).slice(0, 3).map((mark) => mark.place.name.en));
  * ```
  */
-export function placeMarks(places: readonly Place[], layers: readonly PlaceLayer[], view: SurfaceView, radiusKm: number, options?: { limit?: number; gapPx?: number; label?: boolean; avoid?: readonly Obstacle[]; lang?: "en" | "ja"; nudge?: boolean }): PlaceMark[] {
+export function placeMarks(places: readonly Place[], layers: readonly PlaceLayer[], view: SurfaceView, radiusKm: number, options?: { limit?: number; gapPx?: number; label?: boolean; avoid?: readonly Obstacle[]; lang?: "en" | "ja" | "fr"; nudge?: boolean }): PlaceMark[] {
   if (layers.length === 0 || !(view.radiusPx >= MARK_RULES.fromPx)) return [];
   // a written name takes room: none on a small disc, a few on a middling one, and they come in gently
   if (options?.label === true && !(view.radiusPx >= MARK_RULES.nameFromPx)) return [];
@@ -224,14 +225,14 @@ export function placeMarks(places: readonly Place[], layers: readonly PlaceLayer
     let y = at.y;
     if (options?.label === true) {
       const lang = options.lang ?? "en";
-      const mine = { ...nameBox(place.name[lang]), id: place.id };
+      const mine = { ...nameBox(placeName(place, lang)), id: place.id };
       // never wider than the disc it is written on
       if (mine.halfWidth > view.radiusPx) continue;
       const clash = (px: number, py: number): boolean => {
         const box: Obstacle = { x: px, y: py, ...mine };
         if (px - mine.halfWidth < 0 || px + mine.halfWidth > view.width || py - mine.halfHeight < 0 || py + mine.halfHeight > view.height) return true;
         if ((options.avoid ?? []).some((one) => one.id !== place.id && touches(box, one))) return true;
-        return out.some((mark) => mark.label === true && touches(box, { x: mark.x, y: mark.y, ...nameBox(mark.place.name[lang]) }));
+        return out.some((mark) => mark.label === true && touches(box, { x: mark.x, y: mark.y, ...nameBox(placeName(mark.place, lang)) }));
       };
       // a name stays on its feature unless it may nudge: it moves a little up, down or aside to find room, and gives way if there is none. A name that stands in for a dot the page asked for does not nudge: its mark is where the place is.
       let spot: { x: number; y: number } | undefined;
@@ -349,7 +350,7 @@ export function readSurfaceNames(value: string | null): { on: boolean; limit: nu
  * console.log(marksToShow(PLACES_MOON, [], view, 1737.4, readSurfaceNames(null)).some((mark) => mark.place.id === "moon/tycho"));
  * ```
  */
-export function marksToShow(places: readonly Place[], layers: readonly PlaceLayer[], view: SurfaceView, radiusKm: number, names: { on: boolean; limit: number | null }, keepClear: readonly Obstacle[] = [], lang: "en" | "ja" = "en"): PlaceMark[] {
+export function marksToShow(places: readonly Place[], layers: readonly PlaceLayer[], view: SurfaceView, radiusKm: number, names: { on: boolean; limit: number | null }, keepClear: readonly Obstacle[] = [], lang: "en" | "ja" | "fr" = "en"): PlaceMark[] {
   const asked = layers.length === 0 ? [] : placeMarks(places, layers, view, radiusKm);
   // a mark the page drew always wins over a name: a name keeps off every dot that stays, and off what the page itself draws over the body
   const avoid: Obstacle[] = [...keepClear, ...asked.map((mark) => ({ x: mark.x, y: mark.y, halfWidth: 12, halfHeight: 12, id: mark.place.id }))];

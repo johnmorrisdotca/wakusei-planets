@@ -10,7 +10,7 @@ import { dot } from "../vec.ts";
 import { HERO_POSE, heroMoons, heroScale, heroSmall, heroZoom } from "./hero.ts";
 import { MOON_PAGE_WORDS } from "./words.ts";
 
-type Lang = "en" | "ja";
+type Lang = "en" | "ja" | "fr";
 type Word = keyof (typeof MOON_PAGE_WORDS)["en"];
 
 /**
@@ -248,7 +248,7 @@ tr:last-child > * { border-bottom: 0; }
  * - **Main moons**: a card with a painted picture for each moon drawn in full, its size (three axes for a shaped one), distance, period, discovery and how its shape is known.
  * - **Every moon**: the whole list in a table that sorts by any column, both ways; a size worked out from brightness is marked ≈, and — is a value no source gives.
  *
- * Attributes: `planet` (`jupiter`, the default, `saturn`, `uranus` or `neptune`; a change draws the other planet), `lang` (`en` or `ja`; the nearest `lang` up the page when left out, and it follows that one),
+ * Attributes: `planet` (`jupiter`, the default, `saturn`, `uranus` or `neptune`; a change draws the other planet), `lang` (`en`, `ja` or `fr`; the nearest `lang` up the page when left out, and it follows that one),
  * `tab`, `view` (`above`, `tilted` or `side`), `reach` (`all` or `inner`), `colour` (`direction` or `group`), `sort` (`name`, `family`, `size`, `distance`, `period`, `year`, `where`, `by` or `direction`) and `order`
  * (`up` or `down`), and `texture-base` and `texture-far-base`, handed to the bodies it draws. A slot named `planets` sits under the title, for a page's own row of links to the other planets.
  *
@@ -416,16 +416,17 @@ export class WakuseiMoonPages extends HTMLElement {
   // --- words ---------------------------------------------------------------------------------------------------------------------------------------------
   #lang(): Lang {
     const own = this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? "en";
-    return own.toLowerCase().startsWith("ja") ? "ja" : "en";
+    const tag = own.toLowerCase();
+    return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
   }
   #say(key: Word, values: Record<string, string | number> = {}): string {
     return (MOON_PAGE_WORDS[this.#lang()][key] as string).replace(/\{(\w+)\}/g, (all, name: string) => String(values[name] ?? all));
   }
   #number(n: number, digits = 0): string {
-    return n.toLocaleString(this.#lang() === "ja" ? "ja-JP" : "en-CA", { maximumFractionDigits: digits, minimumFractionDigits: digits });
+    return n.toLocaleString(this.#lang() === "ja" ? "ja-JP" : this.#lang() === "fr" ? "fr-CA" : "en-CA", { maximumFractionDigits: digits, minimumFractionDigits: digits });
   }
   #day(ms: number): string {
-    return new Date(ms).toLocaleDateString(this.#lang() === "ja" ? "ja-JP" : "en-CA", { dateStyle: "long", timeZone: "UTC" });
+    return new Date(ms).toLocaleDateString(this.#lang() === "ja" ? "ja-JP" : this.#lang() === "fr" ? "fr-CA" : "en-CA", { dateStyle: "long", timeZone: "UTC" });
   }
   #diameter(radius: number): string {
     const d = 2 * radius;
@@ -434,8 +435,9 @@ export class WakuseiMoonPages extends HTMLElement {
   #period(days: number): string {
     return this.#number(days, days < 10 ? 2 : 1);
   }
-  #moonName(m: Pick<PageMoon, "en" | "ja">): string {
-    return this.#lang() === "ja" && m.ja !== null ? m.ja : m.en;
+  #moonName(m: Pick<PageMoon, "en" | "ja" | "fr">): string {
+    const lang = this.#lang();
+    return lang === "ja" && m.ja !== null ? m.ja : lang === "fr" && m.fr !== null ? m.fr : m.en;
   }
   #planetName(): string {
     return this.#page().name[this.#lang()];
@@ -640,7 +642,7 @@ export class WakuseiMoonPages extends HTMLElement {
       fact.textContent = "";
       return;
     }
-    const name = this.#lang() === "ja" ? card.name.ja : card.name.en;
+    const name = card.name[this.#lang()];
     fact.textContent = this.#say("hero_fact", { name, diameter: this.#diameter(card.radiusKm), distance: card.a === null ? NONE : this.#number(card.a), planet: this.#planetName(), found: card.date ?? NONE });
   }
 
@@ -742,7 +744,7 @@ export class WakuseiMoonPages extends HTMLElement {
     if (this.#state.tab !== "orbits" || this.#dots.length === 0) return;
     const data = this.#page();
     const time = this.#time ?? data.time;
-    const date = new Date(time).toLocaleString(this.#lang(), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
+    const date = new Date(time).toLocaleString(this.#lang() === "fr" ? "fr-CA" : this.#lang(), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
     this.#$("#orbit-caption").textContent = this.#say("orbit_caption", { date });
     const play = this.#$("#orbit-play");
     play.textContent = this.#say(this.#speed === 0 ? "orbit_play" : "orbit_pause");
@@ -894,7 +896,7 @@ export class WakuseiMoonPages extends HTMLElement {
         [this.#say("card_where"), card.where ?? NONE],
         [this.#say("card_by"), card.by ?? NONE],
       ];
-      const other = this.#lang() === "ja" ? card.name.en : card.name.ja;
+      const other = this.#lang() === "ja" ? card.name.en : this.#lang() === "fr" ? (card.name.fr === card.name.en ? card.name.ja : card.name.en) : card.name.ja;
       item.querySelector(".words")!.innerHTML =
         `<h3>${escapeMarkup(card.name[this.#lang()])} <span class="fine">${escapeMarkup(other)}</span></h3><dl>${rows.map(([k, v]) => `<dt>${escapeMarkup(k)}</dt><dd>${escapeMarkup(v)}</dd>`).join("")}</dl>` +
         (card.shape === null ? "" : `<p class="fine">${escapeMarkup(card.shape[this.#lang()])}</p>`);
@@ -919,7 +921,7 @@ export class WakuseiMoonPages extends HTMLElement {
         case "direction": return m.retro;
       }
     };
-    const collator = new Intl.Collator(this.#lang() === "ja" ? "ja" : "en", { numeric: true, sensitivity: "base" });
+    const collator = new Intl.Collator(this.#lang() === "ja" ? "ja" : this.#lang() === "fr" ? "fr-CA" : "en", { numeric: true, sensitivity: "base" });
     const rows = [...data.moons].sort((p, q) => {
       const a = sortValueOf(p);
       const b = sortValueOf(q);

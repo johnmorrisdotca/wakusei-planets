@@ -20,6 +20,8 @@ test("the hero arc is the main moons, farthest first, and the biggest moon has t
 
   const japanese = heroMoons(moonPage("jupiter").cards, "jupiter", "ja");
   assert.deepEqual(japanese.map((moon) => moon.name), ["カリスト", "ガニメデ", "エウロパ", "イオ"]);
+  const french = heroMoons(moonPage("jupiter").cards, "jupiter", "fr");
+  assert.deepEqual(french.map((moon) => moon.name), ["Callisto", "Ganymède", "Europe", "Io"]);
 
   assert.ok(jupiter[3]!.left <= 30, "Io stays left of the planet's limb");
   assert.equal(heroZoom("jupiter"), 1, "Jupiter is framed with its rings, so the ring is an ellipse");
@@ -30,6 +32,7 @@ test("the hero arc is the main moons, farthest first, and the biggest moon has t
   const small = heroSmall(moonPage("saturn").cards, "saturn", "en");
   assert.deepEqual(small.map((moon) => moon.id), [...HERO_SMALL.saturn]);
   assert.equal(small[0]!.name, "Pan*");
+  assert.equal(heroSmall(moonPage("saturn").cards, "saturn", "fr")[0]!.name, "Pan*");
   assert.ok(!small.some((moon) => moon.id === "methone"));
   const scale = heroScale(moonPage("saturn").cards, "saturn");
   assert.deepEqual(scale.map((moon) => moon.id), [...HERO_ARC.saturn, ...HERO_SMALL.saturn]);

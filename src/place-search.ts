@@ -3,6 +3,7 @@
 import { PLACE_ID_ALIASES } from "./data/places-aliases.ts";
 import { SEARCH_TYPES } from "./data/places-search-types.ts";
 import type { PlaceOnBody } from "./scene/body-places.ts";
+import { placeName } from "./data/places-fr.data.ts";
 import type { Place, PlaceKind } from "./places.ts";
 
 /**
@@ -24,10 +25,10 @@ export interface PlaceHit {
   /** The body: `moon`, `mars`, `ceres`, `phobos`. The Moon's lettered craters are in the body `moon` too. */
   body: string;
   kind: PlaceKind;
-  /** The name in English and Japanese (a feature's Japanese name is the package's name for it where it has one, else its IAU name, which is Latin or the name's own spelling). */
+  /** The name in English and Japanese (a feature's Japanese name is the package's name for it where it has one, else its IAU name, which is Latin or the name's own spelling). In French it is `placeName(hit, "fr")` (from `/places`). */
   name: { en: string; ja: string };
-  /** A plain word for what it is: the feature's type (`crater`, `plain`, `satellite crater`) or the kind of site (`rover`, `crash site`). */
-  typeWord: { en: string; ja: string };
+  /** A plain word for what it is: the feature's type (`crater`, `plain`, `satellite crater`) or the kind of site (`rover`, `crash site`). A site's carries its French word as `fr`; in French any hit's is `placeTypeWord(hit.typeWord, "fr")` (from `/places`). */
+  typeWord: { en: string; ja: string; fr?: string };
   /** The Gazetteer's name for a feature's type (`Crater, craters`), for a feature. */
   type?: string;
   /** Planetocentric latitude and east longitude from -180 to 180, in degrees. */
@@ -56,25 +57,25 @@ export interface PlaceHit {
 export const SEARCH_SOURCE_IDS: readonly Place["source"]["id"][] = ["iau-gazetteer", "gcat-landercat", "nssdca", "pds-ode", "nasa-mars24", "agency", "nasa-ntrs", "pds-atmospheres", "paper", "announcement"];
 
 /**
- * A plain word for each kind of place, in English and Japanese, as a search result shows it for a site.
+ * A plain word for each kind of place, in English, Japanese and French, as a search result shows it for a site.
  *
  * @example
  * ```ts
  * import { PLACE_KIND_WORDS } from "@johnmorrisdotca/wakusei-planets/places/search";
  *
- * console.log(PLACE_KIND_WORDS.hardware.en, PLACE_KIND_WORDS.hardware.ja);
+ * console.log(PLACE_KIND_WORDS.hardware.en, PLACE_KIND_WORDS.hardware.ja, PLACE_KIND_WORDS.hardware.fr);
  * ```
  */
-export const PLACE_KIND_WORDS: Readonly<Record<PlaceKind, { en: string; ja: string }>> = {
-  crewed: { en: "crewed landing", ja: "有人着陸" },
-  landing: { en: "lander", ja: "着陸機" },
-  rover: { en: "rover", ja: "探査車" },
-  crash: { en: "crash site", ja: "墜落地点" },
-  impact: { en: "impact site", ja: "衝突地点" },
-  entry: { en: "lost in the atmosphere", ja: "大気圏で消失" },
-  planned: { en: "planned landing", ja: "着陸予定" },
-  feature: { en: "feature", ja: "地形" },
-  hardware: { en: "hardware", ja: "機器・部品" },
+export const PLACE_KIND_WORDS: Readonly<Record<PlaceKind, { en: string; ja: string; fr: string }>> = {
+  crewed: { en: "crewed landing", ja: "有人着陸", fr: "atterrissage habité" },
+  landing: { en: "lander", ja: "着陸機", fr: "atterrisseur" },
+  rover: { en: "rover", ja: "探査車", fr: "astromobile" },
+  crash: { en: "crash site", ja: "墜落地点", fr: "site d'écrasement" },
+  impact: { en: "impact site", ja: "衝突地点", fr: "site d'impact" },
+  entry: { en: "lost in the atmosphere", ja: "大気圏で消失", fr: "perdu dans l'atmosphère" },
+  planned: { en: "planned landing", ja: "着陸予定", fr: "atterrissage prévu" },
+  feature: { en: "feature", ja: "地形", fr: "relief" },
+  hardware: { en: "hardware", ja: "機器・部品", fr: "équipement ou pièce" },
 };
 
 const KINDS: Readonly<Record<string, PlaceKind>> = { c: "crewed", l: "landing", r: "rover", x: "crash", i: "impact", e: "entry", p: "planned", f: "feature", h: "hardware" };
@@ -190,7 +191,7 @@ export function hitToPlace(hit: PlaceHit): Place {
   return place;
 }
 
-const FOLDED = new WeakMap<PlaceHit, readonly [string, string]>();
+const FOLDED = new WeakMap<PlaceHit, readonly string[]>();
 
 /** Lower case with the accents off, so "Bartók" is found by "bartok" and "ÅNGSTRÖM" by "angstrom". */
 function fold(text: string): string {
@@ -200,7 +201,7 @@ function fold(text: string): string {
 const KIND_ORDER: Readonly<Record<PlaceKind, number>> = { crewed: 0, landing: 1, rover: 2, crash: 3, impact: 4, entry: 5, planned: 6, hardware: 7, feature: 8 };
 
 /**
- * The places of a list that match what a reader typed, best first. A match is on the English name, the Japanese name or the id's name, ignoring case and accents: the whole name first, then a name that starts with the text, then a word that does, then any
+ * The places of a list that match what a reader typed, best first. A match is on the English name, the Japanese name, the French name or the id's name, ignoring case and accents: the whole name first, then a name that starts with the text, then a word that does, then any
  * name that holds it. Within a kind of match the visited sites come before the features, and a larger feature before a smaller one.
  *
  * @param hits - One or more lists (`loadPlaceSearch`); the lists of several bodies make a search of all of them.
@@ -224,7 +225,10 @@ export function searchPlaces(hits: readonly PlaceHit[], query: string, options: 
   for (const hit of hits) {
     if (options.kinds !== undefined && !options.kinds.includes(hit.kind)) continue;
     let names = FOLDED.get(hit);
-    if (names === undefined) FOLDED.set(hit, (names = [fold(hit.name.en), fold(hit.name.ja)]));
+    if (names === undefined) {
+      const fr = placeName(hit, "fr");
+      FOLDED.set(hit, (names = fr === hit.name.en ? [fold(hit.name.en), fold(hit.name.ja)] : [fold(hit.name.en), fold(hit.name.ja), fold(fr)]));
+    }
     let score = 9;
     for (const name of names) {
       const at = name.indexOf(wanted);
@@ -238,10 +242,10 @@ export function searchPlaces(hits: readonly PlaceHit[], query: string, options: 
 }
 
 /**
- * A hit as a place for `<wakusei-space>`'s `bodyPlaces`: a beam on the ground of the hit's body at its latitude and longitude, named in English or Japanese, the id the hit has (a favourite's id, so a press says which one it was).
+ * A hit as a place for `<wakusei-space>`'s `bodyPlaces`: a beam on the ground of the hit's body at its latitude and longitude, named in English, Japanese or French, the id the hit has (a favourite's id, so a press says which one it was).
  *
  * @param hit - A row of a search list.
- * @param options - `lang` for the label (`en` by default), `kind` (`favourite` by default, or `here`), `color` (a CSS colour for this place alone) and `label` (your own text, or `false` for none).
+ * @param options - `lang` for the label (`en` by default, `ja` or `fr`), `kind` (`favourite` by default, or `here`), `color` (a CSS colour for this place alone) and `label` (your own text, or `false` for none).
  * @returns The place to draw.
  *
  * @example
@@ -252,9 +256,9 @@ export function searchPlaces(hits: readonly PlaceHit[], query: string, options: 
  * console.log(hitToBodyPlace(olympus, { lang: "ja", color: "#ff8844" }));
  * ```
  */
-export function hitToBodyPlace(hit: PlaceHit, options: { lang?: "en" | "ja"; kind?: "here" | "favourite"; color?: string; label?: string | false } = {}): PlaceOnBody {
+export function hitToBodyPlace(hit: PlaceHit, options: { lang?: "en" | "ja" | "fr"; kind?: "here" | "favourite"; color?: string; label?: string | false } = {}): PlaceOnBody {
   const place: PlaceOnBody = { body: hit.body, id: hit.id, lon: hit.lon, lat: hit.lat };
-  if (options.label !== false) place.label = options.label ?? hit.name[options.lang ?? "en"];
+  if (options.label !== false) place.label = options.label ?? placeName(hit, options.lang ?? "en");
   if (options.kind !== undefined) place.kind = options.kind;
   if (options.color !== undefined) place.color = options.color;
   return place;

@@ -22,7 +22,7 @@ test("the table holds the twelve stars asked for, smallest first, each cited wit
   assert.equal(new Set(LINEUP_STARS.map((one) => one.id)).size, LINEUP_STARS.length);
   for (const one of LINEUP_STARS) {
     assert.ok(one.radiusSun > 0 && one.minus >= 0 && one.plus >= 0, one.id);
-    assert.ok(one.name.en !== "" && one.name.ja !== "" && one.method.en !== "" && one.method.ja !== "" && one.cite !== "", one.id);
+    assert.ok(one.name.en !== "" && one.name.ja !== "" && one.name.fr !== "" && one.method.en !== "" && one.method.ja !== "" && one.method.fr !== "" && one.cite !== "", one.id);
     assert.ok(one.bibcodes.length >= 1, one.id);
     // 19 characters: year, journal (5), volume (4), qualifier, page (4), first initial
     for (const code of one.bibcodes) assert.match(code, /^\d{4}[A-Za-z&.]{5}[\d.]{4}[A-Za-z.][\d.]{3}[\d.][A-Z]$/, `${one.id}: ${code}`);
@@ -60,10 +60,10 @@ test("the radii worked out here are worked out as the row says", () => {
   assert.equal(row("sun").radiusSun, 1);
 });
 
-test("where the literature disagrees (Betelgeuse, UY Scuti, VY CMa, WOH G64, Stephenson 2-18) the row says so, in both languages, and no value from Gaia, Hipparcos or Tycho is copied", () => {
+test("where the literature disagrees (Betelgeuse, UY Scuti, VY CMa, WOH G64, Stephenson 2-18) the row says so, in all three languages, and no value from Gaia, Hipparcos or Tycho is copied", () => {
   for (const id of ["betelgeuse", "uy-scuti", "vy-canis-majoris", "woh-g64", "stephenson-2-18"]) {
     const one = row(id);
-    assert.ok(one.note !== undefined && one.note.en.length > 40 && one.note.ja.length > 20, id);
+    assert.ok(one.note !== undefined && one.note.en.length > 40 && one.note.ja.length > 20 && one.note.fr.length > 40, id);
   }
   assert.equal(row("uy-scuti").basis, "weak-distance");
   assert.ok(row("uy-scuti").others!.some((other) => other.radiusSun === 909), "the revised 909 is named and not used");
@@ -172,7 +172,7 @@ test("projection: sizes are true, so Earth beside the Sun is a speck and the Sun
   assert.ok(earth.r < 2 && sun.r > 150);
 });
 
-test("the words: radius in Suns and kilometres with its error and its source, in English and Japanese", () => {
+test("the words: radius in Suns and kilometres with its error and its source, in English, Japanese and French", () => {
   const betelgeuse = lineupBodies().find((body) => body.id === "betelgeuse")!;
   assert.deepEqual(
     { ...lineupText(betelgeuse, "en"), method: "", note: "" },
@@ -183,8 +183,19 @@ test("the words: radius in Suns and kilometres with its error and its source, in
   assert.equal(ja.radius, "太陽の1,057倍 (+228 −162)");
   assert.equal(ja.km, "7.35億 km");
   assert.ok(ja.method.length > 20 && ja.note.length > 20);
+  const fr = lineupText(betelgeuse, "fr");
+  assert.deepEqual({ ...fr, method: "", note: "" }, { name: "Bételgeuse", radius: "1\u00a0057 rayons solaires (+228 −162)", km: "735 millions de km", source: "Haubois et al. 2009; Harper et al. 2017", method: "", note: "", estimated: false });
+  assert.ok(fr.method.length > 20 && fr.note.length > 20 && fr.method !== lineupText(betelgeuse, "en").method && fr.note !== lineupText(betelgeuse, "en").note);
   const bodies = lineupBodies({ planets: true });
   const by = (id: string) => bodies.find((body) => body.id === id)!;
+  assert.equal(lineupText(by("sun"), "fr").radius, "1 rayon solaire");
+  assert.equal(lineupText(by("sirius-a"), "fr").radius, "1,714 rayon solaire (±0,009)");
+  assert.equal(lineupText(by("rigel"), "fr").radius, "78,9 rayons solaires (±7,4)");
+  assert.equal(lineupText(by("earth"), "fr").radius, "0,00917 rayon solaire");
+  assert.equal(lineupText(by("earth"), "fr").km, "6\u00a0378 km");
+  assert.equal(lineupText(by("earth"), "fr").name, "Terre");
+  assert.match(lineupText(by("earth"), "fr").source, /UAI et NASA/);
+  assert.match(lineupText(by("stephenson-2-18"), "fr").source, /Fok et al. 2012 · estimé/);
   assert.equal(lineupText(by("sun"), "en").radius, "1 Sun");
   assert.equal(lineupText(by("sirius-a"), "en").radius, "1.714 Suns (±0.009)");
   assert.equal(lineupText(by("rigel"), "en").radius, "78.9 Suns (±7.4)");
@@ -198,6 +209,11 @@ test("the words: radius in Suns and kilometres with its error and its source, in
   assert.equal(lineupKm(695_700, "en"), "695,700 km");
   assert.equal(lineupKm(1.5e9, "en"), "1.5 billion km");
   assert.equal(lineupKm(71_492, "ja"), "71,492 km");
+  assert.equal(lineupKm(695_700, "fr"), "695\u00a0700 km");
+  assert.equal(lineupKm(1.5e9, "fr"), "1,5 milliard de km");
+  assert.equal(lineupKm(2.2e9, "fr"), "2,2 milliards de km");
+  assert.equal(lineupKm(1e6, "fr"), "1 million de km");
+  assert.equal(lineupKm(735_400_000, "fr"), "735 millions de km");
 });
 
 test("the labels fit the picture, never cover one another, and a body too small to see has a ring", () => {

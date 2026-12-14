@@ -21,13 +21,13 @@ export const ALL_MOON_SHOW: Record<AllMoonHost, readonly string[]> = {
 
 export interface AllMoonShown {
   id: string;
-  line: { en: string; ja: string };
+  line: { en: string; ja: string; fr: string };
   estimated: boolean;
 }
 
 export interface AllMoonRow {
   id: AllMoonHost;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   total: number;
   most: boolean;
   shown: AllMoonShown[];
@@ -47,11 +47,11 @@ export function allMoonPoster(): AllMoonRow[] {
       const moon = byId.get(moonId);
       if (moon === undefined) return [];
       const rock = estimatedRock(moon.id);
-      const line = rock === null ? { en: moon.label, ja: moon.ja ?? moon.label } : { en: rock.line.en, ja: rock.line.ja };
+      const line = rock === null ? { en: moon.label, ja: moon.ja ?? moon.label, fr: moon.fr ?? moon.label } : { en: rock.line.en, ja: rock.line.ja, fr: rock.line.fr };
       return [{ id: moon.id, line, estimated: rock !== null }];
     });
     const total = counts[id as HostId]?.total ?? 0;
-    return { id, name: { en: BODIES[id].name.en, ja: BODIES[id].name.ja }, total, most: false, shown, more: Math.max(0, total - shown.length) };
+    return { id, name: { en: BODIES[id].name.en, ja: BODIES[id].name.ja, fr: BODIES[id].name.fr }, total, most: false, shown, more: Math.max(0, total - shown.length) };
   });
   const max = Math.max(...rows.map((row) => row.total));
   return rows.map((row) => ({ ...row, most: max > 0 && row.total === max }));

@@ -29,17 +29,17 @@ export const MARK_SHAPES = ["dot", "ring", "diamond", "square", "cross", "star"]
 export type MarkShape = (typeof MARK_SHAPES)[number];
 
 /**
- * A name in one language or in both.
+ * A name in one language or in several.
  *
  * @example
  * ```ts
  * import type { MarkText } from "@johnmorrisdotca/wakusei-planets/flat";
  *
- * const name: MarkText = { en: "Io", ja: "イオ" };
+ * const name: MarkText = { en: "Io", ja: "イオ", fr: "Io" };
  * console.log(name.en);
  * ```
  */
-export type MarkText = string | { readonly en: string; readonly ja?: string };
+export type MarkText = string | { readonly en: string; readonly ja?: string; readonly fr?: string };
 
 /**
  * One mark on the flat map: a place on the ground. The page names it; the map draws it, names it when it is pointed at, pressed or reached by the keyboard, and sends `wakusei-flat-pick` (`kind: "mark"`) when it is chosen.
@@ -48,7 +48,7 @@ export type MarkText = string | { readonly en: string; readonly ja?: string };
  * ```ts
  * import type { FlatMark } from "@johnmorrisdotca/wakusei-planets/flat";
  *
- * const olympus: FlatMark = { id: "olympus", lat: 18.65, lon: -133.8, name: { en: "Olympus Mons", ja: "オリンポス山" }, shape: "diamond", colour: "#ffd23f" };
+ * const olympus: FlatMark = { id: "olympus", lat: 18.65, lon: -133.8, name: { en: "Olympus Mons", ja: "オリンポス山", fr: "Mont Olympe" }, shape: "diamond", colour: "#ffd23f" };
  * console.log(olympus.name);
  * ```
  */
@@ -59,7 +59,7 @@ export interface FlatMark {
   lat: number;
   /** Degrees east (negative west). The map wraps, so 190 and -170 are the same place. */
   lon: number;
-  /** What it is called: one text for every language, or `{ en, ja }` (a missing `ja` is said in English). */
+  /** What it is called: one text for every language, or `{ en, ja, fr }` (a missing `ja` or `fr` is said in English). */
   name: MarkText;
   /** The group it belongs to, which the key names (`setMarks`'s group is used when this is left out). */
   group?: string;
@@ -126,14 +126,14 @@ export function readMarks(group: string, marks: readonly FlatMark[]): HeldMark[]
  * A mark's name in a language: the text itself, or the language's own and else the English.
  *
  * @param name - A mark's `name`.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The name.
  *
  * @example
  * ```ts
  * import { markName } from "@johnmorrisdotca/wakusei-planets/flat";
  *
- * console.log(markName({ en: "Io", ja: "イオ" }, "ja"), markName("Io", "ja"), markName({ en: "Io" }, "ja"));
+ * console.log(markName({ en: "Io", ja: "イオ" }, "ja"), markName("Io", "ja"), markName({ en: "Io" }, "ja"), markName({ en: "Io", fr: "Io" }, "fr"));
  * ```
  */
-export const markName = (name: MarkText | undefined, lang: FlatLang): string => (name === undefined ? "" : typeof name === "string" ? name : ((lang === "ja" ? name.ja : undefined) ?? name.en ?? ""));
+export const markName = (name: MarkText | undefined, lang: FlatLang): string => (name === undefined ? "" : typeof name === "string" ? name : ((lang === "ja" ? name.ja : lang === "fr" ? name.fr : undefined) ?? name.en ?? ""));

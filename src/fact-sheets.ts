@@ -36,7 +36,7 @@ export const SOLAR_SYSTEM_TERMS = ["planet", "dwarf-planet", "moon", "asteroid",
 export type SolarSystemTerm = (typeof SOLAR_SYSTEM_TERMS)[number];
 
 /**
- * The English and Japanese name and definition of a solar-system term, with its named sources.
+ * The English, Japanese and French name and definition of a solar-system term, with its named sources.
  *
  * @example
  * ```ts
@@ -48,8 +48,8 @@ export type SolarSystemTerm = (typeof SOLAR_SYSTEM_TERMS)[number];
  */
 export interface SolarSystemDefinition {
   term: SolarSystemTerm;
-  name: { en: string; ja: string };
-  description: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
+  description: { en: string; ja: string; fr: string };
   sources: { name: string; url: string }[];
 }
 
@@ -68,73 +68,81 @@ const NASA_METEORS = {
 
 const DEFINITIONS: Record<SolarSystemTerm, Omit<SolarSystemDefinition, "term">> = {
   planet: {
-    name: { en: "Planet", ja: "惑星" },
+    name: { en: "Planet", ja: "惑星", fr: "Planète" },
     description: {
       en: "In the Solar System, a planet orbits the Sun, pulls itself into a nearly round shape by its own gravity, and gravitationally dominates the small bodies near its orbit.",
       ja: "太陽系の惑星は、太陽のまわりを回り、自身の重力でほぼ丸くなった天体です。軌道の周辺では、その惑星の重力が小天体の運動を支配しています。",
+      fr: "Dans le système solaire, une planète tourne autour du Soleil, prend une forme presque ronde grâce à sa propre gravité et domine, par sa gravité, les petits corps proches de son orbite.",
     },
     sources: [IAU_PLANETS],
   },
   "dwarf-planet": {
-    name: { en: "Dwarf planet", ja: "準惑星" },
+    name: { en: "Dwarf planet", ja: "準惑星", fr: "Planète naine" },
     description: {
       en: "A dwarf planet goes around the Sun in its own right and is nearly round because of its gravity. It shares the neighbourhood of its orbit with other bodies whose motion it does not dominate.",
       ja: "準惑星は、衛星ではなく太陽のまわりを直接回る天体で、自身の重力でほぼ丸くなっています。軌道の周辺にはほかの天体があり、それらの運動を重力で支配するまでには至っていません。",
+      fr: "Une planète naine tourne autour du Soleil de plein droit et est presque ronde à cause de sa gravité. Elle partage le voisinage de son orbite avec d'autres corps dont elle ne domine pas le mouvement.",
     },
     sources: [IAU_PLANETS],
   },
   moon: {
-    name: { en: "Moon", ja: "衛星" },
+    name: { en: "Moon", ja: "衛星", fr: "Satellite naturel" },
     description: {
       en: "A moon is a natural satellite. Gravity keeps it in orbit around a planet, a dwarf planet or another body such as an asteroid.",
       ja: "衛星は、惑星や準惑星、小惑星などの天体のまわりを、重力に引かれて回る自然の天体です。",
+      fr: "Un satellite naturel, ou lune, est un corps que la gravité garde en orbite autour d'une planète, d'une planète naine ou d'un autre corps, comme un astéroïde.",
     },
     sources: [{ name: "NASA Science, Moons", url: "https://science.nasa.gov/solar-system/moons/" }],
   },
   asteroid: {
-    name: { en: "Asteroid", ja: "小惑星" },
+    name: { en: "Asteroid", ja: "小惑星", fr: "Astéroïde" },
     description: {
       en: "An asteroid is a small body orbiting the Sun, usually made chiefly of rock or metal. Many asteroids travel in the belt between Mars and Jupiter.",
       ja: "小惑星は太陽のまわりを回る小天体で、たいていは岩石や金属が主な成分です。火星と木星の間にある小惑星帯には、多くの小惑星が集まっています。",
+      fr: "Un astéroïde est un petit corps qui tourne autour du Soleil, le plus souvent composé surtout de roche ou de métal. Beaucoup d'astéroïdes se déplacent dans la ceinture d'astéroïdes, entre Mars et Jupiter.",
     },
     sources: [{ name: "NASA Science, Asteroids", url: "https://science.nasa.gov/solar-system/asteroids/" }],
   },
   comet: {
-    name: { en: "Comet", ja: "彗星" },
+    name: { en: "Comet", ja: "彗星", fr: "Comète" },
     description: {
       en: "A comet is a small body made of ice, dust and rock. When it passes near the Sun, warmth can release gas and dust, forming a cloud around its solid centre and tails that stretch away from the Sun.",
       ja: "彗星は氷やちり、岩石でできた小天体です。太陽に近づいて温まると、ガスやちりが出て中心の核を包み、太陽と反対の方向に尾が伸びることがあります。",
+      fr: "Une comète est un petit corps fait de glace, de poussière et de roche. Quand elle passe près du Soleil, la chaleur peut libérer du gaz et de la poussière, qui forment un nuage autour de son noyau solide et des queues qui s'étirent à l'opposé du Soleil.",
     },
     sources: [{ name: "NASA Science, Comets", url: "https://science.nasa.gov/solar-system/comets/" }],
   },
   meteoroid: {
-    name: { en: "Meteoroid", ja: "流星体" },
+    name: { en: "Meteoroid", ja: "流星体", fr: "Météoroïde" },
     description: {
       en: "A meteoroid is a natural piece of solid matter travelling in or arriving from the space between planets. The usual size range is about 30 micrometres to 1 metre.",
       ja: "流星体は、惑星と惑星の間の空間を飛んでいる、またはそこから来た自然の固体です。大きさの目安は約30マイクロメートルから1メートルです。",
+      fr: "Un météoroïde est un morceau naturel de matière solide qui voyage dans l'espace entre les planètes ou qui en provient. Sa taille va habituellement d'environ 30 micromètres à 1 mètre.",
     },
     sources: [IAU_METEORS, NASA_METEORS],
   },
   meteor: {
-    name: { en: "Meteor", ja: "流星" },
+    name: { en: "Meteor", ja: "流星", fr: "Météore" },
     description: {
       en: "A meteor is the light, heat and other effects that a solid object from space produces when it enters an atmosphere at high speed. The streak we see in Earth's night sky is also called a shooting star.",
       ja: "流星は、宇宙から来た固体が高速で大気に飛び込んだときに生じる光や熱などの現象です。地球の夜空で見える光の筋は、流れ星とも呼ばれます。",
+      fr: "Un météore est la lumière, la chaleur et les autres effets que produit un objet solide venu de l'espace quand il entre à grande vitesse dans une atmosphère. La traînée que l'on voit dans le ciel nocturne de la Terre s'appelle aussi une étoile filante.",
     },
     sources: [IAU_METEORS, NASA_METEORS],
   },
   meteorite: {
-    name: { en: "Meteorite", ja: "隕石" },
+    name: { en: "Meteorite", ja: "隕石", fr: "Météorite" },
     description: {
       en: "A meteorite is a solid piece of a natural object from space that makes it through the meteor phase of atmospheric entry. A fragment recovered on the ground is one example.",
       ja: "隕石は、宇宙から来た自然の物体が大気に入り、流星を生じる段階を経ても、蒸発しきらずに残った固体です。地表まで落ちて、そこで見つかるものもあります。",
+      fr: "Une météorite est un morceau solide d'un objet naturel venu de l'espace qui survit à la phase de météore pendant son entrée dans l'atmosphère. Un fragment retrouvé au sol en est un exemple.",
     },
     sources: [IAU_METEORS, NASA_METEORS],
   },
 };
 
 /**
- * Look up an original bilingual definition and its sources.
+ * Look up an original definition in English, Japanese and French, and its sources.
  *
  * @param term - One of `SOLAR_SYSTEM_TERMS`.
  * @returns A new definition, including copies of its source entries.
@@ -216,7 +224,7 @@ export interface Length {
  */
 export interface FactSheet {
   id: FactSheetId;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   kind: "star" | "planet" | "dwarf-planet";
   radius: Length;
   distanceFromSun: Length & { au: number };
@@ -230,7 +238,7 @@ export interface FactSheet {
   gravityMs2: number;
   /** The picture a page shows beside the sheet: the body drawn in the `painted` look, as `<wakusei-body body="{id}" look="painted">` takes it; its credit is `picturesCredit([id], lang)`. */
   picture: { body: FactSheetId; look: "painted" };
-  description: { en: string; ja: string };
+  description: { en: string; ja: string; fr: string };
 }
 
 /**
@@ -281,46 +289,56 @@ const NASA: Record<FactSheetId, string> = {
   pluto: "https://science.nasa.gov/dwarf-planets/pluto/",
 };
 
-const DESCRIPTION: Record<FactSheetId, { en: string; ja: string }> = {
+const DESCRIPTION: Record<FactSheetId, { en: string; ja: string; fr: string }> = {
   sun: {
     en: "The star at the centre of the solar system. It holds almost all of the system's mass and its light and heat keep every planet going.",
     ja: "太陽系の中心にある恒星です。太陽系の質量のほぼすべてを占め、その光と熱がすべての惑星を支えています。",
+    fr: "L'étoile au centre du système solaire. Elle contient presque toute la masse du système, et sa lumière et sa chaleur alimentent chaque planète.",
   },
   mercury: {
     en: "The smallest planet and the nearest to the Sun. It is a dry, cratered rock with almost no air, so its days are scorching and its nights bitterly cold.",
     ja: "いちばん小さく、太陽にいちばん近い惑星です。クレーターだらけの乾いた岩の星で、空気がほとんどないため、昼はとても暑く、夜はとても寒くなります。",
+    fr: "La plus petite planète et la plus proche du Soleil. C'est un caillou sec et criblé de cratères, presque sans air, si bien que ses jours sont brûlants et ses nuits glaciales.",
   },
   venus: {
     en: "A rocky planet almost the size of the Earth, wrapped in thick clouds and a heavy carbon dioxide atmosphere that makes it the hottest planet. It turns backwards, very slowly.",
     ja: "地球とほぼ同じ大きさの岩の惑星です。厚い雲と二酸化炭素の濃い大気に包まれ、惑星の中でいちばん高温です。とてもゆっくり、逆向きに自転します。",
+    fr: "Une planète rocheuse presque aussi grosse que la Terre, enveloppée de nuages épais et d'une lourde atmosphère de dioxyde de carbone, ce qui en fait la planète la plus chaude. Elle tourne à l'envers, très lentement.",
   },
   earth: {
     en: "Our home, the only place known to have life. It is the one planet with liquid water on its surface, and it has one large Moon.",
     ja: "私たちの住む星で、生命が確認されている唯一の場所です。表面に液体の水がある唯一の惑星で、大きな衛星を1つ持っています。",
+    fr: "Notre maison, le seul endroit connu où il y a de la vie. C'est la seule planète qui a de l'eau liquide à la surface, et elle a une grande Lune.",
   },
   mars: {
     en: "A cold, dry, rusty-red desert planet with a thin air of carbon dioxide, the tallest volcano known and two small moons. Robots have explored its surface for decades.",
     ja: "二酸化炭素の薄い大気を持つ、冷たく乾いた赤さび色の砂漠の惑星です。知られている中で最も高い火山と、2つの小さな衛星があります。何十年も前からロボットが地表を調べています。",
+    fr: "Une planète désertique froide, sèche et rouge rouille, avec une mince atmosphère de dioxyde de carbone, le plus haut volcan connu et deux petites lunes. Des robots explorent sa surface depuis des dizaines d'années.",
   },
   jupiter: {
     en: "The largest planet, a giant ball of hydrogen and helium with bands of cloud and a storm bigger than the Earth that has raged for centuries. It has a faint ring and a great many moons.",
     ja: "最大の惑星で、水素とヘリウムでできた巨大なガスの球です。雲の縞模様と、地球より大きく、何百年も続く嵐があります。かすかな環と、たくさんの衛星を持っています。",
+    fr: "La plus grosse planète, une immense boule d'hydrogène et d'hélium avec des bandes de nuages et une tempête plus grande que la Terre qui fait rage depuis des siècles. Elle a un anneau ténu et un très grand nombre de lunes.",
   },
   saturn: {
     en: "A giant planet of hydrogen and helium, famous for its wide, bright rings of ice. It is light enough that it would float in a big enough bath, and it has more known moons than any other planet.",
     ja: "水素とヘリウムでできた巨大な惑星で、氷でできた広く明るい環で知られています。密度が水より小さく、十分に大きなお風呂があれば浮かぶほどです。知られている衛星の数は惑星の中でいちばん多いです。",
+    fr: "Une planète géante d'hydrogène et d'hélium, célèbre pour ses larges anneaux brillants faits de glace. Elle est si légère qu'elle flotterait dans une baignoire assez grande, et elle compte plus de lunes connues que toute autre planète.",
   },
   uranus: {
     en: "A cold blue-green giant that spins on its side, as if rolling round the Sun. Its air of hydrogen, helium and methane gives it its colour, and it has faint rings and many moons.",
     ja: "冷たい青緑色の巨大な惑星で、横倒しになって、転がるように太陽のまわりを回ります。水素とヘリウム、メタンの大気が、この色のもとです。かすかな環と多くの衛星があります。",
+    fr: "Une géante froide bleu-vert qui tourne sur le côté, comme si elle roulait autour du Soleil. Son atmosphère d'hydrogène, d'hélium et de méthane lui donne sa couleur, et elle a des anneaux ténus et beaucoup de lunes.",
   },
   neptune: {
     en: "The farthest planet from the Sun, a deep blue giant with the fastest winds known on any planet. It takes about 165 years to go once round the Sun and has faint rings and many moons.",
     ja: "太陽からいちばん遠い惑星で、濃い青色の巨大な惑星です。知られている中で最も速い風が吹きます。太陽を1周するのに約165年かかり、かすかな環と多くの衛星があります。",
+    fr: "La planète la plus éloignée du Soleil, une géante d'un bleu profond où soufflent les vents les plus rapides connus sur une planète. Elle met environ 165 ans à faire le tour du Soleil et elle a des anneaux ténus et beaucoup de lunes.",
   },
   pluto: {
     en: "A small, icy dwarf planet in the Kuiper belt beyond Neptune, with a heart-shaped bright plain, a thin air that freezes and falls as snow when it moves away from the Sun, and five known moons.",
     ja: "海王星より外側のカイパーベルトにある、小さな氷の準惑星です。ハート形の明るい平原があり、薄い大気は太陽から遠ざかると凍って雪になって降ります。知られている衛星は5つです。",
+    fr: "Une petite planète naine glacée de la ceinture de Kuiper, au-delà de Neptune, avec une plaine brillante en forme de cœur, une mince atmosphère qui gèle et tombe en neige quand elle s'éloigne du Soleil, et cinq lunes connues.",
   },
 };
 
@@ -403,7 +421,7 @@ export type MinorFactId = (typeof MINOR_FACT_IDS)[number];
  */
 export interface MinorFact {
   id: MinorFactId;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   kind: "dwarf-planet" | "asteroid" | "centaur" | "comet";
   aAu: number;
   perihelionAu: number;
@@ -434,7 +452,7 @@ export function minorFact(id: MinorFactId): MinorFact {
   if (kind !== "dwarf-planet" && kind !== "asteroid" && kind !== "centaur" && kind !== "comet") throw new RangeError(`"${id}" is not a dwarf planet or a minor body.`);
   return {
     id,
-    name: { en: facts.name.en, ja: facts.name.ja },
+    name: { en: facts.name.en, ja: facts.name.ja, fr: facts.name.fr },
     kind,
     aAu: elements.a,
     perihelionAu: elements.a * (1 - elements.e),

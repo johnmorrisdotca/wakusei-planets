@@ -5,9 +5,9 @@ import { rowsForInterior } from "./interior-profile.ts";
 /** One layer, from the centre outward. `outerKm` is the radius of its outside. */
 export interface InteriorLayer {
   id: string;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   /** What the source says the layer is made of. */
-  madeOf: { en: string; ja: string };
+  madeOf: { en: string; ja: string; fr: string };
   /** Radius of the outside of the layer, in kilometres. */
   outerKm: number;
   /** The outside radius is the source's "about", not a figure it states exactly. */
@@ -28,7 +28,7 @@ export interface Interior {
   /** Where the figures were read, and on which date. */
   source: { page: string; read: string };
   /** A source model or uncertainty to show with the legend. */
-  note?: { en: string; ja: string };
+  note?: { en: string; ja: string; fr: string };
 }
 
 /** One row of the legend: the layer's name, its depth from the surface, and what it is made of. */
@@ -47,10 +47,10 @@ const EARTH: Interior = {
   radiusAbout: false,
   source: { page: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html", read: "2026-11-13" },
   layers: [
-    { id: "inner-core", name: { en: "Inner core", ja: "内核" }, madeOf: { en: "iron and nickel, solid", ja: "鉄とニッケル、固体" }, outerKm: 1221, about: true, colour: "#e6c36a" },
-    { id: "outer-core", name: { en: "Outer core", ja: "外核" }, madeOf: { en: "iron and nickel, fluid", ja: "鉄とニッケル、液体" }, outerKm: 3485, about: false, colour: "#d4652f", flow: true },
-    { id: "mantle", name: { en: "Mantle", ja: "マントル" }, madeOf: { en: "rock", ja: "岩石" }, outerKm: 6341, about: true, colour: "#8a3e2a" },
-    { id: "crust", name: { en: "Crust", ja: "地殻" }, madeOf: { en: "rock", ja: "岩石" }, outerKm: 6371, about: false, colour: "#c9a36b" },
+    { id: "inner-core", name: { en: "Inner core", ja: "内核", fr: "Noyau interne" }, madeOf: { en: "iron and nickel, solid", ja: "鉄とニッケル、固体", fr: "fer et nickel, solide" }, outerKm: 1221, about: true, colour: "#e6c36a" },
+    { id: "outer-core", name: { en: "Outer core", ja: "外核", fr: "Noyau externe" }, madeOf: { en: "iron and nickel, fluid", ja: "鉄とニッケル、液体", fr: "fer et nickel, liquide" }, outerKm: 3485, about: false, colour: "#d4652f", flow: true },
+    { id: "mantle", name: { en: "Mantle", ja: "マントル", fr: "Manteau" }, madeOf: { en: "rock", ja: "岩石", fr: "roche" }, outerKm: 6341, about: true, colour: "#8a3e2a" },
+    { id: "crust", name: { en: "Crust", ja: "地殻", fr: "Croûte" }, madeOf: { en: "rock", ja: "岩石", fr: "roche" }, outerKm: 6371, about: false, colour: "#c9a36b" },
   ],
 };
 
@@ -61,8 +61,8 @@ const MARS: Interior = {
   radiusAbout: false,
   source: { page: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html", read: "2026-11-13" },
   layers: [
-    { id: "core", name: { en: "Core", ja: "核" }, madeOf: { en: "not stated", ja: "述べられていない" }, outerKm: 1830, about: false, colour: "#d4652f" },
-    { id: "outside-core", name: { en: "Outside the core", ja: "核の外側" }, madeOf: { en: "not stated", ja: "述べられていない" }, outerKm: 3389.5, about: false, colour: "#a85a3c" },
+    { id: "core", name: { en: "Core", ja: "核", fr: "Noyau" }, madeOf: { en: "not stated", ja: "述べられていない", fr: "non précisé" }, outerKm: 1830, about: false, colour: "#d4652f" },
+    { id: "outside-core", name: { en: "Outside the core", ja: "核の外側", fr: "Au-delà du noyau" }, madeOf: { en: "not stated", ja: "述べられていない", fr: "non précisé" }, outerKm: 3389.5, about: false, colour: "#a85a3c" },
   ],
 };
 
@@ -76,10 +76,10 @@ const MOON: Interior = {
   radiusAbout: false,
   source: { page: "https://science.nasa.gov/moon/facts/", read: "2026-11-26" },
   layers: [
-    { id: "inner-core", name: { en: "Inner core", ja: "内核" }, madeOf: { en: "iron, solid", ja: "鉄、固体" }, outerKm: 240, about: false, colour: "#e6c36a" },
-    { id: "outer-core", name: { en: "Outer core", ja: "外核" }, madeOf: { en: "iron, liquid", ja: "鉄、液体" }, outerKm: 330, about: false, colour: "#d4652f", flow: true },
-    { id: "mantle", name: { en: "Mantle", ja: "マントル" }, madeOf: { en: "olivine and pyroxene", ja: "かんらん石と輝石" }, outerKm: MOON_RADIUS_KM - 40, about: true, colour: "#8a3e2a" },
-    { id: "crust", name: { en: "Crust", ja: "地殻" }, madeOf: { en: "rock", ja: "岩石" }, outerKm: MOON_RADIUS_KM, about: false, colour: "#c9a36b" },
+    { id: "inner-core", name: { en: "Inner core", ja: "内核", fr: "Noyau interne" }, madeOf: { en: "iron, solid", ja: "鉄、固体", fr: "fer, solide" }, outerKm: 240, about: false, colour: "#e6c36a" },
+    { id: "outer-core", name: { en: "Outer core", ja: "外核", fr: "Noyau externe" }, madeOf: { en: "iron, liquid", ja: "鉄、液体", fr: "fer, liquide" }, outerKm: 330, about: false, colour: "#d4652f", flow: true },
+    { id: "mantle", name: { en: "Mantle", ja: "マントル", fr: "Manteau" }, madeOf: { en: "olivine and pyroxene", ja: "かんらん石と輝石", fr: "olivine et pyroxène" }, outerKm: MOON_RADIUS_KM - 40, about: true, colour: "#8a3e2a" },
+    { id: "crust", name: { en: "Crust", ja: "地殻", fr: "Croûte" }, madeOf: { en: "rock", ja: "岩石", fr: "roche" }, outerKm: MOON_RADIUS_KM, about: false, colour: "#c9a36b" },
   ],
 };
 
@@ -93,8 +93,8 @@ const MERCURY: Interior = {
   radiusAbout: false,
   source: { page: "https://science.nasa.gov/mercury/facts/", read: "2026-11-26" },
   layers: [
-    { id: "core", name: { en: "Core", ja: "核" }, madeOf: { en: "metal, partly molten", ja: "金属、一部は溶けている" }, outerKm: 2074, about: true, colour: "#e6c36a" },
-    { id: "mantle-crust", name: { en: "Mantle and crust", ja: "マントルと地殻" }, madeOf: { en: "rock", ja: "岩石" }, outerKm: MERCURY_RADIUS_KM, about: false, colour: "#8a3e2a" },
+    { id: "core", name: { en: "Core", ja: "核", fr: "Noyau" }, madeOf: { en: "metal, partly molten", ja: "金属、一部は溶けている", fr: "métal, en partie fondu" }, outerKm: 2074, about: true, colour: "#e6c36a" },
+    { id: "mantle-crust", name: { en: "Mantle and crust", ja: "マントルと地殻", fr: "Manteau et croûte" }, madeOf: { en: "rock", ja: "岩石", fr: "roche" }, outerKm: MERCURY_RADIUS_KM, about: false, colour: "#8a3e2a" },
   ],
 };
 
@@ -107,11 +107,11 @@ const SUN: Interior = {
   radiusAbout: false,
   source: { page: "https://users-phys.au.dk/jcd/solar_models/", read: "2026-11-27" },
   layers: [
-    { id: "core", name: { en: "Core", ja: "中心核" }, madeOf: { en: "hydrogen to helium", ja: "水素が核融合してヘリウムになる" }, outerKm: 138000, about: true, colour: "#e6c36a" },
-    { id: "radiative-zone", name: { en: "Radiative zone", ja: "放射層" }, madeOf: { en: "hydrogen and helium", ja: "水素とヘリウム" }, outerKm: 0.7127 * SUN_RADIUS_KM, about: true, colour: "#d4652f" },
-    { id: "convective-zone", name: { en: "Convection zone", ja: "対流層" }, madeOf: { en: "hydrogen and helium", ja: "水素とヘリウム" }, outerKm: SUN_RADIUS_KM, about: false, colour: "#a85a3c" },
+    { id: "core", name: { en: "Core", ja: "中心核", fr: "Noyau" }, madeOf: { en: "hydrogen to helium", ja: "水素が核融合してヘリウムになる", fr: "fusion de l'hydrogène en hélium" }, outerKm: 138000, about: true, colour: "#e6c36a" },
+    { id: "radiative-zone", name: { en: "Radiative zone", ja: "放射層", fr: "Zone radiative" }, madeOf: { en: "hydrogen and helium", ja: "水素とヘリウム", fr: "hydrogène et hélium" }, outerKm: 0.7127 * SUN_RADIUS_KM, about: true, colour: "#d4652f" },
+    { id: "convective-zone", name: { en: "Convection zone", ja: "対流層", fr: "Zone convective" }, madeOf: { en: "hydrogen and helium", ja: "水素とヘリウム", fr: "hydrogène et hélium" }, outerKm: SUN_RADIUS_KM, about: false, colour: "#a85a3c" },
   ],
-  note: { en: "The convection boundary comes from the corrected solar Model S.", ja: "対流層の境界は、修正された太陽モデル S の値です。" },
+  note: { en: "The convection boundary comes from the corrected solar Model S.", ja: "対流層の境界は、修正された太陽モデル S の値です。", fr: "La limite de la zone convective vient du modèle solaire S corrigé." },
 };
 
 // Militzer et al. 2022, Planet. Sci. J. (doi 10.3847/PSJ/ac7ec8), model A, read 2026-11-26. The ensemble gives the
@@ -125,11 +125,11 @@ const JUPITER: Interior = {
   radiusAbout: false,
   source: { page: "https://doi.org/10.3847/PSJ/ac7ec8", read: "2026-11-26" },
   layers: [
-    { id: "inner", name: { en: "Inner mix", ja: "均質な内層" }, madeOf: { en: "heavy elements, 18%", ja: "重元素 18%" }, outerKm: 0.41 * JUPITER_RADIUS_KM, about: true, colour: "#e6c36a" },
-    { id: "transition", name: { en: "Transition", ja: "遷移層" }, madeOf: { en: "heavy elements, fading", ja: "重元素が減っていく" }, outerKm: 0.63 * JUPITER_RADIUS_KM, about: true, colour: "#d4652f" },
-    { id: "metallic", name: { en: "Metallic hydrogen", ja: "金属水素" }, madeOf: { en: "metallic hydrogen", ja: "金属状の水素" }, outerKm: 0.72 * JUPITER_RADIUS_KM, about: false, colour: "#8a3e2a", flow: true },
-    { id: "helium-rain", name: { en: "Helium rain", ja: "ヘリウムの雨" }, madeOf: { en: "helium falls as droplets", ja: "ヘリウムが液滴になって沈む" }, outerKm: 0.83 * JUPITER_RADIUS_KM, about: false, colour: "#a85a3c" },
-    { id: "envelope", name: { en: "Envelope", ja: "外層" }, madeOf: { en: "hydrogen and helium", ja: "水素とヘリウム" }, outerKm: JUPITER_RADIUS_KM, about: false, colour: "#c9a36b" },
+    { id: "inner", name: { en: "Inner mix", ja: "均質な内層", fr: "Mélange interne" }, madeOf: { en: "heavy elements, 18%", ja: "重元素 18%", fr: "éléments lourds, 18\u00a0%" }, outerKm: 0.41 * JUPITER_RADIUS_KM, about: true, colour: "#e6c36a" },
+    { id: "transition", name: { en: "Transition", ja: "遷移層", fr: "Transition" }, madeOf: { en: "heavy elements, fading", ja: "重元素が減っていく", fr: "éléments lourds, en diminution" }, outerKm: 0.63 * JUPITER_RADIUS_KM, about: true, colour: "#d4652f" },
+    { id: "metallic", name: { en: "Metallic hydrogen", ja: "金属水素", fr: "Hydrogène métallique" }, madeOf: { en: "metallic hydrogen", ja: "金属状の水素", fr: "hydrogène métallique" }, outerKm: 0.72 * JUPITER_RADIUS_KM, about: false, colour: "#8a3e2a", flow: true },
+    { id: "helium-rain", name: { en: "Helium rain", ja: "ヘリウムの雨", fr: "Pluie d'hélium" }, madeOf: { en: "helium falls as droplets", ja: "ヘリウムが液滴になって沈む", fr: "l'hélium tombe en gouttelettes" }, outerKm: 0.83 * JUPITER_RADIUS_KM, about: false, colour: "#a85a3c" },
+    { id: "envelope", name: { en: "Envelope", ja: "外層", fr: "Enveloppe" }, madeOf: { en: "hydrogen and helium", ja: "水素とヘリウム", fr: "hydrogène et hélium" }, outerKm: JUPITER_RADIUS_KM, about: false, colour: "#c9a36b" },
   ],
 };
 
@@ -143,8 +143,8 @@ const SATURN: Interior = {
   radiusAbout: false,
   source: { page: "https://doi.org/10.1038/s41550-021-01448-3", read: "2026-11-26" },
   layers: [
-    { id: "core", name: { en: "Diffuse core", ja: "境界のぼやけた核" }, madeOf: { en: "ice and rock, mixed", ja: "氷と岩石が混ざっている" }, outerKm: 0.6 * SATURN_RADIUS_KM, about: true, colour: "#e6c36a" },
-    { id: "envelope", name: { en: "Envelope", ja: "外層" }, madeOf: { en: "hydrogen and helium", ja: "水素とヘリウム" }, outerKm: SATURN_RADIUS_KM, about: false, colour: "#c9a36b" },
+    { id: "core", name: { en: "Diffuse core", ja: "境界のぼやけた核", fr: "Noyau diffus" }, madeOf: { en: "ice and rock, mixed", ja: "氷と岩石が混ざっている", fr: "glace et roche, mélangées" }, outerKm: 0.6 * SATURN_RADIUS_KM, about: true, colour: "#e6c36a" },
+    { id: "envelope", name: { en: "Envelope", ja: "外層", fr: "Enveloppe" }, madeOf: { en: "hydrogen and helium", ja: "水素とヘリウム", fr: "hydrogène et hélium" }, outerKm: SATURN_RADIUS_KM, about: false, colour: "#c9a36b" },
   ],
 };
 
@@ -157,12 +157,13 @@ const VENUS: Interior = {
   radiusAbout: false,
   source: { page: "https://doi.org/10.1038/s41550-021-01339-7", read: "2026-11-27" },
   layers: [
-    { id: "core", name: { en: "Core", ja: "核" }, madeOf: { en: "dense material", ja: "密度の高い物質" }, outerKm: 3500, about: true, colour: "#e6c36a" },
-    { id: "mantle", name: { en: "Mantle", ja: "マントル" }, madeOf: { en: "rock", ja: "岩石" }, outerKm: VENUS_RADIUS_KM, about: false, colour: "#a85a3c" },
+    { id: "core", name: { en: "Core", ja: "核", fr: "Noyau" }, madeOf: { en: "dense material", ja: "密度の高い物質", fr: "matière dense" }, outerKm: 3500, about: true, colour: "#e6c36a" },
+    { id: "mantle", name: { en: "Mantle", ja: "マントル", fr: "Manteau" }, madeOf: { en: "rock", ja: "岩石", fr: "roche" }, outerKm: VENUS_RADIUS_KM, about: false, colour: "#a85a3c" },
   ],
   note: {
     en: "Margot et al. give a core radius of about 3,500 km, uncertain by about 500 km. Dumoulin et al.’s models give 2,900–3,450 km.",
     ja: "Margot らのモデルでは核の半径は約3,500 kmで、不確かさは約500 kmです。Dumoulin らのモデルでは2,900〜3,450 kmです。",
+    fr: "Margot et al. donnent un rayon du noyau d'environ 3\u00a0500 km, avec une incertitude d'environ 500 km. Les modèles de Dumoulin et al. donnent 2\u00a0900–3\u00a0450 km.",
   },
 };
 
@@ -176,11 +177,11 @@ const URANUS: Interior = {
   radiusAbout: false,
   source: ICE_GIANT_SOURCE,
   layers: [
-    { id: "rock-core", name: { en: "Rocky core", ja: "岩石の核" }, madeOf: { en: "rock", ja: "岩石" }, outerKm: 0.15 * URANUS_MODEL_RADIUS_KM, about: true, colour: "#c59b71" },
-    { id: "inner-envelope", name: { en: "Inner envelope", ja: "内層" }, madeOf: { en: "mostly heavy material", ja: "主に重い成分" }, outerKm: 0.757 * URANUS_MODEL_RADIUS_KM, about: true, colour: "#346d79" },
-    { id: "outer-envelope", name: { en: "Outer envelope", ja: "外層" }, madeOf: { en: "mostly hydrogen and helium", ja: "主に水素とヘリウム" }, outerKm: URANUS_MODEL_RADIUS_KM, about: false, colour: "#7bb8b4" },
+    { id: "rock-core", name: { en: "Rocky core", ja: "岩石の核", fr: "Noyau rocheux" }, madeOf: { en: "rock", ja: "岩石", fr: "roche" }, outerKm: 0.15 * URANUS_MODEL_RADIUS_KM, about: true, colour: "#c59b71" },
+    { id: "inner-envelope", name: { en: "Inner envelope", ja: "内層", fr: "Enveloppe interne" }, madeOf: { en: "mostly heavy material", ja: "主に重い成分", fr: "surtout de la matière lourde" }, outerKm: 0.757 * URANUS_MODEL_RADIUS_KM, about: true, colour: "#346d79" },
+    { id: "outer-envelope", name: { en: "Outer envelope", ja: "外層", fr: "Enveloppe externe" }, madeOf: { en: "mostly hydrogen and helium", ja: "主に水素とヘリウム", fr: "surtout de l'hydrogène et de l'hélium" }, outerKm: URANUS_MODEL_RADIUS_KM, about: false, colour: "#7bb8b4" },
   ],
-  note: { en: "Nettelmann et al.’s U2 model uses water to represent heavy material.", ja: "Nettelmann らの U2 モデルでは、重い成分を水で代表させています。" },
+  note: { en: "Nettelmann et al.’s U2 model uses water to represent heavy material.", ja: "Nettelmann らの U2 モデルでは、重い成分を水で代表させています。", fr: "Le modèle U2 de Nettelmann et al. utilise l'eau pour représenter la matière lourde." },
 };
 const NEPTUNE_MODEL_RADIUS_KM = 24650;
 const NEPTUNE: Interior = {
@@ -189,11 +190,11 @@ const NEPTUNE: Interior = {
   radiusAbout: false,
   source: ICE_GIANT_SOURCE,
   layers: [
-    { id: "rock-core", name: { en: "Rocky core", ja: "岩石の核" }, madeOf: { en: "rock", ja: "岩石" }, outerKm: 0.15 * NEPTUNE_MODEL_RADIUS_KM, about: true, colour: "#c59b71" },
-    { id: "inner-envelope", name: { en: "Inner envelope", ja: "内層" }, madeOf: { en: "heavy material", ja: "重い成分" }, outerKm: 0.605 * NEPTUNE_MODEL_RADIUS_KM, about: true, colour: "#365887" },
-    { id: "outer-envelope", name: { en: "Outer envelope", ja: "外層" }, madeOf: { en: "hydrogen, helium and heavy material", ja: "水素、ヘリウム、重い成分" }, outerKm: NEPTUNE_MODEL_RADIUS_KM, about: false, colour: "#739dca" },
+    { id: "rock-core", name: { en: "Rocky core", ja: "岩石の核", fr: "Noyau rocheux" }, madeOf: { en: "rock", ja: "岩石", fr: "roche" }, outerKm: 0.15 * NEPTUNE_MODEL_RADIUS_KM, about: true, colour: "#c59b71" },
+    { id: "inner-envelope", name: { en: "Inner envelope", ja: "内層", fr: "Enveloppe interne" }, madeOf: { en: "heavy material", ja: "重い成分", fr: "matière lourde" }, outerKm: 0.605 * NEPTUNE_MODEL_RADIUS_KM, about: true, colour: "#365887" },
+    { id: "outer-envelope", name: { en: "Outer envelope", ja: "外層", fr: "Enveloppe externe" }, madeOf: { en: "hydrogen, helium and heavy material", ja: "水素、ヘリウム、重い成分", fr: "hydrogène, hélium et matière lourde" }, outerKm: NEPTUNE_MODEL_RADIUS_KM, about: false, colour: "#739dca" },
   ],
-  note: { en: "Nettelmann et al.’s N2b model uses water to represent heavy material.", ja: "Nettelmann らの N2b モデルでは、重い成分を水で代表させています。" },
+  note: { en: "Nettelmann et al.’s N2b model uses water to represent heavy material.", ja: "Nettelmann らの N2b モデルでは、重い成分を水で代表させています。", fr: "Le modèle N2b de Nettelmann et al. utilise l'eau pour représenter la matière lourde." },
 };
 
 const INTERIORS: Partial<Record<BodyId, Interior>> = {
@@ -220,8 +221,8 @@ export function interiorOf(bodyId: string): Interior | undefined {
 }
 
 /** The legend's heading: the numbers are depth from the surface, not radius from the centre. */
-export function interiorDepthHeading(lang: "en" | "ja"): string {
-  return lang === "ja" ? "表面から下へ" : "From the surface down";
+export function interiorDepthHeading(lang: "en" | "ja" | "fr"): string {
+  return lang === "ja" ? "表面から下へ" : lang === "fr" ? "De la surface vers le centre" : "From the surface down";
 }
 
 export type CutSize = "half" | "quarter";
@@ -243,7 +244,7 @@ export function inCutOpening(point: readonly [number, number, number], size?: Cu
  * A depth is kilometres from the surface down to the layer's outside and then to its inside.
  *
  * @param bodyId - A body's id.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The rows, or `undefined`.
  *
  * @example
@@ -254,7 +255,7 @@ export function inCutOpening(point: readonly [number, number, number], size?: Cu
  * console.log(rows?.[0]?.name);
  * ```
  */
-export function interiorLegend(bodyId: string, lang: "en" | "ja"): InteriorRow[] | undefined {
+export function interiorLegend(bodyId: string, lang: "en" | "ja" | "fr"): InteriorRow[] | undefined {
   const interior = interiorOf(bodyId);
   return interior === undefined ? undefined : rowsForInterior(interior, lang);
 }

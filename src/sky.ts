@@ -198,6 +198,9 @@ const LOOKS = ["new moon", "waxing crescent", "first quarter", "waxing gibbous",
  */
 const LOOKS_JA = ["新月", "三日月", "上弦", "満ちていく月", "満月", "欠けていく月", "下弦", "欠けていく細い月"] as const;
 
+/** The eight looks in French, in the same order as `LOOKS`. */
+const LOOKS_FR = ["nouvelle lune", "premier croissant", "premier quartier", "gibbeuse croissante", "pleine lune", "gibbeuse décroissante", "dernier quartier", "dernier croissant"] as const;
+
 /** Which of the eight looks the engine's phase angle falls in: 0 degrees is new, 90 first quarter, 180 full, 270 last quarter, each look 45 degrees wide and centred on its mark. */
 function lookOf(degrees: number): number {
   const wrapped = ((degrees % 360) + 360) % 360;
@@ -256,10 +259,10 @@ export function moonLunation(when: When): number {
 
 /**
  * The name of the Moon's look at `when`. English is one of the eight looks (`"new moon"`, `"waxing crescent"`, `"first quarter"`, `"waxing gibbous"`, `"full moon"`, `"waning gibbous"`, `"last quarter"`, `"waning crescent"`).
- * Japanese uses a name from the National Astronomical Observatory where available and a description for the other looks. `"ja"` and `"en"` are the only languages.
+ * Japanese uses a name from the National Astronomical Observatory where available and a description for the other looks. French uses the eight usual names (`"nouvelle lune"`, `"premier croissant"`, `"premier quartier"`, `"gibbeuse croissante"`, `"pleine lune"`, `"gibbeuse décroissante"`, `"dernier quartier"`, `"dernier croissant"`). `"en"`, `"ja"` and `"fr"` are the only languages.
  *
  * @param when - The moment, a `Date` or milliseconds.
- * @param lang - `"en"` or `"ja"`.
+ * @param lang - `"en"`, `"ja"` or `"fr"`.
  * @returns The localized phase label.
  * @experimental
  * @example
@@ -270,10 +273,10 @@ export function moonLunation(when: When): number {
  * console.log(name);
  * ```
  */
-export function moonPhaseName(when: When, lang: "en" | "ja"): string {
-  if (lang !== "en" && lang !== "ja") throw new RangeError(`lang must be en or ja, got ${String(lang)}`);
+export function moonPhaseName(when: When, lang: "en" | "ja" | "fr"): string {
+  if (lang !== "en" && lang !== "ja" && lang !== "fr") throw new RangeError(`lang must be en, ja or fr, got ${String(lang)}`);
   const look = lookOf(MoonPhase(new Date(moment(when, "when"))));
-  return (lang === "en" ? LOOKS : LOOKS_JA)[look]!;
+  return (lang === "en" ? LOOKS : lang === "fr" ? LOOKS_FR : LOOKS_JA)[look]!;
 }
 
 /**
@@ -287,7 +290,7 @@ export function moonPhaseName(when: When, lang: "en" | "ja"): string {
  */
 export interface MoonCardData {
   time: Date;
-  phaseName: { en: string; ja: string };
+  phaseName: { en: string; ja: string; fr: string };
   ageDays: number;
   lunation: number;
   illumination: number;
@@ -376,7 +379,7 @@ export function moonCardData(when: When, options: { observer?: Observer } = {}):
   }
   return {
     time: date,
-    phaseName: { en: moonPhaseName(ms, "en"), ja: moonPhaseName(ms, "ja") },
+    phaseName: { en: moonPhaseName(ms, "en"), ja: moonPhaseName(ms, "ja"), fr: moonPhaseName(ms, "fr") },
     ageDays: moonAge(ms), lunation: moonLunation(ms), illumination: (1 + phaseCos) / 2, phaseAngle,
     magnitude: moonMagnitude(phaseAngle, distanceKm), distanceKm,
     angularDiameterArcsec: 7200 * DEG * Math.asin(MOON_MEAN_RADIUS_KM / distanceKm),

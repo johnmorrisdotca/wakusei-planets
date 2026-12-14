@@ -65,9 +65,9 @@ export function hostOf(id: BodyId): HostId | undefined {
 }
 
 /**
- * Read a body from what a reader or a page might write: its name in the package's lower case, in English or in Japanese, in any case.
+ * Read a body from what a reader or a page might write: its name in the package's lower case, in English, in Japanese or in French, in any case.
  *
- * @param text - `saturn`, `Saturn`, `土星`.
+ * @param text - `saturn`, `Saturn`, `土星`, `Saturne`.
  * @returns The body's name, or `undefined` when no body has it.
  *
  * @example
@@ -79,7 +79,7 @@ export function hostOf(id: BodyId): HostId | undefined {
  */
 export function findBody(text: string): BodyId | undefined {
   const wanted = text.trim().toLowerCase();
-  for (const id of HOP_ORDER) if (id === wanted || BODIES[id].name.en.toLowerCase() === wanted || BODIES[id].name.ja === text.trim()) return id;
+  for (const id of HOP_ORDER) if (id === wanted || BODIES[id].name.en.toLowerCase() === wanted || BODIES[id].name.ja === text.trim() || BODIES[id].name.fr.toLowerCase() === wanted) return id;
   return undefined;
 }
 

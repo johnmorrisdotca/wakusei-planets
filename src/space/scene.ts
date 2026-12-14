@@ -200,8 +200,8 @@ export interface RoadsterPath {
   positionAu(ms: number): Vec3;
   /** The span the path covers, in milliseconds since 1970. */
   record: { start: number; end: number };
-  /** The car's name, in English and Japanese. */
-  name: { en: string; ja: string };
+  /** The car's name, in English, Japanese and French. */
+  name: { en: string; ja: string; fr: string };
 }
 
 /** The orbiters as the view needs them: from `/orbiters`, loaded only when they are shown. */
@@ -216,14 +216,14 @@ export interface OrbiterSet {
   dim(id: string, ms: number): boolean;
   /** One trip round the body, in days; `null` for a craft with no path. */
   period(id: string): number | null;
-  name(id: string): { en: string; ja: string };
+  name(id: string): { en: string; ja: string; fr: string };
 }
 
 /** The asteroids of `/asteroids` as the view needs them: loaded only when they are shown. The bodies are in the data door's form, in the order of `ids`. */
 export interface AsteroidSet {
   ids: readonly string[];
   bodies: readonly SmallBody[];
-  name(id: string): { en: string; ja: string };
+  name(id: string): { en: string; ja: string; fr: string };
   /** The asteroid as a moving point to ride, round the Sun: kilometres and kilometres a second, ecliptic J2000 turned to the scene's axes. */
   point(id: string): RidePoint;
   /** A length to keep from it when going to it, in kilometres: a few times its measured size, 200 at the least. */
@@ -360,7 +360,7 @@ export interface SpaceModel {
   /** Off, every craft, or the ids asked for. */
   craftShow: null | "all" | readonly string[];
   craftIds: readonly string[];
-  craftNames: ((id: string, lang: "en" | "ja") => string) | null;
+  craftNames: ((id: string, lang: "en" | "ja" | "fr") => string) | null;
   craftPlaces: ((ms: number) => { id: string; au: [number, number, number] | null }[]) | null;
   /** What the last draw did with those craft. */
   craftDrawn: { count: number; status: Record<string, "drawn" | "outside">; drawn: string[] };

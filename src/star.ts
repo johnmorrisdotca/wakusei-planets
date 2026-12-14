@@ -97,7 +97,7 @@ export interface StarNumbers {
 export type StarStatus = "measured" | "estimated" | "derived" | "illustrative";
 
 /**
- * One part of a star's picture and how well it is known, with a sentence for a page to show in English and Japanese.
+ * One part of a star's picture and how well it is known, with a sentence for a page to show in English, Japanese and French.
  *
  * @example
  * ```ts
@@ -110,7 +110,7 @@ export type StarStatus = "measured" | "estimated" | "derived" | "illustrative";
 export interface StarPart {
   part: "temperature" | "colour" | "size" | "edge" | "surface" | "spots" | "rotation" | "shape" | "poles" | "prominences" | "glow" | "variability" | "inclination";
   status: StarStatus;
-  note: { en: string; ja: string };
+  note: { en: string; ja: string; fr: string };
 }
 
 /**
@@ -157,7 +157,7 @@ export interface StarLook {
   /** Which parts of the picture are measured, estimated, derived or illustrative. */
   parts: readonly StarPart[];
   /** The sentence for a page to show with the picture. */
-  disclaimer: { en: string; ja: string };
+  disclaimer: { en: string; ja: string; fr: string };
   /** The same numbers give the same key: the renderer keeps one drawing for each. */
   key: string;
 }
@@ -281,27 +281,30 @@ function features(cls: LuminosityClass, gran: number, activity: number, key: str
 const parts = (s: { temperatureK: number; radiusSun: number; cls: LuminosityClass; rotationDays: number | undefined; oblateness: number; inclinationDeg: number | undefined; speedUp: number | undefined; estimated: ReadonlySet<StarNumberName>; prominence: boolean; variable: { periodDays: number; amplitude: number } | undefined }): StarPart[] => {
   const known = (name: StarNumberName): StarStatus => (s.estimated.has(name) ? "estimated" : "measured");
   const ratio = s.radiusSun >= 10 ? Math.round(s.radiusSun).toLocaleString("en-US") : String(Number(s.radiusSun.toPrecision(3)));
+  const comma = (value: number): string => String(value).replace(".", ",");
+  const ratioFr = s.radiusSun >= 10 ? Math.round(s.radiusSun).toLocaleString("fr-CA") : comma(Number(s.radiusSun.toPrecision(3)));
   const out: StarPart[] = [
-    { part: "temperature", status: known("temperatureK"), note: { en: `Surface temperature: ${Math.round(s.temperatureK).toLocaleString("en-US")} K, as given.`, ja: `表面の温度: ${Math.round(s.temperatureK)} K (与えられた数字)。` } },
-    { part: "colour", status: "derived", note: { en: "Colour: a black body at that temperature, the way a camera shows it. It is not a spectrum.", ja: "色: その温度の黒体の色 (カメラで見た色)。スペクトルではありません。" } },
-    { part: "size", status: known("radiusSun"), note: { en: `Size: ${ratio} times the Sun's radius, as given.`, ja: `大きさ: 太陽の半径の${ratio}倍 (与えられた数字)。` } },
-    { part: "edge", status: "derived", note: { en: "Edge darkening: worked out from the temperature, roughly.", ja: "ふちの暗さ: 温度からおおよそ計算しています。" } },
-    { part: "surface", status: "illustrative", note: { en: `Surface texture: how coarse it is follows the luminosity class (${s.cls}); the pattern itself is invented.`, ja: `表面のもよう: 細かさは明るさの階級 (${s.cls}) で決めています。もようは作りものです。` } },
-    { part: "spots", status: "illustrative", note: { en: "Spots: how many follows the temperature and the class; where they are is invented. They are not observations.", ja: "黒点: 数は温度と階級から決めています。場所は作りものです。観測ではありません。" } },
+    { part: "temperature", status: known("temperatureK"), note: { en: `Surface temperature: ${Math.round(s.temperatureK).toLocaleString("en-US")} K, as given.`, ja: `表面の温度: ${Math.round(s.temperatureK)} K (与えられた数字)。`, fr: `Température de surface\u00a0: ${Math.round(s.temperatureK).toLocaleString("fr-CA")} K, valeur fournie.` } },
+    { part: "colour", status: "derived", note: { en: "Colour: a black body at that temperature, the way a camera shows it. It is not a spectrum.", ja: "色: その温度の黒体の色 (カメラで見た色)。スペクトルではありません。", fr: "Couleur\u00a0: celle d'un corps noir à cette température, telle qu'une caméra la montre. Ce n'est pas un spectre." } },
+    { part: "size", status: known("radiusSun"), note: { en: `Size: ${ratio} times the Sun's radius, as given.`, ja: `大きさ: 太陽の半径の${ratio}倍 (与えられた数字)。`, fr: `Taille\u00a0: ${ratioFr} fois le rayon du Soleil, valeur fournie.` } },
+    { part: "edge", status: "derived", note: { en: "Edge darkening: worked out from the temperature, roughly.", ja: "ふちの暗さ: 温度からおおよそ計算しています。", fr: "Assombrissement centre-bord\u00a0: calculé approximativement à partir de la température." } },
+    { part: "surface", status: "illustrative", note: { en: `Surface texture: how coarse it is follows the luminosity class (${s.cls}); the pattern itself is invented.`, ja: `表面のもよう: 細かさは明るさの階級 (${s.cls}) で決めています。もようは作りものです。`, fr: `Texture de la surface\u00a0: sa finesse suit la classe de luminosité (${s.cls}); le motif lui-même est inventé.` } },
+    { part: "spots", status: "illustrative", note: { en: "Spots: how many follows the temperature and the class; where they are is invented. They are not observations.", ja: "黒点: 数は温度と階級から決めています。場所は作りものです。観測ではありません。", fr: "Taches\u00a0: leur nombre suit la température et la classe; leur position est inventée. Ce ne sont pas des observations." } },
   ];
-  if (s.variable !== undefined) out.push({ part: "variability", status: s.estimated.has("variablePeriodDays") || s.estimated.has("variableAmplitude") ? "estimated" : "measured", note: { en: `Brightness: a period of ${Number(s.variable.periodDays.toPrecision(3))} days and a swing of ${s.variable.amplitude} either side of the mean. The smooth wave is invented.`, ja: `明るさ: 周期は${Number(s.variable.periodDays.toPrecision(3))}日、平均の上下への振れは${s.variable.amplitude}。なめらかな波は作りものです。` } });
-  if (s.inclinationDeg !== undefined) out.push({ part: "inclination", status: known("inclinationDeg"), note: { en: `Tilt: the axis leans toward you by ${Number(s.inclinationDeg.toPrecision(3))} degrees, as given. 90 looks straight at the pole.`, ja: `傾き: 軸がこちらへ${Number(s.inclinationDeg.toPrecision(3))}度傾いています (与えられた数字)。90度は極を正面から見ます。` } });
-  if (s.rotationDays === undefined) out.push({ part: "rotation", status: "illustrative", note: { en: "Turning: no rotation was given, so a slow turn is drawn.", ja: "自転: 数字がないので、ゆっくり回しています。" } });
+  if (s.variable !== undefined) out.push({ part: "variability", status: s.estimated.has("variablePeriodDays") || s.estimated.has("variableAmplitude") ? "estimated" : "measured", note: { en: `Brightness: a period of ${Number(s.variable.periodDays.toPrecision(3))} days and a swing of ${s.variable.amplitude} either side of the mean. The smooth wave is invented.`, ja: `明るさ: 周期は${Number(s.variable.periodDays.toPrecision(3))}日、平均の上下への振れは${s.variable.amplitude}。なめらかな波は作りものです。`, fr: `Luminosité\u00a0: une période de ${comma(Number(s.variable.periodDays.toPrecision(3)))} jours et une variation de ${comma(s.variable.amplitude)} de part et d'autre de la moyenne. La courbe lisse est inventée.` } });
+  if (s.inclinationDeg !== undefined) out.push({ part: "inclination", status: known("inclinationDeg"), note: { en: `Tilt: the axis leans toward you by ${Number(s.inclinationDeg.toPrecision(3))} degrees, as given. 90 looks straight at the pole.`, ja: `傾き: 軸がこちらへ${Number(s.inclinationDeg.toPrecision(3))}度傾いています (与えられた数字)。90度は極を正面から見ます。`, fr: `Inclinaison\u00a0: l'axe est penché vers vous de ${comma(Number(s.inclinationDeg.toPrecision(3)))} degrés, valeur fournie. À 90 degrés, on regarde le pôle de face.` } });
+  if (s.rotationDays === undefined) out.push({ part: "rotation", status: "illustrative", note: { en: "Turning: no rotation was given, so a slow turn is drawn.", ja: "自転: 数字がないので、ゆっくり回しています。", fr: "Rotation\u00a0: aucune période de rotation n'a été fournie, donc une rotation lente est dessinée." } });
   else {
     const times = s.speedUp === undefined ? "" : Math.round(s.speedUp).toLocaleString("en-US");
-    out.push({ part: "rotation", status: known("rotationDays"), note: { en: `Turning: one turn in ${Number(Math.abs(s.rotationDays).toPrecision(3))} days, shown ${times} times faster than real.`, ja: `自転: 1周${Number(Math.abs(s.rotationDays).toPrecision(3))}日。実際の${times}倍の速さで見せています。` } });
+    const timesFr = s.speedUp === undefined ? "" : Math.round(s.speedUp).toLocaleString("fr-CA");
+    out.push({ part: "rotation", status: known("rotationDays"), note: { en: `Turning: one turn in ${Number(Math.abs(s.rotationDays).toPrecision(3))} days, shown ${times} times faster than real.`, ja: `自転: 1周${Number(Math.abs(s.rotationDays).toPrecision(3))}日。実際の${times}倍の速さで見せています。`, fr: `Rotation\u00a0: un tour en ${comma(Number(Math.abs(s.rotationDays).toPrecision(3)))} jours, montré ${timesFr} fois plus vite que la réalité.` } });
   }
   if (s.oblateness > 0) {
-    out.push({ part: "shape", status: known("oblateness"), note: { en: `Shape: flattened by ${Number(s.oblateness.toPrecision(2))}, as given.`, ja: `形: ${Number(s.oblateness.toPrecision(2))}だけつぶれています (与えられた数字)。` } });
-    out.push({ part: "poles", status: "derived", note: { en: "Hotter poles and a darker equator (gravity darkening): worked out from the flattening.", ja: "極は熱く、赤道は暗い (重力暗化): つぶれ方から計算しています。" } });
+    out.push({ part: "shape", status: known("oblateness"), note: { en: `Shape: flattened by ${Number(s.oblateness.toPrecision(2))}, as given.`, ja: `形: ${Number(s.oblateness.toPrecision(2))}だけつぶれています (与えられた数字)。`, fr: `Aplatissement\u00a0: ${comma(Number(s.oblateness.toPrecision(2)))}, valeur fournie.` } });
+    out.push({ part: "poles", status: "derived", note: { en: "Hotter poles and a darker equator (gravity darkening): worked out from the flattening.", ja: "極は熱く、赤道は暗い (重力暗化): つぶれ方から計算しています。", fr: "Pôles plus chauds et équateur plus sombre (assombrissement gravitationnel)\u00a0: calculés à partir de l'aplatissement." } });
   }
-  if (s.prominence) out.push({ part: "prominences", status: "illustrative", note: { en: "Prominences and flares on the edge: drawn for looks on an active star, not observed.", ja: "ふちの炎 (プロミネンスやフレア): 活発な星に見た目のために描いています。観測ではありません。" } });
-  out.push({ part: "glow", status: "illustrative", note: { en: "The soft glow round the star is for looks, not a measurement.", ja: "星のまわりのやわらかい光は、見た目のための作りものです。" } });
+  if (s.prominence) out.push({ part: "prominences", status: "illustrative", note: { en: "Prominences and flares on the edge: drawn for looks on an active star, not observed.", ja: "ふちの炎 (プロミネンスやフレア): 活発な星に見た目のために描いています。観測ではありません。", fr: "Protubérances et éruptions sur le bord\u00a0: dessinées pour l'aspect sur une étoile active, non observées." } });
+  out.push({ part: "glow", status: "illustrative", note: { en: "The soft glow round the star is for looks, not a measurement.", ja: "星のまわりのやわらかい光は、見た目のための作りものです。", fr: "La lueur douce autour de l'étoile n'est là que pour l'aspect; ce n'est pas une mesure." } });
   return out;
 };
 
@@ -471,7 +474,7 @@ vec4 surface(vec3 p) {
   const look: BodyLook = { id: "sun", surface, emissive: true, limb, limbTint: tint, glow: { colour: glowColour, strength: 0.62 * corona * (1 + 0.5 * hot), spread, rim: 0.5 * corona, prominence, seed: (seedOf(key) % 1000) / 1000, ...(variable ? { variable } : {}) } };
   const facts: BodyFacts = {
     ...BODIES.sun,
-    name: { en: name, ja: name === "Star" ? "恒星" : name },
+    name: { en: name, ja: name === "Star" ? "恒星" : name, fr: name === "Star" ? "Étoile" : name },
     radiusKm: radiusSun * SUN_R_KM,
     flattening: oblateness,
     rotationHours: (rotationDays ?? SUN_DAYS) * 24,
@@ -500,7 +503,7 @@ vec4 surface(vec3 p) {
     facts,
     turn: { degreesPerSecond, speedUp },
     parts: lines,
-    disclaimer: { en: `${name}: drawn from its numbers, not a photo.`, ja: `${name}: 数字から描いた絵で、写真ではありません。` },
+    disclaimer: { en: `${name}: drawn from its numbers, not a photo.`, ja: `${name}: 数字から描いた絵で、写真ではありません。`, fr: `${name}\u00a0: dessin fait à partir de ses chiffres, pas une photo.` },
     key,
   };
 }

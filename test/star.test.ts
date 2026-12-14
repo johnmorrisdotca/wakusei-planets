@@ -201,7 +201,7 @@ test("the edge darkens less on a hot star, and every star glows in its own colou
   assert.equal(starLook(RIGEL).look.emissive, true);
 });
 
-test("honest: every part says how well it is known, in English and Japanese, and the invented ones are never called measured", () => {
+test("honest: every part says how well it is known, in English, Japanese and French, and the invented ones are never called measured", () => {
   const star = starLook(BETELGEUSE);
   const by = Object.fromEntries(star.parts.map((p) => [p.part, p.status]));
   assert.equal(by["temperature"], "measured");
@@ -213,6 +213,11 @@ test("honest: every part says how well it is known, in English and Japanese, and
   for (const p of star.parts) assert.ok(p.note.en.length > 8 && /[぀-ヿ一-鿿]/.test(p.note.ja), p.part);
   assert.match(star.disclaimer.en, /not a photo/);
   assert.match(star.disclaimer.ja, /写真ではありません/);
+  for (const p of star.parts) assert.ok(p.note.fr.length > 8 && p.note.fr !== p.note.en && !/[぀-ヿ一-鿿]/.test(p.note.fr), p.part);
+  assert.equal(star.disclaimer.fr, "Betelgeuse\u00a0: dessin fait à partir de ses chiffres, pas une photo.");
+  assert.equal(star.facts.name.fr, "Betelgeuse");
+  assert.equal(starLook({ temperatureK: 5772, radiusSun: 1 }).facts.name.fr, "Étoile");
+  assert.equal(star.parts.find((p) => p.part === "size")!.note.fr, "Taille\u00a0: 1\u00a0057 fois le rayon du Soleil, valeur fournie.");
 });
 
 test("the line drawing: an outline, cells and spots as line work, and the Sun and the orbits drawn round it to size", () => {
@@ -226,6 +231,11 @@ test("the line drawing: an outline, cells and spots as line work, and the Sun an
   const ja = starLineSvg(BETELGEUSE, { size: 320, lang: "ja" });
   assert.match(ja, /地球の軌道/);
   assert.match(ja, /太陽の1,057倍/);
+  const fr = starLineSvg(BETELGEUSE, { size: 320, lang: "fr" });
+  assert.match(fr, /Orbite de la Terre/);
+  assert.match(fr, /Orbite de Jupiter/);
+  assert.match(fr, /1\u00a0057 rayons solaires · 3\u00a0650 K · Iab/);
+  assert.match(fr, /aria-label="Betelgeuse\u00a0: dessin au trait, fait à partir de ses chiffres"/);
   // a star the size of the Sun has no ring of its own size, and a white dwarf beside the Sun is outlined in the Sun's ring
   assert.doesNotMatch(starLineSvg(STAR_SUN, { size: 320 }), />Sun</);
   assert.match(starLineSvg(DWARF, { size: 320, fill: 0.0079 }), />Sun</);

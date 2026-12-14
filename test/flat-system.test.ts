@@ -199,6 +199,11 @@ test("the names and colours: the car is the Tesla Roadster, the rest come from t
   assert.equal(systemName("halley", "en"), "Halley");
   assert.equal(systemName("voyager1", "ja"), "ボイジャー1号");
   assert.equal(systemName("zzz", "en"), "zzz");
+  assert.equal(systemName("roadster", "fr"), "Tesla Roadster");
+  assert.equal(systemName("earth", "fr"), "Terre");
+  assert.equal(systemName("sun", "fr"), "Soleil");
+  assert.equal(systemName("zzz", "fr"), "zzz");
+  for (const id of ["halley", "voyager1", "ceres"]) assert.ok(systemName(id, "fr").length > 0, id);
   assert.equal(systemColour("earth", "planets"), "#4fa3ff");
   assert.equal(systemColour("sun", "sun"), "#ffd54f");
   assert.deepEqual([...SYSTEM_RINGS].slice(0, 4), [1, 5, 10, 30]);
@@ -206,14 +211,25 @@ test("the names and colours: the car is the Tesla Roadster, the rest come from t
 
 test("the words: both languages have the same keys, the ones the flat maps share say what they say, and a missing key falls back", () => {
   assert.deepEqual(Object.keys(SYSTEM_WORDS.ja).sort(), Object.keys(SYSTEM_WORDS.en).sort());
+  assert.deepEqual(Object.keys(SYSTEM_WORDS.fr).sort(), Object.keys(SYSTEM_WORDS.en).sort());
+  const holes = (text: string): string[] => (text.match(/\{\w+\}/g) ?? []).sort();
+  for (const [key, text] of Object.entries(SYSTEM_WORDS.en)) {
+    assert.ok(SYSTEM_WORDS.fr[key]!.trim().length > 0, `fr.${key}`);
+    assert.deepEqual(holes(SYSTEM_WORDS.fr[key]!), holes(text), `fr.${key} keeps the places`);
+  }
+  assert.notEqual(SYSTEM_WORDS.fr["scaleNoteTrue"], SYSTEM_WORDS.en["scaleNoteTrue"]);
   for (const key of ["controls", "zoomIn", "zoomOut", "all", "layersFilter", "help", "nothing"]) {
     assert.equal(SYSTEM_WORDS.en[key] !== undefined, true, key);
   }
   for (const key of ["controls", "zoomIn", "zoomOut", "all", "layersFilter", "nothing"]) assert.equal(SYSTEM_WORDS.en[key], FLAT_WORDS.en[key], key);
   for (const key of ["controls", "zoomIn", "zoomOut", "all", "layersFilter", "nothing"]) assert.equal(SYSTEM_WORDS.ja[key], FLAT_WORDS.ja[key], key);
+  for (const key of ["controls", "zoomIn", "zoomOut", "all", "layersFilter", "nothing"]) assert.equal(SYSTEM_WORDS.fr[key], FLAT_WORDS.fr[key], key);
   assert.equal(saySystem("en", "shown", { n: 40 }), "40 bodies shown");
   assert.equal(saySystem("ja", "shown", { n: 40 }), "天体40個を表示中");
   assert.equal(saySystem("ja", "ring", { n: 5 }), "5 au");
+  assert.equal(saySystem("fr", "shown", { n: 40 }), "Corps affichés\u00a0: 40");
+  assert.equal(saySystem("fr", "ring", { n: 5 }), "5 ua");
+  assert.equal(saySystem("fr", "announceSun", { name: "Soleil" }), "Soleil, le Soleil, au centre de la carte");
   assert.equal(saySystem("en", "no such key"), "no such key");
   assert.equal(saySystem("en", "announceSun"), "{name}, the Sun, at the middle of the map");
 });

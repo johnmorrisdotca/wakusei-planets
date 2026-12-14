@@ -1,5 +1,6 @@
 // The marks of places laid over a view (`<wakusei-body>`, `<wakusei-space>`): one small quiet button for each place `placeMarks` chose, its name in a tip on hover, focus or touch, and a pick on a click or
 // Enter. The buttons are kept by the place's id from one draw to the next and only moved, so a turning body moves its marks without making them again. Nothing here draws the 3D picture or asks for a draw.
+import { placeName, placeTypeWord } from "../data/places-fr.data.ts";
 import type { Place, PlaceBody } from "../places.ts";
 import type { PlaceLayer, PlaceMark } from "../place-marks.ts";
 import { findLandingSite, flagCodeOf, type LandingSite } from "../landing-sites.ts";
@@ -27,23 +28,23 @@ const STYLE = `.wk-places{position:absolute;inset:0;pointer-events:none;overflow
 /** A body's radius on the screen, in CSS pixels, from which the landing sites' names are written beside their dots (when the `site-flags` attribute is on). */
 export const SITE_LABEL_FROM_PX = 110;
 
-const KIND_WORD: Record<Place["kind"], { en: string; ja: string }> = {
-  crewed: { en: "crewed landing", ja: "有人着陸" },
-  landing: { en: "lander", ja: "着陸機" },
-  rover: { en: "rover", ja: "探査車" },
-  crash: { en: "crash site", ja: "墜落地点" },
-  impact: { en: "impact site", ja: "衝突地点" },
-  entry: { en: "lost in the atmosphere", ja: "大気圏で消失" },
-  planned: { en: "planned landing", ja: "着陸予定" },
-  feature: { en: "feature", ja: "地形" },
-  hardware: { en: "hardware", ja: "機器・部品" },
+const KIND_WORD: Record<Place["kind"], { en: string; ja: string; fr: string }> = {
+  crewed: { en: "crewed landing", ja: "有人着陸", fr: "atterrissage habité" },
+  landing: { en: "lander", ja: "着陸機", fr: "atterrisseur" },
+  rover: { en: "rover", ja: "探査車", fr: "astromobile" },
+  crash: { en: "crash site", ja: "墜落地点", fr: "site d'écrasement" },
+  impact: { en: "impact site", ja: "衝突地点", fr: "site d'impact" },
+  entry: { en: "lost in the atmosphere", ja: "大気圏で消失", fr: "perdu dans l'atmosphère" },
+  planned: { en: "planned landing", ja: "着陸予定", fr: "atterrissage prévu" },
+  feature: { en: "feature", ja: "地形", fr: "relief" },
+  hardware: { en: "hardware", ja: "機器・部品", fr: "équipement ou pièce" },
 };
 
 /**
- * The short line under a place's name: what it is and when (a site's year, a planned landing's announced year, a feature's kind and size), in English or Japanese.
+ * The short line under a place's name: what it is and when (a site's year, a planned landing's announced year, a feature's kind and size), in English, Japanese or French.
  *
  * @param place - The place.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The line.
  *
  * @example
@@ -53,18 +54,19 @@ const KIND_WORD: Record<Place["kind"], { en: string; ja: string }> = {
  * console.log(placeLine({ id: "moon/x", kind: "crewed", name: { en: "X", ja: "X" }, lat: 0, lon: 0, date: "1969-07-20T20:17Z", source: { id: "nssdca", read: "2026-11-11" } }, "en"));
  * ```
  */
-export function placeLine(place: Place, lang: "en" | "ja"): string {
+export function placeLine(place: Place, lang: "en" | "ja" | "fr"): string {
   const ja = lang === "ja";
+  const fr = lang === "fr";
   if (place.kind === "feature") {
-    const word = place.feature?.typeWord[lang] ?? KIND_WORD.feature[lang];
+    const word = place.feature === undefined ? KIND_WORD.feature[lang] : placeTypeWord(place.feature.typeWord, lang);
     const km = place.feature?.diameterKm ?? 0;
-    return km > 0 ? `${word}${ja ? "、" : ", "}${Math.round(km).toLocaleString(ja ? "ja-JP" : "en")} km` : word;
+    return km > 0 ? `${word}${ja ? "、" : ", "}${Math.round(km).toLocaleString(ja ? "ja-JP" : fr ? "fr-CA" : "en")}${fr ? "\u00a0" : " "}km` : word;
   }
   const word = KIND_WORD[place.kind][lang];
   if (place.kind === "planned" && place.planned !== undefined) {
     const { date, dateOf } = place.planned;
     const year = date.slice(0, 4);
-    return ja ? `${word} (${dateOf === "launch" ? `${year}年打ち上げ` : `${year}年`})` : `${word}, ${dateOf === "launch" ? `launch ${year}` : year}`;
+    return ja ? `${word} (${dateOf === "launch" ? `${year}年打ち上げ` : `${year}年`})` : `${word}, ${dateOf === "launch" ? `${fr ? "lancement" : "launch"} ${year}` : year}`;
   }
   const year = place.date?.slice(0, 4);
   return year === undefined ? word : ja ? `${word}、${year}年` : `${word}, ${year}`;
@@ -138,7 +140,7 @@ export interface PlaceLayerView {
  * @param options - `lang` reads the view's language at the time a tip is shown; `pick` hears a chosen place.
  * @returns The layer.
  */
-export function createPlaceLayer(root: ShadowRoot, options: { lang(): "en" | "ja"; flags?(): boolean; pick(place: Place, site: LandingSite | undefined, at: { x: number; y: number }): void }): PlaceLayerView {
+export function createPlaceLayer(root: ShadowRoot, options: { lang(): "en" | "ja" | "fr"; flags?(): boolean; pick(place: Place, site: LandingSite | undefined, at: { x: number; y: number }): void }): PlaceLayerView {
   const style = document.createElement("style");
   style.textContent = STYLE;
   const box = document.createElement("div");
@@ -159,7 +161,7 @@ export function createPlaceLayer(root: ShadowRoot, options: { lang(): "en" | "ja
     if (entry === undefined) return;
     const lang = options.lang();
     const name = document.createElement("span");
-    name.textContent = entry.mark.place.name[lang];
+    name.textContent = placeName(entry.mark.place, lang);
     const line = document.createElement("small");
     line.textContent = placeLine(entry.mark.place, lang);
     const flag = options.flags?.() === true ? flagFor(entry.mark.place) : undefined;
@@ -256,7 +258,7 @@ export function createPlaceLayer(root: ShadowRoot, options: { lang(): "en" | "ja
     const taken: { x0: number; x1: number; y0: number; y1: number }[] = marks
       .filter((mark) => mark.label === true && (mark.fade ?? 1) > 0.2)
       .map((mark) => {
-        const halfWidth = Math.ceil(mark.place.name[lang].length * 3.7) + 5;
+        const halfWidth = Math.ceil(placeName(mark.place, lang).length * 3.7) + 5;
         return { x0: mark.x - halfWidth, x1: mark.x + halfWidth, y0: mark.y - 9, y1: mark.y + 9 };
       });
     const dots = marks.filter((mark) => mark.label !== true).map((mark) => ({ mark, x0: mark.x - 8, x1: mark.x + 8, y0: mark.y - 8, y1: mark.y + 8 }));
@@ -323,12 +325,12 @@ export function createPlaceLayer(root: ShadowRoot, options: { lang(): "en" | "ja
           entry.button.dataset.layer = mark.layer;
           if (mark.label === true) {
             entry.button.dataset.name = "1";
-            entry.button.textContent = mark.place.name[lang];
+            entry.button.textContent = placeName(mark.place, lang);
           } else {
             delete entry.button.dataset.name;
             entry.button.textContent = "";
           }
-          entry.button.setAttribute("aria-label", `${mark.place.name[lang]}, ${placeLine(mark.place, lang)}`);
+          entry.button.setAttribute("aria-label", `${placeName(mark.place, lang)}, ${placeLine(mark.place, lang)}`);
         }
         // a name for a place the page asked for stands in for its dot and takes the press as the dot does; a name only is the picture's, and takes no press
         const pure = mark.label === true && mark.nameOnly === true ? "1" : undefined;

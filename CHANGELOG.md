@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added French (`fr`, Canadian) to the names, labels and words of every element and function that took `en` or `ja`: `lang="fr"` or `lang="fr-CA"` on the elements, `lang: "fr"` in the options, a `fr` beside `en` and `ja` in the name and word tables (`BODIES`, `FLAT_WORDS`, `SPACECRAFT` and the rest), the printable colouring sheets, and the credit lines. Moons, comets, asteroids and places take their French names from small tables and use the English name where French has none. The demo's own words and the guides stay English and Japanese. / 要素や関数が使う名前、ラベル、文言に、フランス語 (`fr`) を追加しました。デモの文言とガイドは、これまでどおり英語と日本語です。
+
 ## [1.2.0] - 2026-12-12
 
 - Saving a picture (`toPng` and `toSvg` of the portrait and the line-up, and the Moon card's wallpapers) draws it on demand through kazoku-ui's `view.capture()`, so it works while the element is scrolled out of sight, and the scroll-into-view workarounds are gone (MODULES-2148). / 画像の保存（集合写真と大きさ比べの `toPng`・`toSvg`、月カードの壁紙）は、kazoku-ui の `view.capture()` を使い、保存するときにその場で描くようになりました。スクロールで画面の外に出ていても保存できるので、要素を画面内へスクロールしていた以前の回避策は取り除きました (MODULES-2148)。

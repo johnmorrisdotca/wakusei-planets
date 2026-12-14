@@ -110,3 +110,13 @@ test("the Moon's sky has no air and keeps the Earth as a disc; Mars's air is but
   assert.match(SHADOW_FRAGMENT, /uInk/);
   assert.doesNotMatch(SHADOW_FRAGMENT, /vec4\(0\.0, 0\.0, 0\.0/);
 });
+
+test("every standing-view site has a French name beside the English and the Japanese", () => {
+  for (const site of SURFACE_SITES) {
+    assert.ok(site.name.fr.length > 0, site.id);
+    assert.equal(site.name.fr.trim(), site.name.fr);
+  }
+  assert.equal(siteById("apollo-15")!.name.fr, "Apollo 15, Hadley et les Apennins");
+  assert.equal(siteById("chang-e-3")!.name.fr, "Chang'e 3 et Yutu, Mare Imbrium");
+  assert.equal(flatManifest(siteById("perseverance")!).name.fr, "Perseverance, Jezero");
+});

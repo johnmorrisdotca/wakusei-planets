@@ -212,7 +212,7 @@ async function printPoster(): Promise<void> {
       page: state.paper,
       orientation: "landscape",
       type: "normal",
-      language: lng,
+      language: lng === "fr" ? "en" : lng,
       brand: "Space Program X",
       packageName: lng === "ja" ? "Wakusei Planets 惑星" : "Wakusei Planets",
       title: say("lu_poster_title", { name: text?.name ?? "" }),

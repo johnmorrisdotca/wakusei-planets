@@ -56,6 +56,8 @@ test("the span starts where Horizons' record starts and ends on 2036-01-01", () 
   assert.equal(ROADSTER_START, (2458156.625 - 2440587.5) * 86_400_000);
   assert.equal(ROADSTER.name.ja, "スターマン");
   assert.equal(ROADSTER.car.ja, "テスラ・ロードスター");
+  assert.equal(ROADSTER.name.fr, "Starman");
+  assert.equal(ROADSTER.car.fr, "Tesla Roadster");
 });
 
 test("the rows are in time order, the first day's two hours apart and a step of days after day 10", () => {
@@ -235,7 +237,8 @@ test("the events: the launch first, then close approaches, perihelia and aphelia
   for (let i = 1; i < events.length; i += 1) assert.ok(events[i]!.date >= events[i - 1]!.date);
   const kinds = new Set(events.map((e) => e.kind));
   assert.deepEqual([...kinds].sort(), ["aphelion", "earth-approach", "launch", "mars-approach", "perihelion"]);
-  for (const e of events) assert.ok(e.name.en.length > 0 && e.name.ja.length > 0);
+  for (const e of events) assert.ok(e.name.en.length > 0 && e.name.ja.length > 0 && e.name.fr.length > 0);
+  assert.equal(events.find((e) => e.kind === "perihelion")!.name.fr, "Périhélie (le plus près du Soleil)");
   const sunSide = events.filter((e) => e.kind === "perihelion" || e.kind === "aphelion");
   sunSide.forEach((e, i) => {
     if (i > 0) assert.notEqual(e.kind, sunSide[i - 1]!.kind, "perihelion and aphelion alternate");

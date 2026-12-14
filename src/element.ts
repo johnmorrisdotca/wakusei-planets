@@ -151,7 +151,7 @@ const TEMPLATE = `<style>
  *
  * Attributes: `body` (a name, such as `jupiter`), `look` (`line`, `realistic` or `painted`), `size` (pixels across), `time` (`now` or an ISO date: the body as the Earth sees it then; leave it out for a portrait),
  * `tilt`, `pitch`, `phase` and `meridian` (a portrait's pose, degrees), `turn` (a portrait turns this many degrees a second; left out, 12 a second, backwards when the body is, and a date keeps its orientation and adds this turn; `live="off"` stays still unless this is set; `0` stays still; reduced motion keeps a quarter of it), `rate` (simulated seconds for each real second), `moons` (draw the planet's moons on their orbits),
- * `range` (planet radii the moons picture reaches), `scale-to` (draw to scale with another body), `span-km` (draw to scale: the half-width of the picture in kilometres, the same in every picture of a lineup), `live` (`always`, `hover` or `off`: when it takes the page's one WebGL context), `texture-base` (where the surface pictures are) and `lang` (`en` or `ja`).
+ * `range` (planet radii the moons picture reaches), `scale-to` (draw to scale with another body), `span-km` (draw to scale: the half-width of the picture in kilometres, the same in every picture of a lineup), `live` (`always`, `hover` or `off`: when it takes the page's one WebGL context), `texture-base` (where the surface pictures are) and `lang` (`en`, `ja` or `fr`).
  * A `body` that names a catalogue moon the package does not draw in full (such as `himalia`, or `S/2003 J 18`) is an estimated rock: the size is the catalogue radius, the shape is a guess from that id, and the picture says the shape is estimated. A size worked out from the brightness says so. Any other unknown name stays the Earth.
  *
  * It carries the shared view controls itself: a drag turns the body, two fingers pinch, Ctrl, Command or Alt with the wheel zooms (the plain wheel scrolls the page at Fit), the arrow keys, + and - and 0 work once it is focused.
@@ -188,7 +188,7 @@ export class WakuseiBody extends HTMLElement {
   #moonSelection: ReturnType<typeof import("./scene/body-moons.ts").bodyMoonSelection> | undefined;
   #moonSelectionKey = "";
   #moonPointer: { id: number; x: number; y: number } | undefined;
-  #moonPoints: { state: SceneState; dots: readonly { id: string; label: string; ja: string | null; at: Vec3; color: string }[] } | undefined;
+  #moonPoints: { state: SceneState; dots: readonly { id: string; label: string; ja: string | null; fr: string | null; at: Vec3; color: string }[] } | undefined;
   #state: WakuseiState = "line";
   #renderer: SharedRenderer<ThreeParts> | undefined;
   #release: (() => void) | undefined;
@@ -315,7 +315,7 @@ export class WakuseiBody extends HTMLElement {
     this.#door.book.enableSource(id, on);
   }
   /**
-   * The sources whose data is in the last drawn frame, the package's own first: the surface picture, the finer map tiles when a window of them is on the body, and each source of yours that gave tiles. `creditLine(credits, "en" | "ja")`
+   * The sources whose data is in the last drawn frame, the package's own first: the surface picture, the finer map tiles when a window of them is on the body, and each source of yours that gave tiles. `creditLine(credits, "en" | "ja" | "fr")`
    * from `@johnmorrisdotca/wakusei-planets/door` writes them as a line with the licences. `wakusei-creditschange` fires when this set changes (not at each frame) with `detail: { credits }`.
    */
   credits(): Credit[] {
@@ -525,7 +525,7 @@ export class WakuseiBody extends HTMLElement {
     }
     if (this.#placeLayer === undefined && this.shadowRoot !== null) {
       this.#placeLayer = createPlaceLayer(this.shadowRoot, {
-        lang: () => (this.getAttribute("lang") === "ja" ? "ja" : "en"),
+        lang: () => this.#lang(),
         flags: () => this.hasAttribute("site-flags"),
         pick: (place, site, at) => this.dispatchEvent(new CustomEvent("wakusei-place", { detail: { body, place, site, x: at.x, y: at.y }, bubbles: true, composed: true })),
       });
@@ -559,7 +559,7 @@ export class WakuseiBody extends HTMLElement {
       radiusPx: (Math.min(w, h) / 2) * (state.zoom / state.extent),
     };
     const open = size !== undefined || (this.#cutawayOn() && this.body !== "sun" && interiorOf(this.body) !== undefined);
-    const marks = marksToShow(this.#placeList.list, layers, view, facts.radiusKm, names, [], this.getAttribute("lang") === "ja" ? "ja" : "en").filter((mark) => !open || !inCutOpening(surfacePoint(view, mark.place.lat, mark.place.lon).point, size));
+    const marks = marksToShow(this.#placeList.list, layers, view, facts.radiusKm, names, [], this.#lang()).filter((mark) => !open || !inCutOpening(surfacePoint(view, mark.place.lat, mark.place.lon).point, size));
     this.#placeLayer.set(marks, (Math.min(w, h) / 2) * (state.zoom / state.extent));
   }
 
@@ -626,6 +626,7 @@ export class WakuseiBody extends HTMLElement {
       id: moon.id,
       label: moon.label,
       ja: moon.ja,
+      fr: moon.fr,
       at: module.bodyMoonPoint(catalogue, moon.host, catalogue.source.position(moon, catalogue.time)),
       color: moon.newest ? "#fff1a6" : moon.colors.group,
     }));
@@ -643,7 +644,7 @@ export class WakuseiBody extends HTMLElement {
     const radius = half * fit / state.extent;
     const centreX = box.left + box.width / 2 - half * state.panX;
     const centreY = box.top + box.height / 2 + half * state.panY;
-    const ja = this.getAttribute("lang") === "ja";
+    const lang = this.#lang();
     let best: { id: string; label: string } | undefined;
     let distance = 10;
     const pick = (id: string, label: string, [x, y, z]: Vec3, zoom: number): void => {
@@ -654,8 +655,8 @@ export class WakuseiBody extends HTMLElement {
         distance = gap;
       }
     };
-    for (const moon of this.#smallMoons(state)) pick(moon.id, (ja ? moon.ja : null) ?? moon.label, moon.at, state.zoom);
-    for (const moon of state.moons ?? []) pick(moon.id, BODIES[moon.id].name[ja ? "ja" : "en"], [moon.x, moon.y, moon.z], line ? 1 : state.zoom);
+    for (const moon of this.#smallMoons(state)) pick(moon.id, (lang === "ja" ? moon.ja : lang === "fr" ? moon.fr : null) ?? moon.label, moon.at, state.zoom);
+    for (const moon of state.moons ?? []) pick(moon.id, BODIES[moon.id].name[lang], [moon.x, moon.y, moon.z], line ? 1 : state.zoom);
     return best;
   }
 
@@ -1045,13 +1046,18 @@ export class WakuseiBody extends HTMLElement {
   #labelNow(): ({ text: string } & NameLabelOptions) | null {
     return this.#labelHeld === undefined ? (this.#labelHeld = this.#readLabel()).options : this.#labelHeld.options;
   }
+  #lang(): "en" | "ja" | "fr" {
+    const tag = (this.getAttribute("lang") ?? "").toLowerCase();
+    return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
+  }
+
   #labelKey(): string {
     return (this.#labelHeld ??= this.#readLabel()).key;
   }
   #readLabel(): { options: ({ text: string } & NameLabelOptions) | null; key: string } {
     const options = this.bodyLabel;
     if (options === null) return { options: null, key: "" };
-    const text = nameLabelText(this.#facts().name, this.getAttribute("lang") === "ja" ? "ja" : "en");
+    const text = nameLabelText(this.#facts().name, this.#lang());
     return { options: { ...options, text }, key: nameLabelKey(text, options) };
   }
 
@@ -1266,19 +1272,19 @@ export class WakuseiBody extends HTMLElement {
     panel.hidden = false;
     list.hidden = false;
     list.replaceChildren();
-    const lang = this.getAttribute("lang") === "ja" ? "ja" : "en";
+    const lang = this.#lang();
     const interior = this.hasAttribute("star") ? example?.interior : this.#interior();
     if (interior === undefined) {
       heading.hidden = true;
       const item = document.createElement("li");
       item.dataset.empty = "";
-      item.textContent = lang === "ja" ? "この天体の内部は、このパッケージには出典つきの数値がありません。" : "This body has no sourced interior in this package.";
+      item.textContent = lang === "ja" ? "この天体の内部は、このパッケージには出典つきの数値がありません。" : lang === "fr" ? "Ce paquet n'a, pour l'intérieur de ce corps, aucune valeur accompagnée d'une source." : "This body has no sourced interior in this package.";
       list.append(item);
       this.#fitCutaway();
       return;
     }
     heading.hidden = false;
-    heading.textContent = example === undefined ? interiorDepthHeading(lang) : (lang === "ja" ? "中心からの半径" : "Radius from the centre");
+    heading.textContent = example === undefined ? interiorDepthHeading(lang) : (lang === "ja" ? "中心からの半径" : lang === "fr" ? "Rayon à partir du centre" : "Radius from the centre");
     for (const row of rowsForInterior(interior, lang, example !== undefined)) {
       const item = document.createElement("li");
       item.dataset.layer = row.id;
@@ -1302,22 +1308,22 @@ export class WakuseiBody extends HTMLElement {
     if (example?.detail !== undefined) {
       const layers = interior.layers.slice(0, example.detail);
       const radiusKm = layers.at(-1)!.outerKm;
-      const label = lang === "ja" ? "中心核と水素燃焼殻の拡大図" : "Magnified core and hydrogen-burning shell";
+      const label = lang === "ja" ? "中心核と水素燃焼殻の拡大図" : lang === "fr" ? "Agrandissement du noyau et de la couche de combustion de l'hydrogène" : "Magnified core and hydrogen-burning shell";
       detail.innerHTML = interiorSectionSvg({ ...interior, radiusKm, layers }, label, { size: 112, fill: 0.94 });
       const caption = document.createElement("figcaption");
       const title = document.createElement("strong");
       title.textContent = label;
       const scale = document.createElement("span");
       scale.dataset.scale = "";
-      const edge = Number(radiusKm.toPrecision(3)).toLocaleString(lang === "ja" ? "ja-JP" : "en-CA");
+      const edge = Number(radiusKm.toPrecision(3)).toLocaleString(lang === "ja" ? "ja-JP" : lang === "fr" ? "fr-CA" : "en-CA");
       const percent = (100 * radiusKm / interior.radiusKm).toPrecision(2);
-      scale.textContent = lang === "ja" ? `中心から 0〜${edge} km（全半径の ${percent}%）` : `0–${edge} km from centre, inner ${percent}% of the radius`;
+      scale.textContent = lang === "ja" ? `中心から 0〜${edge} km（全半径の ${percent}%）` : lang === "fr" ? `De 0 à ${edge}\u00a0km du centre (${percent.replace(".", ",")}\u00a0% du rayon total)` : `0–${edge} km from centre, inner ${percent}% of the radius`;
       caption.append(title, scale);
       detail.append(caption);
     }
     let explanation = interior.note?.[lang];
     if (interior.body === "earth" && this.#cutSize() !== undefined) {
-      explanation = lang === "ja" ? "表面近くの明るい点は、模式的なマグマだまりを示します。" : "Bright pockets show illustrative magma near the surface.";
+      explanation = lang === "ja" ? "表面近くの明るい点は、模式的なマグマだまりを示します。" : lang === "fr" ? "Les poches claires montrent du magma, à titre d'illustration, près de la surface." : "Bright pockets show illustrative magma near the surface.";
     }
     if (explanation !== undefined) {
       const note = document.createElement("li");
@@ -1328,7 +1334,7 @@ export class WakuseiBody extends HTMLElement {
         source.href = interior.source.page;
         source.target = "_blank";
         source.rel = "noopener";
-        source.textContent = lang === "ja" ? "モデルの出典" : "Source model";
+        source.textContent = lang === "ja" ? "モデルの出典" : lang === "fr" ? "Source du modèle" : "Source model";
         note.append(" ", source);
       }
       list.append(note);
@@ -1418,28 +1424,40 @@ export class WakuseiBody extends HTMLElement {
     this.dataset.estimated = rock.id;
     if (note instanceof HTMLElement) {
       note.hidden = false;
-      note.textContent = this.getAttribute("lang") === "ja" ? rock.line.ja : rock.line.en;
-      note.title = this.getAttribute("lang") === "ja" ? rock.legend.ja : rock.legend.en;
+      const lang = this.#lang();
+      note.textContent = rock.line[lang];
+      note.title = rock.legend[lang];
     }
   }
 
   #label(): string {
     const star = this.#star();
-    const ja = this.getAttribute("lang") === "ja";
+    const lang = this.#lang();
+    const ja = lang === "ja";
+    const fr = lang === "fr";
     const rock = this.#estimate();
     if (rock !== null) {
+      if (fr) return `${rock.facts.name.fr}. ${rock.note.fr}`;
       const note = ja ? rock.note.ja : rock.note.en;
       return ja ? `${rock.label}。${note}` : `${rock.label}. ${note}`;
     }
     const f = star?.facts ?? BODIES[this.body];
     const size = this.#cutSize();
     if (size !== undefined) {
-      if (this.#isSection()) return ja ? `${f.name.ja}の断面` : `${f.name.en} cross-section`;
-      return ja ? `${f.name.ja}の${size === "half" ? "半分" : "4分の1"}を開いた図` : `${f.name.en}, ${size} cutaway`;
+      if (this.#isSection()) return ja ? `${f.name.ja}の断面` : fr ? `${f.name.fr}, coupe` : `${f.name.en} cross-section`;
+      return ja ? `${f.name.ja}の${size === "half" ? "半分" : "4分の1"}を開いた図` : fr ? `${f.name.fr}, vue écorchée (${size === "half" ? "moitié" : "quart"})` : `${f.name.en}, ${size} cutaway`;
     }
-    if (star !== undefined) return this.look === "line" ? (ja ? `${star.facts.name.ja}の線画。${star.disclaimer.ja}` : `${star.facts.name.en}, line drawing. ${star.disclaimer.en}`) : ja ? `${star.facts.name.ja}の陰影つきの絵。${star.disclaimer.ja}` : `${star.facts.name.en}, shaded star. ${star.disclaimer.en}`;
-    const looks = { line: ja ? "線画" : "line drawing", realistic: ja ? "表面の地図" : "painted surface", painted: ja ? "表面の地図" : "painted surface", illustrated: ja ? "イラスト" : "illustrated drawing" } as const;
-    return ja ? `${f.name.ja}の${looks[this.look]}` : `${f.name.en}, ${looks[this.look]}`;
+    if (star !== undefined) {
+      if (fr) return `${star.facts.name.fr}, ${this.look === "line" ? "dessin au trait" : "étoile ombrée"}. ${star.disclaimer.fr}`;
+      return this.look === "line" ? (ja ? `${star.facts.name.ja}の線画。${star.disclaimer.ja}` : `${star.facts.name.en}, line drawing. ${star.disclaimer.en}`) : ja ? `${star.facts.name.ja}の陰影つきの絵。${star.disclaimer.ja}` : `${star.facts.name.en}, shaded star. ${star.disclaimer.en}`;
+    }
+    const looks = {
+      line: ja ? "線画" : fr ? "dessin au trait" : "line drawing",
+      realistic: ja ? "表面の地図" : fr ? "surface peinte" : "painted surface",
+      painted: ja ? "表面の地図" : fr ? "surface peinte" : "painted surface",
+      illustrated: ja ? "イラスト" : fr ? "dessin illustré" : "illustrated drawing",
+    } as const;
+    return ja ? `${f.name.ja}の${looks[this.look]}` : `${f.name[lang]}, ${looks[this.look]}`;
   }
 
   #drawLine(): void {
@@ -1461,7 +1479,7 @@ export class WakuseiBody extends HTMLElement {
       if (star === undefined) return lineSvg(this.body, options);
       const interior = options.cutaway ? this.#interior() : undefined;
       if (interior === undefined) return starLineSvg(star, options);
-      const label = options.lang === "ja" ? `${star.facts.name.ja}の断面` : `${star.facts.name.en} cross-section`;
+      const label = options.lang === "ja" ? `${star.facts.name.ja}の断面` : options.lang === "fr" ? `${star.facts.name.fr}, coupe` : `${star.facts.name.en} cross-section`;
       return interiorSectionSvg(interior, label, options);
     };
     const catalogueMoons = scene.moonCatalogue === undefined ? undefined : this.#lineCatalogue(scene);
@@ -1473,7 +1491,7 @@ export class WakuseiBody extends HTMLElement {
       moonOrbits: scene.moonOrbits,
       catalogueMoons,
       fill: scaleTo !== null || this.hasAttribute("span-km") || this.getAttribute("fit") !== "tight" || this.#isSection() ? this.#fill() : undefined,
-      lang: this.getAttribute("lang") === "ja" ? "ja" : undefined,
+      lang: this.#lang() === "en" ? undefined : this.#lang(),
       labels: this.getAttribute("labels") === "off" || this.moons === "all" ? false : undefined,
       stroke: stroke || undefined,
       paper: paper || undefined,

@@ -29,6 +29,10 @@ test("the chart draws every moon of Jupiter, larger when the moon is, and higher
   assert.ok(near > far, "the nearest moons sit closest to Jupiter");
   const himalia = chart.legend.find((entry) => entry.id === "himalia")!;
   assert.equal(himalia.names.ja, "ヒマリア群");
+  assert.equal(himalia.names.fr, "Groupe d'Himalia");
+  assert.equal(chart.planet.fr, "Jupiter");
+  assert.equal(chart.dots.find((dot) => dot.id === "europa")!.fr, "Europe");
+  assert.equal(chart.dots.find((dot) => dot.id === "himalia")!.fr, null);
   assert.ok(chart.dots.filter((dot) => dot.estimated).length > 0);
   assert.equal(chart.legend.reduce((sum, entry) => sum + entry.count, 0), chart.count);
 });

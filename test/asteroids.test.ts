@@ -68,7 +68,7 @@ test("no id or number twice, and none of the bodies the package already has", ()
 test("every record is complete: names in both languages, an ellipse, a source, a year, a kind that agrees with the orbit", () => {
   for (const a of ASTEROIDS) {
     const el = a.elements;
-    assert.ok(a.name.en.length > 0 && a.name.ja.length > 0, a.id);
+    assert.ok(a.name.en.length > 0 && a.name.ja.length > 0 && a.name.fr !== undefined && a.name.fr.length > 0, a.id);
     assert.ok(a.source.startsWith("JPL"), a.id);
     assert.ok(el.a > 0 && el.e >= 0 && el.e < 1 && Math.abs(el.q - el.a * (1 - el.e)) < 1e-9, `${a.id}: an ellipse with a consistent perihelion`);
     assert.ok(Math.abs(el.n - 360 / (Math.sqrt(el.a ** 3) * 365.256363)) / el.n < 1e-4, `${a.id}: the mean motion matches the axis`);
@@ -110,6 +110,9 @@ test("known records: names, years, sizes, groups, hazard flags and missions as t
   assert.deepEqual(findAsteroid("Kamo`oalewa")!.missions, [{ name: "Tianwen-2", year: 2026 }]);
   assert.equal(findAsteroid("1998 KY26")!.missions[0]!.planned, true);
   assert.equal(findAsteroid("Mani")!.name.ja, "マーニ");
+  assert.equal(findAsteroid("juno")!.name.fr, "Junon");
+  assert.equal(findAsteroid("hygiea")!.name.fr, "Hygie");
+  assert.equal(findAsteroid("itokawa")!.name.fr, "Itokawa");
   assert.equal(findAsteroid("Varuna")!.diameterKm, 900, "the database's value, with the note that it is old");
   assert.match(findAsteroid("Varuna")!.note!, /670 km/);
   assert.equal(findAsteroid("2024 YR4")!.name.en, "2024 YR4");
@@ -130,6 +133,8 @@ test("findAsteroid reads an id, a number, a designation, an English or a Japanes
   assert.equal(findAsteroid("Steins")!.number, 2867);
   assert.equal(findAsteroid("Šteins"), findAsteroid("steins"));
   assert.equal(findAsteroid("2024 yr4")!.id, "2024-yr4");
+  assert.equal(findAsteroid("Junon"), findAsteroid("juno"));
+  assert.equal(findAsteroid("Cybèle"), findAsteroid("cybele"));
   for (const q of ["", "   ", "nothing", "ceres", "Pluto", 0, -1, 1.5]) assert.equal(findAsteroid(q), undefined, String(q));
 });
 

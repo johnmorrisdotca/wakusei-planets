@@ -2,6 +2,7 @@
 // The same id always builds the same rock. A full moon (one in the body's table) is not one of these. Nothing here draws; the element asks.
 import { BODIES, type BodyFacts, type HostId } from "../facts.ts";
 import { ESTIMATED_MOONS, type EstimatedMoonRow } from "../data/estimated-moons.ts";
+import { MOON_NAMES_FR } from "../data/moon-names-fr.data.ts";
 import type { BodyLook } from "./look.ts";
 import { shapeRadii, type ShapeTable } from "./shape.ts";
 
@@ -28,11 +29,11 @@ export interface EstimatedRock {
   facts: BodyFacts;
   look: BodyLook;
   /** The words under the picture: the shape is always a guess, and a derived or unknown size says so. */
-  note: { en: string; ja: string };
+  note: { en: string; ja: string; fr: string };
   /** The short line drawn on the picture: the catalogue name and a star. The longer `note` is the accessible name. */
-  line: { en: string; ja: string };
+  line: { en: string; ja: string; fr: string };
   /** One line for a picture that shows estimated moons: what the star means. */
-  legend: { en: string; ja: string };
+  legend: { en: string; ja: string; fr: string };
   /** The guessed shape. The same object every time for this rock. */
   table: ShapeTable;
 }
@@ -213,10 +214,10 @@ export function rockSpread(seed: number, radiusKm: number): number {
   return high / low;
 }
 
-function notes(size: EstimatedSize): { en: string; ja: string } {
-  if (size === "derived") return { en: "Shape estimated. Size estimated from brightness.", ja: "形は推定。大きさは明るさからの推定" };
-  if (size === "unknown") return { en: "Shape estimated. Size unknown.", ja: "形は推定。大きさは不明" };
-  return { en: "Shape estimated.", ja: "形は推定" };
+function notes(size: EstimatedSize): { en: string; ja: string; fr: string } {
+  if (size === "derived") return { en: "Shape estimated. Size estimated from brightness.", ja: "形は推定。大きさは明るさからの推定", fr: "Forme estimée. Taille estimée d'après la luminosité." };
+  if (size === "unknown") return { en: "Shape estimated. Size unknown.", ja: "形は推定。大きさは不明", fr: "Forme estimée. Taille inconnue." };
+  return { en: "Shape estimated.", ja: "形は推定", fr: "Forme estimée." };
 }
 
 let byKey: Map<string, EstimatedMoonRow> | undefined;
@@ -233,6 +234,7 @@ const cache = new Map<string, EstimatedRock>();
 function build(row: EstimatedMoonRow): EstimatedRock {
   const [id, hostName, label, tenths, sizeCode, albedoThousandths] = row;
   const host = hostName as HostId;
+  const labelFr = Object.hasOwn(MOON_NAMES_FR, id) ? (MOON_NAMES_FR[id] as string) : label;
   const sizeFrom: EstimatedSize = SIZES[sizeCode];
   const radiusKm = tenths > 0 ? tenths / 10 : 1;
   const albedo = albedoThousandths < 0 ? null : albedoThousandths / 1000;
@@ -244,7 +246,7 @@ function build(row: EstimatedMoonRow): EstimatedRock {
     id: host,
     kind: "moon",
     parent: host,
-    name: { en: label, ja: label },
+    name: { en: label, ja: label, fr: labelFr },
     radiusKm,
     flattening: 0,
     tiltDeg: 0,
@@ -263,7 +265,7 @@ function build(row: EstimatedMoonRow): EstimatedRock {
     rock: { seed: (seed % 10000) / 100, dark: paint.dark, light: paint.light },
     shape: () => Promise.resolve(table),
   };
-  return { id, host, label, radiusKm, sizeFrom, albedo, tone, colour: paint.colour, seed, facts, look, note: notes(sizeFrom), line: { en: `${label}*`, ja: `${label}*` }, legend: { en: "* shape or size estimated", ja: "* 形や大きさは推定" }, table };
+  return { id, host, label, radiusKm, sizeFrom, albedo, tone, colour: paint.colour, seed, facts, look, note: notes(sizeFrom), line: { en: `${label}*`, ja: `${label}*`, fr: `${labelFr}*` }, legend: { en: "* shape or size estimated", ja: "* 形や大きさは推定", fr: "* forme ou taille estimée" }, table };
 }
 
 /**

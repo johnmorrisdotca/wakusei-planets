@@ -3,11 +3,13 @@
 // themselves are the entry points `/places/<body>`, so a page pays only for the body it shows.
 import { apparent } from "./ephemeris.ts";
 import { BODIES, type BodyId } from "./facts.ts";
+import { placeName } from "./data/places-fr.data.ts";
 import { PLACE_MEAN_RADII, shapeHalfRangeKm } from "./place-radii.ts";
 import { cross, dot, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 
 export type { When } from "./when.ts";
+export { placeName, placeTypeWord } from "./data/places-fr.data.ts";
 export { layerOf, MARK_RULES, PLACE_LAYERS, marksToShow, placeMarks, placeRank, type Obstacle, pointUnder, readPlaceLayers, readSurfaceNames, spotView, surfacePoint, turnToPlace, type PlaceLayer, type PlaceMark, type SpotView, type SurfaceSpot, type SurfaceView } from "./place-marks.ts";
 
 /**
@@ -43,7 +45,7 @@ export interface Place {
   /** `<body>/<slug>`, unique on the body. */
   id: string;
   kind: PlaceKind;
-  /** The name in English and Japanese (a feature's Japanese name is its IAU name, which is Latin). */
+  /** The name in English and Japanese (a feature's Japanese name is its IAU name, which is Latin). The French name is `placeName(place, "fr")`: a site's name in French where it has translatable words, else the English one. */
   name: { en: string; ja: string };
   lat: number;
   lon: number;
@@ -70,7 +72,7 @@ export interface Place {
   famous?: true;
   /** For a feature on a body beyond the Moon and Mars: where the Gazetteer says the name comes from (in English). */
   origin?: string;
-  /** For a feature: the IAU type and a plain word for it, the size in kilometres (0 where the Gazetteer gives none), and the date the name was approved. */
+  /** For a feature: the IAU type and a plain word for it (in French, `placeTypeWord(typeWord, "fr")`), the size in kilometres (0 where the Gazetteer gives none), and the date the name was approved. */
   feature?: { type: string; typeWord: { en: string; ja: string }; diameterKm: number; approved: string };
   /** For a planned landing: the announced date (a year, or a year and month, as the page gives it), whether that date is the `launch` or the `landing`, its state (`slipped` where the agency's own pages have moved it later), and the date the announcement was read. */
   planned?: { date: string; dateOf: "launch" | "landing"; status: "announced" | "slipped" | "cancelled"; read: string };
@@ -159,10 +161,10 @@ export function placesOfKind(places: readonly Place[], ...kinds: readonly PlaceK
 }
 
 /**
- * A place by its id, or by its name in English or Japanese in any case, or `undefined`.
+ * A place by its id, or by its name in English, Japanese or French in any case, or `undefined`.
  *
  * @param places - A body's list.
- * @param text - `moon/apollo-11-lunar-module`, `Apollo 11 lunar module`, `Mare Imbrium`, `嫦娥4号`.
+ * @param text - `moon/apollo-11-lunar-module`, `Apollo 11 lunar module`, `module lunaire d'Apollo 11`, `Mare Imbrium`, `嫦娥4号`.
  * @returns The place, or `undefined` when none matches.
  *
  * @example
@@ -176,7 +178,7 @@ export function placesOfKind(places: readonly Place[], ...kinds: readonly PlaceK
 export function findPlace(places: readonly Place[], text: string): Place | undefined {
   if (typeof text !== "string") return undefined;
   const wanted = text.trim().toLowerCase();
-  return places.find((place) => place.id === wanted || place.name.en.toLowerCase() === wanted || place.name.ja === text.trim());
+  return places.find((place) => place.id === wanted || place.name.en.toLowerCase() === wanted || place.name.ja === text.trim() || placeName(place, "fr").toLowerCase() === wanted);
 }
 
 /**

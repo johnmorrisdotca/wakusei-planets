@@ -1,10 +1,10 @@
-// What the line-up says about each body and where it puts the words: a radius in Suns and kilometres with its error and its source, in English or Japanese, and a plan of labels that never overlap.
+// What the line-up says about each body and where it puts the words: a radius in Suns and kilometres with its error and its source, in English, Japanese or French, and a plan of labels that never overlap.
 // The words are SVG, so the same markup labels the live picture, the saved image and the printed poster. Pure: strings and numbers, no DOM.
 import type { LineupBody } from "./data.ts";
 import type { LineupDot } from "./layout.ts";
 
 /**
- * The two languages of the words: `en` and `ja`.
+ * The languages of the words: `en`, `ja` and `fr`.
  *
  * @example
  * ```ts
@@ -14,23 +14,25 @@ import type { LineupDot } from "./layout.ts";
  * console.log(lang);
  * ```
  */
-export type LineupLang = "en" | "ja";
+export type LineupLang = "en" | "ja" | "fr";
 
-const group = (value: number): string => value.toLocaleString("en-US");
+const group = (value: number, lang: LineupLang): string => value.toLocaleString(lang === "fr" ? "fr-CA" : "en-US");
+
+const decimal = (text: string, lang: LineupLang): string => (lang === "fr" ? text.replace(".", ",") : text);
 
 /** A radius in Suns with as many places as its error deserves: whole above 100, one decimal above 10, two or three below, and three figures for a planet. */
-function suns(value: number, error: number): string {
-  if (value >= 100) return group(Math.round(value));
-  if (value >= 10) return group(Number(value.toFixed(1)));
-  if (value >= 1) return String(Number(value.toFixed(error > 0 && error < 0.01 ? 3 : 2)));
-  return String(Number(value.toPrecision(3)));
+function suns(value: number, error: number, lang: LineupLang): string {
+  if (value >= 100) return group(Math.round(value), lang);
+  if (value >= 10) return group(Number(value.toFixed(1)), lang);
+  if (value >= 1) return decimal(String(Number(value.toFixed(error > 0 && error < 0.01 ? 3 : 2))), lang);
+  return decimal(String(Number(value.toPrecision(3))), lang);
 }
 
 /**
- * A length in kilometres in words: grouped digits up to a million (up to a hundred million in Japanese), then `735 million km` or `7.35億 km`, and `billion` above a thousand million.
+ * A length in kilometres in words: grouped digits up to a million (up to a hundred million in Japanese), then `735 million km`, `7.35億 km` or `735 millions de km`, and `billion` (`milliards de km`) above a thousand million.
  *
  * @param km - The length in kilometres.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The text.
  *
  * @example
@@ -41,16 +43,23 @@ function suns(value: number, error: number): string {
  * ```
  */
 export function lineupKm(km: number, lang: LineupLang): string {
-  if (lang === "ja") return km >= 1e8 ? `${Number((km / 1e8).toPrecision(3))}億 km` : `${group(Math.round(km))} km`;
+  if (lang === "ja") return km >= 1e8 ? `${Number((km / 1e8).toPrecision(3))}億 km` : `${group(Math.round(km), lang)} km`;
+  if (lang === "fr") {
+    const billions = Number((km / 1e9).toPrecision(3));
+    const millions = Number((km / 1e6).toPrecision(3));
+    if (km >= 1e9) return `${decimal(String(billions), lang)} ${billions < 2 ? "milliard" : "milliards"} de km`;
+    if (km >= 1e6) return `${decimal(String(millions), lang)} ${millions < 2 ? "million" : "millions"} de km`;
+    return `${group(Math.round(km), lang)} km`;
+  }
   if (km >= 1e9) return `${Number((km / 1e9).toPrecision(3))} billion km`;
   if (km >= 1e6) return `${Number((km / 1e6).toPrecision(3))} million km`;
-  return `${group(Math.round(km))} km`;
+  return `${group(Math.round(km), lang)} km`;
 }
 
 /** The error: `±0.2`, `+228 -162` (with a true minus), or nothing when there is none. */
-function error(minus: number, plus: number): string {
+function error(minus: number, plus: number, lang: LineupLang): string {
   if (minus === 0 && plus === 0) return "";
-  const fmt = (v: number): string => (v >= 10 ? group(Math.round(v)) : String(Number(v.toPrecision(2))));
+  const fmt = (v: number): string => (v >= 10 ? group(Math.round(v), lang) : decimal(String(Number(v.toPrecision(2))), lang));
   return Math.abs(minus - plus) < 1e-9 ? `±${fmt(plus)}` : `+${fmt(plus)} −${fmt(minus)}`;
 }
 
@@ -67,7 +76,7 @@ function error(minus: number, plus: number): string {
  */
 export interface LineupText {
   name: string;
-  /** `1,057 Suns (+228 −162)`, or in Japanese `太陽の1,057倍 (+228 −162)`. */
+  /** `1,057 Suns (+228 −162)`, in Japanese `太陽の1,057倍 (+228 −162)`, in French `1 057 rayons solaires (+228 −162)`. */
   radius: string;
   /** `735 million km`. */
   km: string;
@@ -85,7 +94,7 @@ export interface LineupText {
  * The words for a body: its name, radius in Suns with the error, radius in kilometres, the source and (for a star) how the radius was got and what the literature disagrees about.
  *
  * @param body - A body from `lineupBodies`.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The words.
  *
  * @example
@@ -97,17 +106,18 @@ export interface LineupText {
  * ```
  */
 export function lineupText(body: LineupBody, lang: LineupLang): LineupText {
-  const err = error(body.minus, body.plus);
-  const value = suns(body.radiusSun, Math.max(body.minus, body.plus));
+  const err = error(body.minus, body.plus, lang);
+  const value = suns(body.radiusSun, Math.max(body.minus, body.plus), lang);
   const row = body.row;
   const estimated = row !== undefined && (row.basis === "luminosity" || row.basis === "weak-distance");
-  const radius = lang === "ja" ? `太陽の${value}倍${err === "" ? "" : ` (${err})`}` : `${value} ${value === "1" ? "Sun" : "Suns"}${err === "" ? "" : ` (${err})`}`;
-  const cite = row === undefined ? (lang === "ja" ? "IAU・NASAの値 (赤道半径)" : "IAU and NASA (equatorial radius)") : row.cite;
+  const unit = lang === "fr" ? (Number(value.replace(/[^\d,]/g, "").replace(",", ".")) < 2 ? "rayon solaire" : "rayons solaires") : value === "1" ? "Sun" : "Suns";
+  const radius = lang === "ja" ? `太陽の${value}倍${err === "" ? "" : ` (${err})`}` : `${value} ${unit}${err === "" ? "" : ` (${err})`}`;
+  const cite = row === undefined ? (lang === "ja" ? "IAU・NASAの値 (赤道半径)" : lang === "fr" ? "UAI et NASA (rayon équatorial)" : "IAU and NASA (equatorial radius)") : row.cite;
   return {
     name: body.name[lang],
     radius,
     km: lineupKm(body.radiusKm, lang),
-    source: estimated ? `${cite} · ${lang === "ja" ? "推定" : "estimated"}` : cite,
+    source: estimated ? `${cite} · ${lang === "ja" ? "推定" : lang === "fr" ? "estimé" : "estimated"}` : cite,
     method: row?.method[lang] ?? "",
     note: row?.note?.[lang] ?? "",
     estimated,
@@ -145,7 +155,7 @@ export interface LineupLabel {
  * @param dots - The bodies on the picture (`lineupProject`).
  * @param width - The picture's width in pixels.
  * @param height - The picture's height in pixels.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @param options - `font` (pixels, 12 by default), `keep` (the id of a body whose label is never dropped).
  * @returns The labels and the rings (`rings`: a centre and a radius for each body under 6 pixels across).
  *

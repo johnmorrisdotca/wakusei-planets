@@ -1,9 +1,12 @@
 // The printable page of a colouring sheet: kazoku-ui's print sheet (header with the brand, the package, the title and a Name box; footer with credits, version and a QR code back to the demo)
 // around the sheet's one SVG. Needs a DOM; the picture itself (`kidsSvg`) does not.
-import { buildSheet, printCss, type Layout, type PageName } from "@johnmorrisdotca/kazoku-ui/print";
+import { buildSheet, printCss, type Layout, type PageName, type PrintWords } from "@johnmorrisdotca/kazoku-ui/print";
 import { VERSION } from "../version.ts";
 import { SAY, kidsName, type KidsSheet, type Lang } from "./data.ts";
 import { kidsOrientation, kidsRoom, kidsSvg } from "./svg.ts";
+
+/** The words of the page's header and footer in French, for kazoku-ui's print layout, which has English and Japanese of its own. */
+const FRENCH_WORDS: Partial<PrintWords> = { name: "Nom\u00a0:", version: "Version", date: "Date", address: "Adresse", page: "Page {n} de {total}", button: "Imprimer / enregistrer en PDF", qr: "Code QR de l'adresse" };
 
 /** Where the sheets are on the web: the demo's address, and the QR code on each sheet leads to its own. */
 export const KIDS_ADDRESS = "https://johnmorrisdotca.github.io/wakusei-planets/kids.html";
@@ -15,7 +18,7 @@ export const KIDS_ADDRESS = "https://johnmorrisdotca.github.io/wakusei-planets/k
  * ```ts
  * import { type KidsOptions } from "@johnmorrisdotca/wakusei-planets/sheets";
  *
- * const options: KidsOptions = { page: "letter", language: "ja" };
+ * const options: KidsOptions = { page: "letter", language: "fr" };
  * console.log(options.page);
  * ```
  */
@@ -30,7 +33,7 @@ export interface KidsOptions {
 }
 
 /**
- * The layout of a sheet, to give kazoku-ui's `printCss`: its paper, its turn (the lineup lies on its side), large type for children and the language.
+ * The layout of a sheet, to give kazoku-ui's `printCss`: its paper, its turn (the lineup lies on its side), large type for children and the language (kazoku-ui's own print words are English and Japanese, so a French sheet's layout is the English one and `kidsSheet` brings the French words).
  * @param id - A body with a sheet, or `lineup`.
  * @param options - The paper and the language.
  * @returns The layout.
@@ -42,7 +45,7 @@ export interface KidsOptions {
  * console.log(kidsLayout("lineup", { page: "letter" }));
  * ```
  */
-export const kidsLayout = (id: KidsSheet, options: KidsOptions = {}): Partial<Layout> => ({ page: options.page ?? "a4", orientation: kidsOrientation(id), type: "kid", language: options.language ?? "en" });
+export const kidsLayout = (id: KidsSheet, options: KidsOptions = {}): Partial<Layout> => ({ page: options.page ?? "a4", orientation: kidsOrientation(id), type: "kid", language: options.language === "ja" ? "ja" : "en" });
 
 /** A sheet's title: the body's name, or for the lineup its own. */
 export const kidsTitle = (id: KidsSheet, lang: Lang): string => (id === "lineup" ? SAY[lang].lineup : kidsName(id, lang));
@@ -81,6 +84,7 @@ export function kidsSheet(id: KidsSheet, options: KidsOptions = {}): HTMLElement
     date: options.date ?? new Date(),
     address: options.address ?? `${KIDS_ADDRESS}?sheet=${id}`,
     pages: [holder],
+    ...(lang === "fr" ? { words: FRENCH_WORDS } : {}),
   });
   holder.innerHTML = kidsSvg(id, { ...roomOf(sheet, layout, kidsRoom(layout.page!, layout.orientation)), lang });
   return sheet;

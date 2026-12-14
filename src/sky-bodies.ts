@@ -120,7 +120,7 @@ export interface SkyHorizontal {
  */
 export interface SkyBody {
   id: SkyBodyId;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   kind: "star" | "moon" | "planet" | "dwarf";
   /**
    * Whether the figures hold to the stated accuracy: `true` for every body inside the range the call accepts, except Pluto outside its fitted table (1800 to 2199), where its place comes from an approximate
@@ -220,7 +220,7 @@ function planetMagnitude(id: SkyBodyId, i: number, r: number, delta: number, hel
 
 function bodyAt(id: SkyBodyId, ms: number, observer: Observer | undefined): SkyBody {
   const facts = BODIES[id];
-  const base = { id, name: { en: facts.name.en, ja: facts.name.ja } };
+  const base = { id, name: { en: facts.name.en, ja: facts.name.ja, fr: facts.name.fr } };
   let equatorial: Equatorial;
   let j2000: Vec;
   let body: Omit<SkyBody, "horizontal" | "aboveHorizon" | "id" | "name" | "accurate" | "eclipticDate">;

@@ -27,14 +27,14 @@ const RECORD_START = utcOfTerrestrial(ROADSTER_START);
 const RECORD_END = utcOfTerrestrial(ROADSTER_START + SPAN_SECONDS * 1000);
 
 /**
- * The names of a thing in English and Japanese.
+ * The names of a thing in English, Japanese and French.
  *
  * @example
  * ```ts
  * import { ROADSTER, type RoadsterName } from "@johnmorrisdotca/wakusei-planets/roadster";
  *
  * const name: RoadsterName = ROADSTER.name;
- * console.log(name.en, name.ja);
+ * console.log(name.en, name.ja, name.fr);
  * ```
  */
 export interface RoadsterName {
@@ -42,6 +42,8 @@ export interface RoadsterName {
   en: string;
   /** The name in Japanese. */
   ja: string;
+  /** The name in French. */
+  fr: string;
 }
 
 /**
@@ -55,10 +57,10 @@ export interface RoadsterName {
  * ```
  */
 export const ROADSTER = {
-  /** The mannequin at the wheel, in English and Japanese. */
-  name: { en: "Starman", ja: "スターマン" },
-  /** The car, in English and Japanese. */
-  car: { en: "Tesla Roadster", ja: "テスラ・ロードスター" },
+  /** The mannequin at the wheel, in English, Japanese and French. */
+  name: { en: "Starman", ja: "スターマン", fr: "Starman" },
+  /** The car, in English, Japanese and French. */
+  car: { en: "Tesla Roadster", ja: "テスラ・ロードスター", fr: "Tesla Roadster" },
   /** The launch, in milliseconds since 1970 (UTC): the first flight of the Falcon Heavy, 2018-02-06 20:45, from launch complex 39A of the Kennedy Space Center. */
   launch: LAUNCH,
   /** The number JPL Horizons gives the car. */
@@ -598,18 +600,18 @@ export interface RoadsterEvent {
   kind: RoadsterEventKind;
   /** When, in milliseconds since 1970 (UTC). */
   date: number;
-  /** The name in English and Japanese. */
+  /** The name in English, Japanese and French. */
   name: RoadsterName;
   /** The distance in kilometres that goes with the moment: from the planet at a close approach, from the Sun at a perihelion or an aphelion. The launch has none. */
   distanceKm?: number;
 }
 
 const NAMES: Readonly<Record<RoadsterEventKind, RoadsterName>> = {
-  launch: { en: "Launch", ja: "打ち上げ" },
-  "earth-approach": { en: "Closest approach to the Earth", ja: "地球に最接近" },
-  "mars-approach": { en: "Closest approach to Mars", ja: "火星に最接近" },
-  perihelion: { en: "Perihelion (closest to the Sun)", ja: "近日点通過" },
-  aphelion: { en: "Aphelion (furthest from the Sun)", ja: "遠日点通過" },
+  launch: { en: "Launch", ja: "打ち上げ", fr: "Lancement" },
+  "earth-approach": { en: "Closest approach to the Earth", ja: "地球に最接近", fr: "Passage le plus proche de la Terre" },
+  "mars-approach": { en: "Closest approach to Mars", ja: "火星に最接近", fr: "Passage le plus proche de Mars" },
+  perihelion: { en: "Perihelion (closest to the Sun)", ja: "近日点通過", fr: "Périhélie (le plus près du Soleil)" },
+  aphelion: { en: "Aphelion (furthest from the Sun)", ja: "遠日点通過", fr: "Aphélie (le plus loin du Soleil)" },
 };
 
 let eventMemo: readonly RoadsterEvent[] | undefined;
@@ -642,7 +644,7 @@ function sunExtremes(): RoadsterEvent[] {
 }
 
 /**
- * Every moment of the car's story the table can find, in date order, each with a name in English and Japanese: the launch, each closest approach to the Earth and to Mars, and each perihelion and aphelion passage inside the span.
+ * Every moment of the car's story the table can find, in date order, each with a name in English, Japanese and French: the launch, each closest approach to the Earth and to Mars, and each perihelion and aphelion passage inside the span.
  * A page can list them and jump to any one. The answer is the same every time, so it is worked out once and kept.
  *
  * @returns The events.

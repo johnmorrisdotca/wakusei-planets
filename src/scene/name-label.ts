@@ -11,7 +11,7 @@ import { ROUND_GLSL } from "./round.ts";
 /**
  * The name written on a body's globe: the family's `bodyLabel` property. `look` is the one setting with no default: `painted` (pale letters over the surface), `etched` (the letters lighten the surface), `outline`
  * (the letters' edges) or `burned` (darker letters). The rest fall back to the family's: half strength, the name once, on the equator, turning with the body, in Michroma. The text is the body's own name
- * in the element's language (`EARTH`, `地球`), so it is not a setting here.
+ * in the element's language (`EARTH`, `地球`, `TERRE`), so it is not a setting here.
  *
  * @example
  * ```ts no-run
@@ -158,10 +158,10 @@ export function nameLabelLook(options: Pick<NameLabelOptions, "look" | "tone">, 
 }
 
 /**
- * The text written for a body: its English name in capitals (the family's look), or its Japanese name as it is.
+ * The text written for a body: its English or French name in capitals (the family's look: French capitals keep their accents), or its Japanese name as it is.
  *
  * @param name - The body's names, as `BODIES[id].name` holds them.
- * @param lang - `en` (the default) or `ja`.
+ * @param lang - `en` (the default), `ja` or `fr`.
  * @returns The text to write.
  *
  * @example
@@ -172,8 +172,8 @@ export function nameLabelLook(options: Pick<NameLabelOptions, "look" | "tone">, 
  * console.log(nameLabelText(BODIES.earth.name, "en"), nameLabelText(BODIES.earth.name, "ja"));
  * ```
  */
-export function nameLabelText(name: { en: string; ja: string }, lang: "en" | "ja" = "en"): string {
-  return lang === "ja" ? name.ja : name.en.toUpperCase();
+export function nameLabelText(name: { en: string; ja: string; fr?: string }, lang: "en" | "ja" | "fr" = "en"): string {
+  return lang === "ja" ? name.ja : lang === "fr" ? (name.fr ?? name.en).toLocaleUpperCase("fr-CA") : name.en.toUpperCase();
 }
 
 /** One string that changes whenever the label would be made differently (the text and every setting): for a host that keeps a still for each state. */

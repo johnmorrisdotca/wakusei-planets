@@ -75,6 +75,15 @@ test("the Moon, Mercury, Jupiter and Saturn use their named sources", () => {
   assert.equal(interiorLegend("earth", "ja")?.[2]?.madeOf, "鉄とニッケル、液体");
   assert.equal(interiorDepthHeading("en"), "From the surface down");
   assert.equal(interiorDepthHeading("ja"), "表面から下へ");
+  assert.equal(interiorDepthHeading("fr"), "De la surface vers le centre");
+  assert.equal(interiorLegend("moon", "fr")?.[0]?.name, "Croûte");
+  assert.equal(interiorLegend("mercury", "fr")?.[0]?.name, "Manteau et croûte");
+  assert.equal(interiorLegend("jupiter", "fr")?.[1]?.madeOf, "l'hélium tombe en gouttelettes");
+  assert.equal(interiorLegend("jupiter", "fr")?.[3]?.name, "Transition");
+  assert.equal(interiorLegend("saturn", "fr")?.[1]?.name, "Noyau diffus");
+  assert.equal(interiorLegend("earth", "fr")?.[2]?.name, "Noyau externe");
+  assert.equal(interiorLegend("earth", "fr")?.[2]?.madeOf, "fer et nickel, liquide");
+  assert.equal(interiorLegend("earth", "fr")?.[3]?.name, "Noyau interne");
   assert.equal(inCutOpening([0, 0, 1]), true);
   assert.equal(inCutOpening([1, 0, 0]), false);
 });
@@ -88,6 +97,12 @@ test("the legend lists each layer from the surface, outermost first, in English 
   ]);
   assert.equal(interiorLegend("earth", "ja")?.[0]?.name, "地殻");
   assert.equal(interiorLegend("earth", "ja")?.[0]?.depth, "0 km から 約30 km");
+  assert.deepEqual(interiorLegend("earth", "fr")?.map((row) => [row.name, row.depth, row.madeOf]), [
+    ["Croûte", "de 0 km à environ 30 km", "roche"],
+    ["Manteau", "d'environ 30 km à 2\u00a0890 km", "roche"],
+    ["Noyau externe", "de 2\u00a0890 km à environ 5\u00a0150 km", "fer et nickel, liquide"],
+    ["Noyau interne", "d'environ 5\u00a0150 km à 6\u00a0370 km", "fer et nickel, solide"],
+  ]);
   assert.deepEqual(interiorLegend("mars", "en")?.map((row) => row.depth), ["0 km to 1,560 km", "1,560 km to 3,390 km"]);
   assert.equal(interiorLegend("titan", "en"), undefined);
 });
@@ -101,7 +116,7 @@ test("the Venus, ice-giant and solar cutaways use the selected source radii", ()
   ] as const;
   for (const { id, radius, layers } of cases) {
     const interior = interiorOf(id);
-    assert.ok(interior?.note?.en && interior.note.ja, id);
+    assert.ok(interior?.note?.en && interior.note.ja && interior.note.fr, id);
     assert.equal(interior.radiusKm, radius);
     assert.deepEqual(interior.layers.map((layer) => [layer.id, layer.outerKm]), layers);
     assert.ok(interior.layers.slice(0, -1).every((layer) => layer.about), id);
@@ -114,6 +129,7 @@ test("the Venus, ice-giant and solar cutaways use the selected source radii", ()
     "0 km to about 200,000 km", "about 200,000 km to about 558,000 km", "about 558,000 km to 696,000 km",
   ]);
   assert.deepEqual(interiorLegend("sun", "ja")?.map((row) => row.name), ["対流層", "放射層", "中心核"]);
+  assert.deepEqual(interiorLegend("sun", "fr")?.map((row) => row.name), ["Zone convective", "Zone radiative", "Noyau"]);
 });
 
 test("the SVG shows the approved layers and only the approved flow bands move", () => {

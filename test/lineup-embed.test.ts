@@ -111,4 +111,9 @@ test("there is a snippet for every kind, and the credit names what is used", () 
   assert.match(ja, /Nestaeric/);
   assert.match(ja, /CC BY 4.0/);
   assert.doesNotMatch(lineupCredit({ planets: true, lang: "ja" }), /Nestaeric/);
+  const fr = lineupCredit({ planets: true, look: "painted", lang: "fr" });
+  assert.match(fr, /Terre et Jupiter\u00a0: tailles de l'UAI et de la NASA/);
+  assert.match(fr, /Nestaeric/);
+  assert.match(fr, /Cartes de surface\u00a0: /);
+  assert.match(lineupCode({ planets: true, lang: "fr" }, "html"), /lang="fr"/);
 });

@@ -41,7 +41,7 @@ const n = (v: number): string => (Math.round(v * 100) / 100).toString();
 /** The width of a text in millimetres, estimated on the wide side so a font that is wider than the rounded ones (a fallback on a server) still fits: a full-width character is as wide as the type is tall, a Latin capital or a digit 0.82 of it, a small letter 0.7 (DejaVu Sans Bold, the usual fallback on a server, is that wide), a space or a stop 0.38. */
 export function textWidth(text: string, sizeMm: number): number {
   let total = 0;
-  for (const ch of text) total += /[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/.test(ch) ? sizeMm : /[ .,:;!'|]/.test(ch) ? 0.38 * sizeMm : /[A-Z0-9]/.test(ch) ? 0.82 * sizeMm : 0.7 * sizeMm;
+  for (const ch of text) total += /[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/.test(ch) ? sizeMm : /[ .,:;!'|\u00a0\u202f]/.test(ch) ? 0.38 * sizeMm : /[A-Z0-9]/.test(ch) ? 0.82 * sizeMm : 0.7 * sizeMm;
   return total;
 }
 
@@ -180,7 +180,7 @@ function lineupSheet(lang: Lang, width: number, height: number): string {
 }
 
 /**
- * One sheet as an SVG string measured in millimetres: the picture of the body, the colours to colour it with and three facts, in English or Japanese; or the lineup of all the planets at one scale. `widthMm` and
+ * One sheet as an SVG string measured in millimetres: the picture of the body, the colours to colour it with and three facts, in English, Japanese or French; or the lineup of all the planets at one scale. `widthMm` and
  * `heightMm` are the room it is drawn for (`kidsRoom`), and the viewBox is that room, so a millimetre is a millimetre on paper.
  * @param id - A body with a sheet, or `lineup`.
  * @param options - The room, and the language.

@@ -2,13 +2,15 @@ import assert from "node:assert/strict";
 import { test } from "vitest";
 import { BODY_IDS, lineSvg, mix, ringOpacity, ringStrip, BODIES, portrait } from "../src/index.ts";
 
-test("every body draws as one SVG with a title, in both languages", () => {
+test("every body draws as one SVG with a title, in all three languages", () => {
   for (const id of BODY_IDS) {
     const en = lineSvg(id, { size: 200 });
     assert.ok(en.startsWith("<svg") && en.endsWith("</svg>"), id);
     assert.ok(en.includes(`<title>`), id);
     assert.ok(en.includes(BODIES[id].name.en), id);
     assert.ok(lineSvg(id, { lang: "ja" }).includes(BODIES[id].name.ja), id);
+    const fr = lineSvg(id, { lang: "fr" });
+    assert.ok(fr.includes(BODIES[id].name.fr) && fr.includes("dessin au trait"), id);
     assert.ok(!/NaN|undefined/.test(en), `${id} has a bad number`);
   }
 });

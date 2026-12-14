@@ -79,7 +79,7 @@ const num = (value: string | null, fallback: number): number => {
  *
  * Attributes: `body` (`moon`; the site's own body is the one used), `site` (a name from `SURFACE_SITES`: `apollo-17`, `apollo-15`, `apollo-16`, `chang-e-3`, `chang-e-4`, `perseverance`, `curiosity`; all but `apollo-17` stand on a flat stand-in ground until a height model is added), `time` (an ISO date and time, or milliseconds since 1970; the site's own landing moment when left out; `now` for the real time),
  * `heading` (degrees clockwise from north to look toward), `pitch` (degrees up), `fov` (the view's height in degrees: zoom), `tiles` (the folder the height tiles are served from; the demo site's `tiles/` by default),
- * `lang` (`en` or `ja`: the words on the picture).
+ * `lang` (`en`, `ja` or `fr`: the words on the picture; any tag that starts with `fr` is French).
  *
  * A drag turns the view; the keys W, A, S, D and the arrow keys walk (1.4 metres a second, over the real ground: it rises and falls under the eyes), Q and E turn, + and - zoom, and Ctrl with the wheel or a
  * pinch zooms. Nothing is drawn at rest.
@@ -383,11 +383,23 @@ export class WakuseiSurface extends HTMLElement {
     if (!Number.isFinite(this.#time)) this.#time = site.time;
     this.#sky = standSky(site.body, site.lat, site.lon, this.#time);
     const onMars = site.body === "mars";
-    this.setAttribute("aria-label", `${site.name[this.#lang()]}: ${this.#lang() === "ja" ? (onMars ? "火星表面に立った視点" : "月面に立った視点") : onMars ? "standing on Mars" : "standing on the Moon"}`);
+    const lang = this.#lang();
+    this.setAttribute("aria-label", lang === "fr" ? `${site.name.fr} : ${onMars ? "vue depuis la surface de Mars" : "vue depuis la surface de la Lune"}` : `${site.name[lang]}: ${lang === "ja" ? (onMars ? "火星表面に立った視点" : "月面に立った視点") : onMars ? "standing on Mars" : "standing on the Moon"}`);
   }
 
-  #lang(): "en" | "ja" {
-    return this.getAttribute("lang") === "ja" ? "ja" : "en";
+  #say(ja: string, en: string, fr: string): string {
+    const lang = this.#lang();
+    return lang === "ja" ? ja : lang === "fr" ? fr : en;
+  }
+
+  #locale(): string {
+    const lang = this.#lang();
+    return lang === "ja" ? "ja-JP" : lang === "fr" ? "fr-CA" : "en-US";
+  }
+
+  #lang(): "en" | "ja" | "fr" {
+    const tag = this.getAttribute("lang") ?? "";
+    return tag === "ja" ? "ja" : tag.toLowerCase().startsWith("fr") ? "fr" : "en";
   }
 
   #set(state: SurfaceState, text = ""): void {
@@ -439,12 +451,12 @@ export class WakuseiSurface extends HTMLElement {
       this.#changed();
     } else {
       const now = this.#state as SurfaceState;
-      if (now !== "unavailable" && now !== "lost") this.#set("unavailable", this.#lang() === "ja" ? "この端末では3Dを描けません" : "This device cannot draw 3D");
+      if (now !== "unavailable" && now !== "lost") this.#set("unavailable", this.#say("この端末では3Dを描けません", "This device cannot draw 3D", "Cet appareil ne peut pas afficher la 3D"));
     }
   }
 
   async #load(body: string, site: string): Promise<void> {
-    this.#set("loading", this.#lang() === "ja" ? "地形を読み込んでいます" : "Loading the ground");
+    this.#set("loading", this.#say("地形を読み込んでいます", "Loading the ground", "Chargement du terrain"));
     this.#abort?.abort();
     this.#abort = new AbortController();
     try {
@@ -460,7 +472,7 @@ export class WakuseiSurface extends HTMLElement {
         signal: this.#abort.signal,
         onProgress: (progress) => {
           this.#progress = progress;
-          if (this.#state === "loading") this.#statusEl.textContent = `${this.#lang() === "ja" ? "地形を読み込んでいます" : "Loading the ground"} ${Math.round((100 * Math.min(progress.done, progress.first)) / progress.first)} %`;
+          if (this.#state === "loading") this.#statusEl.textContent = `${this.#say("地形を読み込んでいます", "Loading the ground", "Chargement du terrain")} ${Math.round((100 * Math.min(progress.done, progress.first)) / progress.first)}${this.#lang() === "fr" ? "\u00a0" : " "}%`;
         },
         onChange: (id) => {
           this.#pending.add(id);
@@ -479,7 +491,7 @@ export class WakuseiSurface extends HTMLElement {
         },
       );
     } catch (error) {
-      if ((error as Error).name !== "AbortError") this.#set("unavailable", this.#lang() === "ja" ? "この場所の地形がありません" : "No ground for this site yet");
+      if ((error as Error).name !== "AbortError") this.#set("unavailable", this.#say("この場所の地形がありません", "No ground for this site yet", "Pas encore de terrain pour ce site"));
     }
   }
 
@@ -497,11 +509,12 @@ export class WakuseiSurface extends HTMLElement {
   #noteText(): string {
     const m = this.#terrain?.manifest;
     if (m === undefined) return "";
-    if (this.#site()?.ground === "flat") return this.#lang() === "ja" ? "ここの地面は、高さのデータが追加されるまでの平らな代用です。実測した起伏はありません。" : "The ground here is a flat stand-in until height data is added. Nothing on it is measured.";
-    const made = this.#noDetail() ? "" : this.#lang() === "ja" ? "5 m より細かい地形（小さなクレーター、砂塵、岩）は計算で作ったもので、実測ではありません。" : "Detail finer than the 5 m grid (small craters, dust, rocks) is made, not measured.";
-    const things = this.#objects.length === 0 ? "" : this.#lang() === "ja" ? " 地面の物は、公表された座標の位置にこのパッケージが置いたもので、形は簡単な絵です。" : " The things on the ground are placed by this package at published positions, as plain drawings.";
+    if (this.#site()?.ground === "flat") return this.#say("ここの地面は、高さのデータが追加されるまでの平らな代用です。実測した起伏はありません。", "The ground here is a flat stand-in until height data is added. Nothing on it is measured.", "Le sol, ici, est un simple plan plat en attendant des données d'altitude. Rien n'y est mesuré.");
+    const made = this.#noDetail() ? "" : this.#say("5 m より細かい地形（小さなクレーター、砂塵、岩）は計算で作ったもので、実測ではありません。", "Detail finer than the 5 m grid (small craters, dust, rocks) is made, not measured.", "Les détails plus fins que la grille de 5 m (petits cratères, poussière, roches) sont générés, non mesurés.");
+    const things = this.#objects.length === 0 ? "" : " " + this.#say("地面の物は、公表された座標の位置にこのパッケージが置いたもので、形は簡単な絵です。", "The things on the ground are placed by this package at published positions, as plain drawings.", "Les objets au sol sont placés par ce paquet à leur position publiée, sous forme de dessins simples.");
     const credit = joinCredits(m.credit, m.picture?.credit);
-    return this.#lang() === "ja" ? `高さの実測: ${m.accuracy}。${credit}。${made}${things}` : `Heights measured: ${m.accuracy}. ${credit}. ${made}${things}`;
+    const lang = this.#lang();
+    return lang === "ja" ? `高さの実測: ${m.accuracy}。${credit}。${made}${things}` : lang === "fr" ? `Altitudes mesurées : ${m.accuracy}. ${credit}. ${made}${things}` : `Heights measured: ${m.accuracy}. ${credit}. ${made}${things}`;
   }
 
   /** The ground's height at a point over the site's: the measured heights, the made craters on them (if the page has them on) and the Moon's curve taken off. */
@@ -958,7 +971,7 @@ export class WakuseiSurface extends HTMLElement {
     for (const el of this.#labelEls.values()) el.hidden = true;
     this.choose(undefined);
     this.#root.getElementById("landing")!.hidden = false;
-    this.#root.getElementById("curve")!.textContent = this.#lang() === "ja" ? "報告された時刻のあいだの高度と速度は、こちらで作った滑らかな曲線です。" : "Altitude and speed between the reported moments are a smooth curve of ours.";
+    this.#root.getElementById("curve")!.textContent = this.#say("報告された時刻のあいだの高度と速度は、こちらで作った滑らかな曲線です。", "Altitude and speed between the reported moments are a smooth curve of ours.", "L'altitude et la vitesse entre les moments rapportés suivent une courbe lissée tracée ici.");
     if (camera === "ground") this.#look = clampLook({ ...this.#look, fov: 27 });
     this.#landingAt = performance.now();
     this.#landingFrame(0, true);
@@ -1031,7 +1044,7 @@ export class WakuseiSurface extends HTMLElement {
           const [sx, sy] = [((nx + 1) / 2) * w, ((1 - ny) / 2) * h];
           ring.style.transform = `translate(${sx}px, ${sy}px)`;
           ring.style.opacity = String(fade);
-          ringText.textContent = `${Math.round(pose.altitude).toLocaleString(this.#lang() === "ja" ? "ja-JP" : "en-US")} m`;
+          ringText.textContent = `${Math.round(pose.altitude).toLocaleString(this.#locale())}${this.#lang() === "fr" ? "\u00a0" : " "}m`;
           ringText.style.transform = `translate(${sx + 16}px, ${sy - 7}px)`;
           ringText.style.opacity = String(fade);
         }
@@ -1041,9 +1054,11 @@ export class WakuseiSurface extends HTMLElement {
     ringText.hidden = !showRing;
     // the words: the clock and what the lunar module is doing, and the reported moments as they pass
     const clock = clockText(l.t);
-    const ja = this.#lang() === "ja";
-    const metres = (v: number): string => Math.round(v).toLocaleString(ja ? "ja-JP" : "en-US");
-    this.#root.getElementById("clock")!.textContent = `${clock.t}  ·  ${clock.get} ${ja ? "ミッション経過時間" : "ground elapsed"}  ·  ${ja ? "高度" : "altitude"} ${metres(pose.altitude)} m  ·  ${ja ? "対地速度" : "speed"} ${metres(pose.speed)} m/s`;
+    const lang = this.#lang();
+    const ja = lang === "ja";
+    const gap = lang === "fr" ? "\u00a0" : " ";
+    const metres = (v: number): string => Math.round(v).toLocaleString(this.#locale());
+    this.#root.getElementById("clock")!.textContent = `${clock.t}  ·  ${clock.get} ${this.#say("ミッション経過時間", "ground elapsed", "temps écoulé")}  ·  ${this.#say("高度", "altitude", "altitude")} ${metres(pose.altitude)}${gap}m  ·  ${this.#say("対地速度", "speed", "vitesse")} ${metres(pose.speed)}${gap}m/s`;
     const passed = calloutsBy(l.t);
     const list = this.#root.getElementById("callouts")!;
     if (announce || passed.length !== l.passed) {
@@ -1051,7 +1066,7 @@ export class WakuseiSurface extends HTMLElement {
       list.replaceChildren(
         ...show.map((c: Callout) => {
           const li = document.createElement("li");
-          li.textContent = `${clockText(c.t).t}  ${ja ? c.ja : c.en}${c.reported ? "" : ja ? "（時刻はこちらの曲線による）" : " (the time is from our curve)"}`;
+          li.textContent = `${clockText(c.t).t}  ${c[lang]}${c.reported ? "" : ja ? "（時刻はこちらの曲線による）" : lang === "fr" ? " (l'heure vient de notre courbe)" : " (the time is from our curve)"}`;
           return li;
         }),
       );
@@ -1061,7 +1076,7 @@ export class WakuseiSurface extends HTMLElement {
     const second = Math.floor(l.t);
     if (announce || newest !== undefined || second !== l.second) {
       l.second = second;
-      this.dispatchEvent(new CustomEvent("wakusei-landing-clock", { detail: { t: l.t, clock, altitude: pose.altitude, speed: pose.speed, descent: pose.descent, playing: l.playing, callout: newest === undefined ? undefined : { id: newest.id, t: newest.t, en: newest.en, ja: newest.ja, reported: newest.reported } }, bubbles: true, composed: true }));
+      this.dispatchEvent(new CustomEvent("wakusei-landing-clock", { detail: { t: l.t, clock, altitude: pose.altitude, speed: pose.speed, descent: pose.descent, playing: l.playing, callout: newest === undefined ? undefined : { id: newest.id, t: newest.t, en: newest.en, ja: newest.ja, fr: newest.fr, reported: newest.reported } }, bubbles: true, composed: true }));
     }
     if (stopped) this.#landingAnnounce();
     // the descent ends once each time the clock arrives at the touchdown; a seek back or a play from the start makes it ready to end again
@@ -1097,13 +1112,25 @@ export class WakuseiSurface extends HTMLElement {
 
   /** The words on a thing's button and in the line that says what it is. */
   #objectWords(o: SiteObject): { short: string; about: string } {
-    const ja = this.#lang() === "ja";
-    const short: Record<SiteObject["kind"], [string, string]> = { lander: ["Lunar module", "月着陸船"], rover: ["Rover", "月面車"], flag: ["Flag", "旗"], station: ["ALSEP", "ALSEP"], instrument: ["Transmitter", "送信機"] };
-    const placed = ja
-      ? "このパッケージが、公表された座標（Haase ほか 2019）の位置に置きました。形はこちらで描いた簡単なもので、スキャンではありません。"
-      : "Placed by this package at its published position (Haase et al. 2019). The shape is a plain one drawn here, not a scan.";
-    const rover = ja ? "月面車は、最後の走行の記録の終点に置いています。向きと形はこちらで決めたものです。" : "The rover stands where the record of its last traverse ends; its heading and shape are ours.";
-    return { short: short[o.kind][ja ? 1 : 0], about: `${o.name[ja ? "ja" : "en"]}. ${o.kind === "rover" ? rover : placed}` };
+    const lang = this.#lang();
+    const short: Record<SiteObject["kind"], { en: string; ja: string; fr: string }> = {
+      lander: { en: "Lunar module", ja: "月着陸船", fr: "Module lunaire" },
+      rover: { en: "Rover", ja: "月面車", fr: "Astromobile" },
+      flag: { en: "Flag", ja: "旗", fr: "Drapeau" },
+      station: { en: "ALSEP", ja: "ALSEP", fr: "ALSEP" },
+      instrument: { en: "Transmitter", ja: "送信機", fr: "Émetteur" },
+    };
+    const placed = this.#say(
+      "このパッケージが、公表された座標（Haase ほか 2019）の位置に置きました。形はこちらで描いた簡単なもので、スキャンではありません。",
+      "Placed by this package at its published position (Haase et al. 2019). The shape is a plain one drawn here, not a scan.",
+      "Placé par ce paquet à sa position publiée (Haase et coll. 2019). La forme est un dessin simple fait ici, pas une numérisation.",
+    );
+    const rover = this.#say(
+      "月面車は、最後の走行の記録の終点に置いています。向きと形はこちらで決めたものです。",
+      "The rover stands where the record of its last traverse ends; its heading and shape are ours.",
+      "L'astromobile se trouve là où se termine l'enregistrement de son dernier trajet; son cap et sa forme sont de notre fait.",
+    );
+    return { short: short[o.kind][lang], about: `${lang === "fr" ? (o.name.fr ?? o.name.en) : o.name[lang]}. ${o.kind === "rover" ? rover : placed}` };
   }
 
   #makeLabels(): void {

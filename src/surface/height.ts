@@ -33,7 +33,7 @@ export interface HeightLevelInfo {
  * import { type TerrainManifest } from "@johnmorrisdotca/wakusei-planets/surface";
  *
  * const manifest: TerrainManifest = {
- *   version: 1, body: "moon", site: "apollo-17", name: { en: "Apollo 17", ja: "アポロ17号" },
+ *   version: 1, body: "moon", site: "apollo-17", name: { en: "Apollo 17", ja: "アポロ17号", fr: "Apollo 17" },
  *   lat: 20.1911, lon: 30.7723, radius: 1_737_400, tile: 256, height: { min: -2000, range: 4000 }, ground: -1930,
  *   levels: [{ id: "h5", res: 5, tiles: 4, half: 512 }], credit: "made for this example", accuracy: "to the metre",
  * };
@@ -44,7 +44,7 @@ export interface TerrainManifest {
   version: 1;
   body: "moon" | "mars";
   site: string;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr?: string };
   /** Where the viewer stands: planetocentric degrees. */
   lat: number;
   lon: number;

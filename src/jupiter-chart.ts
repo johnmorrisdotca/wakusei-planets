@@ -9,7 +9,8 @@ export interface ChartDot {
   id: string;
   label: string;
   ja: string | null;
-  family: { en: string; ja: string };
+  fr: string | null;
+  family: { en: string; ja: string; fr: string };
   color: string;
   year: number | null;
   estimated: boolean;
@@ -22,7 +23,7 @@ export interface ChartDot {
 
 export interface ChartLegend {
   id: string;
-  names: { en: string; ja: string };
+  names: { en: string; ja: string; fr: string };
   color: string;
   count: number;
 }
@@ -32,7 +33,7 @@ export interface JupiterChart {
   height: number;
   read: string;
   count: number;
-  planet: { en: string; ja: string; x: number; y: number; r: number; color: string };
+  planet: { en: string; ja: string; fr: string; x: number; y: number; r: number; color: string };
   legend: ChartLegend[];
   dots: ChartDot[];
 }
@@ -40,7 +41,7 @@ export interface JupiterChart {
 const PLANET = { x: 500, y: 1220, r: 34 };
 const INNER_KM = 3_000_000;
 
-type Pending = { moon: CatalogueMoon; family: { en: string; ja: string }; familyId: string; diameter: number; distance: number | null; r: number };
+type Pending = { moon: CatalogueMoon; family: { en: string; ja: string; fr: string }; familyId: string; diameter: number; distance: number | null; r: number };
 
 /** Rows that stay inside the width. A row is one distance band, so a group is not piled onto the next. */
 function rowsOf(items: Pending[]): Pending[][] {
@@ -77,7 +78,7 @@ function layRow(items: Pending[], y: number): ChartDot[] {
 export function jupiterMoonChart(): JupiterChart {
   const moons = catalogueMoonsOf("jupiter");
   const families = moonFamilies("jupiter");
-  const familyOf = new Map<string, { id: string; en: string; ja: string }>();
+  const familyOf = new Map<string, { id: string; en: string; ja: string; fr: string }>();
   for (const family of families) for (const moon of family.moons) familyOf.set(moon.id, { id: family.id, ...family.names });
   const maxD = Math.max(...moons.map((moon) => (moon.radiusKm ?? 0.5) * 2));
   const pending: Pending[] = moons.map((moon) => {
@@ -85,7 +86,7 @@ export function jupiterMoonChart(): JupiterChart {
     const diameter = (moon.radiusKm ?? 0.5) * 2;
     return {
       moon,
-      family: { en: known?.en ?? "", ja: known?.ja ?? "" },
+      family: { en: known?.en ?? "", ja: known?.ja ?? "", fr: known?.fr ?? "" },
       familyId: known?.id ?? "",
       diameter,
       distance: moon.orbit?.a ?? null,
@@ -134,17 +135,18 @@ export function jupiterMoonChart(): JupiterChart {
     height: CHART_H,
     read: MOON_CATALOGUE_FETCHED,
     count: dots.length,
-    planet: { en: BODIES.jupiter.name.en, ja: BODIES.jupiter.name.ja, ...PLANET, color: BODIES.jupiter.colour },
+    planet: { en: BODIES.jupiter.name.en, ja: BODIES.jupiter.name.ja, fr: BODIES.jupiter.name.fr, ...PLANET, color: BODIES.jupiter.colour },
     legend: families.filter((family) => family.count > 0).map((family) => ({ id: family.id, names: family.names, color: family.color, count: family.count })),
     dots,
   };
 }
 
-function dotOf(moon: CatalogueMoon, family: { en: string; ja: string }, diameterKm: number, distanceKm: number | null, x: number, y: number, r: number): ChartDot {
+function dotOf(moon: CatalogueMoon, family: { en: string; ja: string; fr: string }, diameterKm: number, distanceKm: number | null, x: number, y: number, r: number): ChartDot {
   return {
     id: moon.id,
     label: moon.label,
     ja: moon.ja,
+    fr: moon.fr,
     family,
     color: moonOrbitColor(moon, "group"),
     year: moon.discovery.year,

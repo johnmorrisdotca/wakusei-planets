@@ -23,6 +23,8 @@ describe("allMoonPoster", () => {
     const kerberos = pluto.shown.find((moon) => moon.id === "kerberos")!;
     assert.equal(kerberos.estimated, false);
     assert.equal(kerberos.line.en, "Kerberos");
+    assert.equal(kerberos.line.fr, "Cerbère");
+    assert.equal(rows.find((row) => row.id === "saturn")!.name.fr, "Saturne");
     for (const row of rows) {
       for (const moon of row.shown) {
         assert.ok(catalogueMoonsOf(row.id).some((item) => item.id === moon.id), moon.id);

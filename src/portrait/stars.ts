@@ -64,7 +64,7 @@ export function portraitStarLook(numbers: StarNumbers): StarLook {
   return made;
 }
 
-export function itemName(item: Pick<Item, "body" | "star">, lang: "en" | "ja"): string {
+export function itemName(item: Pick<Item, "body" | "star">, lang: "en" | "ja" | "fr"): string {
   if (item.star === undefined) return BODIES[item.body].name[lang];
-  return item.star.name?.trim() || (lang === "ja" ? "恒星" : "Star");
+  return item.star.name?.trim() || (lang === "ja" ? "恒星" : lang === "fr" ? "Étoile" : "Star");
 }

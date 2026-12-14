@@ -52,7 +52,7 @@ export function moonSourceOf(catalogue: CatalogueModule, selected: readonly Cata
   const byId = new Map(moons.map((m) => [m.id, m]));
   const newest = highlight && Math.max(...moons.map((moon) => moon.discovery.year ?? -Infinity));
   return {
-    moons: moons.map((m) => ({ id: m.id, label: m.label, ja: m.ja, host: m.host as SpacePlanet | SpaceDwarf, full: m.full, newest: m.discovery.year === newest, colors: { group: catalogue.moonOrbitColor(m, "group"), direction: catalogue.moonOrbitColor(m, "direction") } })),
+    moons: moons.map((m) => ({ id: m.id, label: m.label, ja: m.ja, fr: m.fr, host: m.host as SpacePlanet | SpaceDwarf, full: m.full, newest: m.discovery.year === newest, colors: { group: catalogue.moonOrbitColor(m, "group"), direction: catalogue.moonOrbitColor(m, "direction") } })),
     position: (moon, ms) => catalogue.catalogueMoonPosition(byId.get(moon.id)!, ms)!,
     orbit: (moon, ms, points) => catalogue.catalogueMoonOrbit(byId.get(moon.id)!, ms, points)!,
   };

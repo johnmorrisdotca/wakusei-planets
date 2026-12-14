@@ -24,6 +24,7 @@ export interface MoonDot {
   id: string;
   label: string;
   ja: string | null;
+  fr: string | null;
   radiusKm: number | null;
   /** True when the radius is derived from a magnitude, not measured. */
   estimate: boolean;
@@ -45,6 +46,7 @@ export function moonDotColumn(host: MoonPageHost): MoonDot[] {
     id: moon.id,
     label: moon.label,
     ja: moon.ja,
+    fr: moon.fr,
     radiusKm: moon.radiusKm,
     estimate: moon.radiusFrom === "derived",
     distanceKm: moon.orbit?.a ?? 0,

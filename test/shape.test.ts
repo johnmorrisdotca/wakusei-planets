@@ -169,6 +169,7 @@ test("the line a card says matches the looks: a measured shape with no map says 
     else assert.equal(basis, look.painted === undefined ? "shape" : "shape-and-map", id);
     assert.equal(shapeNote(id, "en") === "", basis === undefined, id);
     assert.equal(shapeNote(id, "ja") === "", basis === undefined, id);
+    assert.equal(shapeNote(id, "fr") === "", basis === undefined, id);
   }
   assert.equal(shapeNote("arrokoth", "en"), "shape measured by spacecraft; colour from its photograph, not a map");
   assert.equal(shapeNote("bennu", "en"), "shape measured by spacecraft; colour from its photograph, not a map");
@@ -176,5 +177,8 @@ test("the line a card says matches the looks: a measured shape with no map says 
   assert.equal(shapeNote("eros", "ja"), "形は探査機が測定したもの。色は写真からで、地面の地図ではない");
   assert.equal(shapeNote("nix", "en"), "shape measured; colour from its measured brightness");
   assert.equal(shapeNote("hydra", "ja"), "形は測定したもの。色は測定した明るさから");
+  assert.equal(shapeNote("eros", "fr"), "forme mesurée par une sonde spatiale; couleur tirée de sa photographie, non d'une carte");
+  assert.equal(shapeNote("hydra", "fr"), "forme mesurée; couleur tirée de sa luminosité mesurée");
+  assert.equal(shapeNote("phobos", "fr"), "forme et surface mesurées par des sondes spatiales");
   assert.equal(shapeNote("mars", "en"), "");
 });

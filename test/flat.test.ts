@@ -162,7 +162,7 @@ test("a ground track: one trip round, half behind and half ahead, cut where it c
 
 test("the names and colours: every orbiter is named in both languages and keeps its colour", () => {
   for (const id of ORBITER_IDS) {
-    assert.ok(orbiterName(id, "en").length > 0 && orbiterName(id, "ja").length > 0);
+    assert.ok(orbiterName(id, "en").length > 0 && orbiterName(id, "ja").length > 0 && orbiterName(id, "fr").length > 0);
     assert.equal(orbiterName(id, "en", true), ORBITER_FACTS[id].short.en);
     assert.match(orbiterColour(id), /^#[0-9a-f]{6}$/);
   }
@@ -172,16 +172,31 @@ test("the names and colours: every orbiter is named in both languages and keeps 
 
 test("the words: English and Japanese have the same keys, every {place} is filled, and the shared keys match chikyu-earth's", () => {
   assert.deepEqual(Object.keys(FLAT_WORDS.ja).sort(), Object.keys(FLAT_WORDS.en).sort());
-  for (const lang of ["en", "ja"] as const) for (const [key, text] of Object.entries(FLAT_WORDS[lang])) assert.ok(text.trim().length > 0, `${lang}.${key}`);
+  assert.deepEqual(Object.keys(FLAT_WORDS.fr).sort(), Object.keys(FLAT_WORDS.en).sort());
+  for (const lang of ["en", "ja", "fr"] as const) for (const [key, text] of Object.entries(FLAT_WORDS[lang])) assert.ok(text.trim().length > 0, `${lang}.${key}`);
+  const holes = (text: string): string[] => (text.match(/\{\w+\}/g) ?? []).sort();
+  for (const [key, text] of Object.entries(FLAT_WORDS.en)) assert.deepEqual(holes(FLAT_WORDS.fr[key]!), holes(text), `fr.${key} keeps the places`);
+  const same = new Set(["announceMark"]);
+  for (const [key, text] of Object.entries(FLAT_WORDS.fr)) if (!same.has(key) && text.length > 6) assert.notEqual(text, FLAT_WORDS.en[key], `fr.${key} is French`);
   assert.equal(say("en", "map", { body: "Mars" }), "Flat map of Mars");
   assert.equal(say("ja", "map", { body: "火星" }), "火星の平面地図");
+  assert.equal(say("fr", "map", { body: "Mars" }), "Carte plane\u00a0: Mars");
+  assert.equal(say("fr", "announceMoon", { name: "Io", body: "Jupiter", lat: "1,00° N", lon: "2,00° E", km: "421\u00a0700" }), "Io, lune, Jupiter, juste au-dessus de 1,00° N, 2,00° E, à 421\u00a0700 km du centre");
   assert.equal(say("ja", "nosuchkey"), "nosuchkey");
+  assert.equal(say("fr", "nosuchkey"), "nosuchkey");
   // the wording a page keeps when it swaps this map for the Earth's
   assert.equal(FLAT_WORDS.en.footprint, "Footprint");
   assert.equal(FLAT_WORDS.ja.footprint, "可視範囲");
   assert.equal(FLAT_WORDS.ja.myPlace, "自分の場所");
+  assert.equal(FLAT_WORDS.fr.zoomIn, "Zoom avant");
+  assert.equal(FLAT_WORDS.fr.zoomOut, "Zoom arrière");
+  assert.equal(FLAT_WORDS.fr.all, "Tout");
   assert.equal(coordinateText("en", "lat", -3.01), "3.01° S");
   assert.equal(coordinateText("ja", "lon", -23.47), "西経23.47°");
+  assert.equal(coordinateText("fr", "lat", -3.01), "3,01° S");
+  assert.equal(coordinateText("fr", "lat", 45), "45,00° N");
+  assert.equal(coordinateText("fr", "lon", -12.5), "12,50° O");
+  assert.equal(coordinateText("fr", "lon", 23.47), "23,47° E");
   // every kind of place has its word
   for (const place of [...PLACES_MOON, ...PLACES_MARS]) assert.ok(FLAT_WORDS.en[`kind_${place.kind}`], place.kind);
 });

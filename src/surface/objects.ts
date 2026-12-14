@@ -18,7 +18,8 @@ import { box, cylinder, landerParts, placePart, roverParts, strut, type Part } f
 export interface SiteObject {
   id: string;
   kind: "lander" | "rover" | "flag" | "station" | "instrument";
-  name: { en: string; ja: string };
+  /** The name in English and Japanese; `objectsOf` adds the French one as `fr`. */
+  name: { en: string; ja: string; fr?: string };
   east: number;
   north: number;
   /** The way a vehicle points, degrees clockwise from north (the rover's, read from the end of its path by this package). */
@@ -27,6 +28,16 @@ export interface SiteObject {
   lat?: number;
   lon?: number;
 }
+
+const APOLLO_17_NAMES_FR: Readonly<Record<string, string>> = {
+  lm: "Module lunaire Challenger, étage de descente",
+  flag: "Le drapeau",
+  alsep: "Station centrale de l'ALSEP",
+  sep: "Émetteur de mesure des propriétés électriques de la surface",
+  rover: "Astromobile lunaire, là où se termine son dernier trajet",
+};
+
+const APOLLO_17: readonly SiteObject[] = APOLLO_17_OBJECTS.map((object) => ({ ...object, name: { ...object.name, fr: APOLLO_17_NAMES_FR[object.id] ?? object.name.en } }));
 
 /**
  * The things at a site, at their published places; none for a site that has none.
@@ -42,7 +53,7 @@ export interface SiteObject {
  * ```
  */
 export function objectsOf(site: string): readonly SiteObject[] {
-  return site === "apollo-17" ? APOLLO_17_OBJECTS : [];
+  return site === "apollo-17" ? APOLLO_17 : [];
 }
 
 /**

@@ -282,7 +282,7 @@ A page full of bodies stays light: one WebGL context for the page through kazoku
 | `tilt`, `pitch`, `phase`, `meridian` | A portrait's pose in degrees. | the body's own |
 | `scale-to` | Draw to scale with another body. | fills its box |
 | `live` | `always`, `hover` or `off`: when a shaded body takes the page's one WebGL context. | `always` |
-| `lang` | `en` or `ja` for names and labels. | `en` |
+| `lang` | `en`, `ja` or `fr` for names and labels. | `en` |
 
 The pure side has no DOM: `BODIES`, `apparent(id, time)`, `system(planet, time)`, `orbitPath`, `portrait` and `lineSvg(id, options)`.
 
@@ -631,7 +631,7 @@ Cite the version you used (`npm ls @johnmorrisdotca/wakusei-planets`), and cite 
 - Every `<wakusei-body>` is an image with an accessible name from its body and look, such as "Saturn, line drawing", or the Japanese name with `lang="ja"`.
 - A reader who prefers reduced motion gets a quarter of the turn. `turn="0"` is the only stop.
 - A body can be turned, tipped, zoomed and panned with the keyboard, and the view controls are at least 48 pixels.
-- Names and labels are in English and Japanese (`lang="ja"`).
+- Names and labels are in English, Japanese and French (`lang="ja"`, `lang="fr"`).
 
 ```html
 <wakusei-body body="saturn" look="line" lang="ja" size="320"></wakusei-body>
@@ -645,7 +645,7 @@ Cite the version you used (`npm ls @johnmorrisdotca/wakusei-planets`), and cite 
 
 ## Languages
 
-The names and labels in the element are in English and Japanese (`lang`), and so are the demo's words and every guide: each guide in [docs/guides](docs/guides) has a twin in [docs/guides/ja](docs/guides/ja/getting-started.md), one language to a page.
+The names and labels in the element are in English, Japanese and French (`lang`), and the demo's words and every guide are in English and Japanese: each guide in [docs/guides](docs/guides) has a twin in [docs/guides/ja](docs/guides/ja/getting-started.md), one language to a page.
 
 ```ts
 import { lineSvg } from "@johnmorrisdotca/wakusei-planets";
@@ -653,7 +653,7 @@ import { lineSvg } from "@johnmorrisdotca/wakusei-planets";
 console.log(lineSvg("saturn", { size: 160, lang: "ja" }).includes("土星"));
 ```
 
-Japanese names and labels need only the `lang` attribute; the SVG string takes the same option.
+Japanese and French names and labels need only the `lang` attribute (`fr` and `fr-CA` both give French); the SVG string takes the same option. A moon, comet, asteroid or place with no French name of its own keeps its English name in French.
 
 ## Architecture
 

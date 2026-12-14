@@ -127,8 +127,8 @@ export interface PaintContext {
  * ```
  */
 export interface PaintLabel extends NameLabelOptions {
-  /** The language of the name: `en` (capitals) or `ja`. Default `en`. */
-  lang?: "en" | "ja";
+  /** The language of the name: `en` (capitals), `ja` or `fr`. Default `en`. */
+  lang?: "en" | "ja" | "fr";
   /** Written instead of the body's name. */
   text?: string;
 }
@@ -841,12 +841,12 @@ export interface WakuseiPainter {
   /** The looks `make` takes in `context.look`. */
   readonly looks: readonly PainterLook[];
   /**
-   * The credit for the pictures this painter is drawing, in English and Japanese, written from `PICTURE_CREDITS` and from `OWN_SOURCES`.
+   * The credit for the pictures this painter is drawing, in English, Japanese and French, written from `PICTURE_CREDITS` and from `OWN_SOURCES`.
    * Until `make` has been called it names every surface picture the painter can draw, because it does not yet know which a page will show. After `make` it names only the bodies it has made in a look that draws the map
    * (`painted`, or a body whose look is mapped). A shaded body with no map is left out, so the Moon and Mars name no CC BY 4.0 source. While a window of finer map tiles is on a body, the `wakusei-tiles` credit is added;
    * Mercury's tiles also say that their colour is the CC BY 4.0 map.
    */
-  readonly credit: { readonly en: string; readonly ja: string };
+  readonly credit: { readonly en: string; readonly ja: string; readonly fr: string };
   /** Make a body: `Sun`, a planet, `Pluto` or a moon, in any case. Throws for a name it does not know. */
   /** `three` is the three.js module (or a subset of it holding the parts `PainterThree` names); it is typed loosely so that another package can hand over its own subset. */
   make(three: object, name: string, context?: PaintContext): Painting;
@@ -877,12 +877,13 @@ export function createPainter(options: PainterOptions = {}): WakuseiPainter {
   const book = options.book ?? createSourceBook({ kinds: ["tiles"] });
   let made = false;
   const live = new Set<CreditBody>();
-  const creditLine = (lang: "en" | "ja"): string => {
+  const creditLine = (lang: "en" | "ja" | "fr"): string => {
     const ids = made ? [...live].filter((body) => body.picture).map((body) => body.id) : PICTURE_CREDITS.map((row) => row.id);
     const parts = [picturesCredit(ids, lang)];
     const tiled = [...live].filter((body) => body.tiles());
     if (tiled.length > 0) {
-      parts.push(OWN_BY_ID.get("wakusei-tiles")!.credit[lang]);
+      const own: Readonly<Record<string, string | undefined>> = OWN_BY_ID.get("wakusei-tiles")!.credit;
+      parts.push(own[lang] ?? own["en"]!);
       if (tiled.some((body) => body.id === "mercury")) parts.push(mercuryTilesCredit(lang));
     }
     return parts.filter((part) => part !== "").join(" ");
@@ -890,7 +891,7 @@ export function createPainter(options: PainterOptions = {}): WakuseiPainter {
   return {
     looks: LOOKS,
     get credit() {
-      return { en: creditLine("en"), ja: creditLine("ja") };
+      return { en: creditLine("en"), ja: creditLine("ja"), fr: creditLine("fr") };
     },
     make: (three, name, context = {}) => {
       const id = idOf(name);

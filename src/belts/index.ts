@@ -44,9 +44,9 @@ export type BeltId = (typeof BELT_IDS)[number];
  */
 export interface BeltInfo {
   id: BeltId;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   /** What the belt is, in a few words. The distances it states are `innerAu` and `outerAu`. */
-  about: { en: string; ja: string };
+  about: { en: string; ja: string; fr: string };
   /** The colour of its points, `#rrggbb`. */
   colour: string;
   /**
@@ -62,12 +62,12 @@ export interface BeltInfo {
   sample: number;
 }
 
-const info = (id: BeltId, en: string, ja: string, aboutEn: string, aboutJa: string, colour: string, innerAu: number, outerAu: number, known: number): BeltInfo => ({
-  id, name: { en, ja }, about: { en: aboutEn, ja: aboutJa }, colour, innerAu, outerAu, known, sample: BELT_SAMPLE[id],
+const info = (id: BeltId, en: string, ja: string, fr: string, aboutEn: string, aboutJa: string, aboutFr: string, colour: string, innerAu: number, outerAu: number, known: number): BeltInfo => ({
+  id, name: { en, ja, fr }, about: { en: aboutEn, ja: aboutJa, fr: aboutFr }, colour, innerAu, outerAu, known, sample: BELT_SAMPLE[id],
 });
 
 /**
- * The seven belts, by name. `innerAu` and `outerAu` are semi-major axes (orbit size), the same numbers the English and Japanese sentences state. NOTICE says where each pair comes from.
+ * The seven belts, by name. `innerAu` and `outerAu` are semi-major axes (orbit size), the same numbers the English, Japanese and French sentences state. NOTICE says where each pair comes from.
  * The Trojans sit on Jupiter's orbit, so both edges are 5.2 au. The scattered belt's cut has no outer bound: 2687 au is the semi-major axis of the farthest body this package carries there (2014 FE72), not a distance from the Sun and not a wall.
  *
  * @example
@@ -78,13 +78,13 @@ const info = (id: BeltId, en: string, ja: string, aboutEn: string, aboutJa: stri
  * ```
  */
 export const BELTS: Readonly<Record<BeltId, BeltInfo>> = {
-  main: info("main", "Main belt", "メインベルト", "between Mars and Jupiter, 2.1 to 3.3 au from the Sun", "火星と木星のあいだ、太陽から2.1〜3.3天文単位", "#d9d3c3", 2.1, 3.3, BELT_TOTALS.main),
-  hilda: info("hilda", "Hildas", "ヒルダ群", "locked to Jupiter, 3.9 to 4.1 au out, in a rounded triangle", "木星と共鳴する天体。太陽から3.9〜4.1天文単位で、丸い三角形をなす", "#ffb86b", 3.9, 4.1, BELT_TOTALS.hilda),
-  trojan: info("trojan", "Jupiter Trojans", "木星トロヤ群", "two swarms on Jupiter's orbit, 5.2 au from the Sun, 60 degrees ahead of it and 60 behind", "木星の軌道上、太陽から5.2天文単位で、木星の60度前と60度後ろにある2つの群れ", "#7fd4ff", 5.2, 5.2, BELT_TOTALS.trojan),
-  centaur: info("centaur", "Centaurs", "ケンタウルス族", "icy bodies on orbits that cross the giant planets, 5 to 30 au out", "巨大惑星の軌道と交わる氷の天体。太陽から5〜30天文単位", "#ff8fb1", 5, 30, BELT_TOTALS.centaur),
-  classical: info("classical", "Kuiper belt, classical", "カイパーベルト (古典的)", "on nearly round orbits 39 to 48 au out, beyond Neptune", "海王星の外、太陽から39〜48天文単位のほぼ円形の軌道", "#9ee493", 39, 48, BELT_TOTALS.classical),
-  resonant: info("resonant", "Kuiper belt, resonant", "カイパーベルト (共鳴)", "in step with Neptune, 36.4 to 62.6 au (Pluto and the other plutinos are 3:2)", "海王星と共鳴する天体。太陽から36.4〜62.6天文単位 (冥王星などのプルティノは3:2共鳴)", "#d6a8ff", 36.4, 62.6, BELT_TOTALS.resonant),
-  scattered: info("scattered", "Kuiper belt, scattered", "カイパーベルト (散乱円盤)", "bodies on long, tilted orbits thrown outwards by Neptune, with orbits 30 to 2687 au in size (half the long axis); 2687 au is 2014 FE72, the farthest body carried, not a sharp edge", "海王星によって外へはじき出された、細長くかたむいた軌道の天体。軌道の大きさ (長半径) は30〜2687天文単位 (2687天文単位は、収録している天体でいちばん遠い2014 FE72の値で、はっきりした外縁ではない)", "#ffe36b", 30, 2687, BELT_TOTALS.scattered),
+  main: info("main", "Main belt", "メインベルト", "Ceinture principale", "between Mars and Jupiter, 2.1 to 3.3 au from the Sun", "火星と木星のあいだ、太陽から2.1〜3.3天文単位", "entre Mars et Jupiter, de 2,1 à 3,3 ua du Soleil", "#d9d3c3", 2.1, 3.3, BELT_TOTALS.main),
+  hilda: info("hilda", "Hildas", "ヒルダ群", "Hildas", "locked to Jupiter, 3.9 to 4.1 au out, in a rounded triangle", "木星と共鳴する天体。太陽から3.9〜4.1天文単位で、丸い三角形をなす", "en résonance avec Jupiter, de 3,9 à 4,1 ua du Soleil, en forme de triangle arrondi", "#ffb86b", 3.9, 4.1, BELT_TOTALS.hilda),
+  trojan: info("trojan", "Jupiter Trojans", "木星トロヤ群", "Troyens de Jupiter", "two swarms on Jupiter's orbit, 5.2 au from the Sun, 60 degrees ahead of it and 60 behind", "木星の軌道上、太陽から5.2天文単位で、木星の60度前と60度後ろにある2つの群れ", "deux essaims sur l'orbite de Jupiter, à 5,2 ua du Soleil, à 60 degrés devant elle et à 60 degrés derrière", "#7fd4ff", 5.2, 5.2, BELT_TOTALS.trojan),
+  centaur: info("centaur", "Centaurs", "ケンタウルス族", "Centaures", "icy bodies on orbits that cross the giant planets, 5 to 30 au out", "巨大惑星の軌道と交わる氷の天体。太陽から5〜30天文単位", "corps glacés sur des orbites qui croisent celles des planètes géantes, de 5 à 30 ua du Soleil", "#ff8fb1", 5, 30, BELT_TOTALS.centaur),
+  classical: info("classical", "Kuiper belt, classical", "カイパーベルト (古典的)", "Ceinture de Kuiper, classique", "on nearly round orbits 39 to 48 au out, beyond Neptune", "海王星の外、太陽から39〜48天文単位のほぼ円形の軌道", "sur des orbites presque circulaires de 39 à 48 ua du Soleil, au-delà de Neptune", "#9ee493", 39, 48, BELT_TOTALS.classical),
+  resonant: info("resonant", "Kuiper belt, resonant", "カイパーベルト (共鳴)", "Ceinture de Kuiper, résonante", "in step with Neptune, 36.4 to 62.6 au (Pluto and the other plutinos are 3:2)", "海王星と共鳴する天体。太陽から36.4〜62.6天文単位 (冥王星などのプルティノは3:2共鳴)", "en résonance avec Neptune, de 36,4 à 62,6 ua (Pluton et les autres plutinos sont en résonance 3:2)", "#d6a8ff", 36.4, 62.6, BELT_TOTALS.resonant),
+  scattered: info("scattered", "Kuiper belt, scattered", "カイパーベルト (散乱円盤)", "Ceinture de Kuiper, objets épars", "bodies on long, tilted orbits thrown outwards by Neptune, with orbits 30 to 2687 au in size (half the long axis); 2687 au is 2014 FE72, the farthest body carried, not a sharp edge", "海王星によって外へはじき出された、細長くかたむいた軌道の天体。軌道の大きさ (長半径) は30〜2687天文単位 (2687天文単位は、収録している天体でいちばん遠い2014 FE72の値で、はっきりした外縁ではない)", "corps sur de longues orbites inclinées, projetés vers l'extérieur par Neptune, avec des orbites de 30 à 2687 ua de taille (demi-grand axe); 2687 ua est la valeur de 2014 FE72, le corps le plus lointain retenu, et non une limite nette", "#ffe36b", 30, 2687, BELT_TOTALS.scattered),
 };
 
 /**
@@ -98,7 +98,7 @@ export const BELTS: Readonly<Record<BeltId, BeltInfo>> = {
  * console.log(OORT.innerAu, OORT.outerAu);
  * ```
  */
-export const OORT = { innerAu: 2000, outerAu: 100_000, name: { en: "Oort cloud", ja: "オールトの雲" }, about: { en: "where long-period comets are thought to come from: nothing in it has been seen", ja: "長周期彗星の起源と考えられる領域。そこにある天体はまだ見つかっていません" } } as const;
+export const OORT = { innerAu: 2000, outerAu: 100_000, name: { en: "Oort cloud", ja: "オールトの雲", fr: "Nuage d'Oort" }, about: { en: "where long-period comets are thought to come from: nothing in it has been seen", ja: "長周期彗星の起源と考えられる領域。そこにある天体はまだ見つかっていません", fr: "là d'où l'on pense que viennent les comètes à longue période\u00a0: aucun corps n'y a encore été observé" } } as const;
 
 export { BELT_EPOCH };
 
@@ -315,12 +315,12 @@ export function beltSpacing(belt: BeltId, bodies: readonly BeltBody[], jd: numbe
 }
 
 /**
- * The sentence the space view shows while the camera is in a belt, in English or Japanese: what it is, how many bodies are known, how far apart they really are (in Moon distances, the Moon being 384,400 km from the Earth), and
+ * The sentence the space view shows while the camera is in a belt, in English, Japanese or French: what it is, how many bodies are known, how far apart they really are (in Moon distances, the Moon being 384,400 km from the Earth), and
  * that the dots drawn are only the brightest few and are made big enough to see.
  *
  * @param belt - The belt.
  * @param spacing - From `beltSpacing`.
- * @param language - `en` or `ja`.
+ * @param language - `en`, `ja` or `fr`.
  * @returns A sentence or two.
  *
  * @example
@@ -330,15 +330,19 @@ export function beltSpacing(belt: BeltId, bodies: readonly BeltBody[], jd: numbe
  * console.log(beltNote("main", { known: 2_800_000, drawn: 30_000_000 }, "en"));
  * ```
  */
-export function beltNote(belt: BeltId, spacing: { known: number; drawn: number }, language: "en" | "ja"): string {
+export function beltNote(belt: BeltId, spacing: { known: number; drawn: number }, language: "en" | "ja" | "fr"): string {
   const b = BELTS[belt];
   const moons = (km: number): string => (km / 384_400 < 10 ? (km / 384_400).toFixed(1) : String(Math.round(km / 384_400)));
   const million = (km: number): string => (km / 1e6 < 10 ? (km / 1e6).toFixed(1) : String(Math.round(km / 1e6)));
-  const known = b.known.toLocaleString(language === "ja" ? "ja-JP" : "en-US");
+  const known = b.known.toLocaleString(language === "ja" ? "ja-JP" : language === "fr" ? "fr-CA" : "en-US");
   // in Japanese a distance is in 万 (ten thousand) or 億 (a hundred million) kilometres
   const wide = (km: number): string => (km >= 1e8 ? `${(km / 1e8).toFixed(1)}億km` : `${Math.round(km / 1e4).toLocaleString("ja-JP")}万km`);
   if (language === "ja") {
     return `${b.name.ja}：知られている天体は${known}個ありますが、空間がとても広いので、となりの天体まではふつう約${wide(spacing.known)} (月までの距離の約${Number(moons(spacing.known)).toLocaleString("ja-JP")}倍) も離れています。ここはほとんど何もない空間です。描いてあるのは、いちばん明るい${b.sample.toLocaleString("ja-JP")}個だけで (間隔は約${wide(spacing.drawn)})、見えるように大きめの点にしています。`;
+  }
+  if (language === "fr") {
+    const mil = (km: number): string => `${million(km).replace(".", ",")} million${km / 1e6 >= 2 ? "s" : ""} de km`;
+    return `${b.name.fr}\u00a0: ${known} corps sont connus, mais ils sont répartis dans un espace si vaste que les voisins sont en général à ${mil(spacing.known)} les uns des autres, soit environ ${moons(spacing.known).replace(".", ",")} fois la distance de la Lune\u00a0: ici, l'espace est presque entièrement vide. Les ${b.sample.toLocaleString("fr-CA")} corps dessinés sont seulement les plus brillants, à environ ${mil(spacing.drawn)} les uns des autres, et chaque point est agrandi pour qu'on le voie.`;
   }
   return `${b.name.en}: ${known} bodies are known, but they fill so much room that neighbours are typically ${million(spacing.known)} million km apart, about ${moons(spacing.known)} Moon distances: space here is almost all empty. The ${b.sample.toLocaleString("en-US")} drawn are only the brightest, about ${million(spacing.drawn)} million km apart, and each dot is made large enough to see.`;
 }

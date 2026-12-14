@@ -19,6 +19,13 @@ test("the text is the body's English name in capitals, or its Japanese name as i
   assert.equal(nameLabelText(BODIES.halley.name, "ja"), BODIES.halley.name.ja);
 });
 
+test("in French the text is the French name in capitals, with its accents", () => {
+  assert.equal(nameLabelText(BODIES.earth.name, "fr"), "TERRE");
+  assert.equal(nameLabelText(BODIES.mercury.name, "fr"), BODIES.mercury.name.fr.toLocaleUpperCase("fr-CA"));
+  assert.equal(nameLabelText({ en: "Ceres", ja: "ケレス", fr: "Cérès" }, "fr"), "CÉRÈS");
+  assert.equal(nameLabelText({ en: "Io", ja: "イオ" }, "fr"), "IO", "no French name: the English one");
+});
+
 test("the family's attributes: body-label alone is the look with the defaults, and the six beside it fill the options; anything that is not a look is no label", () => {
   assert.equal(readNameLabel(elementWith({})), null);
   assert.equal(readNameLabel(elementWith({ "body-label": "" })), null);

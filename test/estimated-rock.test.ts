@@ -90,6 +90,21 @@ test("the shape depends on the id and the line drawing uses that rock's colour",
   assert.equal(named?.id, "s-2003-j-18");
 });
 
+test("an estimated rock has French words: the note, the star line and the legend, and the French name of a moon that has one", () => {
+  const himalia = estimatedRock("himalia")!;
+  assert.equal(himalia.legend.fr, "* forme ou taille estimée");
+  assert.match(himalia.note.fr, /^Forme estimée\./);
+  assert.equal(himalia.line.fr, `${himalia.facts.name.fr}*`);
+  for (const rock of catalogueMoonsOf("jupiter").map((moon) => estimatedRock(moon.id)).filter((one) => one !== null)) {
+    assert.ok(rock.note.fr !== rock.note.en && rock.legend.fr !== rock.legend.en, rock.id);
+    assert.ok(rock.line.fr.endsWith("*") && rock.facts.name.fr.length > 0, rock.id);
+  }
+  const french = estimatedRock("adrastea")!;
+  assert.equal(french.facts.name.fr, "Adrastée");
+  assert.equal(french.line.fr, "Adrastée*");
+  assert.equal(french.line.en, "Adrastea*");
+});
+
 test("a small rock is a potato and a large one is nearly round", () => {
   const seed = 0x51a7c0de;
   const small = rockSpread(seed, 1);

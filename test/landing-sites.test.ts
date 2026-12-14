@@ -24,6 +24,7 @@ test("every site has a source with an address, a mission date, an agency, both n
     assert.ok(site.lon >= -180 && site.lon <= 180, `${where}: longitude`);
     assert.match(site.date, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/, `${where}: date`);
     assert.ok(site.name.en.length > 0 && site.name.ja.length > 0 && site.agency.en.length > 0 && site.agency.ja.length > 0, `${where}: names`);
+    assert.ok(site.name.fr.length > 0 && site.agency.fr.length > 0, `${where}: French names`);
   }
   assert.equal(new Set(LANDING_SITES.map((site) => site.id)).size, LANDING_SITES.length, "ids are unique");
   assert.equal(new Set(LANDING_SITES.map((site) => site.place)).size, LANDING_SITES.length, "each is a different place");

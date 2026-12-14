@@ -19,6 +19,8 @@ import {
   filterMoonCatalogue,
   findCatalogueMoon,
   moonCounts,
+  moonFamilies,
+  moonOrbitKey,
   type MoonFilter,
 } from "../src/moon-catalogue.ts";
 import { readMoonFilter } from "../src/moon-filters.ts";
@@ -120,6 +122,27 @@ test("no id twice, and every moon the package draws in full is in the catalogue 
   }
   for (const id of Object.keys(checked)) assert.ok(findCatalogueMoon(id) !== undefined, `${id} of the checked table is in the catalogue`);
   assert.equal(new Set(MOON_CATALOGUE.filter((m) => m.ja !== null).map((m) => `${m.host} ${m.ja}`)).size, MOON_CATALOGUE.filter((m) => m.ja !== null).length, "no two moons of one planet share a Japanese name");
+});
+
+test("the French names are a hand-written table: only for moons with a Japanese name, only where French differs from the label, and findable", () => {
+  const french = MOON_CATALOGUE.filter((m) => m.fr !== null);
+  assert.ok(french.length > 60);
+  for (const m of french) {
+    assert.notEqual(m.ja, null, `${m.id}: a French name only where there is a Japanese one`);
+    assert.notEqual(m.fr, m.label, `${m.id}: the French differs from the label`);
+    assert.equal(findCatalogueMoon(m.fr!)?.id, m.id, `${m.id}: found by its French name`);
+  }
+  assert.equal(MOON_CATALOGUE.filter((m) => m.ja === null).every((m) => m.fr === null), true);
+  const name = (id: string): string | null => findCatalogueMoon(id)!.fr;
+  assert.deepEqual(["moon", "europa", "ganymede", "enceladus", "iapetus", "phoebe", "oberon", "kerberos", "hydra"].map(name), ["Lune", "Europe", "Ganymède", "Encelade", "Japet", "Phœbé", "Obéron", "Cerbère", "Hydre"]);
+  assert.equal(name("io"), null);
+  assert.equal(name("janus"), null);
+  assert.equal(name("hiiaka"), null);
+  for (const family of ["galilean", "himalia", "ananke", "carme", "pasiphae", "inuit", "gallic", "norse"]) {
+    const found = ["jupiter", "saturn"].flatMap((host) => moonFamilies(host as "jupiter")).find((f) => f.id === family);
+    assert.ok(found !== undefined && found.names.fr.length > 0, family);
+  }
+  assert.deepEqual(moonOrbitKey("direction").map((entry) => entry.names.fr), ["Prograde (dans le sens de rotation de la planète)", "Rétrograde (en sens inverse)"]);
 });
 
 test("every row is complete: a label, a planet, a year, an ellipse with a period, a group, and a grade that agrees with its accuracy", () => {
@@ -339,4 +362,4 @@ test("the catalogue rows stay out of the startup chunks for both elements", asyn
 const COUNTS: Record<string, number> = { earth: 1, mars: 2, jupiter: 115, saturn: 293, uranus: 29, neptune: 16, pluto: 5, orcus: 1, haumea: 2, quaoar: 1, makemake: 1, gonggong: 1, eris: 1 };
 const GRADES: Record<string, number> = { close: 37, rough: 140, loose: 282, unmeasured: 1, none: 8 };
 const SIZES = { measured: 46, sheet: 19, derived: 50, none: 353 };
-const BUDGET_GZIP = 46_000;
+const BUDGET_GZIP = 48_000;

@@ -5,7 +5,7 @@ import { coverageAngleRad } from "../ground-track.ts";
 import { orbiterElements, type OrbiterId } from "../orbiters.ts";
 import { flagCodeOf, LANDING_SITES, type LandingSite } from "../landing-sites.ts";
 import { layerOf, placeRank, readPlaceLayers, readSurfaceNames, type PlaceLayer } from "../place-marks.ts";
-import { loadPlaces, PLACE_BODIES, type Place, type PlaceBody, type PlaceKind } from "../places.ts";
+import { loadPlaces, PLACE_BODIES, placeName, type Place, type PlaceBody, type PlaceKind } from "../places.ts";
 import { picturesCredit } from "../picture-credits.ts";
 import { texturePaths } from "../scene/textures.ts";
 import { BODIES, type MoonId } from "../facts.ts";
@@ -57,7 +57,7 @@ export interface FlatPick {
   status: OrbiterStatus | null;
   /** A place's kind (`crewed`, `landing`, `rover`, `crash`, `feature`, ...). */
   placeKind: PlaceKind | null;
-  /** For a place: the record of the place tables (the names in both languages, the kind, the mission, the operator, the country, the date, the feature's type and size). Left out for an orbiter and for a tap on nothing. */
+  /** For a place: the record of the place tables (the names in each language, the kind, the mission, the operator, the country, the date, the feature's type and size). Left out for an orbiter and for a tap on nothing. */
   place?: Place;
   /** For a place that is a landing on the Moon or Mars (the lander, or the rover or descent stage on the same spot): the landing site (`/landing-sites`: names, the day, the agency, the country and its flag code, where each number is from). Left out for any other place. */
   site?: LandingSite;
@@ -256,7 +256,7 @@ function picture(url: string): Promise<HTMLImageElement> {
  * `moons` (the moons of the body, each marked over the place on the ground it is straight above, named and pressable; `all` or empty for every moon, some ids with commas, `off` or absent for none; Earth has one, Mars two, Jupiter six, Saturn nineteen, Uranus five, Neptune four, Pluto three),
  * `footprint` and `track` (same, for the Moon and Mars, the bodies with orbiters: the circle on the ground the orbiter can see, and its ground track for one trip round; the footprint and track of the chosen orbiter, or of every orbiter shown when none is chosen; `track` also draws each moon's path over the ground, half a turn of the body either way), `footprint-elevation` (same: degrees above the horizon the circle is drawn for; 10 by default),
  * `paused` (same: hold the clock and keep the speed; nothing is drawn while it is held), `time` (same: `now`, an ISO date or milliseconds since 1970; live when absent), `speed` (same: 1 is real time, 0 holds, 86400 is a day a second, negative runs backwards),
- * `selected` (same: the chosen orbiter's id such as `lro`, or a place's id such as `moon/apollo-11-lunar-module`), `shade` (same: `off` for no night), `dot-size` (same: pixels), `controls` (same: `none`, or any of `centre zoom footprint track chips key look`: the buttons, filter chips, key and Map / Photo pair shown; all but `look` by default), `lang` (same: `en` or `ja`; the page's language by default),
+ * `selected` (same: the chosen orbiter's id such as `lro`, or a place's id such as `moon/apollo-11-lunar-module`), `shade` (same: `off` for no night), `dot-size` (same: pixels), `controls` (same: `none`, or any of `centre zoom footprint track chips key look`: the buttons, filter chips, key and Map / Photo pair shown; all but `look` by default), `lang` (same: `en`, `ja` or `fr`; the page's language by default),
  * `orbiters` (`all`, the default, `off`, or some ids with commas: the orbiters drawn), `places` (the kinds of place marked, from `landing` (crewed, landing and rover sites), `crash` (crashes and impacts), `planned` and `feature` (named craters, seas and mountains); `landing` by default and in the photo look, `landing` and `feature` in the map look, `all` for every kind, `off` for none),
  * `names` (`off` for no names beside the marks, or the most names to show), `site-flags` (the landing sites carry their country's flag: `<hata-flag>` beside the name on the map and in the tip; the page imports `@johnmorrisdotca/hata`, and without it the name stands alone), `texture-base` and `texture-far-base` (where the body's pictures are: the package's folder on jsDelivr by default).
  *
@@ -418,7 +418,7 @@ export class WakuseiFlat extends HTMLElement {
    *
    * @param group - The group's name; a mark's own `group` wins when it has one.
    * @param marks - The marks of the group.
-   * @param label - What the key calls the group (one text, or `{ en, ja }`); the group's name when left out.
+   * @param label - What the key calls the group (one text, or `{ en, ja, fr }`); the group's name when left out.
    */
   setMarks(group: string, marks: readonly FlatMark[] | null, label?: FlatMark["name"]): void {
     const held = marks === null ? [] : readMarks(group, marks);
@@ -524,7 +524,8 @@ export class WakuseiFlat extends HTMLElement {
 
   /** The language of the words: the `lang` attribute, else the page's. */
   get language(): FlatLang {
-    return (this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? this.ownerDocument.documentElement.lang ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+    const tag = (this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? this.ownerDocument.documentElement.lang ?? "en").toLowerCase();
+    return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
   }
 
   /** The orbiters the map can draw for this body now: their ids, names and colours, and whether each has a path at the moment shown. A craft with no public path (Tianwen-1, CAPSTONE) is not in the list. */
@@ -1242,7 +1243,7 @@ export class WakuseiFlat extends HTMLElement {
       const feature = mark.layer === "feature";
       const site = siteOf(mark.place.id);
       // a landing site is named by its own name (Apollo 11), once, on the lander
-      const text = site ? site.name[lang] : mark.place.name[lang];
+      const text = site ? site.name[lang] : placeName(mark.place, lang);
       const flag = flags && site !== undefined ? flagCodeOf(site.country) : undefined;
       const room = flag === undefined ? 0 : FLAG_W;
       let label: { x0: number; y0: number; x1: number; y1: number; x: number; y: number; align: CanvasTextAlign; flagX: number } | null = null;
@@ -1759,16 +1760,16 @@ export class WakuseiFlat extends HTMLElement {
     const lang = this.language;
     if (item.kind === "orbiter") {
       const o = this.#orbs.find((one) => one.id === item.id);
-      return say(lang, "announceOrbiter", { name: orbiterName(item.id, lang), body: this.#nameOfBody(lang), altitude: o ? Math.round(o.altitudeKm).toLocaleString(lang) : "", note: o?.dim ? say(lang, "approximate") : "" });
+      return say(lang, "announceOrbiter", { name: orbiterName(item.id, lang), body: this.#nameOfBody(lang), altitude: o ? Math.round(o.altitudeKm).toLocaleString(lang === "fr" ? "fr-CA" : lang) : "", note: o?.dim ? say(lang, "approximate") : "" });
     }
     if (item.kind === "mark") {
       const mark = this.#allMarks().find((one) => one.id === item.id);
-      if (mark?.group === "moons" && mark.data !== undefined) return say(lang, "announceMoon", { name: markName(mark.name, lang), body: this.#nameOfBody(lang), lat: coordinateText(lang, "lat", mark.lat), lon: coordinateText(lang, "lon", mark.lon), km: Math.round((mark.data as { distanceKm: number }).distanceKm).toLocaleString(lang) });
+      if (mark?.group === "moons" && mark.data !== undefined) return say(lang, "announceMoon", { name: markName(mark.name, lang), body: this.#nameOfBody(lang), lat: coordinateText(lang, "lat", mark.lat), lon: coordinateText(lang, "lon", mark.lon), km: Math.round((mark.data as { distanceKm: number }).distanceKm).toLocaleString(lang === "fr" ? "fr-CA" : lang) });
       return mark ? say(lang, "announceMark", { name: markName(mark.name, lang), lat: coordinateText(lang, "lat", mark.lat), lon: coordinateText(lang, "lon", mark.lon) }) : item.id;
     }
     const place = this.#placeIds.get(item.id);
     if (!place) return item.id;
-    return say(lang, "announcePlace", { name: place.name[lang], kind: say(lang, `kind_${place.kind}`), body: this.#nameOfBody(lang), lat: coordinateText(lang, "lat", place.lat), lon: coordinateText(lang, "lon", place.lon) });
+    return say(lang, "announcePlace", { name: placeName(place, lang), kind: say(lang, `kind_${place.kind}`), body: this.#nameOfBody(lang), lat: coordinateText(lang, "lat", place.lat), lon: coordinateText(lang, "lon", place.lon) });
   }
 
   #showMessage(): void {
@@ -1874,7 +1875,7 @@ export class WakuseiFlat extends HTMLElement {
     if (wants.has("chips")) {
       const counts = new Map<PlaceLayer, number>();
       for (const place of this.#places) counts.set(layerOf(place.kind), (counts.get(layerOf(place.kind)) ?? 0) + 1);
-      const chip = (act: string, key: string, label: string, n: number): string => `<button type="button" class="chip" data-act="layer" data-layer="${act}" aria-pressed="false"><span class="swatch" data-key="${key}"></span>${escapeMarkup(label)} <span class="n">${n.toLocaleString(lang)}</span></button>`;
+      const chip = (act: string, key: string, label: string, n: number): string => `<button type="button" class="chip" data-act="layer" data-layer="${act}" aria-pressed="false"><span class="swatch" data-key="${key}"></span>${escapeMarkup(label)} <span class="n">${n.toLocaleString(lang === "fr" ? "fr-CA" : lang)}</span></button>`;
       const chips = craft ? [chip("orbiters", "orbiters", say(lang, "orbiters"), this.#info.orbiters.filter((id) => orbiterElements(id) !== undefined).length)] : [];
       if (moons > 0) chips.push(chip("moons", "moons", say(lang, "moons"), moons));
       // while a body's places are on their way every chip is there (so the row does not jump); once they are in, only the kinds the body has
@@ -2087,7 +2088,7 @@ export class WakuseiFlat extends HTMLElement {
     } else {
       const place = this.#placeIds.get(item.id);
       const site = siteOf(item.id);
-      detail = { kind: "place", id: item.id, name: place?.name[this.language] ?? item.id, body: this.#body, lat: place?.lat ?? null, lon: place?.lon ?? null, altitudeKm: null, status: null, placeKind: place?.kind ?? null, via, ...(place ? { place } : {}), ...(site ? { site } : {}) };
+      detail = { kind: "place", id: item.id, name: place ? placeName(place, this.language) : item.id, body: this.#body, lat: place?.lat ?? null, lon: place?.lon ?? null, altitudeKm: null, status: null, placeKind: place?.kind ?? null, via, ...(place ? { place } : {}), ...(site ? { site } : {}) };
     }
     this.dispatchEvent(new CustomEvent("wakusei-flat-pick", { detail, bubbles: true, composed: true }));
   }

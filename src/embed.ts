@@ -66,8 +66,8 @@ export interface EmbedOptions {
   turn?: number;
   /** Pixels across. */
   size?: number;
-  /** The credit's language: `en` (the default) or `ja`. */
-  lang?: "en" | "ja";
+  /** The credit's language: `en` (the default), `ja` or `fr`. */
+  lang?: "en" | "ja" | "fr";
   /** How far in the embed page starts, as its `zoom` address key has it (1 is the whole body). Left out or 1, the page starts at Fit. Only the iframe way carries it: the element's own start is Fit. */
   zoom?: number;
 }
@@ -122,7 +122,7 @@ function attributesOf(o: EmbedOptions, stellarCut: boolean): [string, string][] 
   if (o.size !== undefined && o.size !== 320) out.push(["size", String(o.size)]);
   if (o.star !== undefined) out.push(...starAttributes(o.star));
   if (o.cutaway !== undefined && (o.star === undefined || stellarCut)) out.push(["cutaway", o.cutaway === "classic" ? "" : o.cutaway]);
-  if (stellarCut && o.lang === "ja") out.push(["lang", "ja"]);
+  if (stellarCut && (o.lang === "ja" || o.lang === "fr")) out.push(["lang", o.lang]);
   if (o.time !== undefined && o.star === undefined) out.push(["time", o.time]);
   out.push(...moonAttributesOf(o));
   if (o.turn !== undefined && o.turn > 0) out.push(["turn", String(o.turn)]);
@@ -178,7 +178,7 @@ export function embedCode(options: EmbedOptions, kind: EmbedKind = "html", setti
   const query = new URLSearchParams(options.star !== undefined ? { ...(options.star.name !== undefined ? { star: options.star.name } : { star: "" }), look: options.look ?? "realistic", ...Object.fromEntries(starAttributes(options.star)) } : { body, look: options.look ?? "realistic" });
   if (options.time !== undefined && options.star === undefined) query.set("time", options.time);
   if (options.cutaway !== undefined && (options.star === undefined || stellarCut)) query.set("cutaway", options.cutaway);
-  if (stellarCut && options.lang === "ja") query.set("lang", "ja");
+  if (stellarCut && (options.lang === "ja" || options.lang === "fr")) query.set("lang", options.lang);
   for (const [name, value] of moonAttributesOf(options)) query.set(name, name === "moons" && value === "" ? "1" : value);
   if (options.turn !== undefined && options.turn > 0) query.set("turn", String(options.turn));
   if (options.zoom !== undefined && options.zoom !== 1 && Number.isFinite(options.zoom) && options.zoom > 0) query.set("zoom", String(Math.round(options.zoom * 1000) / 1000));
@@ -272,8 +272,8 @@ export interface LineupEmbed {
   turn?: boolean;
   /** The planets' look: `realistic` (the default) or `painted`. */
   look?: "realistic" | "painted";
-  /** The words: `en` (the default) or `ja`. */
-  lang?: "en" | "ja";
+  /** The words: `en` (the default), `ja` or `fr`. */
+  lang?: "en" | "ja" | "fr";
   /** Pixels across; default 720. */
   width?: number;
 }
@@ -289,7 +289,7 @@ function lineupAttributes(o: LineupEmbed): [string, string][] {
   else if (o.at !== undefined && o.at !== "sun") out.push(["at", o.at]);
   if (o.turn === false) out.push(["turn", "off"]);
   if (o.look === "painted") out.push(["look", "painted"]);
-  if (o.lang === "ja") out.push(["lang", "ja"]);
+  if (o.lang === "ja" || o.lang === "fr") out.push(["lang", o.lang]);
   if (o.width !== undefined && o.width !== 720) out.push(["size", String(o.width)]);
   return out;
 }
@@ -342,15 +342,17 @@ export function lineupCredit(options: LineupEmbed): string {
   const base =
     lang === "ja"
       ? "Wakusei Planets（John Morris、MIT）。大きさは実際の比です。星の半径は、角直径を測った査読論文によります（出典と食い違いはパッケージのNOTICE.md）。星は数字から描いたもので、写真ではありません。表面の模様、黒点、輝きは説明のためのものです。"
-      : "Wakusei Planets by John Morris (MIT). Sizes at true relative scale; each star's radius is from a refereed paper that measured its angular diameter (sources and disagreements in the package's NOTICE.md). The stars are drawn from their numbers, not photographs: the cells, spots and glow are illustrative.";
+      : lang === "fr"
+        ? "Wakusei Planets par John Morris (MIT). Tailles à l'échelle, les unes par rapport aux autres; le rayon de chaque étoile vient d'un article évalué par des pairs qui a mesuré son diamètre angulaire (sources et désaccords dans le fichier NOTICE.md du paquet). Les étoiles sont dessinées à partir de leurs chiffres, pas de photographies\u00a0: les cellules, les taches et la lueur sont illustratives."
+        : "Wakusei Planets by John Morris (MIT). Sizes at true relative scale; each star's radius is from a refereed paper that measured its angular diameter (sources and disagreements in the package's NOTICE.md). The stars are drawn from their numbers, not photographs: the cells, spots and glow are illustrative.";
   if (options.planets !== true) return base;
-  const sizes = lang === "ja" ? " 地球と木星：IAUとNASAの大きさ。" : " Earth and Jupiter: IAU and NASA sizes.";
+  const sizes = lang === "ja" ? " 地球と木星：IAUとNASAの大きさ。" : lang === "fr" ? " Terre et Jupiter\u00a0: tailles de l'UAI et de la NASA." : " Earth and Jupiter: IAU and NASA sizes.";
   const pictures = options.look === "painted" ? ` ${picturesCredit(["earth", "jupiter"], lang)}` : "";
   return `${base}${sizes}${pictures}`;
 }
 
 /**
- * The credits that travel with a picture of a body: the line and illustrated looks are drawn from numbers, and `realistic` and `painted` use the surface map of that body (`picturesCredit`). `lang` is `en` or `ja` (`en` when left out).
+ * The credits that travel with a picture of a body: the line and illustrated looks are drawn from numbers, and `realistic` and `painted` use the surface map of that body (`picturesCredit`). `lang` is `en`, `ja` or `fr` (`en` when left out).
  *
  * @param options - The choices, so only what is used is named.
  * @returns A short line of credit to put near the picture.
@@ -367,9 +369,11 @@ export function embedCredit(options: EmbedOptions): string {
   if (options.star !== undefined) {
     return lang === "ja"
       ? "Wakusei Planets（John Morris、MIT）。数字から描いた星で、写真ではありません。色は温度から、大きさは半径から。表面の模様、黒点、輝きは説明のためのものです。"
-      : "Wakusei Planets by John Morris (MIT). A star drawn from its numbers, not a photo: the colour from its temperature, the size from its radius; the surface cells, spots and glow are illustrative.";
+      : lang === "fr"
+        ? "Wakusei Planets par John Morris (MIT). Une étoile dessinée à partir de ses chiffres, pas une photo\u00a0: la couleur vient de sa température, la taille de son rayon; les cellules de surface, les taches et la lueur sont illustratives."
+        : "Wakusei Planets by John Morris (MIT). A star drawn from its numbers, not a photo: the colour from its temperature, the size from its radius; the surface cells, spots and glow are illustrative.";
   }
-  const base = lang === "ja" ? "Wakusei Planets（John Morris、MIT）。大きさ、傾き、自転はIAUとNASAのファクトシートによります。" : "Wakusei Planets by John Morris (MIT). Sizes, tilt and rotation: IAU and NASA fact sheets.";
+  const base = lang === "ja" ? "Wakusei Planets（John Morris、MIT）。大きさ、傾き、自転はIAUとNASAのファクトシートによります。" : lang === "fr" ? "Wakusei Planets par John Morris (MIT). Tailles, inclinaison et rotation\u00a0: fiches techniques de l'UAI et de la NASA." : "Wakusei Planets by John Morris (MIT). Sizes, tilt and rotation: IAU and NASA fact sheets.";
   const photos = options.look !== "line" && options.look !== "illustrated";
   const pictures = photos ? picturesCredit([options.body], lang) : "";
   return pictures === "" ? base : `${base} ${pictures}`;

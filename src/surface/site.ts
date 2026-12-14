@@ -23,7 +23,7 @@ export interface SurfaceSite {
   ground: "measured" | "flat";
   /** The body's surface gravity at the site, m/s2: what the driven rover and the thrown dust fall at. */
   gravity: number;
-  name: { en: string; ja: string };
+  name: { en: string; ja: string; fr: string };
   /** Planetocentric degrees. */
   lat: number;
   lon: number;
@@ -76,7 +76,7 @@ export const SURFACE_SITES: readonly SurfaceSite[] = [
     body: "moon",
     ground: "measured",
     gravity: MOON_GRAVITY,
-    name: { en: "Apollo 17, Taurus-Littrow", ja: "アポロ17号、タウルス・リットロー" },
+    name: { en: "Apollo 17, Taurus-Littrow", ja: "アポロ17号、タウルス・リットロー", fr: "Apollo 17, Taurus-Littrow" },
     lat: 20.1911,
     lon: 30.7723,
     place: "moon/apollo-17-lunar-module",
@@ -88,7 +88,7 @@ export const SURFACE_SITES: readonly SurfaceSite[] = [
     body: "mars",
     ground: "flat",
     gravity: MARS_GRAVITY,
-    name: { en: "Perseverance, Jezero", ja: "パーシビアランス、ジェゼロ・クレーター" },
+    name: { en: "Perseverance, Jezero", ja: "パーシビアランス、ジェゼロ・クレーター", fr: "Perseverance, Jezero" },
     lat: 18.4446,
     lon: 77.4508,
     place: "mars/perseverance",
@@ -100,7 +100,7 @@ export const SURFACE_SITES: readonly SurfaceSite[] = [
     body: "mars",
     ground: "flat",
     gravity: MARS_GRAVITY,
-    name: { en: "Curiosity, Gale", ja: "キュリオシティ、ゲール・クレーター" },
+    name: { en: "Curiosity, Gale", ja: "キュリオシティ、ゲール・クレーター", fr: "Curiosity, Gale" },
     lat: -4.5895,
     lon: 137.4417,
     place: "mars/curiosity",
@@ -112,7 +112,7 @@ export const SURFACE_SITES: readonly SurfaceSite[] = [
     body: "moon",
     ground: "flat",
     gravity: MOON_GRAVITY,
-    name: { en: "Apollo 15, Hadley-Apennine", ja: "アポロ15号、ハドレー谷とアペニン山脈" },
+    name: { en: "Apollo 15, Hadley-Apennine", ja: "アポロ15号、ハドレー谷とアペニン山脈", fr: "Apollo 15, Hadley et les Apennins" },
     lat: 26.1324,
     lon: 3.6333,
     place: "moon/apollo-15-lunar-module",
@@ -124,7 +124,7 @@ export const SURFACE_SITES: readonly SurfaceSite[] = [
     body: "moon",
     ground: "flat",
     gravity: MOON_GRAVITY,
-    name: { en: "Apollo 16, Descartes", ja: "アポロ16号、デカルト高地" },
+    name: { en: "Apollo 16, Descartes", ja: "アポロ16号、デカルト高地", fr: "Apollo 16, Descartes" },
     lat: -8.9734,
     lon: 15.5011,
     place: "moon/apollo-16-lunar-module",
@@ -136,7 +136,7 @@ export const SURFACE_SITES: readonly SurfaceSite[] = [
     body: "moon",
     ground: "flat",
     gravity: MOON_GRAVITY,
-    name: { en: "Chang'e 3 and Yutu, Mare Imbrium", ja: "嫦娥3号と玉兎号、雨の海" },
+    name: { en: "Chang'e 3 and Yutu, Mare Imbrium", ja: "嫦娥3号と玉兎号、雨の海", fr: "Chang'e 3 et Yutu, Mare Imbrium" },
     lat: 44.1214,
     lon: -19.5117,
     place: "moon/chang-e-3",
@@ -148,7 +148,7 @@ export const SURFACE_SITES: readonly SurfaceSite[] = [
     body: "moon",
     ground: "flat",
     gravity: MOON_GRAVITY,
-    name: { en: "Chang'e 4 and Yutu-2, Von Kármán", ja: "嫦娥4号と玉兎2号、フォン・カルマン・クレーター" },
+    name: { en: "Chang'e 4 and Yutu-2, Von Kármán", ja: "嫦娥4号と玉兎2号、フォン・カルマン・クレーター", fr: "Chang'e 4 et Yutu-2, Von Kármán" },
     lat: -45.4561,
     lon: 177.5885,
     place: "moon/chang-e-4",

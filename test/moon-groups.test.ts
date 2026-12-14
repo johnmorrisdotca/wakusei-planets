@@ -16,6 +16,10 @@ describe("moonGroupPoster", () => {
     assert.equal(himalia.estimated, true);
     assert.equal(himalia.line.en, estimatedRock("himalia")!.line.en);
     assert.equal(himalia.line.ja, estimatedRock("himalia")!.line.ja);
+    assert.equal(himalia.line.fr, estimatedRock("himalia")!.line.fr);
+    const europa = groups.flatMap((group) => group.moons).find((moon) => moon.id === "europa")!;
+    assert.equal(europa.line.fr, "Europe");
+    assert.equal(groups.find((group) => group.id === "galilean")!.name.fr, "Lunes galiléennes");
   });
 
   it("covers Saturn, Uranus and Neptune without dropping a moon", () => {

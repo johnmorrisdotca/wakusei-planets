@@ -11,6 +11,7 @@ import { planetOrbit, type SpaceDwarf, type SpaceMinor, type SpacePlanet } from 
 import { SPACECRAFT, SPACECRAFT_IDS, type SpacecraftId } from "../spacecraft.ts";
 import { toEcliptic, type Vec3 } from "../vec.ts";
 import { MAX_ZOOM } from "./geometry.ts";
+import type { FlatLang } from "./words.ts";
 
 const DAY = 86_400_000;
 
@@ -408,7 +409,7 @@ function bodyAu(id: string, ms: number): Vec3 {
  * The name of a thing on the map in a language: the Sun, a planet, a dwarf planet or small body, a comet or a craft. The Tesla Roadster is called by its car's name (the mannequin is Starman, in the facts).
  *
  * @param id - The thing's id.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @returns The name, or the id where there is none.
  *
  * @example
@@ -418,12 +419,12 @@ function bodyAu(id: string, ms: number): Vec3 {
  * console.log(systemName("roadster", "en"), "|", systemName("roadster", "ja"), "|", systemName("halley", "ja"));
  * ```
  */
-export function systemName(id: string, lang: "en" | "ja"): string {
+export function systemName(id: string, lang: FlatLang): string {
   if (id === "roadster") return lang === "ja" ? "テスラ・ロードスター" : "Tesla Roadster";
   if (SPACECRAFT_IDS.includes(id as SpacecraftId)) return SPACECRAFT[id as SpacecraftId].name[lang];
   const comet = listComets().find((one) => one.id === id);
-  if (comet) return comet.name[lang];
-  const body = (BODIES as Readonly<Record<string, { name: { en: string; ja: string } }>>)[id];
+  if (comet) return comet.name[lang] ?? comet.name.en;
+  const body = (BODIES as Readonly<Record<string, { name: { en: string; ja: string; fr: string } }>>)[id];
   return body ? body.name[lang] : id;
 }
 

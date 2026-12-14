@@ -326,7 +326,7 @@ export function spacecraftStats(id: SpacecraftId, when: When): SpacecraftStats {
 const fold = (text: string): string => text.normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
 
 /**
- * The craft a search matches: the id, either name, or an `otherNames` entry, with case, letter width, spaces and punctuation folded. `voyager` matches both Voyagers. An empty string matches nothing.
+ * The craft a search matches: the id, any of the three names (English, Japanese or French), or an `otherNames` entry, with case, letter width, spaces and punctuation folded. `voyager` matches both Voyagers. An empty string matches nothing.
  *
  * @param text - What was typed.
  * @returns The matching ids, in the order of `SPACECRAFT_IDS`.
@@ -343,6 +343,6 @@ export function findSpacecraft(text: string): SpacecraftId[] {
   if (needle.length === 0) return [];
   return SPACECRAFT_IDS.filter((id) => {
     const craft = SPACECRAFT[id];
-    return [id, craft.name.en, craft.name.ja, ...(craft.otherNames ?? [])].some((part) => fold(part).includes(needle));
+    return [id, craft.name.en, craft.name.ja, craft.name.fr, ...(craft.otherNames ?? [])].some((part) => fold(part).includes(needle));
   });
 }

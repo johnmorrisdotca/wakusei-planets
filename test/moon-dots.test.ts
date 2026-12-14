@@ -15,6 +15,8 @@ describe("moonDotColumn", () => {
       "Metis", "Adrastea", "Amalthea", "Thebe", "Io", "Europa", "Ganymede", "Callisto",
       "Leda", "Himalia", "Lysithea", "Elara", "Ananke", "Carme", "Pasiphae", "Sinope",
     ]);
+    assert.equal(rows.find((row) => row.id === "europa")!.fr, "Europe");
+    assert.equal(rows.find((row) => row.id === "io")!.fr, null);
     const distances = rows.map((row) => row.distanceKm);
     assert.ok(distances.every((km, i) => i === 0 || distances[i - 1]! <= km));
     const ganymede = rows.find((row) => row.id === "ganymede")!;

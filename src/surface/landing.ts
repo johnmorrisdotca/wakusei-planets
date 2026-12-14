@@ -210,7 +210,7 @@ export function landingAt(t: number): LandingPose {
 }
 
 /**
- * One event the page shows as it passes: when (seconds from ignition), what it is in English and Japanese, and whether its TIME is the report's (the altitude events are placed by us on the curve).
+ * One event the page shows as it passes: when (seconds from ignition), what it is in English, Japanese and French, and whether its TIME is the report's (the altitude events are placed by us on the curve).
  *
  * @example
  * ```ts
@@ -225,6 +225,7 @@ export interface Callout {
   t: number;
   en: string;
   ja: string;
+  fr: string;
   /** True where the time comes from the report's table of events; false where it is the moment the made curve reaches the altitude the report names. */
   reported: boolean;
 }
@@ -246,16 +247,16 @@ const when = (altitude: number): number => {
  * ```
  */
 export const CALLOUTS: readonly Callout[] = [
-  { id: "ignition", t: 0, en: "Descent engine ignition", ja: "降下エンジン点火", reported: true },
-  { id: "full", t: 28, en: "Full throttle", ja: "全開", reported: true },
-  { id: "radar", t: 215, en: "Landing radar locks on", ja: "着陸レーダーが捉える", reported: true },
-  { id: "throttle", t: 446, en: "Throttle down", ja: "スロットルを絞る", reported: true },
-  { id: "high-gate", t: 562, en: "High gate: the approach phase, pitchover at about 7,500 ft", ja: "ハイゲート：進入フェーズ、高度約7,500フィートでピッチオーバー", reported: true },
-  { id: "redesignation", t: 573, en: "First landing-point redesignation (eight in all)", ja: "最初の着陸点の変更（全部で8回）", reported: true },
-  { id: "low-gate", t: 658, en: "Low gate: the landing phase", ja: "ローゲート：着陸フェーズ", reported: true },
-  { id: "manual", t: when(300 * FT), en: "The Commander takes over by hand, just under 300 ft", ja: "司令官が手動操縦に切り替え（高度約300フィート未満）", reported: false },
-  { id: "dust", t: when(70 * FT), en: "Dust first seen, at 60 to 70 ft", ja: "砂ぼこりが見え始める（高度60〜70フィート）", reported: false },
-  { id: "touchdown", t: LANDING.duration, en: "Touchdown, 12:05 after ignition, at about 3 ft/s down", ja: "着陸（点火から12分5秒、降下速度は毎秒約3フィート）", reported: true },
+  { id: "ignition", t: 0, en: "Descent engine ignition", ja: "降下エンジン点火", fr: "Allumage du moteur de descente", reported: true },
+  { id: "full", t: 28, en: "Full throttle", ja: "全開", fr: "Pleine poussée", reported: true },
+  { id: "radar", t: 215, en: "Landing radar locks on", ja: "着陸レーダーが捉える", fr: "Le radar d'atterrissage accroche le sol", reported: true },
+  { id: "throttle", t: 446, en: "Throttle down", ja: "スロットルを絞る", fr: "Réduction de la poussée", reported: true },
+  { id: "high-gate", t: 562, en: "High gate: the approach phase, pitchover at about 7,500 ft", ja: "ハイゲート：進入フェーズ、高度約7,500フィートでピッチオーバー", fr: "Porte haute : phase d'approche, bascule vers l'avant à environ 7 500 pi", reported: true },
+  { id: "redesignation", t: 573, en: "First landing-point redesignation (eight in all)", ja: "最初の着陸点の変更（全部で8回）", fr: "Premier changement de point d'atterrissage (huit en tout)", reported: true },
+  { id: "low-gate", t: 658, en: "Low gate: the landing phase", ja: "ローゲート：着陸フェーズ", fr: "Porte basse : phase d'atterrissage", reported: true },
+  { id: "manual", t: when(300 * FT), en: "The Commander takes over by hand, just under 300 ft", ja: "司令官が手動操縦に切り替え（高度約300フィート未満）", fr: "Le commandant prend les commandes à la main, juste sous 300 pi", reported: false },
+  { id: "dust", t: when(70 * FT), en: "Dust first seen, at 60 to 70 ft", ja: "砂ぼこりが見え始める（高度60〜70フィート）", fr: "La poussière devient visible, entre 60 et 70 pi", reported: false },
+  { id: "touchdown", t: LANDING.duration, en: "Touchdown, 12:05 after ignition, at about 3 ft/s down", ja: "着陸（点火から12分5秒、降下速度は毎秒約3フィート）", fr: "Contact avec le sol, 12:05 après l'allumage, à environ 3 pi/s vers le bas", reported: true },
 ];
 
 /**

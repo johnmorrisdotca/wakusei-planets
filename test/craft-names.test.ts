@@ -18,7 +18,7 @@ test("no craft id or name is the id or name of a body", () => {
 test("every craft is found by each of its names, and spacing, punctuation and width do not matter", () => {
   for (const id of SPACECRAFT_IDS) {
     const craft = SPACECRAFT[id];
-    for (const word of [id, craft.name.en, craft.name.ja, ...(craft.otherNames ?? [])]) {
+    for (const word of [id, craft.name.en, craft.name.ja, craft.name.fr, ...(craft.otherNames ?? [])]) {
       assert.ok(findSpacecraft(word).includes(id), `${id}: ${word}`);
       assert.ok(findSpacecraft(word.toUpperCase()).includes(id), `${id}: ${word} upper`);
     }
@@ -27,6 +27,8 @@ test("every craft is found by each of its names, and spacing, punctuation and wi
   assert.deepEqual(findSpacecraft("  Tesla   Roadster "), ["roadster"]);
   assert.deepEqual(findSpacecraft("ｽﾀｰﾏﾝ"), ["roadster"]);
   assert.deepEqual(findSpacecraft("osiris apex"), ["osirisapex"]);
+  assert.deepEqual(findSpacecraft("sonde solaire"), ["parker"]);
+  assert.deepEqual(findSpacecraft("James-Webb"), ["webb"]);
   assert.deepEqual(findSpacecraft(" - "), []);
   assert.deepEqual(findSpacecraft(""), []);
 });

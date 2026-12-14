@@ -2,6 +2,7 @@
 // with how far that position was measured to be from JPL Horizons. The rows (scripts/make-moon-catalogue.py, src/data/moon-catalogue.ts) are imported by this entry point only, so a page that does not import
 // `/moon-catalogue` does not carry them. Positions are from the planet's centre, in kilometres, in the J2000 ecliptic frame (the axes `moonVector` gives). Pure: no DOM, no clock reads, no three.js.
 import { MOON_CATALOGUE_READ, MOON_CATALOGUE_ROWS, type MoonRow } from "./data/moon-catalogue.ts";
+import { MOON_NAMES_FR } from "./data/moon-names-fr.data.ts";
 import { MOON_OSCULATING, MOON_OSCULATING_EPOCH_JD as OSCULATING_EPOCH_JD } from "./data/moon-osculating.ts";
 import { toTerrestrialTime } from "./clock.ts";
 import { kepler } from "./ephemeris.ts";
@@ -266,6 +267,8 @@ export interface CatalogueMoon {
   name: string | null;
   /** The Japanese name, only for the moons the package draws in full (checked katakana); `null` for the others. */
   ja: string | null;
+  /** The French name, only for the moons that have a Japanese name and whose French differs from `label`; `null` for the others, which are written as `label` in French. */
+  fr: string | null;
   /** The provisional designation, "S/2003 J 18", where it has one. */
   designation: string | null;
   /** What to print: the name, else the designation. */
@@ -361,6 +364,7 @@ function moonOf(row: MoonRow): CatalogueMoon {
     id,
     name,
     ja,
+    fr: ja === null ? null : (MOON_NAMES_FR[id] ?? null),
     designation,
     label: name ?? designation ?? id,
     number,
@@ -488,10 +492,10 @@ export function catalogueMoonsOf(host: HostId, group?: MoonGroup): readonly Cata
   return MOON_CATALOGUE.filter((m) => m.host === host && (group === undefined || m.group === group)).sort((a, b) => (a.orbit?.a ?? Infinity) - (b.orbit?.a ?? Infinity));
 }
 
-const plain = (text: string): string => text.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9぀-ヿ一-鿿]/g, "");
+const plain = (text: string): string => text.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[^a-z0-9぀-ヿ一-鿿]/g, "");
 
 /**
- * Finds a moon by its id, name (English, or Japanese for the package's own moons), designation (spaces and slashes do not matter: "S/2003 J 18", "s2003j18") or JPL code (501). Ignores case and accents.
+ * Finds a moon by its id, name (English, or Japanese or French for the moons that have one), designation (spaces and slashes do not matter: "S/2003 J 18", "s2003j18") or JPL code (501). Ignores case and accents.
  *
  * @param query - The id, name, designation or code.
  * @returns The moon, or `undefined`.
@@ -507,7 +511,7 @@ export function findCatalogueMoon(query: string | number): CatalogueMoon | undef
   if (typeof query === "number") return MOON_CATALOGUE.find((m) => m.code === query);
   const q = plain(query);
   if (q === "") return undefined;
-  return MOON_CATALOGUE.find((m) => [m.id, m.name, m.ja, m.designation, m.code === null ? null : String(m.code)].some((v) => v !== null && plain(v) === q));
+  return MOON_CATALOGUE.find((m) => [m.id, m.name, m.ja, m.fr, m.designation, m.code === null ? null : String(m.code)].some((v) => v !== null && plain(v) === q));
 }
 
 const basisCache = new Map<string, readonly [Vec3, Vec3, Vec3]>();
@@ -644,35 +648,36 @@ export function catalogueMoonOrbit(moon: CatalogueMoon | string | number, when: 
 export type MoonFamilyId = "galilean" | "inner" | "himalia" | "ananke" | "carme" | "pasiphae" | "other" | "inuit" | "gallic" | "norse" | "irregular" | "moons";
 
 /**
- * A name in English and Japanese.
+ * A name in English, Japanese and French.
  *
  * @example
  * ```ts
  * import { moonFamilies } from "@johnmorrisdotca/wakusei-planets/moon-catalogue";
  *
  * const names = moonFamilies("saturn")[0]!.names;
- * console.log(names.en, names.ja);
+ * console.log(names.en, names.ja, names.fr);
  * ```
  */
 export interface MoonNames {
   en: string;
   ja: string;
+  fr: string;
 }
 
 /** The families of each host, in the order a list shows them, with the group each takes in, its names and the colour its orbits are drawn in by group. */
 const FAMILY_TABLE: Readonly<Record<MoonFamilyId, { names: MoonNames; color: string }>> = {
-  galilean: { names: { en: "Galilean moons", ja: "ガリレオ衛星" }, color: "#f2c14e" },
-  inner: { names: { en: "Inner and major moons", ja: "内側の衛星と大きな衛星" }, color: "#9bd1ff" },
-  himalia: { names: { en: "Himalia group", ja: "ヒマリア群" }, color: "#5fd38d" },
-  ananke: { names: { en: "Ananke group", ja: "アナンケ群" }, color: "#ff9f6b" },
-  carme: { names: { en: "Carme group", ja: "カルメ群" }, color: "#e0568a" },
-  pasiphae: { names: { en: "Pasiphae group", ja: "パシファエ群" }, color: "#b07cff" },
-  other: { names: { en: "Other irregular moons", ja: "その他の不規則衛星" }, color: "#c9cdd4" },
-  inuit: { names: { en: "Inuit group", ja: "イヌイット群" }, color: "#5fd38d" },
-  gallic: { names: { en: "Gallic group", ja: "ガリア群" }, color: "#5aa9ff" },
-  norse: { names: { en: "Norse group", ja: "北欧群" }, color: "#e0568a" },
-  irregular: { names: { en: "Irregular moons", ja: "不規則衛星" }, color: "#ff9f6b" },
-  moons: { names: { en: "Moons", ja: "衛星" }, color: "#c9cdd4" },
+  galilean: { names: { en: "Galilean moons", ja: "ガリレオ衛星", fr: "Lunes galiléennes" }, color: "#f2c14e" },
+  inner: { names: { en: "Inner and major moons", ja: "内側の衛星と大きな衛星", fr: "Lunes intérieures et grandes lunes" }, color: "#9bd1ff" },
+  himalia: { names: { en: "Himalia group", ja: "ヒマリア群", fr: "Groupe d'Himalia" }, color: "#5fd38d" },
+  ananke: { names: { en: "Ananke group", ja: "アナンケ群", fr: "Groupe d'Ananké" }, color: "#ff9f6b" },
+  carme: { names: { en: "Carme group", ja: "カルメ群", fr: "Groupe de Carmé" }, color: "#e0568a" },
+  pasiphae: { names: { en: "Pasiphae group", ja: "パシファエ群", fr: "Groupe de Pasiphaé" }, color: "#b07cff" },
+  other: { names: { en: "Other irregular moons", ja: "その他の不規則衛星", fr: "Autres lunes irrégulières" }, color: "#c9cdd4" },
+  inuit: { names: { en: "Inuit group", ja: "イヌイット群", fr: "Groupe inuit" }, color: "#5fd38d" },
+  gallic: { names: { en: "Gallic group", ja: "ガリア群", fr: "Groupe gaulois" }, color: "#5aa9ff" },
+  norse: { names: { en: "Norse group", ja: "北欧群", fr: "Groupe nordique" }, color: "#e0568a" },
+  irregular: { names: { en: "Irregular moons", ja: "不規則衛星", fr: "Lunes irrégulières" }, color: "#ff9f6b" },
+  moons: { names: { en: "Moons", ja: "衛星", fr: "Lunes" }, color: "#c9cdd4" },
 };
 
 const FAMILIES_OF: Readonly<Partial<Record<HostId, readonly MoonFamilyId[]>>> = {
@@ -714,6 +719,8 @@ export interface MoonFamilyMoon {
   label: string;
   /** The Japanese name, where one is written down. */
   ja: string | null;
+  /** The French name, where it differs from `label`. */
+  fr: string | null;
   /** The mean radius in kilometres, or `null` when nothing gives it. */
   radiusKm: number | null;
   /** `true` when `radiusKm` is derived from a magnitude and an assumed albedo rather than measured: an estimate, to be shown as one. */
@@ -782,7 +789,7 @@ export function moonFamilies(host: HostId): readonly MoonFamily[] {
   return (FAMILIES_OF[host] ?? (["moons"] as const)).map((id) => {
     const moons: MoonFamilyMoon[] = own
       .filter((m) => familyOf(m) === id)
-      .map((m) => ({ id: m.id, label: m.label, ja: m.ja, radiusKm: m.radiusKm, estimate: m.radiusFrom === "derived", retrograde: m.retrograde, moon: m }));
+      .map((m) => ({ id: m.id, label: m.label, ja: m.ja, fr: m.fr, radiusKm: m.radiusKm, estimate: m.radiusFrom === "derived", retrograde: m.retrograde, moon: m }));
     const sized = moons.filter((m) => m.radiusKm !== null);
     const largest = sized.reduce<MoonFamilyMoon | undefined>((best, m) => (best === undefined || m.radiusKm! > best.radiusKm! ? m : best), undefined);
     const smallest = sized.reduce<MoonFamilyMoon | undefined>((best, m) => (best === undefined || m.radiusKm! < best.radiusKm! ? m : best), undefined);
@@ -820,7 +827,7 @@ export function moonFamilies(host: HostId): readonly MoonFamily[] {
 export type MoonColorBy = "group" | "direction";
 
 /**
- * One line of a key: what a colour means, in both languages, and how many moons wear it.
+ * One line of a key: what a colour means, in the three languages, and how many moons wear it.
  *
  * @example
  * ```ts
@@ -841,8 +848,8 @@ export interface MoonKeyEntry {
 }
 
 const DIRECTION_KEY: Readonly<Record<"prograde" | "retrograde", { names: MoonNames; color: string }>> = {
-  prograde: { names: { en: "Prograde (with the planet's turn)", ja: "順行（惑星の自転と同じ向き）" }, color: "#5aa9ff" },
-  retrograde: { names: { en: "Retrograde (against it)", ja: "逆行（惑星の自転と逆向き）" }, color: "#ff6b6b" },
+  prograde: { names: { en: "Prograde (with the planet's turn)", ja: "順行（惑星の自転と同じ向き）", fr: "Prograde (dans le sens de rotation de la planète)" }, color: "#5aa9ff" },
+  retrograde: { names: { en: "Retrograde (against it)", ja: "逆行（惑星の自転と逆向き）", fr: "Rétrograde (en sens inverse)" }, color: "#ff6b6b" },
 };
 
 /**
@@ -865,7 +872,7 @@ export function moonOrbitColor(moon: CatalogueMoon, by: MoonColorBy): string {
 }
 
 /**
- * The key to the colours of the orbits drawn for some hosts, as data: one entry per colour in use, with its names (English and Japanese), its `#rrggbb` and how many moons wear it. A page draws it beside the view
+ * The key to the colours of the orbits drawn for some hosts, as data: one entry per colour in use, with its names (English, Japanese and French), its `#rrggbb` and how many moons wear it. A page draws it beside the view
  * (the element's `moonKey` gives the key of what it is drawing).
  *
  * @param by - Coloured by `group` (the families) or `direction`.

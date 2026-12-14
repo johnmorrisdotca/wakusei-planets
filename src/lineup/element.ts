@@ -57,7 +57,7 @@ const weakDevice = (): boolean => {
  *
  * Attributes: `stars` (`all`, `bright` or `largest`, or ids from `LINEUP_STARS` separated by commas; `all` by default), `planets` (add the Earth and Jupiter), `layout` (`row` or `stack`), `zoom` (0 to 1, the framed size on a
  * logarithmic scale of radius) or `at` (the id of a body to frame: the Sun by default), `turn` (`off` stops the bodies turning by themselves; they do not under reduced motion unless it is `on`), `look` (`realistic` or `painted`: the
- * planets'), `labels` (`off` hides the words), `controls` (`none` hides the zoom slider), `size` (pixels across), `lang` (`en` or `ja`), `quality` (`full` or `low`), `live` (`always`, `hover` or `off`: when it takes the page's one WebGL
+ * planets'), `labels` (`off` hides the words), `controls` (`none` hides the zoom slider), `size` (pixels across), `lang` (`en`, `ja` or `fr`), `quality` (`full` or `low`), `live` (`always`, `hover` or `off`: when it takes the page's one WebGL
  * context), `texture-base` and `texture-far-base`.
  *
  * A drag on a body turns it (a horizontal swipe on a touch screen); Ctrl, Command or Alt with the wheel zooms; with the element focused the arrow keys go to the next body, + and - zoom a little, Home and End go to the ends,
@@ -346,7 +346,8 @@ export class WakuseiLineup extends HTMLElement {
   // --- what is drawn --------------------------------------------------------------------------------------------------------------------------------------
 
   #lang(): LineupLang {
-    return this.getAttribute("lang") === "ja" ? "ja" : "en";
+    const lang = this.getAttribute("lang") ?? "";
+    return lang.startsWith("ja") ? "ja" : lang.startsWith("fr") ? "fr" : "en";
   }
 
   #labelsOn(): boolean {
@@ -444,7 +445,7 @@ export class WakuseiLineup extends HTMLElement {
     const lang = this.#lang();
     const first = this.#bodies[0]?.name[lang] ?? "";
     const last = this.#bodies[this.#bodies.length - 1]?.name[lang] ?? "";
-    this.#input.setAttribute("aria-label", lang === "ja" ? `ズーム: ${first}から${last}まで` : `Zoom: from ${first} up to ${last}`);
+    this.#input.setAttribute("aria-label", lang === "ja" ? `ズーム: ${first}から${last}まで` : lang === "fr" ? `Zoom\u00a0: entre ${first} et ${last}` : `Zoom: from ${first} up to ${last}`);
     const near = this.#places.length === 0 ? undefined : lineupFocus(this.#places, this.#zoom)?.body;
     if (near !== undefined) {
       const text = lineupText(near, lang);
@@ -456,7 +457,7 @@ export class WakuseiLineup extends HTMLElement {
   #label(): string {
     const lang = this.#lang();
     const names = this.#bodies.map((body) => body.name[lang]);
-    return lang === "ja" ? `大きさくらべ: ${names.join("、")} (大きさの比は実際のとおり)` : `Size line-up: ${names.join(", ")}, at true relative size`;
+    return lang === "ja" ? `大きさくらべ: ${names.join("、")} (大きさの比は実際のとおり)` : lang === "fr" ? `Comparaison des tailles\u00a0: ${names.join(", ")}, à l'échelle réelle` : `Size line-up: ${names.join(", ")}, at true relative size`;
   }
 
   // --- drawing ------------------------------------------------------------------------------------------------------------------------------------------

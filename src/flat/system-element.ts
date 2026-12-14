@@ -169,7 +169,7 @@ const COMET_COUNT = listComets().length;
  * Distances are squeezed by the plan's logarithm (`ln(1 + d / 0.1 au)`), so Mercury and Neptune both show, with rings at 1, 5, 10, 30 and 100 au, or `spacing="true"` for the real proportion. A body further out than the edge is left off; the edge is the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that holds the planets, dwarf planets and craft shown.
  *
  * Attributes (the ones marked "same" are the names and meanings `<wakusei-flat>` has): `time` (same: `now`, an ISO date or milliseconds since 1970; live when absent), `speed` (same: 1 is real time, 0 holds, 86400 is a day a second, negative runs backwards), `paused` (same: hold the clock and keep the speed),
- * `selected` (same: the chosen body's id such as `earth`, `halley` or `roadster`), `center` (a body to centre the map on and follow: `sun` by default; a drag lets go of it), `dot-size` (same: pixels), `controls` (same: `none`, or any of `centre zoom orbits track scale chips`; all by default), `lang` (same: `en` or `ja`; the page's language by default),
+ * `selected` (same: the chosen body's id such as `earth`, `halley` or `roadster`), `center` (a body to centre the map on and follow: `sun` by default; a drag lets go of it), `dot-size` (same: pixels), `controls` (same: `none`, or any of `centre zoom orbits track scale chips`; all by default), `lang` (same: `en`, `ja` or `fr`; the page's language by default),
  * `layers` (`planets dwarfs belts comets craft`: what is drawn; all by default, `off` for none), `craft`, `comets` and `belts` (`all`, `off` or ids with commas: which craft, comets or belts), `orbits` (`off` hides the orbit lines of the planets and dwarf planets), `track` (same: the whole path of the chosen craft and the orbit of the chosen comet, or of every one shown when none is chosen),
  * `spacing` (`squeezed`, the default, or `true`), `extent` (the distance at the edge in au; `auto`, the default, is the smallest step that holds what is shown), `names` (same: `off` for no names beside the bodies, or the most names to show). `footprint`, `shade`, `home-lon` and `home-lat` belong to a map of a surface and are not read.
  *
@@ -315,7 +315,8 @@ export class WakuseiFlatSystem extends HTMLElement {
 
   /** The language of the words: the `lang` attribute, else the page's. */
   get language(): FlatLang {
-    return (this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? this.ownerDocument.documentElement.lang ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+    const tag = (this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? this.ownerDocument.documentElement.lang ?? "en").toLowerCase();
+    return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
   }
 
   /** The layers drawn now: `planets`, `dwarfs`, `belts`, `comets` and `craft`. */
@@ -1048,13 +1049,13 @@ export class WakuseiFlatSystem extends HTMLElement {
       if (!body) return item.id;
       const i = item.index;
       const d = Math.hypot(this.#beltXY[i * 2] ?? 0, this.#beltXY[i * 2 + 1] ?? 0);
-      return saySystem(lang, "announceBody", { name: body.name, kind: BELTS[body.belt].name[lang], distance: d.toFixed(2), note: "" });
+      return saySystem(lang, "announceBody", { name: body.name, kind: BELTS[body.belt].name[lang], distance: d.toFixed(2).replace(".", lang === "fr" ? "," : "."), note: "" });
     }
     const m = this.#mks.find((one) => one.mark.id === item.id);
     if (item.id === "sun") return saySystem(lang, "announceSun", { name: systemName("sun", lang) });
     if (!m) return systemName(item.id, lang);
     const d = m.mark.distanceAu;
-    return saySystem(lang, "announceBody", { name: systemName(item.id, lang), kind: saySystem(lang, `kind_${m.mark.kind}`), distance: d < 10 ? d.toFixed(2) : d.toFixed(1), note: m.dim ? saySystem(lang, "predicted") : "" });
+    return saySystem(lang, "announceBody", { name: systemName(item.id, lang), kind: saySystem(lang, `kind_${m.mark.kind}`), distance: (d < 10 ? d.toFixed(2) : d.toFixed(1)).replace(".", lang === "fr" ? "," : "."), note: m.dim ? saySystem(lang, "predicted") : "" });
   }
 
   #build(root: ShadowRoot): void {
@@ -1133,7 +1134,7 @@ export class WakuseiFlatSystem extends HTMLElement {
     if (first.length > 1) rows.push(`<div class="row">${first.join("")}</div>`);
     if (wants.has("chips")) {
       const counts: Record<SystemLayer, number> = { planets: 9, dwarfs: SYSTEM_DWARFS.length, belts: BELT_TOTAL_SAMPLE, comets: COMET_COUNT, craft: SPACECRAFT_IDS.length };
-      const chip = (layer: SystemLayer): string => `<button type="button" class="chip" data-act="layer" data-layer="${layer}" aria-pressed="false"><span class="swatch" data-layer="${layer}"></span>${escapeMarkup(saySystem(lang, layer))} <span class="n">${counts[layer].toLocaleString(lang)}</span></button>`;
+      const chip = (layer: SystemLayer): string => `<button type="button" class="chip" data-act="layer" data-layer="${layer}" aria-pressed="false"><span class="swatch" data-layer="${layer}"></span>${escapeMarkup(saySystem(lang, layer))} <span class="n">${counts[layer].toLocaleString(lang === "fr" ? "fr-CA" : lang)}</span></button>`;
       rows.push(`<div class="row chips" role="group" aria-label="${escapeMarkup(saySystem(lang, "layersFilter"))}">${SYSTEM_LAYERS.map(chip).join("")}</div>`);
     }
     bar.innerHTML = rows.join("");

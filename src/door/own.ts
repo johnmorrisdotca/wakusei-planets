@@ -26,10 +26,11 @@ function freeze<T>(value: T): T {
 export const OWN_SOURCES: readonly SourceInfo[] = freeze([
   {
     id: "wakusei-pictures",
-    name: { en: "Surface pictures", ja: "表面の地図" },
+    name: { en: "Surface pictures", ja: "表面の地図", fr: "Cartes de surface" },
     credit: {
       en: picturesCredit(PICTURE_IDS, "en"),
       ja: picturesCredit(PICTURE_IDS, "ja"),
+      fr: picturesCredit(PICTURE_IDS, "fr"),
     },
     licence: { name: "CC BY 4.0", url: `${NOTICE}#surface-pictures`, spdx: "CC-BY-4.0" },
     url: "https://github.com/johnmorrisdotca/wakusei-planets/tree/main/textures",
@@ -37,10 +38,11 @@ export const OWN_SOURCES: readonly SourceInfo[] = freeze([
   },
   {
     id: "wakusei-tiles",
-    name: { en: "Finer map tiles", ja: "細かい地図のタイル" },
+    name: { en: "Finer map tiles", ja: "細かい地図のタイル", fr: "Tuiles de carte plus détaillées" },
     credit: {
       en: "Finer map tiles: maps by NASA, USGS and JPL (public domain), cut by Wakusei Planets",
       ja: "細かい地図のタイル：NASA、USGS、JPLの地図（パブリックドメイン）、Wakusei Planetsで切り出したもの",
+      fr: "Tuiles de carte plus détaillées\u00a0: cartes de la NASA, de l'USGS et du JPL (domaine public), découpées par Wakusei Planets",
     },
     licence: { name: "Public domain", url: `${NOTICE}#finer-map-tiles` },
     url: "https://johnmorrisdotca.github.io/wakusei-planets/tiles/",
@@ -48,10 +50,11 @@ export const OWN_SOURCES: readonly SourceInfo[] = freeze([
   },
   {
     id: "wakusei-orbits",
-    name: { en: "Positions", ja: "天体の位置" },
+    name: { en: "Positions", ja: "天体の位置", fr: "Positions" },
     credit: {
       en: "Positions: VSOP87B and ELP2000-82B (IMCCE, Observatoire de Paris), JPL Horizons (NASA/JPL-Caltech)",
       ja: "位置：VSOP87BとELP2000-82B（パリ天文台IMCCE）、JPL Horizons（NASA/JPL-Caltech）",
+      fr: "Positions\u00a0: VSOP87B et ELP2000-82B (IMCCE, Observatoire de Paris), JPL Horizons (NASA/JPL-Caltech)",
     },
     licence: { name: "Published for use with credit", url: `${NOTICE}#the-numbers` },
     url: "https://ftp.imcce.fr/pub/ephem/planets/vsop87/",

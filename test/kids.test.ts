@@ -1,4 +1,4 @@
-// The colouring sheets: every sheet draws, in both languages and on every paper, with thick lines, three facts worked out from the package's numbers, and text that fits its room.
+// The colouring sheets: every sheet draws, in all three languages and on every paper, with thick lines, three facts worked out from the package's numbers, and text that fits its room.
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { PAGE_NAMES, TYPE_PRESETS } from "@johnmorrisdotca/kazoku-ui/print";
@@ -7,7 +7,7 @@ import { KIDS_BODIES, KIDS_SHEETS, LINEUP_IDS, SWATCHES, earthsWide, kidsFacts, 
 import { LINE_MM, OUTLINE_MM } from "../src/kids/picture.ts";
 import { kidsOrientation, kidsRoom, kidsSvg, textWidth, wrap } from "../src/kids/svg.ts";
 
-const LANGS = ["en", "ja"] as const;
+const LANGS = ["en", "ja", "fr"] as const;
 const numbers = (svg: string, attribute: string): number[] => [...svg.matchAll(new RegExp(`${attribute}="(-?[\\d.]+)"`, "g"))].map((m) => Number(m[1]));
 /** The text of a sheet with the place each line has on the page, adding the `translate` of the group it is in. */
 const texts = (svg: string): { x: number; y: number; size: number; anchor: string; body: string }[] =>
@@ -74,12 +74,17 @@ test("the facts are worked out from the numbers", () => {
   assert.ok(kidsFacts("neptune", "ja")[2]!.includes("165ねん"));
   assert.equal(kidsName("saturn", "ja"), "どせい（土星）");
   assert.equal(kidsName("io", "ja"), "イオ");
+  assert.deepEqual(kidsFacts("jupiter", "fr"), ["143\u00a0000\u00a0km de large. C'est 11 fois la Terre.", "Un tour sur soi-même en 9,9 heures.", "Un tour autour du Soleil en 12 ans."]);
+  assert.deepEqual(kidsFacts("moon", "fr"), ["3\u00a0470\u00a0km de large. La Terre est 3,7 fois plus large.", "Un tour autour de la Terre en 27,3 jours.", "Toujours la même face tournée vers la Terre."]);
+  assert.ok(kidsFacts("venus", "fr")[1]!.includes("à l'envers") && kidsFacts("triton", "fr")[1]!.includes("à l'envers"));
+  assert.equal(kidsFacts("earth", "fr")[0], "12\u00a0800\u00a0km de large. Notre maison!");
+  assert.equal(kidsName("saturn", "fr"), BODIES.saturn.name.fr);
 });
 
 test("the colours to colour with are real colours, a few for each body", () => {
   for (const id of KIDS_BODIES) {
     assert.ok(SWATCHES[id].length >= 2 && SWATCHES[id].length <= 4, id);
-    for (const one of SWATCHES[id]) assert.ok(/^#[0-9a-f]{6}$/.test(one.hex) && one.en !== "" && one.ja !== "", `${id} ${one.hex}`);
+    for (const one of SWATCHES[id]) assert.ok(/^#[0-9a-f]{6}$/.test(one.hex) && one.en !== "" && one.ja !== "" && one.fr !== "" && (one.fr !== one.en || /^(Orange|Rose)$/.test(one.en)), `${id} ${one.hex}`);
   }
   for (const id of ["sun", "mercury", "venus", "earth", "mars", "pluto"] as const) assert.equal(SWATCHES[id][0]!.hex, BODIES[id].colour, `${id} starts with the body's own colour`);
 });
@@ -131,7 +136,10 @@ test("the lineup draws the eight planets left to right at one scale, numbered in
   assert.ok(sun.includes(`${Math.round((BODIES.sun.radiusKm * 2 * k) / 10)} cm`), sun);
   assert.equal(lineupFacts("en", k)[0], "Biggest: Jupiter, 11 times as wide as Earth.");
   assert.equal(lineupFacts("en", k)[1], "Smallest: Mercury.");
-  for (const [page, lang] of [["a4", "en"], ["a4", "ja"], ["letter", "en"], ["letter", "ja"]] as const) {
+  assert.equal(lineupFacts("fr", k)[0], "La plus grosse\u00a0: Jupiter, 11 fois plus large que la Terre.");
+  assert.equal(lineupFacts("fr", k)[1], "La plus petite\u00a0: Mercure.");
+  assert.ok(lineupFacts("fr", k)[2]!.includes(`${Math.round((BODIES.sun.radiusKm * 2 * k) / 10)}\u00a0cm`));
+  for (const [page, lang] of [["a4", "en"], ["a4", "ja"], ["a4", "fr"], ["letter", "en"], ["letter", "ja"], ["letter", "fr"]] as const) {
     const wide = kidsSvg("lineup", { ...kidsRoom(page, "landscape"), lang });
     const across = Number(/data-body="jupiter"><ellipse cx="[\d.]+" cy="[\d.]+" rx="([\d.]+)"/.exec(wide)![1]) * 2;
     assert.ok(across >= 25, `${page} ${lang}: Jupiter is ${across.toFixed(0)} mm across`);

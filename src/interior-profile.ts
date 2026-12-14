@@ -10,14 +10,14 @@ function round3(n: number): number {
   return Math.round(n / scale) * scale;
 }
 
-function depthEnd(n: number, about: boolean, lang: "en" | "ja"): string {
-  const text = `${round3(n).toLocaleString(lang === "ja" ? "ja-JP" : "en-CA", { maximumFractionDigits: 0 })} km`;
+function depthEnd(n: number, about: boolean, lang: "en" | "ja" | "fr"): string {
+  const text = `${round3(n).toLocaleString(lang === "ja" ? "ja-JP" : lang === "fr" ? "fr-CA" : "en-CA", { maximumFractionDigits: 0 })} km`;
   if (!about) return text;
-  return lang === "ja" ? `約${text}` : `about ${text}`;
+  return lang === "ja" ? `約${text}` : lang === "fr" ? `environ ${text}` : `about ${text}`;
 }
 
 /** List the outermost layer first, using depth below the surface or radius from the centre. */
-export function rowsForInterior(interior: InteriorProfile, lang: "en" | "ja", fromCentre = false): InteriorRow[] {
+export function rowsForInterior(interior: InteriorProfile, lang: "en" | "ja" | "fr", fromCentre = false): InteriorRow[] {
   const { radiusKm, layers } = interior;
   const rows: InteriorRow[] = [];
   for (let i = layers.length - 1; i >= 0; i -= 1) {
@@ -26,7 +26,7 @@ export function rowsForInterior(interior: InteriorProfile, lang: "en" | "ja", fr
     const innerKm = inner?.outerKm ?? 0, innerAbout = inner?.about ?? false;
     const from = fromCentre ? depthEnd(innerKm, innerAbout, lang) : depthEnd(radiusKm - layer.outerKm, layer.about, lang);
     const to = fromCentre ? depthEnd(layer.outerKm, layer.about, lang) : depthEnd(radiusKm - innerKm, innerAbout, lang);
-    rows.push({ id: layer.id, name: layer.name[lang], depth: lang === "ja" ? `${from} から ${to}` : `${from} to ${to}`, madeOf: layer.madeOf[lang], colour: layer.colour });
+    rows.push({ id: layer.id, name: layer.name[lang], depth: lang === "ja" ? `${from} から ${to}` : lang === "fr" ? `${from.startsWith("environ") ? "d'" : "de "}${from} à ${to}` : `${from} to ${to}`, madeOf: layer.madeOf[lang], colour: layer.colour });
   }
   return rows;
 }

@@ -31,6 +31,8 @@ export interface SourceMoon {
   label: string;
   /** The Japanese name, where one is written down. */
   ja: string | null;
+  /** The French name, where it differs from `label`. */
+  fr: string | null;
   host: Host;
   /** Whether the view draws it in full: then it is a body, not a dot, and only its orbit is drawn here. */
   full: boolean;

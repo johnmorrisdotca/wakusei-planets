@@ -59,7 +59,7 @@ const num = (value: string | null, fallback: number): number => {
 /**
  * The `<wakusei-portrait>` custom element: a scene of bodies arranged on one picture.
  *
- * Attributes: `scene` (the scene as the portrait builder writes it in its address), `look` (`line`, `realistic` or `painted`: replaces the scene's), `size` (pixels across), `lang` (`en` or `ja`: the names),
+ * Attributes: `scene` (the scene as the portrait builder writes it in its address), `look` (`line`, `realistic` or `painted`: replaces the scene's), `size` (pixels across), `lang` (`en`, `ja` or `fr`: the names),
  * `live` (`always`, `hover` or `off`: when it takes the page's one WebGL context), `texture-base` and `texture-far-base` (where the surface pictures are), and `tiles` (where the finer map tiles are, for a close zoom; `off` for none).
  *
  * It carries the shared view controls itself: a drag moves the picture, two fingers pinch, Ctrl, Command or Alt with the wheel zooms (the plain wheel scrolls the page at Fit), and the arrow keys, + and - and 0 work once it is focused.
@@ -330,8 +330,9 @@ export class WakuseiPortrait extends HTMLElement {
     this.#hands.setLimits(limits);
   }
 
-  #lang(): "en" | "ja" {
-    return this.getAttribute("lang") === "ja" ? "ja" : "en";
+  #lang(): "en" | "ja" | "fr" {
+    const tag = (this.getAttribute("lang") ?? "").toLowerCase();
+    return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
   }
 
   #size(): { width: number; height: number } {
@@ -432,7 +433,8 @@ export class WakuseiPortrait extends HTMLElement {
 
   #label(): string {
     const names = this.#portrait.items.map((i) => itemName(i, this.#lang()));
-    return this.#lang() === "ja" ? `惑星の肖像: ${names.join("、")}` : `Portrait: ${names.join(", ")}`;
+    const lang = this.#lang();
+    return lang === "ja" ? `惑星の肖像: ${names.join("、")}` : lang === "fr" ? `Portrait de planètes\u00a0: ${names.join(", ")}` : `Portrait: ${names.join(", ")}`;
   }
 
   #priority(): boolean {

@@ -1,9 +1,9 @@
-// The flat solar system's own words, in English and Japanese. The names of the bodies, the belts, the comets and the craft come from the package's own tables, not from here.
+// The flat solar system's own words, in English, Japanese and French. The names of the bodies, the belts, the comets and the craft come from the package's own tables, not from here.
 // The keys the flat maps also have (`map`, `controls`, `layersFilter`, `zoomIn`, `zoomOut`, `all`, `help`, `nothing`, `shown`) say the same kind of thing in the same words, so a page that swaps one map for the other keeps its wording.
 import type { FlatLang } from "./words.ts";
 
 /**
- * The words the flat solar system writes, one table for each language: `{name}`, `{distance}` and the like are filled in. The Japanese is standard, polite Japanese.
+ * The words the flat solar system writes, one table for each language: `{name}`, `{distance}` and the like are filled in. The Japanese is standard, polite Japanese and the French is Canadian French.
  *
  * @example
  * ```ts
@@ -87,12 +87,49 @@ export const SYSTEM_WORDS: Readonly<Record<FlatLang, Readonly<Record<string, str
     nothing: "表示するものがありません。",
     ring: "{n} au",
   },
+  fr: {
+    map: "Carte plane du système solaire",
+    controls: "Commandes de la carte",
+    centreOn: "Centrer la carte : {where}",
+    sun: "Soleil",
+    earth: "Terre",
+    layersFilter: "Éléments à afficher",
+    planets: "Planètes",
+    dwarfs: "Planètes naines et petits corps",
+    belts: "Ceintures",
+    comets: "Comètes",
+    craft: "Engins spatiaux",
+    orbits: "Orbites",
+    track: "Trajectoires",
+    zoomIn: "Zoom avant",
+    zoomOut: "Zoom arrière",
+    all: "Tout",
+    scaleSqueezed: "Échelle comprimée",
+    scaleTrue: "À l'échelle",
+    scaleNoteSqueezed: "Les distances sont comprimées pour que les planètes intérieures soient visibles; les anneaux sont à {rings} ua du Soleil.",
+    scaleNoteTrue: "Les distances sont proportionnelles; les anneaux sont à {rings} ua du Soleil.",
+    kind_star: "étoile",
+    kind_planet: "planète",
+    "kind_dwarf-planet": "planète naine",
+    kind_asteroid: "astéroïde",
+    kind_centaur: "centaure",
+    kind_comet: "comète",
+    kind_spacecraft: "engin spatial",
+    kind_belt: "corps d'une ceinture",
+    announceBody: "{name}, {kind}, à {distance} ua du Soleil{note}",
+    announceSun: "{name}, le Soleil, au centre de la carte",
+    predicted: ", position prévue",
+    help: "Les touches fléchées passent d'un corps au suivant, Entrée le sélectionne, plus et moins zooment.",
+    shown: "Corps affichés : {n}",
+    nothing: "Rien à afficher.",
+    ring: "{n} ua",
+  },
 };
 
 /**
  * The words with their `{name}` places filled in; a key a language does not have is said in English, and a key neither has comes back as it is.
  *
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @param key - A key of `SYSTEM_WORDS`.
  * @param values - What goes in the `{...}` places.
  * @returns The sentence.
@@ -101,7 +138,7 @@ export const SYSTEM_WORDS: Readonly<Record<FlatLang, Readonly<Record<string, str
  * ```ts
  * import { saySystem } from "@johnmorrisdotca/wakusei-planets/flat/system";
  *
- * console.log(saySystem("en", "shown", { n: 40 }), "|", saySystem("ja", "shown", { n: 40 }));
+ * console.log(saySystem("en", "shown", { n: 40 }), "|", saySystem("ja", "shown", { n: 40 }), "|", saySystem("fr", "shown", { n: 40 }));
  * ```
  */
 export const saySystem = (lang: FlatLang, key: string, values: Record<string, string | number> = {}): string =>

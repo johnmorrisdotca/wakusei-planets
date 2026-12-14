@@ -71,6 +71,7 @@ const copyCamera = (camera: SpaceCamera): SpaceCamera => ({ ...camera, position:
 const SCALE_WORDS = {
   en: { true: "True distances", compressed: "Distances squeezed to fit" },
   ja: { true: "本当の距離", compressed: "距離を縮めて表示" },
+  fr: { true: "Distances réelles", compressed: "Distances comprimées pour tenir à l'écran" },
 } as const;
 /** A body whose disc is smaller than this many CSS pixels across its radius is marked with a ring as well as its name. */
 const RING_BELOW_PX = 4;
@@ -296,7 +297,7 @@ const orbiterLines = (value: string | null): "all" | "chosen" | "none" => (value
 /**
  * The `<wakusei-space>` custom element: the Earth, the Moon, the Sun and the planets where they are at a date and time, drawn with three.js through the shared renderer. It takes `center`
  * (`"lon,lat"`), `time` (`now` or an ISO date), `speed` (1 is real time, 0 holds, 86400 is a day a second, negative runs backwards), `scale` (`compressed` or `true`), `look` (`realistic` or `painted`),
- * `light` (`sun` or `lit`), `lang` (`en` or `ja`: the names), `labels` and `orbits` (`off` hides them), `moons` (`major`, the default, or `all`: every known moon of every planet as a pressable dot with its orbit, from `/moon-catalogue`, fetched when first asked for), `moons-of` (`"jupiter=all saturn=major"`: a planet's own choice) and `moon-colors` (`group` or `direction`: what the orbits' colours say), and `texture-base`, `texture-far-base`, `max-texture` and `tiles` (where the finer map tiles are, for a close zoom; `off` for none). Positions come from this package's own models. It draws
+ * `light` (`sun` or `lit`), `lang` (`en`, `ja` or `fr`: the names), `labels` and `orbits` (`off` hides them), `moons` (`major`, the default, or `all`: every known moon of every planet as a pressable dot with its orbit, from `/moon-catalogue`, fetched when first asked for), `moons-of` (`"jupiter=all saturn=major"`: a planet's own choice) and `moon-colors` (`group` or `direction`: what the orbits' colours say), and `texture-base`, `texture-far-base`, `max-texture` and `tiles` (where the finer map tiles are, for a close zoom; `off` for none). Positions come from this package's own models. It draws
  * only when something changes, and nothing while it is out of sight.
  *
  * The names and markers of bodies outside the system in the middle of the view are drawn at half strength (`far-opacity`, 0 to 1). A body under the pointer, a finger or the keyboard's focus lights its own system instead and
@@ -350,7 +351,7 @@ export class WakuseiSpace extends HTMLElement {
   #names: Partial<Record<string, string>> = {};
   #keepOut: readonly KeepOut[] = [];
   #favourites: ReadonlySet<string> = new Set();
-  #short: Readonly<Record<string, string | { en?: string; ja?: string }>> = {};
+  #short: Readonly<Record<string, string | { en?: string; ja?: string; fr?: string }>> = {};
   #selected: BodyId | null = null;
   #scaleNames: Partial<Record<ScaleMode, string>> = {};
   #rings = new Map<string, HTMLElement>();
@@ -772,7 +773,7 @@ export class WakuseiSpace extends HTMLElement {
   }
 
   /**
-   * Go to a place on a body: the view glides to the body (as `goTo` does), or on the body looked at turns round it, and the camera comes to rest straight above the place. The place is an id (`mars/perseverance`) or an English or Japanese name, on the body looked at
+   * Go to a place on a body: the view glides to the body (as `goTo` does), or on the body looked at turns round it, and the camera comes to rest straight above the place. The place is an id (`mars/perseverance`) or an English, Japanese or French name, on the body looked at
    * unless `body` names another. The zoom stays on the same body and is 1 (the whole body) on another, unless `zoom` is given. Resolves the place, or `undefined` when the body has no place by that name or cannot be looked at.
    *
    * @param text - The place's id or name.
@@ -1087,7 +1088,7 @@ export class WakuseiSpace extends HTMLElement {
     }
     if (this.#markLayer === undefined) {
       this.#markLayer = createPlaceLayer(root, {
-        lang: () => (this.getAttribute("lang") === "ja" ? "ja" : "en"),
+        lang: () => this.#lang(),
         flags: () => this.hasAttribute("site-flags"),
         pick: (place, site, at) => this.dispatchEvent(new CustomEvent("wakusei-place", { detail: { body: id, place, site, x: at.x, y: at.y }, bubbles: true, composed: true })),
       });
@@ -1099,7 +1100,7 @@ export class WakuseiSpace extends HTMLElement {
     // what the page draws over the body that a name keeps off: the names of the other bodies and of the craft (not the body's own name, which is the body they are written on), and the dots of the craft and the other bodies
     const keepClear: Obstacle[] = this.#nameBoxes.filter((one) => one.id !== id).map((one) => ({ x: one.x + one.width / 2, y: one.y + one.height / 2, halfWidth: one.width / 2, halfHeight: one.height / 2 }));
     for (const [other, at] of Object.entries(this.#places ?? {})) if (at !== null && other !== id) keepClear.push({ x: at.x, y: at.y, halfWidth: 8, halfHeight: 8 });
-    this.#markLayer.set(marksToShow(this.#markList.list, layers, { ...surface, scale }, facts.radiusKm, names, keepClear, this.getAttribute("lang") === "ja" ? "ja" : "en"), surface.radiusPx);
+    this.#markLayer.set(marksToShow(this.#markList.list, layers, { ...surface, scale }, facts.radiusKm, names, keepClear, this.#lang()), surface.radiusPx);
   }
 
   #bodyLabel: NameLabelOptions | null | undefined;
@@ -1117,7 +1118,7 @@ export class WakuseiSpace extends HTMLElement {
   /** Tell the scene the name on the globes changed (the attributes, the property or the language): each body is told once at the next draw. */
   #relabel(): void {
     const options = this.bodyLabel;
-    this.#model.label = options === null ? null : { ...options, lang: this.getAttribute("lang") === "ja" ? "ja" : "en" };
+    this.#model.label = options === null ? null : { ...options, lang: this.#lang() };
     this.#model.labelVersion += 1;
     this.#gate?.request();
   }
@@ -1278,7 +1279,10 @@ export class WakuseiSpace extends HTMLElement {
           this.#model.asteroidSet = {
             ids: list.map((one) => one.id),
             bodies: list.map((one) => mod.asteroidAsSmallBody(one)),
-            name: (id) => ({ ...(of(id)?.name ?? { en: id, ja: id }) }),
+            name: (id) => {
+              const name = of(id)?.name;
+              return { en: name?.en ?? id, ja: name?.ja ?? id, fr: name?.fr ?? name?.en ?? id };
+            },
             point: (id) => ({
               id,
               at: (ms) => {
@@ -2013,7 +2017,7 @@ export class WakuseiSpace extends HTMLElement {
    * the view's own by default; `duration` in milliseconds, the plan's own by default) unless `smooth` is false or the reader asked for reduced motion. The travel arrives from the side it comes from, moved round
    * towards the Sun where that side would show the body mostly dark, so the way in is straight: the controls' yaw and tilt are set to that side. A stage out from the Sun (`inner-planets`, `asteroid-belt`,
    * `outer-planets`, `kuiper-belt`, `whole-system`) is a target too: the Sun is looked at and the camera stands back until the stage's orbits are all in the picture, with the stage's name shown. `wakusei-hop`
-   * tells the page where it went and where the next and previous hops lead. A name in any case, in English or Japanese, works.
+   * tells the page where it went and where the next and previous hops lead. A name in any case, in English, Japanese or French, works.
    *
    *
    * With the option `asteroids` on it takes an asteroid's id from `/asteroids` too (`"itokawa"`; `"asteroid:europa"` and `"asteroid:dione"` are the forms that mean the asteroid, for `europa` and `dione` are moons first): the view
@@ -2384,7 +2388,8 @@ export class WakuseiSpace extends HTMLElement {
 
   #regionName(region: SunRegion): string {
     const name = SUN_REGIONS.find((entry) => entry.id === region)!.name;
-    return this.getAttribute("lang") === "ja" ? name.ja : name.en;
+    const lang = this.#lang();
+    return lang === "ja" ? name.ja : lang === "fr" ? name.fr : name.en;
   }
 
   /** The stage's name in the corner of the view, in the element's language, or nothing at a body. */
@@ -2449,13 +2454,13 @@ export class WakuseiSpace extends HTMLElement {
   }
 
   /**
-   * The short words written beside a craft's dot when its full name is long (`{ juice: { en: "JUICE", ja: "ジュース" }, webb: "Webb" }`): a text for every language, or an object with the `en` and `ja` words. A craft left out is written in full. The craft's
+   * The short words written beside a craft's dot when its full name is long (`{ juice: { en: "JUICE", ja: "ジュース", fr: "JUICE" }, webb: "Webb" }`): a text for every language, or an object with the `en`, `ja` and `fr` words. A craft left out is written in full. The craft's
    * name for a card, a press, an event and a screen reader stays the full one; only the written label is short. The package ships none: a page hands the table it wants (MODULES-1535).
    */
-  get labelShort(): Readonly<Record<string, string | { en?: string; ja?: string }>> {
+  get labelShort(): Readonly<Record<string, string | { en?: string; ja?: string; fr?: string }>> {
     return { ...this.#short };
   }
-  set labelShort(value: Readonly<Record<string, string | { en?: string; ja?: string }>>) {
+  set labelShort(value: Readonly<Record<string, string | { en?: string; ja?: string; fr?: string }>>) {
     this.#short = { ...value };
     for (const [id, button] of this.#pool) this.#nameLabel(button, id);
     if (this.#places) this.#placeLabels(this.#places);
@@ -2686,7 +2691,7 @@ export class WakuseiSpace extends HTMLElement {
     const riding = this.#model.ride;
     if (this.#flight !== null && (riding === null || riding.target !== this.#flight.point)) this.#flight = null;
     const spacing = this.#flight === null ? undefined : this.#spacing.get(this.#flight.belt);
-    const language = this.getAttribute("lang") === "ja" ? "ja" : "en";
+    const language = this.#lang();
     if (this.#flight === null) {
       this.#noteLine.hidden = true;
       this.#noteLine.textContent = "";
@@ -2694,7 +2699,7 @@ export class WakuseiSpace extends HTMLElement {
       this.#noteLine.hidden = false;
       this.#noteLine.textContent = spacing === undefined ? BELTS[this.#flight.belt].name[language] : beltNote(this.#flight.belt, spacing, language);
     }
-    if (this.#oortLabel !== undefined) this.#oortLabel.textContent = `${OORT.name[language]} (${language === "ja" ? "内側のふち 約" : "inner edge about "}${OORT.innerAu.toLocaleString(language === "ja" ? "ja-JP" : "en-US")}${language === "ja" ? "天文単位" : " au"})`;
+    if (this.#oortLabel !== undefined) this.#oortLabel.textContent = `${OORT.name[language]} (${language === "ja" ? "内側のふち 約" : language === "fr" ? "bord intérieur d'environ " : "inner edge about "}${OORT.innerAu.toLocaleString(language === "ja" ? "ja-JP" : language === "fr" ? "fr-CA" : "en-US")}${language === "ja" ? "天文単位" : language === "fr" ? "\u00a0ua" : " au"})`;
   }
 
   /** Where the Oort label goes: at the point of the shell the scene found, or hidden when the shell is not drawn. */
@@ -2808,7 +2813,7 @@ export class WakuseiSpace extends HTMLElement {
   }
   /**
    * The sources whose data was in the last drawn frame, the package's own first: the surface pictures and the positions of the bodies, the finer map tiles where a window of them is on a body, and each source of yours that
-   * gave points or tiles. `creditLine(credits, "en" | "ja")` from `@johnmorrisdotca/wakusei-planets/door` writes them with the licences. `wakusei-creditschange` fires when this set changes (not at each frame), with `detail: { credits }`.
+   * gave points or tiles. `creditLine(credits, "en" | "ja" | "fr")` from `@johnmorrisdotca/wakusei-planets/door` writes them with the licences. `wakusei-creditschange` fires when this set changes (not at each frame), with `detail: { credits }`.
    */
   credits(): Credit[] {
     return this.#door.credits();
@@ -2950,14 +2955,19 @@ export class WakuseiSpace extends HTMLElement {
   };
 
   // --- labels --------------------------------------------------------------------------------------------------------------------------------------
+  #lang(): "en" | "ja" | "fr" {
+    const tag = (this.getAttribute("lang") ?? "").toLowerCase();
+    return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
+  }
+
   #nameOf(id: string): string {
-    const lang = this.getAttribute("lang") === "ja" ? "ja" : "en";
+    const lang = this.#lang();
     if (id === "roadster") return this.#names[id] ?? this.#model.roadsterPath?.name[lang] ?? "Starman";
     if (this.#model.craftIds.includes(id)) return this.#names[id] ?? this.#model.craftNames?.(id, lang) ?? id;
     if (this.#model.orbiterSet !== null && this.#model.orbiterSet.ids.includes(id)) return this.#names[id] ?? this.#model.orbiterSet.name(id)[lang];
     if (this.#isAsteroid(id)) return this.#names[asteroidIdOf(id)!] ?? this.#model.asteroidSet!.name(asteroidIdOf(id)!)[lang];
     const found = this.#catalogueMoon(id);
-    if (found !== undefined) return this.#names[found.id] ?? (lang === "ja" ? (found.ja ?? found.label) : found.label);
+    if (found !== undefined) return this.#names[found.id] ?? (lang === "ja" ? (found.ja ?? found.label) : lang === "fr" ? (found.fr ?? found.label) : found.label);
     return this.#names[id] ?? BODIES[id as BodyId].name[lang];
   }
 
@@ -3434,7 +3444,7 @@ export class WakuseiSpace extends HTMLElement {
   /** Say which scale is on, on the view itself. */
   #nameScale(): void {
     if (!this.#scaleLine) return;
-    const words = SCALE_WORDS[this.getAttribute("lang") === "ja" ? "ja" : "en"];
+    const words = SCALE_WORDS[this.#lang()];
     this.#scaleLine.textContent = this.#scaleNames[this.#model.mode] ?? words[this.#model.mode];
   }
 
@@ -3499,7 +3509,7 @@ export class WakuseiSpace extends HTMLElement {
     if (!this.#model.craftIds.includes(id)) return undefined;
     const given = this.#short[id];
     if (given === undefined) return undefined;
-    const words = typeof given === "string" ? given : given[this.getAttribute("lang") === "ja" ? "ja" : "en"] ?? given.en ?? given.ja;
+    const words = typeof given === "string" ? given : given[this.#lang()] ?? given.en ?? given.ja;
     return words !== undefined && words.trim() !== "" ? words : undefined;
   }
 

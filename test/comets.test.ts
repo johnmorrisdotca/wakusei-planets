@@ -132,7 +132,7 @@ test("a closed orbit repeats after its period and goes out to its far end", () =
   assert.ok(Math.abs(length(cometPosition(comet, tp + period / 2)) - 9) < 1e-6, "the far end is a (1 + e) = 9 au");
 });
 
-test("the set: counts by kind, names in English and Japanese, ids and designations unique, the elements in range", () => {
+test("the set: counts by kind, names in English, Japanese and French, ids and designations unique, the elements in range", () => {
   const all = listComets();
   assert.equal(all.length, 34);
   assert.equal(listComets("periodic").length, 20);
@@ -142,8 +142,11 @@ test("the set: counts by kind, names in English and Japanese, ids and designatio
   assert.equal(new Set(all.map((c) => c.id)).size, all.length);
   assert.equal(new Set(all.map((c) => c.designation)).size, all.length);
   assert.equal(COMET_TABLE.length, all.length);
+  assert.equal(findComet("churyumov-gerasimenko")!.name.fr, "Tchourioumov-Guérassimenko");
+  assert.equal(findComet("halley")!.name.fr, "Halley");
   for (const c of all) {
     assert.ok(c.name.en !== "" && /[ぁ-んァ-ヶ一-龠]/.test(c.name.ja), `${c.id} has a Japanese name`);
+    assert.ok(c.name.fr !== undefined && c.name.fr !== "", `${c.id} has a French name`);
     assert.ok(c.id === c.id.toLowerCase() && /^[a-z0-9-]+$/.test(c.id));
     assert.ok(c.q > 0 && c.e >= 0 && c.i >= 0 && c.i <= 180 && c.node >= 0 && c.node < 360 && c.w >= 0 && c.w < 360, c.id);
     assert.ok(Number.isFinite(c.tp) && Number.isFinite(c.epoch), c.id);
@@ -168,7 +171,9 @@ test("the meteor showers a comet feeds, only the well-established ones", () => {
     "55P": ["LEO Leonids"],
     "109P": ["PER Perseids"],
   });
-  for (const c of listComets()) for (const s of c.showers) assert.ok(/^[A-Z]{3}$/.test(s.code) && /[ぁ-んァ-ヶ一-龠]/.test(s.ja), `${c.id} ${s.code}`);
+  for (const c of listComets()) for (const s of c.showers) assert.ok(/^[A-Z]{3}$/.test(s.code) && /[ぁ-んァ-ヶ一-龠]/.test(s.ja) && s.fr !== undefined && s.fr !== "", `${c.id} ${s.code}`);
+  const frenchShowers = Object.fromEntries(listComets().flatMap((c) => c.showers.map((s) => [s.code, s.fr])));
+  assert.deepEqual(frenchShowers, { ETA: "Êta Aquarides", ORI: "Orionides", TAU: "Taurides", URS: "Ursides", DRA: "Draconides", LEO: "Léonides", PER: "Perséides" });
 });
 
 test("find a comet by id, designation or English name, any case; a stranger is undefined", () => {
@@ -289,6 +294,8 @@ test("a comet made from elements is used like one of the set", () => {
   assert.equal(byDate.a, null);
   assert.equal(byDate.id, "c-2099-a1");
   assert.equal(byDate.name.ja, "");
+  assert.equal(byDate.name.fr, "");
+  assert.equal(cometFromElements({ designation: "2P", name: { en: "Encke", fr: "Encke" }, e: 0.8, q: 0.3, i: 10, node: 0, w: 0, tp: encke.tp }).name.fr, "Encke");
   assert.ok(Math.abs(cometDistance(byDate, Date.UTC(2099, 5, 1)).sunAu - 0.5) < 1e-9);
   assert.ok(cometOrbit(byDate, 20).length === 60);
   assert.equal(cometPerihelia(byDate, Date.UTC(2090, 0, 1)).next !== null, true);

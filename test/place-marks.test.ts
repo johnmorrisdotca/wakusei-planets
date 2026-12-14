@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { layerOf, MARK_RULES, placeMarks, readPlaceLayers, surfacePoint, turnToPlace, type SurfaceView } from "../src/place-marks.ts";
-import { findPlace, type Place } from "../src/places.ts";
+import { findPlace, placeName, type Place } from "../src/places.ts";
 import { PLACES_MARS } from "../src/places/mars.ts";
 import { PLACES_MOON } from "../src/places/moon.ts";
 import { placeLine } from "../src/scene/place-layer.ts";
@@ -124,4 +124,22 @@ test("the line under a place's name, in both languages", () => {
   const imbrium = findPlace(moon, "Mare Imbrium")!;
   assert.match(placeLine(imbrium, "en"), /^sea, 1,1\d\d km$/);
   assert.match(placeLine(imbrium, "ja"), /^海、1,1\d\d km$/);
+});
+
+test("the line under a place's name in French: the French words, the year, a size with a no-break space and the French digit grouping", () => {
+  const moon = PLACES_MOON as readonly Place[];
+  assert.equal(placeLine(findPlace(moon, "Apollo 11 lunar module")!, "fr"), "atterrissage habité, 1969");
+  assert.equal(placeLine(findPlace(moon, "moon/im-3")!, "fr"), "atterrissage prévu, lancement 2027");
+  assert.equal(placeLine(findPlace(moon, "moon/luna-9")!, "fr"), "atterrisseur, 1966");
+  assert.match(placeLine(findPlace(moon, "Mare Imbrium")!, "fr"), /^mer, 1\u202f?\u00a0?1\d\d\u00a0km$/);
+  assert.match(placeLine(findPlace(moon, "Tycho")!, "fr"), /^cratère, 8\d\u00a0km$/);
+  assert.equal(placeLine(findPlace(moon, "Mare Imbrium")!, "fr").includes("sea"), false);
+});
+
+test("a name is written in French where the table has one, and the box that keeps names apart is as wide as the French name", () => {
+  const moon = PLACES_MOON as readonly Place[];
+  const eagle = findPlace(moon, "Apollo 11 lunar module")!;
+  assert.equal(placeName(eagle, "fr"), "module lunaire d'Apollo 11");
+  assert.equal(placeName(findPlace(moon, "Tycho")!, "fr"), "Tycho");
+  assert.equal(findPlace(moon, "module lunaire d'Apollo 11"), eagle, "found by its French name");
 });

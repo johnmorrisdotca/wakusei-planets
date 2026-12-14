@@ -183,7 +183,7 @@ export function orbiterColour(id: OrbiterId): string {
  * An orbiter's name, in a language: the craft's own, or its short form for a crowded map.
  *
  * @param id - The orbiter.
- * @param lang - `en` or `ja`.
+ * @param lang - `en`, `ja` or `fr`.
  * @param short - True for the short name.
  * @returns The name.
  *
@@ -194,4 +194,4 @@ export function orbiterColour(id: OrbiterId): string {
  * console.log(orbiterName("lro", "en"), "|", orbiterName("lro", "en", true), "|", orbiterName("hope", "ja", true));
  * ```
  */
-export const orbiterName = (id: OrbiterId, lang: "en" | "ja", short = false): string => (short ? ORBITER_FACTS[id].short[lang] : ORBITER_FACTS[id].name[lang]);
+export const orbiterName = (id: OrbiterId, lang: "en" | "ja" | "fr", short = false): string => (short ? ORBITER_FACTS[id].short[lang] : ORBITER_FACTS[id].name[lang]);

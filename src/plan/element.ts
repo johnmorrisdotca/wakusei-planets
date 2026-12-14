@@ -56,7 +56,7 @@ export interface PlanPick {
  *
  * Attributes: `system` (`sun`, the default, draws the solar system from above the ecliptic's north pole; a planet or dwarf planet with moons, such as `jupiter`, draws its moons from above its north pole), `marks` (more ids to mark beside it, separated by commas or spaces: the favourites among the craft, each ringed and named; the solar-system plan only), `mark` (the body the plan is about: its
  * id in any case, such as `mars`, `ceres`, `halley`, `io` or a craft such as `voyager1`; in the solar system a moon marks its planet. A craft's path, or the fitted table of a dwarf planet or minor body, is fetched the first time it is marked), `time` (an ISO date or milliseconds since 1970, and a bare number is always milliseconds, so `2026` is two seconds past the start of 1970 and not a year; the moment it is read when left out or `now`, and then it stands still:
- * set `time` again to move it), `spacing` (`squeezed`, the default, puts each body at the logarithm of its distance so inner and outer both show; `true` is to scale), `names` (`off` hides every name but the marked body's), `lang` (`en` or `ja`;
+ * set `time` again to move it), `spacing` (`squeezed`, the default, puts each body at the logarithm of its distance so inner and outer both show; `true` is to scale), `names` (`off` hides every name but the marked body's), `lang` (`en`, `ja` or `fr`;
  * the page's `lang` when left out), `size` (pixels across, 240 by default; also `--wakusei-size`) and `theme` (`light` or `dark`; the page's colour scheme when left out). The colours are `--wakusei-plan-bg`, `-ink`, `-muted`, `-line`, `-sun`, `-dot` and `-mark`.
  *
  * It draws only when one of these changes, and not while it is out of sight, and it has no timer: a page that moves time sets `time` as often as it likes. A press or Enter on a dot sends `wakusei-plan-pick` with `detail: { id, kind }`.
@@ -196,7 +196,8 @@ export class WakuseiPlan extends HTMLElement {
 
   #lang(): PlanLang {
     const own = this.getAttribute("lang") ?? this.closest("[lang]")?.getAttribute("lang") ?? "en";
-    return own.toLowerCase().startsWith("ja") ? "ja" : "en";
+    const tag = own.toLowerCase();
+    return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
   }
 
   /** Ask for a draw: any number of changes in one go make one. */

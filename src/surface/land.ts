@@ -151,7 +151,8 @@ export async function land(space: WakuseiSpace, siteId: string, options: LandOpt
   // the standing view goes in at once (it is made when its element is known, a moment after), so that `leave` can call the landing off from the first moment
   const surface = document.createElement("wakusei-surface");
   surface.setAttribute("site", site.id);
-  surface.setAttribute("lang", space.getAttribute("lang") === "ja" ? "ja" : "en");
+  const spaceLang = space.getAttribute("lang") ?? "";
+  surface.setAttribute("lang", spaceLang === "ja" ? "ja" : spaceLang.toLowerCase().startsWith("fr") ? "fr" : "en");
   if (options.tiles !== undefined) surface.setAttribute("tiles", options.tiles);
   surface.setAttribute("time", String(options.time === "landing" ? site.time : (options.time ?? space.time)));
   const look = options.look ?? {};
