@@ -40,10 +40,10 @@ const site: LandingSite = {
   place: "moon/apollo-17-lunar-module",       // the same site in the place tables
   alsoAt: ["moon/apollo-17-lunar-rover"],     // other places on the spot: the rover, the descent stage
   body: "moon",
-  name: { en: "Apollo 17", ja: "アポロ17号" },
+  name: { en: "Apollo 17", ja: "アポロ17号", fr: "Apollo 17" },
   date: "1972-12-11T19:54Z",                  // UTC
   lat: 20.1911, lon: 30.7723,                 // planetocentric, east, -180 to 180
-  agency: { en: "NASA", ja: "NASA" },
+  agency: { en: "NASA", ja: "NASA", fr: "NASA" },
   country: "US",                              // ISO 3166-1 alpha-2, or SU for the Soviet Union
   stand: "apollo-17",                         // you can stand here: the id in the standing view
   source: { name: "NASA NSSDCA, Table of Anthropogenic Impacts and Spacecraft on the Moon", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html" },

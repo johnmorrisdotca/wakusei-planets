@@ -40,10 +40,10 @@ const site: LandingSite = {
   place: "moon/apollo-17-lunar-module",       // 場所の表の同じ場所
   alsoAt: ["moon/apollo-17-lunar-rover"],     // 同じ地点にある他の場所: 探査車、降下ステージ
   body: "moon",
-  name: { en: "Apollo 17", ja: "アポロ17号" },
+  name: { en: "Apollo 17", ja: "アポロ17号", fr: "Apollo 17" },
   date: "1972-12-11T19:54Z",                  // UTC
   lat: 20.1911, lon: 30.7723,                 // 惑星中心緯度、東経、-180から180
-  agency: { en: "NASA", ja: "NASA" },
+  agency: { en: "NASA", ja: "NASA", fr: "NASA" },
   country: "US",                              // ISO 3166-1 alpha-2。ソ連は SU
   stand: "apollo-17",                         // ここに立てる: 立ち位置ビューでの id
   source: { name: "NASA NSSDCA, Table of Anthropogenic Impacts and Spacecraft on the Moon", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html" },
