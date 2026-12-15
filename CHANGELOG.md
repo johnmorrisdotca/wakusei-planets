@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-15
+
 - Added French (`fr`, Canadian) to the names, labels and words of every element and function that took `en` or `ja`: `lang="fr"` or `lang="fr-CA"` on the elements, `lang: "fr"` in the options, a `fr` beside `en` and `ja` in the name and word tables (`BODIES`, `FLAT_WORDS`, `SPACECRAFT` and the rest), the printable colouring sheets, and the credit lines. Moons, comets, asteroids and places take their French names from small tables and use the English name where French has none. The demo's own words and the guides stay English and Japanese. / 要素や関数が使う名前、ラベル、文言に、フランス語 (`fr`) を追加しました。デモの文言とガイドは、これまでどおり英語と日本語です。
 
 ## [1.2.0] - 2026-12-12
