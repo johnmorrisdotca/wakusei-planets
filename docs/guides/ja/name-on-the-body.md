@@ -13,7 +13,7 @@ description: 天体の名前をその球面に書きます。映画のタイト�
 <wakusei-space time="2026-11-02T14:00Z" body-label="etched" body-label-repeat="both" lang="ja"></wakusei-space>
 ```
 
-オンにしたときの既定は John の選んだ組み合わせです。**Michroma、`painted`、強さは半分、名前は一つ、赤道上、天体とともに回る**。
+オンにしたときの既定は John の選んだ組み合わせです。**Microma JP、`painted`、強さは半分、名前は一つ、赤道上、天体とともに回る**。
 
 ## 属性
 
@@ -26,11 +26,11 @@ description: 天体の名前をその球面に書きます。映画のタイト�
 | `body-label-repeat` | `once` (既定、一つ)、`both` (反対側にもう一つ。天体が回っても必ずどちらかが見える)、`around` (ぐるり一周に入るだけ並べる) |
 | `body-label-latitude` | 帯の緯度 (度)。`0` (既定) は赤道、`55` は北極の近く、`-55` は南極の近く。赤道から 70 度以内 |
 | `body-label-facing` | つけると、名前の下で天体が回っても、名前は見る人のほうを向いたままです |
-| `body-label-font` | Michroma の代わりに使う、ページが読み込み済みの CSS フォントファミリー |
-| `body-label-fallback-font` | そのフォントにない文字 (日本語など) に使うファミリー (`"Noto Sans JP"`) |
+| `body-label-font` | Microma JP の代わりに使う、ページが読み込み済みの CSS フォントファミリー |
+| `body-label-fallback-font` | フォントに収録されていない文字 (Microma JP なら漢字など) に使うファミリー (`"Noto Sans JP"`) |
 | `body-label-tone` | 文字の色合い。`auto` (既定。明るい天体には暗い文字、暗い天体には淡い文字)、`light` と `dark` はどちらかに固定します |
 
-プロパティ `bodyLabel` は同じ内容を一つのオブジェクトで受け取ります (`space.bodyLabel = { look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Michroma", fallbackFont: "", tone: "auto" }`)。`null` なら名前なし。設定すると属性より優先されます (要素が属性を読むのに使うのは `/painter` の `readNameLabel(el)` です)。
+プロパティ `bodyLabel` は同じ内容を一つのオブジェクトで受け取ります (`space.bodyLabel = { look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Microma JP", fallbackFont: "", tone: "auto" }`)。`null` なら名前なし。設定すると属性より優先されます (要素が属性を読むのに使うのは `/painter` の `readNameLabel(el)` です)。
 
 ## どの天体でも読める文字
 
@@ -38,11 +38,11 @@ description: 天体の名前をその球面に書きます。映画のタイト�
 
 ## 文字
 
-文字は、要素の `lang` の言語での天体の名前です。英語なら大文字で `EARTH`、日本語なら `地球`。Michroma にはラテン文字しかないので、日本語は `body-label-fallback-font` で、指定がなければページのサンセリフで描きます。painter を使って自分で描くページ (`painter.make(three, "Mars", { label: { look: "painted", text: "HOME" } })`) は、好きな文字列を書けます。
+文字は、要素の `lang` の言語での天体の名前です。英語なら大文字で `EARTH`、日本語なら `地球`。Microma JP でラテン文字、ひらがな、カタカナ、日本語の句読点を描きます。漢字は `body-label-fallback-font` で指定したフォントで描きます。指定がなければページのサンセリフを使います。painter を使って自分で描くページ (`painter.make(three, "Mars", { label: { look: "painted", text: "HOME" } })`) は、好きな文字列を書けます。
 
 ## フォント
 
-Michroma (Vernon Adams、SIL Open Font License 1.1) は、この書体で名前を初めて書くときに一度だけ、kazoku-ui の持つコピーから 64 kB を取得します。`body-label-font` で自分のフォントを指定したときは取得しません。届くまでは何も描かず、名前の用意ができるとビューが自分で描き直します。ラベルはこのファイルを kazoku-ui のモジュールのとなり (`fonts/Michroma-Regular.ttf`) に探します。バンドラーがファイルを一緒に運ばないときは、最初の名前を書く前に `/painter` の `setBodyLabelFontUrl("/fonts/Michroma-Regular.ttf")` で置き場所を教えてください。ライセンスは `NOTICE.md` にあります。
+Microma JP (SIL Open Font License 1.1) は、この書体で名前を初めて書くときに一度だけ、kazoku-ui のコピーから 46 kB を取得します。`body-label-font` に別のフォントを指定すると、ページが読み込んだフォントを使います。名前の用意ができるとビューが描き直します。ラベルは kazoku-ui のモジュールの隣にある `fonts/MicromaJP-Regular.woff2` を探します。バンドラーがフォントを含めない場合は、最初の名前を書く前に `/painter` の `setBodyLabelFontUrl("/fonts/MicromaJP-Regular.woff2")` を呼び出してください。`OFL-Michroma.txt` と `OFL-M-PLUS-2.txt` はフォントと同じ場所に置いてください。両方のクレジットは [NOTICE.md](../../../NOTICE.md) にあります。
 
 ## 決まりごと
 

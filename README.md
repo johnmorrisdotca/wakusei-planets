@@ -211,7 +211,7 @@ console.log(car?.distanceAu.toFixed(2), "au from the Sun");
 
 ## A name on the body
 
-`body-label="painted"` writes the body's name on its own globe, large and in capitals, lying on the surface and turning with it, as a film lays a title over the thing it names: on `<wakusei-body>` and on every body of `<wakusei-space>`, in the page's language, in Michroma by default or a font of yours. Four looks (`painted`, `etched`, `outline`, `burned`), once or on both sides, at the equator or near a pole, turning with the body or always facing you; nothing on a body too small on the screen. [A name on the body](docs/guides/name-on-the-body.md) has the attributes.
+`body-label="painted"` writes the body's name on its own globe, large and in capitals, lying on the surface and turning with it, as a film lays a title over the thing it names: on `<wakusei-body>` and on every body of `<wakusei-space>`, in the page's language, in Microma JP by default or a font of yours. Four looks (`painted`, `etched`, `outline`, `burned`), once or on both sides, at the equator or near a pole, turning with the body or always facing you; nothing on a body too small on the screen. Microma JP draws Latin letters and kana, with kanji drawn in the fallback font. If you host `MicromaJP-Regular.woff2` yourself, keep `OFL-Michroma.txt` and `OFL-M-PLUS-2.txt` beside it. [A name on the body](docs/guides/name-on-the-body.md) has the attributes.
 
 ## Two packages: this one and chikyu-earth
 

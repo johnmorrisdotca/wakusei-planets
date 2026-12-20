@@ -10,7 +10,7 @@ import { ROUND_GLSL } from "./round.ts";
 
 /**
  * The name written on a body's globe: the family's `bodyLabel` property. `look` is the one setting with no default: `painted` (pale letters over the surface), `etched` (the letters lighten the surface), `outline`
- * (the letters' edges) or `burned` (darker letters). The rest fall back to the family's: half strength, the name once, on the equator, turning with the body, in Michroma. The text is the body's own name
+ * (the letters' edges) or `burned` (darker letters). The rest fall back to the family's: half strength, the name once, on the equator, turning with the body, in Microma JP. The text is the body's own name
  * in the element's language (`EARTH`, `地球`, `TERRE`), so it is not a setting here.
  *
  * @example
@@ -31,9 +31,9 @@ export interface NameLabelOptions {
   latitude?: number;
   /** True: the name keeps facing the reader while the body turns under it. Default false. */
   facing?: boolean;
-  /** A CSS font family the page has loaded. Default Michroma, which the label fetches itself (64 kB, once). */
+  /** A CSS font family the page has loaded. Default `"Microma JP"`, which the label fetches itself (46 kB, once). */
   font?: string;
-  /** The family for letters `font` has none of, such as Japanese (`"Noto Sans JP"`). Default the page's sans. */
+  /** The family for characters missing from `font`, such as kanji in Microma JP (`"Noto Sans JP"`). Default the page's sans. */
   fallbackFont?: string;
   /** `small`, `medium` or `large`. Default `medium`. */
   size?: BodyLabelSize;
@@ -275,16 +275,16 @@ let fontLoad: Promise<string> | undefined;
 let fontUrl: string | URL | undefined;
 
 /**
- * Where Michroma is fetched from, for a page whose bundler does not carry kazoku-ui's font file along with its module (the label looks for it next to the module, `fonts/Michroma-Regular.ttf`). Call it before the
+ * Where Microma JP is fetched from, for a page whose bundler does not carry kazoku-ui's font file along with its module (the label looks for it next to the module, `fonts/MicromaJP-Regular.woff2`). Call it before the
  * first name is written. A page that sets `body-label-font` to a font of its own needs nothing here.
  *
- * @param url - The address of `Michroma-Regular.ttf`, with its `OFL.txt` beside it.
+ * @param url - The address of `MicromaJP-Regular.woff2`, with `OFL-Michroma.txt` and `OFL-M-PLUS-2.txt` beside it.
  *
  * @example
  * ```ts no-run
  * import { setBodyLabelFontUrl } from "@johnmorrisdotca/wakusei-planets/painter";
  *
- * setBodyLabelFontUrl("/fonts/Michroma-Regular.ttf");
+ * setBodyLabelFontUrl("/fonts/MicromaJP-Regular.woff2");
  * ```
  */
 export function setBodyLabelFontUrl(url: string | URL): void {
@@ -292,7 +292,7 @@ export function setBodyLabelFontUrl(url: string | URL): void {
   fontLoad = undefined;
 }
 
-/** Michroma, fetched once from kazoku-ui's own copy (or `setBodyLabelFontUrl`'s), the first time a label in it is made. A fetch that fails leaves the page's sans, and is not tried again. */
+/** Microma JP, fetched once from kazoku-ui's own copy (or `setBodyLabelFontUrl`'s), the first time a label in it is made. A fetch that fails leaves the page's sans, and is not tried again. */
 const ensureFont = (font: string): Promise<unknown> => (font === BODY_LABEL_FONT && canDraw() ? (fontLoad ??= (fontUrl === undefined ? loadBodyLabelFont() : loadBodyLabelFont(fontUrl)).catch(() => BODY_LABEL_FONT)) : Promise.resolve());
 
 /**

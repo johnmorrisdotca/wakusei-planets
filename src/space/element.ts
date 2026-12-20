@@ -1105,7 +1105,7 @@ export class WakuseiSpace extends HTMLElement {
 
   #bodyLabel: NameLabelOptions | null | undefined;
   /**
-   * The name written on each body's globe (`{ look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Michroma", fallbackFont: "" }`), or `null` for none. Set, it takes the place of the
+   * The name written on each body's globe (`{ look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Microma JP", fallbackFont: "" }`), or `null` for none. Set, it takes the place of the
    * `body-label` attributes; set to `undefined` the attributes are read again. The text is each body's own name in the element's `lang` (capitals in English). A body too small on the screen (24 CSS pixels of radius by default) carries none.
    */
   get bodyLabel(): NameLabelOptions | null {

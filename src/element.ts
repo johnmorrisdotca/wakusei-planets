@@ -360,7 +360,7 @@ export class WakuseiBody extends HTMLElement {
     return readLook(this.getAttribute("look"));
   }
   /**
-   * The name written on the body's globe in the shaded looks, as an object (`{ look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Michroma", fallbackFont: "" }`), or `null` for none.
+   * The name written on the body's globe in the shaded looks, as an object (`{ look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Microma JP", fallbackFont: "" }`), or `null` for none.
    * Set, it takes the place of the `body-label` attributes; set to `undefined` the attributes are read again. The text is the body's own name in the element's `lang`, in capitals in English.
    */
   get bodyLabel(): NameLabelOptions | null {
