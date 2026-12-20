@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-20
+
 - Globe labels use Microma JP from kazoku-ui 1.9.0, with kana and both SIL Open Font License notices (MODULES-2171). / 天体の球面に描く名前には、かなを収録した kazoku-ui 1.9.0 の Microma JP を使います。SIL Open Font License の通知ファイルを両方同梱します (MODULES-2171)。
 
 ## [1.3.0] - 2026-12-15
