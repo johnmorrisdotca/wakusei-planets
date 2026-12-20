@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.7.0
-        version: 1.7.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
+        specifier: ^1.9.0
+        version: 1.9.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
     devDependencies:
       '@angular/common':
         specifier: ^22.2.4
@@ -490,8 +490,8 @@ packages:
       three:
         optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.7.0':
-    resolution: {integrity: sha512-eG6OyeLIFCVBZyxUqcVOgq97A2MALPBRYZSaY+c3UwLYogkOOT0123TYNIpDijAkNHDHt0i5iXKnZC3tUt5mGw==}
+  '@johnmorrisdotca/kazoku-ui@1.9.0':
+    resolution: {integrity: sha512-Q8Ee066wvrc521uUKaQZO2li/I1c2Ql0kr2t3NvzL++9F26bqrHuojvlgBlGNGFiInHy6thgyW9WRzAlUL+qNA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1749,7 +1749,7 @@ snapshots:
     optionalDependencies:
       three: 0.186.1
 
-  '@johnmorrisdotca/kazoku-ui@1.7.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.9.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.25.12
       marked: 18.1.2

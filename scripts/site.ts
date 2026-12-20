@@ -37,8 +37,10 @@ for (const name of ["day", "night", "clouds", "water"]) {
 }
 // The rover models (NASA's two public domain; the Apollo one is CC BY-SA 4.0, a named exception, with its credit line on the surface page; NOTICE.md): each its own file, fetched only by a page that asks for it (`drive-model`), in no package.
 if (existsSync(at("models"))) await cp(at("models"), at("site/models"), { recursive: true });
-// Michroma, for a name written on a body: kazoku-ui's copy and its licence, beside the scripts, where the label fetches it from (`new URL("./fonts/…", import.meta.url)` in the bundled chunk).
-await cp(at("node_modules/@johnmorrisdotca/kazoku-ui/dist/body-label/fonts"), at("site/fonts"), { recursive: true });
+// Microma JP and both OFL notices go beside the scripts, where the bundled label fetches the font with `new URL("./fonts/…", import.meta.url)`.
+for (const file of ["MicromaJP-Regular.woff2", "OFL-Michroma.txt", "OFL-M-PLUS-2.txt"]) {
+  await cp(at(`node_modules/@johnmorrisdotca/kazoku-ui/dist/body-label/fonts/${file}`), at(`site/fonts/${file}`));
+}
 // The finer map tiles, if they have been made (`pnpm tiles`): served beside the textures at tiles/. They are in no package and no repository; the Pages workflow makes them.
 if (existsSync(at(".cache/body-tiles-out/manifest.json"))) await cp(at(".cache/body-tiles-out"), at("site/tiles"), { recursive: true });
 // The Moon's ground tiles (`pnpm terrain`), served beside them at tiles/moon/: in no package and no repository either.

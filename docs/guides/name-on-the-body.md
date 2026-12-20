@@ -13,7 +13,7 @@ description: Write a body's name on its own globe, like a title laid over the th
 <wakusei-space time="2026-11-02T14:00Z" body-label="etched" body-label-repeat="both" lang="ja"></wakusei-space>
 ```
 
-The default when it is on is John's pick: **Michroma, painted, at half strength, the name once, on the equator, turning with the body**. A name that would run off the limb slides about the pole, only as far as it needs, so every letter stays on the near side. On a lumpy moon the band sits on the shell that clears the shape's highest point, so no letter is hidden inside the surface.
+The default when it is on is John's pick: **Microma JP, painted, at half strength, the name once, on the equator, turning with the body**. A name that would run off the limb slides about the pole, only as far as it needs, so every letter stays on the near side. On a lumpy moon the band sits on the shell that clears the shape's highest point, so no letter is hidden inside the surface.
 
 ## The attributes
 
@@ -26,11 +26,11 @@ The names are the family's standard, the same on both elements and on chikyu-ear
 | `body-label-repeat` | `once` (the default), `both` (two, on opposite sides, so one is always in view while the body turns) or `around` (as many as fit all round) |
 | `body-label-latitude` | the band's latitude in degrees: `0` (the default) is the equator, `55` or `-55` a band near the north or the south pole; within 70 of the equator |
 | `body-label-facing` | present: the name keeps facing you while the body turns under it |
-| `body-label-font` | a CSS font family your page has loaded, instead of Michroma |
-| `body-label-fallback-font` | the family for letters the font has none of, such as Japanese (`"Noto Sans JP"`) |
+| `body-label-font` | a CSS font family your page has loaded, instead of Microma JP |
+| `body-label-fallback-font` | the family for characters missing from the font, such as kanji in Microma JP (`"Noto Sans JP"`) |
 | `body-label-tone` | the tone of the letters: `auto` (the default: dark letters on a light body, pale ones on a dark body), `light` or `dark` forces one |
 
-The property `bodyLabel` takes the same as one object (`space.bodyLabel = { look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Michroma", fallbackFont: "", tone: "auto" }`), and `null` for none; set, it takes the place of the attributes (`readNameLabel(el)` from `/painter` is what the element reads them with).
+The property `bodyLabel` takes the same as one object (`space.bodyLabel = { look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Microma JP", fallbackFont: "", tone: "auto" }`), and `null` for none; set, it takes the place of the attributes (`readNameLabel(el)` from `/painter` is what the element reads them with).
 
 ## Letters that read on every body
 
@@ -38,11 +38,11 @@ Pale letters vanish on a pale body (Uranus, Venus, Saturn, the Sun, the ice moon
 
 ## The text
 
-The text is the body's own name in the element's `lang`: `EARTH` in capitals in English, `地球` in Japanese. Michroma has Latin letters only, so Japanese is drawn in `body-label-fallback-font`, else the page's sans. A page that draws through the painter itself (`painter.make(three, "Mars", { label: { look: "painted", text: "HOME" } })`) may give any text.
+The text is the body's own name in the element's `lang`: `EARTH` in capitals in English, `地球` in Japanese. Microma JP draws Latin letters, hiragana, katakana and Japanese punctuation. Kanji use `body-label-fallback-font` or the page's sans if no fallback is set. A page that draws through the painter itself (`painter.make(three, "Mars", { label: { look: "painted", text: "HOME" } })`) may give any text.
 
 ## The font
 
-Michroma (Vernon Adams, SIL Open Font License 1.1) is fetched once, 64 kB, from kazoku-ui's own copy, the first time a name is written in it, and never when `body-label-font` names a font of your own. Until it is in, nothing is drawn; the view draws itself again when the name is ready. The label looks for the file next to kazoku-ui's module (`fonts/Michroma-Regular.ttf`); a bundler that does not carry the file along tells the label where it put it with `setBodyLabelFontUrl("/fonts/Michroma-Regular.ttf")` from `/painter`, before the first name is written. `NOTICE.md` has the licence.
+Microma JP (SIL Open Font License 1.1) is fetched once, 46 kB, from kazoku-ui's copy the first time a name is written in it. A custom `body-label-font` uses the page's font. The view draws itself again when the name is ready. The label looks for `fonts/MicromaJP-Regular.woff2` next to kazoku-ui's module. If your bundler leaves out the font, call `setBodyLabelFontUrl("/fonts/MicromaJP-Regular.woff2")` from `/painter` before the first name is written. Keep `OFL-Michroma.txt` and `OFL-M-PLUS-2.txt` beside the font. [NOTICE.md](../../NOTICE.md) has both credits.
 
 ## The rules
 

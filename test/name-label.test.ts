@@ -41,7 +41,7 @@ test("the family's attributes: body-label alone is the look with the defaults, a
 
 test("the key changes with the text and with every setting, and reads the same for the defaults written out or left out", () => {
   const plain = nameLabelKey("EARTH", { look: "painted" });
-  assert.equal(nameLabelKey("EARTH", { look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false }), plain);
+  assert.equal(nameLabelKey("EARTH", { look: "painted", strength: 0.5, repeat: "once", latitude: 0, facing: false, font: "Microma JP" }), plain);
   assert.notEqual(nameLabelKey("地球", { look: "painted" }), plain);
   assert.notEqual(nameLabelKey("EARTH", { look: "etched" }), plain);
   assert.notEqual(nameLabelKey("EARTH", { look: "painted", repeat: "both" }), plain);

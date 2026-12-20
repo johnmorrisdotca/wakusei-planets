@@ -254,7 +254,7 @@ Each is a 3812 × 3812 polar stereographic grid at 240 m per pixel at the pole. 
 
 ## The font of a name on a body
 
-A body's name written on its globe (`body-label`) is drawn in Michroma, by Vernon Adams, "Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)", under the SIL Open Font License, Version 1.1, with no Reserved Font Name. The licence was read on 2026-11-11: it allows the font to be used, bundled, embedded and redistributed with software, as long as the copyright notice and the licence go with it and the font is not sold by itself. This package bundles no font: the file ships unchanged in `@johnmorrisdotca/kazoku-ui` (`dist/body-label/fonts/Michroma-Regular.ttf`, with `OFL.txt` beside it) and is fetched from there only when a page writes a name in it. A page that names its own font fetches nothing.
+A body's name written on its globe (`body-label`) uses [Microma JP 1.100](https://github.com/johnmorrisdotca/michroma-jp/tree/v1.100) under the SIL Open Font License 1.1. Its Latin glyphs come from Michroma, Copyright 2011 The Michroma Project Authors. Its kana and Japanese punctuation are adapted from M PLUS 2, Copyright 2021 The M+ FONTS Project Authors. `@johnmorrisdotca/kazoku-ui` ships the unchanged `dist/body-label/fonts/MicromaJP-Regular.woff2` (46,360 bytes) with [OFL-Michroma.txt](https://github.com/johnmorrisdotca/michroma-jp/blob/v1.100/OFL-Michroma.txt) and [OFL-M-PLUS-2.txt](https://github.com/johnmorrisdotca/michroma-jp/blob/v1.100/OFL-M-PLUS-2.txt). The demo and embed build serves both notices beside the font. A page fetches the font the first time it writes a name in Microma JP.
 
 ## Places on the Moon and Mars
 

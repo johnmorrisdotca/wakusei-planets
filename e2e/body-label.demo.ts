@@ -64,10 +64,16 @@ test("off by default; on, the Earth's name is drawn on its globe and changes the
   expect(await labels(page), "no name on a body by default").toEqual({ count: 0, focus: null });
   expect(await page.locator(SPACE).evaluate((el) => Reflect.get(el, "bodyLabel")), "the property reads the attributes: none").toBeNull();
   const off = await shot(page);
-  await drawn(page, () => page.locator(SPACE).evaluate((el) => el.setAttribute("body-label", "painted")), (now) => now.focus?.shown === true);
+  const [font] = await Promise.all([
+    page.waitForResponse((response) => new URL(response.url()).pathname.endsWith("/fonts/MicromaJP-Regular.woff2"), { timeout: 60_000 }),
+    drawn(page, () => page.locator(SPACE).evaluate((el) => el.setAttribute("body-label", "painted")), (now) => now.focus?.shown === true),
+  ]);
   const now = await labels(page);
   expect(now.focus?.text, "the Earth's name in capitals").toBe("EARTH");
-  expect(await page.evaluate(() => [...document.fonts].some((face) => face.family.replace(/["']/g, "") === "Michroma" && face.status === "loaded")), "the name is written in Michroma, fetched once").toBe(true);
+  expect(font.ok()).toBe(true);
+  expect((await font.body()).length).toBe(46_360);
+  expect(await page.evaluate(() => [...document.fonts].some((face) => face.family.replace(/["']/g, "") === "Microma JP" && face.status === "loaded")), "the name is written in Microma JP").toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('20px "Microma JP"', "あア"))).toBe(true);
   expect(now.count).toBeGreaterThanOrEqual(1);
   expect(await page.locator(SPACE).evaluate((el) => Reflect.get(el, "bodyLabel"))).toEqual({ look: "painted" });
   const on = await shot(page);
@@ -94,7 +100,7 @@ for (const look of ["etched", "outline", "burned"] as const) {
   });
 }
 
-test("the name is in the page's language: 地球 in Japanese, and the fallback font is read from the attribute", async ({ page }) => {
+test("Japanese names are drawn in kanji and kana, and the fallback font is read from the attribute", async ({ page }) => {
   test.setTimeout(240_000);
   await openSpace(page, "t=2026-11-02T14:00Z&play=off&bl=painted");
   await expect.poll(async () => (await labels(page)).focus?.shown, { timeout: 60_000 }).toBe(true);
@@ -102,6 +108,8 @@ test("the name is in the page's language: 地球 in Japanese, and the fallback f
   await page.locator(SPACE).evaluate((el) => el.setAttribute("body-label-fallback-font", "Noto Sans JP"));
   expect(await page.locator(SPACE).evaluate((el) => Reflect.get(el, "bodyLabel"))).toEqual({ look: "painted", fallbackFont: "Noto Sans JP" });
   keep("space-earth-ja", await shot(page));
+  await setOn(page, "bodyLabel", { look: "painted", facing: true });
+  await drawn(page, () => callOn(page, "goTo", "titan", { smooth: false }), (now) => now.focus?.text === "タイタン" && now.focus.shown);
 });
 
 test("facing: the name turns to the reader as the view turns; turning with the body it does not", async ({ page }) => {
