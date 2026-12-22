@@ -13,6 +13,42 @@ license: MIT
 abstract: "The Sun, the planets and their moons for the web: each as a line drawing, a shaded drawing or a painted surface map, with real sizes, axial tilt and rotation, and positions checked against JPL Horizons. Every source is credited in NOTICE.md."
 keywords:
   - planets
-  - solar system
+  - planet
+  - solar-system
+  - sun
+  - moon
+  - moons
+  - mercury
+  - venus
+  - earth
+  - mars
+  - jupiter
+  - saturn
+  - uranus
+  - neptune
+  - pluto
+  - dwarf-planets
+  - asteroids
+  - astronomy
   - ephemeris
-  - astronomy education
+  - heliocentric
+  - orbit
+  - orbits
+  - rotation
+  - celestial
+  - space
+  - spacecraft
+  - moon-phase
+  - nasa
+  - jpl
+  - web-component
+  - custom-element
+  - svg
+  - three
+  - webgl
+  - "3d"
+  - line-drawing
+  - typescript
+  - javascript
+  - browser
+  - "惑星"
