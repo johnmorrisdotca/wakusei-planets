@@ -200,6 +200,10 @@ export function findComet(key: string): Tagged<CometRecord> | undefined {
  * Finds comets by name, designation or tag in English, Japanese or French.
  * A blank query lists all comets allowed by the kind and any-of tag filters.
  *
+ * @param query - A name, designation or kind; blank lists every comet.
+ * @param options - `kind`: only that kind. `tag`: one tag ID or a list, matching any.
+ * @returns The matching comets, exact names first.
+ *
  * @example
  * ```ts
  * import { findComets } from "@johnmorrisdotca/wakusei-planets/comets";

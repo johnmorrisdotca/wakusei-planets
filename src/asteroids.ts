@@ -283,6 +283,10 @@ export function findAsteroid(query: string | number): Tagged<AsteroidRecord> | u
  * Finds catalogue asteroids and related small bodies by name, number, designation or tag.
  * A blank query lists every row allowed by the kind, group and any-of tag filters.
  *
+ * @param query - A name, number, designation or kind; blank lists every body.
+ * @param options - `kind` and `group`: only those. `tag`: one tag ID or a list, matching any.
+ * @returns The matching bodies, exact names first.
+ *
  * @example
  * ```ts
  * import { findAsteroids } from "@johnmorrisdotca/wakusei-planets/asteroids";

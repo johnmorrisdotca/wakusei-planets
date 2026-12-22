@@ -91,6 +91,10 @@ export function findBody(text: string): BodyId | undefined {
  * Finds drawn bodies by name or kind in English, Japanese or French. The optional tag selector matches any supplied ID.
  * A blank query lists the bodies in hop order. Exact names precede tag matches.
  *
+ * @param text - A name or a kind; blank lists every body.
+ * @param options - `tag`: one tag ID or a list, matching any. `host`: only the bodies of that host.
+ * @returns The matching body ids, exact names first.
+ *
  * @example
  * ```ts
  * import { findBodies } from "@johnmorrisdotca/wakusei-planets/space";

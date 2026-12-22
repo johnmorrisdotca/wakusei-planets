@@ -334,6 +334,7 @@ const fold = (text: string): string => text.normalize("NFKC").toLowerCase().repl
  * Exact names come first, followed by partial names and tag matches. An empty string matches nothing.
  *
  * @param text - What was typed.
+ * @param options - `tag`: one tag ID or a list, matching any.
  * @returns The matching ids, in catalogue order within each match group.
  *
  * @example

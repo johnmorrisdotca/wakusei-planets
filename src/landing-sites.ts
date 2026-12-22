@@ -401,6 +401,10 @@ export function findLandingSite(text: string): Tagged<LandingSite> | undefined {
  * Finds the lander missions represented by landing sites by name, place ID or kind.
  * A blank query lists the sites allowed by the body and any-of tag filters.
  *
+ * @param text - A name, place id or kind; blank lists every site.
+ * @param options - `body`: only the sites on the Moon or on Mars. `tag`: one tag ID or a list, matching any.
+ * @returns The matching sites, exact names first.
+ *
  * @example
  * ```ts
  * import { findLandingSites } from "@johnmorrisdotca/wakusei-planets/landing-sites";

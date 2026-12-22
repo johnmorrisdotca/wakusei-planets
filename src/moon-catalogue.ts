@@ -527,6 +527,10 @@ export function findCatalogueMoon(query: string | number): CatalogueMoon | undef
  * Finds catalogue moons by name, designation, JPL code or tag. A blank query lists all rows allowed by the filters.
  * Exact names and codes precede tag matches. The tag selector matches any supplied ID.
  *
+ * @param query - A name, designation, JPL code or kind; blank lists every moon.
+ * @param options - The filters of `filterMoonCatalogue`, `host`, `full`, and `tag`: one tag ID or a list, matching any.
+ * @returns The matching moons, exact names first.
+ *
  * @example
  * ```ts
  * import { findCatalogueMoons } from "@johnmorrisdotca/wakusei-planets/moon-catalogue";
@@ -544,6 +548,10 @@ export function findCatalogueMoons(query: string | number = "", options: MoonFil
 /**
  * Counts the matching catalogue moons and their tags, including broad tags inherited from a more specific kind.
  * The same query and filters as `findCatalogueMoons` apply.
+ *
+ * @param query - The same query as `findCatalogueMoons`.
+ * @param options - The same filters as `findCatalogueMoons`.
+ * @returns The number of matching moons, and how many carry each tag.
  *
  * @example
  * ```ts
