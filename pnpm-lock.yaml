@@ -31,17 +31,17 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/chikyu-earth':
-        specifier: ^0.36.0
-        version: 0.36.0(@johnmorrisdotca/hoshi-stars@0.61.2(three@0.186.1))(@johnmorrisdotca/kuni@1.17.2)(astronomy-engine@2.1.19)(three@0.186.1)
+        specifier: ^0.77.0
+        version: 0.77.0(@johnmorrisdotca/hoshi-stars@1.3.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3))(@johnmorrisdotca/kuni@1.22.0)(astronomy-engine@2.1.19)(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
       '@johnmorrisdotca/hata':
-        specifier: ^1.9.0
-        version: 1.9.0
+        specifier: ^1.36.0
+        version: 1.36.0(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))
       '@johnmorrisdotca/hoshi-stars':
-        specifier: ^0.61.2
-        version: 0.61.2(three@0.186.1)
+        specifier: ^1.3.0
+        version: 1.3.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
       '@johnmorrisdotca/kuni':
-        specifier: ^1.17.2
-        version: 1.17.2
+        specifier: ^1.22.0
+        version: 1.22.0
       '@playwright/test':
         specifier: 1.64.0
         version: 1.64.0
@@ -429,12 +429,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/chikyu-earth@0.36.0':
-    resolution: {integrity: sha512-iTg6Czj/bt5VeQMSb/v9eFhP5wBwMq8eM70Uu+kvEofCRVvWY0lfiD31PDp1saB7UIzeXbQtB1YnHeqfAn++CA==}
+  '@johnmorrisdotca/chikyu-earth@0.77.0':
+    resolution: {integrity: sha512-bxm4bTWx/qbuzEArHShw8t82J9ByrQ6PfxOxFOEtpco/N+oaqMw5ijXDTVXkwSrSsFG3PZpWAlrI58U8+gyRHg==}
     engines: {node: '>=24'}
     peerDependencies:
       '@johnmorrisdotca/hoshi-stars': '>=0.30.0'
-      '@johnmorrisdotca/kuni': '>=1.6.1'
+      '@johnmorrisdotca/kuni': '>=1.8.0'
       '@johnmorrisdotca/wakusei-planets': '>=0.5.0'
       astronomy-engine: '>=2.1.0'
       satellite.js: '>=6.0.0'
@@ -453,37 +453,33 @@ packages:
       three:
         optional: true
 
-  '@johnmorrisdotca/chizu@1.6.1':
-    resolution: {integrity: sha512-h4FL4u99l4qKrZ1SPtQydC3PS3eswM8TZ0eH+wSCPchfZeW9CMfyNWjhXfx3EivDHIllfzC3e270PsKhj0ZYjg==}
+  '@johnmorrisdotca/chizu@1.19.0':
+    resolution: {integrity: sha512-IMDqsZ9n5HUsT8HxlVhK+3btnKZBn7wose5JJ4E6VNoo/r6JyvPNBle9e81TnNlJj2Po/yyY8hMuPmWcsdF4zA==}
     engines: {node: '>=22'}
+    peerDependencies:
+      '@johnmorrisdotca/kuni': '>=1.6.0'
+    peerDependenciesMeta:
+      '@johnmorrisdotca/kuni':
+        optional: true
 
-  '@johnmorrisdotca/hata@1.9.0':
-    resolution: {integrity: sha512-TlKv9O3elQzgpbCngQZuadYe7sbsuhoJB8F0L5Ip5IiHfTaWlEzZtcRKzKYPpU4VWHPe0i3jgYfeEudY9o+azw==}
+  '@johnmorrisdotca/hata@1.36.0':
+    resolution: {integrity: sha512-ve2fMbTniLPOCrTmJYkdEAEz9Yrf/yMBl4Fy/ZuNGQl5Z03Em2Soi8K/GXZoGu2+PDW12lva1PYdgINurQdZ2Q==}
     engines: {node: '>=24'}
-
-  '@johnmorrisdotca/hoshi-stars@0.61.2':
-    resolution: {integrity: sha512-EICgGheOFkrf9b99tKsiYsyy9fMeHclZ1pQjU6j76hB/cuiZZ0GjV1LcAcyV6MF3Sdcol8S09QotVPZTeU5qEw==}
-    engines: {node: '>=22'}
     peerDependencies:
-      three: '>=0.160.0'
+      react: '>=18'
+      svelte: '>=5'
+      vue: '>=3.3'
     peerDependenciesMeta:
-      three:
+      react:
+        optional: true
+      svelte:
+        optional: true
+      vue:
         optional: true
 
-  '@johnmorrisdotca/kazoku-ui@0.41.1':
-    resolution: {integrity: sha512-PFqO5/G8A6npgOgwrBVe+Ii8yBMUg7bHabwhJRNl0CYYLKBPE7mUglLPm+C8c3S6YWxqepZz5Rf4zhWfI5pJzg==}
+  '@johnmorrisdotca/hoshi-stars@1.3.0':
+    resolution: {integrity: sha512-7pGVwd60XoaUY6/Q3xhnYx7AozRmAqWUq92e3etmTHVfCewTJGxnzdPChFxiNdDEdzZb4/++EQ74/tH3skyImg==}
     engines: {node: '>=22'}
-    hasBin: true
-    peerDependencies:
-      three: '>=0.160.0'
-    peerDependenciesMeta:
-      three:
-        optional: true
-
-  '@johnmorrisdotca/kazoku-ui@0.54.5':
-    resolution: {integrity: sha512-jbDcBlO1trRUT1Z08a/XOoY+ybsfQTKQRLMiXCnkVfGnkOf3q0s0+wUv6FFSkTO35vWKMp/fQjKNRktN4ZY/jg==}
-    engines: {node: '>=22'}
-    hasBin: true
     peerDependencies:
       three: '>=0.160.0'
     peerDependenciesMeta:
@@ -512,8 +508,8 @@ packages:
       typescript:
         optional: true
 
-  '@johnmorrisdotca/kuni@1.17.2':
-    resolution: {integrity: sha512-2Nw1X0ClF7XueotK2qUKJjFQ97NYQItfsHCgQvZvOwWzyuaB9uczIaZO5XHhx9c3lQI2h/rB3DiAQnO/oC0IOg==}
+  '@johnmorrisdotca/kuni@1.22.0':
+    resolution: {integrity: sha512-AiVOLGgP9RlGWoK394Ka/+OBGz2/n1xfCK/iR5IUxz/Tc/NVByhmxsYqQu0o1esJywJBPPzpkMqbh/3nl60hwg==}
     engines: {node: '>=24'}
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -1720,34 +1716,42 @@ snapshots:
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
-  '@johnmorrisdotca/chikyu-earth@0.36.0(@johnmorrisdotca/hoshi-stars@0.61.2(three@0.186.1))(@johnmorrisdotca/kuni@1.17.2)(astronomy-engine@2.1.19)(three@0.186.1)':
+  '@johnmorrisdotca/chikyu-earth@0.77.0(@johnmorrisdotca/hoshi-stars@1.3.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3))(@johnmorrisdotca/kuni@1.22.0)(astronomy-engine@2.1.19)(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)':
     dependencies:
-      '@johnmorrisdotca/chizu': 1.6.1
-      '@johnmorrisdotca/kazoku-ui': 0.41.1(three@0.186.1)
+      '@johnmorrisdotca/chizu': 1.19.0(@johnmorrisdotca/kuni@1.22.0)
+      '@johnmorrisdotca/kazoku-ui': 1.9.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
       d3-geo: 3.1.1
     optionalDependencies:
-      '@johnmorrisdotca/hoshi-stars': 0.61.2(three@0.186.1)
-      '@johnmorrisdotca/kuni': 1.17.2
+      '@johnmorrisdotca/hoshi-stars': 1.3.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
+      '@johnmorrisdotca/kuni': 1.22.0
       astronomy-engine: 2.1.19
       three: 0.186.1
+    transitivePeerDependencies:
+      - esbuild
+      - marked
+      - pagefind
+      - typescript
 
-  '@johnmorrisdotca/chizu@1.6.1': {}
+  '@johnmorrisdotca/chizu@1.19.0(@johnmorrisdotca/kuni@1.22.0)':
+    optionalDependencies:
+      '@johnmorrisdotca/kuni': 1.22.0
 
-  '@johnmorrisdotca/hata@1.9.0': {}
+  '@johnmorrisdotca/hata@1.36.0(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))':
+    optionalDependencies:
+      react: 19.3.1
+      svelte: 5.57.3(@typescript-eslint/types@8.72.1)
+      vue: 3.5.44(typescript@5.9.3)
 
-  '@johnmorrisdotca/hoshi-stars@0.61.2(three@0.186.1)':
+  '@johnmorrisdotca/hoshi-stars@1.3.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)':
     dependencies:
-      '@johnmorrisdotca/kazoku-ui': 0.54.5(three@0.186.1)
+      '@johnmorrisdotca/kazoku-ui': 1.9.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
     optionalDependencies:
       three: 0.186.1
-
-  '@johnmorrisdotca/kazoku-ui@0.41.1(three@0.186.1)':
-    optionalDependencies:
-      three: 0.186.1
-
-  '@johnmorrisdotca/kazoku-ui@0.54.5(three@0.186.1)':
-    optionalDependencies:
-      three: 0.186.1
+    transitivePeerDependencies:
+      - esbuild
+      - marked
+      - pagefind
+      - typescript
 
   '@johnmorrisdotca/kazoku-ui@1.9.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)':
     optionalDependencies:
@@ -1757,7 +1761,7 @@ snapshots:
       three: 0.186.1
       typescript: 5.9.3
 
-  '@johnmorrisdotca/kuni@1.17.2': {}
+  '@johnmorrisdotca/kuni@1.22.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
