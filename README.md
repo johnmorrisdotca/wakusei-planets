@@ -6,7 +6,7 @@
 A clean line drawing, a realistic surface map, or the same pictures as a painted look, with each body's real size, axial tilt and rotation as data, and a planet's moons where they are at any date and time.</p>
 
 <p align="center" lang="ja"><strong>太陽と惑星、そしてその衛星を、ウェブで。</strong><br>
-すっきりした線画、写真の表面地図、同じ写真を使ったペイント風の見た目で描きます。各天体の実際の大きさ、地軸の傾き、自転をデータとして持ち、惑星の衛星は指定した日時の位置に表示します。</p>
+すっきりした線画、写真を使ったリアルな表面地図、同じ画像のペイント風の見た目で描きます。各天体の実際の大きさ、地軸の傾き、自転をデータとして持ち、惑星の衛星は指定した日時の位置に表示します。</p>
 
 <p align="center">Part of <strong>Space Program X (SPX)</strong>, the space packages: <a href="https://github.com/johnmorrisdotca/wakusei-planets">Wakusei Planets</a> · <a href="https://github.com/johnmorrisdotca/hoshi-stars">Hoshi Stars</a> · <a href="https://github.com/johnmorrisdotca/chikyu-earth">Chikyu Earth</a> · <a href="https://github.com/johnmorrisdotca/uchusen-rockets">Uchusen Rockets</a></p>
 
