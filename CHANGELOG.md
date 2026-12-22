@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Added English, Japanese and French kind tags and searches for bodies, catalogue moons, small bodies, spacecraft and lander missions, with tag counts for moon searches and tags in the data exports (MODULES-2200). / 天体、衛星、小天体、宇宙機、着陸ミッションに、英語・日本語・フランス語の種類タグと検索を追加しました。衛星はタグごとの件数を確認でき、データ出力にもタグが入ります (MODULES-2200)。
+- Added English, Japanese and French kind tags and searches for bodies, catalogue moons, small bodies, spacecraft and lander missions, with tag counts for moon searches and tags in the data exports (MODULES-2200). The `/landing-sites` entry grows by about 1 kB gzipped for its search. / 天体、衛星、小天体、宇宙機、着陸ミッションに、英語・日本語・フランス語の種類タグと検索を追加しました。衛星はタグごとの件数を確認でき、データ出力にもタグが入ります (MODULES-2200)。`/landing-sites` は検索のぶん、gzip で約1 kB 大きくなります。
 
 ## [1.4.0] - 2026-12-20
 
