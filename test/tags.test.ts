@@ -98,3 +98,9 @@ test("small-body searches retain exact lookups and structured filters", () => {
     assert.deepEqual(search("zorpazoid"), []);
   }
 });
+
+test("probe finds the tracked craft and not the crewed landings, and giant planet finds both kinds of giant", () => {
+  for (const query of ["probes", "探査機", "sondes"]) assert.ok(findSpacecraft(query).includes("voyager1"), query);
+  assert.ok(!findLandingSites("probes").some((site) => site.id === "moon/apollo-11"));
+  assert.deepEqual(findBodies("giant planets"), ["jupiter", "saturn", "uranus", "neptune"]);
+});
