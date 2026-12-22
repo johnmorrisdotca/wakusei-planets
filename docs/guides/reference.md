@@ -142,8 +142,6 @@ import { EMBED_KINDS, embedCode } from "@johnmorrisdotca/wakusei-planets";
 for (const kind of EMBED_KINDS) console.log(kind, embedCode({ body: "mars", look: "line", size: 240 }, kind).split("\n")[0]);
 ```
 
-A body for your own three.js scene, in the browser:
-
 The moons' places on an orbit, as points for a line you draw yourself:
 
 ```ts
@@ -167,6 +165,8 @@ A page that cannot run script uses an iframe of the embed page:
 ```html
 <iframe src="https://johnmorrisdotca.github.io/wakusei-planets/embed.html?body=mars&look=line" title="Mars" width="320" height="320" style="border:0"></iframe>
 ```
+
+A body for your own three.js scene, in the browser:
 
 ```ts no-run
 import * as THREE from "three";

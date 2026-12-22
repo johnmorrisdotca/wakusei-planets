@@ -142,8 +142,6 @@ import { EMBED_KINDS, embedCode } from "@johnmorrisdotca/wakusei-planets";
 for (const kind of EMBED_KINDS) console.log(kind, embedCode({ body: "mars", look: "line", size: 240 }, kind).split("\n")[0]);
 ```
 
-自分の three.js の場面に置く天体（ブラウザー用）：
-
 軌道上の衛星の位置を、自分で線を引くための点の列にします。
 
 ```ts
@@ -167,6 +165,8 @@ if (moon.illumination < 0.9) throw new Error("the Moon is nearly full on 24 Nove
 ```html
 <iframe src="https://johnmorrisdotca.github.io/wakusei-planets/embed.html?body=mars&look=line" title="Mars" width="320" height="320" style="border:0"></iframe>
 ```
+
+自分の three.js の場面に置く天体（ブラウザー用）：
 
 ```ts no-run
 import * as THREE from "three";

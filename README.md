@@ -248,7 +248,7 @@ Each guide has a Japanese twin in [docs/guides/ja](docs/guides/ja/getting-starte
 | [Getting started](docs/guides/getting-started.md) · [日本語](docs/guides/ja/getting-started.md) | A body on a page<br>ページに天体を置く |
 | [HTML and CDN](docs/guides/html-and-cdn.md) · [日本語](docs/guides/ja/html-and-cdn.md) | A script tag from jsDelivr or unpkg<br>jsDelivr や unpkg の script タグ |
 | [Bundlers](docs/guides/bundlers.md) · [日本語](docs/guides/ja/bundlers.md) | Vite and webpack, only the bodies you need<br>Vite と webpack で、必要な天体だけ |
-| [Frameworks](docs/guides/frameworks.md) · [日本語](docs/guides/ja/frameworks.md) | React, Vue, Svelte, Angular<br>React、Vue、Svelte、Angular |
+| [Frameworks](docs/guides/frameworks.md) · [日本語](docs/guides/ja/frameworks.md) | React, Vue, Svelte, Angular |
 | [Embed in an iframe](docs/guides/embed-in-an-iframe.md) · [日本語](docs/guides/ja/embed-in-an-iframe.md) | No script of your own<br>自分のスクリプトは不要 |
 | [Put it in your page](docs/guides/put-it-in-your-page.md) · [日本語](docs/guides/ja/put-it-in-your-page.md) | Set up a body and copy the code<br>天体を設定してコードをコピー |
 | [The portrait builder](docs/guides/portrait-builder.md) · [日本語](docs/guides/ja/portrait-builder.md) | Many bodies in one picture<br>いくつもの天体を1枚の絵に |
@@ -273,7 +273,7 @@ Each guide has a Japanese twin in [docs/guides/ja](docs/guides/ja/getting-starte
 | [Riding along](docs/guides/ride-along.md) · [日本語](docs/guides/ja/ride-along.md) | The camera on a moon, a planet or any moving point, looking at what it goes round<br>衛星、惑星、動く点にカメラを置き、回っている中心を見る |
 | [Standing on the Moon](docs/guides/surface.md) · [日本語](docs/guides/ja/surface.md) | A person at the Apollo 17 landing site: the measured ground, the Sun and the Earth where they are, hard shadows, and detail that is made and says so<br>アポロ17号の着陸地点に立つ人の視点：測定された地面、実際の位置の太陽と地球、くっきりした影、作った細部（そう明記します） |
 | [Accuracy](docs/guides/accuracy.md) · [日本語](docs/guides/ja/accuracy.md) | How far each body is from JPL Horizons<br>各天体と JPL Horizons との差 |
-| [In your own three.js scene](docs/guides/in-your-own-scene.md) · [日本語](docs/guides/ja/in-your-own-scene.md) | `painter.make`<br>`painter.make` |
+| [In your own three.js scene](docs/guides/in-your-own-scene.md) · [日本語](docs/guides/ja/in-your-own-scene.md) | `painter.make` |
 | [Time](docs/guides/time.md) · [日本語](docs/guides/ja/time.md) | Julian dates, calendars, time scales, sidereal time, Mars time<br>ユリウス日、暦、時刻系、恒星時、火星の時刻 |
 | [The stars you can see without a telescope](docs/guides/stars.md) · [日本語](docs/guides/ja/stars.md) | 5,080 stars with names, positions, proper motion, distance and colour<br>5,080個の恒星の名前、位置、固有運動、距離、色 |
 | [What is nearby, and when bodies come close](docs/guides/nearest.md) · [日本語](docs/guides/ja/nearest.md) | The nearest bodies to a body on a date, closest approaches and conjunctions, and how close they are to Horizons<br>指定した日のいちばん近い天体、最接近と合、Horizons との差 |
@@ -344,7 +344,7 @@ MIT ライセンスです。[LICENSE](LICENSE) をご覧ください。コード
 
 Wakusei (惑星, わくせい) is Japanese for a planet.
 
-「惑星」（わくせい）は、太陽のまわりを回る大きな星のことです。
+Wakusei は、日本語の「惑星」（わくせい）の読みです。
 
 ## The family / ファミリー
 
