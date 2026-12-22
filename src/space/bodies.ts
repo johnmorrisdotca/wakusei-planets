@@ -1,6 +1,9 @@
 // Which bodies the space view can put at the middle of its view, and in what order a reader hops from one to the next. Pure: names in, names out.
 import { BODIES, MOONS_OF, type BodyId, type HostId, type MinorId } from "../facts.ts";
-import { findTagged, type TagSelection } from "../tag-search.ts";
+import { createTagSearch, findTagged, type TagSelection } from "../tag-search.ts";
+import { BODY_TAGS } from "../tags.ts";
+
+const searchTags = /* @__PURE__ */ createTagSearch(BODY_TAGS);
 
 /**
  * What a body is: the Sun, one of the eight planets, a dwarf planet (Pluto among them), a moon, or a minor body: an `asteroid` (Vesta, Pallas), a `centaur` (Chiron, Pholus) or a `comet` (Halley).
@@ -96,7 +99,7 @@ export function findBody(text: string): BodyId | undefined {
  */
 export function findBodies(text = "", options: { tag?: TagSelection; host?: HostId } = {}): BodyId[] {
   const bodies = options.host === undefined ? HOP_ORDER : HOP_ORDER.filter((id) => hostOf(id) === options.host);
-  return findTagged(bodies, text, (id) => BODIES[id].tags, (id) => [id, ...Object.values(BODIES[id].name)], options.tag);
+  return findTagged(bodies, text, (id) => BODIES[id].tags, (id) => [id, ...Object.values(BODIES[id].name)], searchTags(text), options.tag);
 }
 
 /**

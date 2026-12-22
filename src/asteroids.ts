@@ -10,7 +10,10 @@ import { heliocentric, kepler } from "./ephemeris.ts";
 import { length, RAD, sub, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 import { asteroidTags, type Tagged } from "./tag-assignments.ts";
-import { findTagged, matchesTagSelection, type TagSelection } from "./tag-search.ts";
+import { createTagSearch, findTagged, matchesTagSelection, type TagSelection } from "./tag-search.ts";
+import { ASTEROID_TAGS } from "./tags.ts";
+
+const searchTags = /* @__PURE__ */ createTagSearch(ASTEROID_TAGS);
 
 export type { When } from "./when.ts";
 
@@ -292,7 +295,7 @@ export function findAsteroids(query: string | number = "", options: { kind?: Ast
   if (typeof query === "number") return bodies.filter((body) => body.number === query && matchesTagSelection(body.tags, tag));
   return findTagged(bodies, query, (body) => body.tags, (body) => [
     body.id, body.designation, String(body.number ?? ""), body.name.en, body.name.ja, body.name.fr ?? "",
-  ], tag, plain);
+  ], searchTags(query), tag, plain);
 }
 
 /**

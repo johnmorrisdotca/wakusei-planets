@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vitest";
 import { ASTEROIDS, findAsteroid, findAsteroids } from "../src/asteroids.ts";
 import { findComet, findComets, listComets } from "../src/comets.ts";
-import { BODIES, BODY_IDS, TAGS, type WakuseiTag, type WakuseiTagId } from "../src/index.ts";
+import { BODIES, BODY_IDS, TAGS, type WakuseiTag } from "../src/index.ts";
 import { findLandingSites, LANDING_SITES } from "../src/landing-sites.ts";
 import { findCatalogueMoon, findCatalogueMoons, MOON_CATALOGUE, moonCatalogueFacets } from "../src/moon-catalogue.ts";
 import { findBodies, findBody } from "../src/space/index.ts";
@@ -35,7 +35,7 @@ test("catalogue tags are translated, inherited, used and sorted", () => {
     for (const id of record.tags) {
       const tag = byId.get(id);
       assert.ok(tag, id);
-      if (tag.parent !== undefined) assert.ok(record.tags.includes(tag.parent as WakuseiTagId), record.id);
+      if (tag.parent !== undefined) assert.ok(record.tags.includes(tag.parent), record.id);
       used.add(id);
     }
   }
@@ -61,6 +61,7 @@ test("irregular moon search combines kind, host, discovery and rendering tier", 
   const options = { host: "saturn", discovered: { to: 1900 }, full: true, tag: ["asteroid", "irregular-moon"] } as const;
   assert.deepEqual(findCatalogueMoons("不規則衛星", options).map((moon) => moon.id), ["phoebe"]);
   assert.deepEqual(findCatalogueMoons("ふきそくえいせい", options).map((moon) => moon.id), ["phoebe"]);
+  assert.deepEqual(findCatalogueMoons("fukisoku eisei", options).map((moon) => moon.id), ["phoebe"]);
   assert.deepEqual(moonCatalogueFacets("satellites irreguliers", options), {
     total: 1,
     tags: { moon: 1, "irregular-moon": 1 },
@@ -87,7 +88,8 @@ test("mission search combines tag words and preserves existing names and aliases
 test("small-body searches retain exact lookups and structured filters", () => {
   assert.equal(findAsteroids("25143")[0]?.id, findAsteroid(25143)?.id);
   assert.ok(findAsteroids("centaures", { kind: "centaur" }).length > 0);
-  assert.ok(findAsteroids("TNOs").every((body) => body.kind === "trans-neptunian"));
+  const distant = findAsteroids("TNOs");
+  assert.ok(distant.length > 0 && distant.every((body) => body.kind === "trans-neptunian"));
   assert.equal(findComets("1P")[0]?.id, findComet("1P")?.id);
   assert.ok(findComets("ほうき星", { kind: "interstellar" }).length > 0);
   for (const search of [findAsteroids, findComets, findBodies, findCatalogueMoons, findSpacecraft, findLandingSites]) {

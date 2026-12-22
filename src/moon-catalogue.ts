@@ -11,8 +11,10 @@ import { cross, fromRaDec, RAD, toEcliptic, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 import { MOON_FILTER_GROUPS, moonMatches, normalizeMoonFilter, type MoonFilter } from "./moon-filters.ts";
 import { moonTags } from "./tag-assignments.ts";
-import { findTagged, matchesTagSelection, type TagSelection } from "./tag-search.ts";
-import type { WakuseiTagId } from "./tags.ts";
+import { createTagSearch, findTagged, matchesTagSelection, type TagSelection } from "./tag-search.ts";
+import { MOON_TAGS, type WakuseiTagId } from "./tags.ts";
+
+const searchTags = /* @__PURE__ */ createTagSearch(MOON_TAGS);
 
 export type { HostId } from "./facts.ts";
 export type { When } from "./when.ts";
@@ -536,7 +538,7 @@ export function findCatalogueMoons(query: string | number = "", options: MoonFil
   const moons = filterMoonCatalogue(options).filter((moon) => (host === undefined || moon.host === host) && (full === undefined || moon.full === full));
   if (typeof query === "number") return moons.filter((moon) => moon.code === query && matchesTagSelection(moon.tags, tag));
   if (query.trim() !== "") moons.sort((a, b) => Number(b.full) - Number(a.full) || Number(b.named) - Number(a.named));
-  return findTagged(moons, query, (moon) => moon.tags, moonNames, tag, plain);
+  return findTagged(moons, query, (moon) => moon.tags, moonNames, searchTags(query), tag, plain);
 }
 
 /**

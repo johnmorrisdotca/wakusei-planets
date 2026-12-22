@@ -4,9 +4,12 @@ import { craftSpan, craftState, craftTable } from "./data/craft.ts";
 import { toTerrestrialTime } from "./clock.ts";
 import { heliocentric } from "./ephemeris.ts";
 import { SPACECRAFT, SPACECRAFT_IDS, type SpacecraftEvent, type SpacecraftId } from "./spacecraft-facts.ts";
-import { matchesTagSelection, tagMatcher, type TagSelection } from "./tag-search.ts";
+import { createTagSearch, matchesTagSelection, type TagSelection } from "./tag-search.ts";
+import { SPACECRAFT_TAGS } from "./tags.ts";
 import { length, scale, sub, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
+
+const searchTags = /* @__PURE__ */ createTagSearch(SPACECRAFT_TAGS);
 
 export { SPACECRAFT, SPACECRAFT_IDS, type SpacecraftEvent, type SpacecraftFacts, type SpacecraftId } from "./spacecraft-facts.ts";
 export type { When } from "./when.ts";
@@ -346,7 +349,7 @@ export function findSpacecraft(text: string, options: { tag?: TagSelection } = {
   const exact: SpacecraftId[] = [];
   const partial: SpacecraftId[] = [];
   const byTag: SpacecraftId[] = [];
-  const matches = tagMatcher(text);
+  const matches = searchTags(text);
   for (const id of SPACECRAFT_IDS) {
     const craft = SPACECRAFT[id];
     if (!matchesTagSelection(craft.tags, options.tag)) continue;

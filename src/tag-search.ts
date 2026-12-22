@@ -1,4 +1,4 @@
-import { TAGS, type WakuseiTagId } from "./tags.ts";
+import type { WakuseiTag, WakuseiTagId } from "./tags.ts";
 
 export type TagSelection = WakuseiTagId | readonly WakuseiTagId[];
 
@@ -13,32 +13,32 @@ function words(text: string): string[] {
 
 export const foldTagText = (text: string): string => words(text).join("");
 
-const TAG_SEARCH_TERMS = new Map(TAGS.map((tag) => [
-  tag.id,
-  [tag.id, tag.en, tag.ja, tag.fr, tag.reading, ...tag.search.en, ...tag.search.ja, ...tag.search.fr],
-]));
-const termIds = new Map<string, WakuseiTagId[]>();
-const tagWords = new Map<WakuseiTagId, ReadonlySet<string>>();
-for (const [id, terms] of TAG_SEARCH_TERMS) {
-  tagWords.set(id, new Set(terms.flatMap(words)));
-  for (const term of terms) {
-    const key = foldTagText(term);
-    const ids = termIds.get(key) ?? [];
-    if (!ids.includes(id)) ids.push(id);
-    termIds.set(key, ids);
-  }
-}
+type TagMatcher = (tags: readonly WakuseiTagId[], names: readonly string[]) => boolean;
 
-export function tagMatcher(query: string): (tags: readonly WakuseiTagId[], names: readonly string[]) => boolean {
-  const ids = termIds.get(foldTagText(query));
-  if (ids !== undefined) return (tags) => tags.some((id) => ids.includes(id));
-  const terms = words(query);
-  if (terms.length < 2) return () => false;
-  return (tags, names) => {
-    const matches = terms.map((term) => tags.some((id) => tagWords.get(id)?.has(term)));
-    if (!matches.some(Boolean)) return false;
-    const nameWords = new Set(names.flatMap(words));
-    return terms.every((term, index) => matches[index] || nameWords.has(term));
+export function createTagSearch(vocabulary: readonly WakuseiTag[]): (query: string) => TagMatcher {
+  const termIds = new Map<string, Set<WakuseiTagId>>();
+  const tagWords = new Map<WakuseiTagId, ReadonlySet<string>>();
+  for (const tag of vocabulary) {
+    const terms = [tag.id, tag.en, tag.ja, tag.fr, tag.reading, ...tag.search.en, ...tag.search.ja, ...tag.search.fr];
+    tagWords.set(tag.id, new Set(terms.flatMap(words)));
+    for (const term of terms) {
+      const key = foldTagText(term);
+      const ids = termIds.get(key) ?? new Set<WakuseiTagId>();
+      ids.add(tag.id);
+      termIds.set(key, ids);
+    }
+  }
+  return (query) => {
+    const ids = termIds.get(foldTagText(query));
+    if (ids !== undefined) return (tags) => tags.some((id) => ids.has(id));
+    const terms = words(query);
+    if (terms.length < 2) return () => false;
+    return (tags, names) => {
+      const matches = terms.map((term) => tags.some((id) => tagWords.get(id)?.has(term)));
+      if (!matches.some(Boolean)) return false;
+      const nameWords = new Set(names.flatMap(words));
+      return terms.every((term, index) => matches[index] || nameWords.has(term));
+    };
   };
 }
 
@@ -48,13 +48,13 @@ export function findTagged<T>(
   text: string,
   tagsOf: (record: T) => readonly WakuseiTagId[],
   namesOf: (record: T) => readonly string[],
+  byKind: TagMatcher,
   selection?: TagSelection,
   fold: (text: string) => string = foldTagText,
 ): T[] {
   const exact: T[] = [];
   const byTag: T[] = [];
   const needle = fold(text);
-  const byKind = tagMatcher(text);
   for (const record of records) {
     const tags = tagsOf(record);
     if (!matchesTagSelection(tags, selection)) continue;

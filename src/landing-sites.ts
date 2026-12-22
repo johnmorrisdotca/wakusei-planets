@@ -4,7 +4,10 @@
 // Moon: NASA NSSDCA's "Table of Anthropogenic Impacts and Spacecraft on the Moon", read 2026-11-17 (every row below was checked against the page). Mars: the Mars Orbital Data Explorer's list of landing sites, NASA NSSDCA's Viking pages,
 // NASA GISS's Mars24 lander list and GCAT, each named in the record; where the record's own source is GCAT, a NASA page (`checkedAgainst`) agrees with it to the 0.01 degree the page prints.
 import { tagIds, type Tagged } from "./tag-assignments.ts";
-import { findTagged, type TagSelection } from "./tag-search.ts";
+import { createTagSearch, findTagged, type TagSelection } from "./tag-search.ts";
+import { LANDER_TAGS as LANDER_TAGS_VOCABULARY } from "./tags.ts";
+
+const searchTags = /* @__PURE__ */ createTagSearch(LANDER_TAGS_VOCABULARY);
 
 const NSS = "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=";
 const LANDER_TAGS = tagIds("lander");
@@ -406,7 +409,7 @@ export function findLandingSite(text: string): Tagged<LandingSite> | undefined {
  */
 export function findLandingSites(text = "", options: { body?: LandingSite["body"]; tag?: TagSelection } = {}): Tagged<LandingSite>[] {
   const sites = options.body === undefined ? LANDING_SITES : landingSitesOf(options.body);
-  return findTagged(sites, text, (site) => site.tags, (site) => [site.id, site.id.split("/")[1]!, site.place, ...(site.alsoAt ?? []), ...Object.values(site.name)], options.tag);
+  return findTagged(sites, text, (site) => site.tags, (site) => [site.id, site.id.split("/")[1]!, site.place, ...(site.alsoAt ?? []), ...Object.values(site.name)], searchTags(text), options.tag);
 }
 
 /**

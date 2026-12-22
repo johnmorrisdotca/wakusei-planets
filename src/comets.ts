@@ -8,7 +8,10 @@ import { heliocentric } from "./ephemeris.ts";
 import { length, RAD, sub, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 import { tagIds, type Tagged } from "./tag-assignments.ts";
-import { findTagged, type TagSelection } from "./tag-search.ts";
+import { createTagSearch, findTagged, type TagSelection } from "./tag-search.ts";
+import { COMET_TAGS as COMET_TAGS_VOCABULARY } from "./tags.ts";
+
+const searchTags = /* @__PURE__ */ createTagSearch(COMET_TAGS_VOCABULARY);
 
 export type { When } from "./when.ts";
 
@@ -206,7 +209,7 @@ export function findComet(key: string): Tagged<CometRecord> | undefined {
 export function findComets(query = "", options: { kind?: CometKind; tag?: TagSelection } = {}): Tagged<CometRecord>[] {
   return findTagged(listComets(options.kind), query, (comet) => comet.tags, (comet) => [
     comet.id, comet.designation, comet.fullName, comet.name.en, comet.name.ja, comet.name.fr ?? "",
-  ], options.tag);
+  ], searchTags(query), options.tag);
 }
 
 function resolve(comet: CometRecord | string): CometRecord {
