@@ -2,6 +2,7 @@
 // planetary fact sheets, plus the few features a line drawing shows. Facts, not artwork: every picture is drawn from these numbers.
 import { REVISIONS } from "./data/revisions.data.ts";
 import { RENAMED_IDS } from "./revisions.ts";
+import { bodyTags, type Tagged } from "./tag-assignments.ts";
 
 /**
  * The planets and the dwarf planet Pluto, nearest the Sun first.
@@ -228,7 +229,7 @@ export interface BodyFacts {
   revisedIn?: string;
 }
 
-const f = (id: BodyId, kind: BodyFacts["kind"], en: string, ja: string, fr: string, radiusKm: number, flattening: number, tiltDeg: number, ra: number, dec: number, w0: number, rate: number, rotationHours: number, colour: string, more: Partial<BodyFacts> = {}): BodyFacts & { revision: number; revisedIn: string } => ({
+const f = (id: BodyId, kind: BodyFacts["kind"], en: string, ja: string, fr: string, radiusKm: number, flattening: number, tiltDeg: number, ra: number, dec: number, w0: number, rate: number, rotationHours: number, colour: string, more: Partial<BodyFacts> = {}): Tagged<BodyFacts> & { revision: number; revisedIn: string } => ({
   id,
   kind,
   name: { en, ja, fr },
@@ -242,6 +243,7 @@ const f = (id: BodyId, kind: BodyFacts["kind"], en: string, ja: string, fr: stri
   revision: REVISIONS[id][0],
   revisedIn: REVISIONS[id][1],
   ...more,
+  tags: bodyTags(id, kind),
 });
 
 const bandsAt = (lats: readonly number[]): Feature[] => lats.map((lat) => ({ kind: "band", lat }));
@@ -313,7 +315,7 @@ const URANUS_RINGS = ringSystem([
  * console.log(BODIES.jupiter.radiusKm, BODIES.venus.rotationHours < 0);
  * ```
  */
-export const BODIES: Readonly<Record<BodyId, BodyFacts & { revision: number; revisedIn: string }>> = {
+export const BODIES: Readonly<Record<BodyId, Tagged<BodyFacts> & { revision: number; revisedIn: string }>> = {
   sun: f("sun", "star", "Sun", "太陽", "Soleil", 695700, 0, 7.25, 286.13, 63.87, 84.176, 14.1844, 609.12, "#ffcf4d", {
     features: [
       { kind: "oval", lon: 20, lat: 14, rx: 7, ry: 4 },
