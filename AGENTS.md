@@ -46,7 +46,7 @@ Template: kazoku-ui templates/AGENTS.md. When adopting it, copy it to the repo r
 | Repo | `johnmorrisdotca/wakusei-planets` |
 | Board | `modules` (see the one-home table in spx-stats `docs/package-work.md`) |
 | Title prefix and `--area` | `wakusei-planets` |
-| Ports | 8225 to 8249 (this package's own block in John's port table): 8225 the demo and dev, 8226 the tests, 8227 the picture scripts, 8235 the serve example, 8228 to 8249 anything else |
+| Ports | 8225 to 8249 (this package's own block in the owner's port table): 8225 the demo and dev, 8226 the tests, 8227 the picture scripts, 8235 the serve example, 8228 to 8249 anything else |
 | Checks before a push | `pnpm check`, `pnpm test:usage`, `pnpm test:demo`, `pnpm test:freeze` |
 | Release | `release.yml` → `reusable-release.yml` (with the CI-green gate and the freeze test); trusted publisher entry: `release.yml` |
 | Hand-off project | `wakusei-planets` |

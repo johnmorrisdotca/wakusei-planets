@@ -15,7 +15,7 @@ Wakusei-planets owns Solar System bodies and their positions. Chikyu-earth owns 
 | [Space view](design/space-view.md) | 518, 816 | Element and controls ship. The dated demos on this branch add current-time playback. | Verify the projection and controls independently of ephemeris accuracy and pass the freeze gate. |
 | [Ecliptic ephemeris](design/ephemeris-results.md) | 536 | Apparent positions, nodes, apsides and minor bodies are available. Rates, stations and mean node longitudes are on this branch. | Compare stations and true nodes with Horizons, and mean nodes with the published polynomial. |
 | [Interstellar-tools review](design/interstellar-tools.md) | 530 | Catalogue scope and package owners recorded. | Verify every shipped value against its primary source. |
-| Astrology | 536 | Separate package, low priority. | Houses and ayanamsa would need their own published reference checks and a name approved by John. |
+| Astrology | 536 | Separate package, low priority. | Houses and ayanamsa would need their own published reference checks and a name approved by the owner. |
 
 ## Package comparison
 
