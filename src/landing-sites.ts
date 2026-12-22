@@ -3,7 +3,10 @@
 // hold, and `test/landing-sites.test.ts` pins the two together, so a site on a card is the site on the globe. Typed by hand from the sources named in each record; nothing is guessed, and a site with no primary source is left out.
 // Moon: NASA NSSDCA's "Table of Anthropogenic Impacts and Spacecraft on the Moon", read 2026-11-17 (every row below was checked against the page). Mars: the Mars Orbital Data Explorer's list of landing sites, NASA NSSDCA's Viking pages,
 // NASA GISS's Mars24 lander list and GCAT, each named in the record; where the record's own source is GCAT, a NASA page (`checkedAgainst`) agrees with it to the 0.01 degree the page prints.
+import { tagIds, type Tagged } from "./tag-assignments.ts";
+
 const NSS = "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=";
+const LANDER_TAGS = tagIds("lander");
 
 /**
  * Where a site's coordinates come from: the source's name and the address of the page the numbers were read from.
@@ -92,7 +95,7 @@ const SRC_GCAT: LandingSource = { name: "GCAT, J. McDowell (CC BY 4.0)", url: "h
  * console.log(LANDING_SITES.length, "sites;", LANDING_SITES.filter((site) => site.country === "CN").map((site) => site.name.en).join(", "));
  * ```
  */
-export const LANDING_SITES: readonly LandingSite[] = [
+const SITES: readonly LandingSite[] = [
   {
     id: "moon/luna-9", place: "moon/luna-9", body: "moon", name: { en: "Luna 9", ja: "ルナ9号", fr: "Luna 9" },
     date: "1966-02-03T18:45Z", lat: 7.13, lon: -64.37, agency: AGENCY.USSR,
@@ -344,6 +347,16 @@ export const LANDING_SITES: readonly LandingSite[] = [
   },
 ];
 
+/** The lander missions represented by the successful Moon and Mars landing sites.
+ *
+ * @example
+ * ```ts
+ * import { LANDING_SITES } from "@johnmorrisdotca/wakusei-planets/landing-sites";
+ * console.log(LANDING_SITES[0]?.tags);
+ * ```
+ */
+export const LANDING_SITES: readonly Tagged<LandingSite>[] = SITES.map((site) => ({ ...site, tags: LANDER_TAGS }));
+
 /**
  * The landing sites of one body, by date.
  *
@@ -357,7 +370,7 @@ export const LANDING_SITES: readonly LandingSite[] = [
  * console.log(landingSitesOf("mars").map((site) => `${site.name.en} ${site.date.slice(0, 4)}`).join(", "));
  * ```
  */
-export function landingSitesOf(body: LandingSite["body"]): LandingSite[] {
+export function landingSitesOf(body: LandingSite["body"]): Tagged<LandingSite>[] {
   return LANDING_SITES.filter((site) => site.body === body);
 }
 
@@ -374,7 +387,7 @@ export function landingSitesOf(body: LandingSite["body"]): LandingSite[] {
  * console.log(findLandingSite("moon/apollo-11-lunar-module")?.name.ja, findLandingSite("zhurong")?.country, findLandingSite("nowhere"));
  * ```
  */
-export function findLandingSite(text: string): LandingSite | undefined {
+export function findLandingSite(text: string): Tagged<LandingSite> | undefined {
   if (typeof text !== "string") return undefined;
   const wanted = text.trim().toLowerCase();
   return LANDING_SITES.find((site) => site.id === wanted || site.place === wanted || site.alsoAt?.includes(wanted) === true || site.name.en.toLowerCase() === wanted || site.name.ja === text.trim() || site.name.fr.toLowerCase() === wanted || site.id.slice(site.id.indexOf("/") + 1) === wanted);

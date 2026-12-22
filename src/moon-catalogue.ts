@@ -10,6 +10,9 @@ import type { HostId } from "./facts.ts";
 import { cross, fromRaDec, RAD, toEcliptic, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 import { MOON_FILTER_GROUPS, moonMatches, normalizeMoonFilter, type MoonFilter } from "./moon-filters.ts";
+import { moonTags } from "./tag-assignments.ts";
+import { findTagged, type TagSelection } from "./tag-search.ts";
+import type { WakuseiTagId } from "./tags.ts";
 
 export type { HostId } from "./facts.ts";
 export type { When } from "./when.ts";
@@ -261,6 +264,8 @@ export const MOON_MAGNITUDE_PAGES: Readonly<Partial<Record<HostId, string>>> = {
  * ```
  */
 export interface CatalogueMoon {
+  /** Kind tags, including their parents. */
+  readonly tags: readonly WakuseiTagId[];
   /** A stable id: the name in lower case ("himalia"), or the designation ("s-2003-j-18"). The package's own moons keep their ids ("hiiaka"). */
   id: string;
   /** The IAU name, or `null` for a moon with only a designation. */
@@ -377,6 +382,7 @@ function moonOf(row: MoonRow): CatalogueMoon {
     osculating: OSCULATING.get(id) ?? null,
     retrograde: orbit === null ? null : orbit.i > 90,
     group,
+    tags: moonTags(group),
     radiusKm,
     radiusSigmaKm: sigma,
     radiusFrom,
@@ -493,6 +499,7 @@ export function catalogueMoonsOf(host: HostId, group?: MoonGroup): readonly Cata
 }
 
 const plain = (text: string): string => text.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[^a-z0-9぀-ヿ一-鿿]/g, "");
+const moonNames = (moon: CatalogueMoon): string[] => [moon.id, moon.label, moon.ja ?? "", moon.fr ?? "", moon.designation ?? "", moon.code === null ? "" : String(moon.code)];
 
 /**
  * Finds a moon by its id, name (English, or Japanese or French for the moons that have one), designation (spaces and slashes do not matter: "S/2003 J 18", "s2003j18") or JPL code (501). Ignores case and accents.
@@ -511,7 +518,44 @@ export function findCatalogueMoon(query: string | number): CatalogueMoon | undef
   if (typeof query === "number") return MOON_CATALOGUE.find((m) => m.code === query);
   const q = plain(query);
   if (q === "") return undefined;
-  return MOON_CATALOGUE.find((m) => [m.id, m.name, m.ja, m.fr, m.designation, m.code === null ? null : String(m.code)].some((v) => v !== null && plain(v) === q));
+  return MOON_CATALOGUE.find((moon) => moonNames(moon).some((name) => plain(name) === q));
+}
+
+/**
+ * Finds catalogue moons by name, designation, JPL code or tag. A blank query lists all rows allowed by the filters.
+ * Exact names and codes precede tag matches. The tag selector matches any supplied ID.
+ *
+ * @example
+ * ```ts
+ * import { findCatalogueMoons } from "@johnmorrisdotca/wakusei-planets/moon-catalogue";
+ * console.log(findCatalogueMoons("irregular moons", { host: "saturn" }).length);
+ * ```
+ */
+export function findCatalogueMoons(query: string | number = "", options: MoonFilter & { host?: HostId; full?: boolean; tag?: TagSelection } = {}): CatalogueMoon[] {
+  const { host, full, tag } = options;
+  const moons = filterMoonCatalogue(options).filter((moon) => (host === undefined || moon.host === host) && (full === undefined || moon.full === full));
+  if (typeof query === "number") return moons.filter((moon) => moon.code === query && (tag === undefined || (typeof tag === "string" ? moon.tags.includes(tag) : tag.some((id) => moon.tags.includes(id)))));
+  const hits = findTagged(moons, query, (moon) => moon.tags, moonNames, tag, plain);
+  if (query.trim() === "") return hits;
+  const exact = findCatalogueMoon(query);
+  return hits.sort((a, b) => Number(b === exact) - Number(a === exact) || Number(b.full) - Number(a.full) || Number(b.named) - Number(a.named));
+}
+
+/**
+ * Counts the matching catalogue moons and their tags, including broad tags inherited from a more specific kind.
+ * The same query and filters as `findCatalogueMoons` apply.
+ *
+ * @example
+ * ```ts
+ * import { moonCatalogueFacets } from "@johnmorrisdotca/wakusei-planets/moon-catalogue";
+ * console.log(moonCatalogueFacets("", { host: "jupiter" }).tags["irregular-moon"]);
+ * ```
+ */
+export function moonCatalogueFacets(query: string | number = "", options: Parameters<typeof findCatalogueMoons>[1] = {}): { total: number; tags: Partial<Record<WakuseiTagId, number>> } {
+  const moons = findCatalogueMoons(query, options);
+  const tags: Partial<Record<WakuseiTagId, number>> = {};
+  for (const moon of moons) for (const tag of moon.tags) tags[tag] = (tags[tag] ?? 0) + 1;
+  return { total: moons.length, tags };
 }
 
 const basisCache = new Map<string, readonly [Vec3, Vec3, Vec3]>();

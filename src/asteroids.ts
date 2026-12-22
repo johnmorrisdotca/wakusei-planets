@@ -9,6 +9,7 @@ import type { SmallBody, SmallBodySource } from "./door/small-bodies.ts";
 import { heliocentric, kepler } from "./ephemeris.ts";
 import { length, RAD, sub, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
+import { asteroidTags, type Tagged } from "./tag-assignments.ts";
 
 export type { When } from "./when.ts";
 
@@ -197,7 +198,7 @@ export interface AsteroidRecord {
  * console.log(ASTEROIDS.length, "bodies;", ASTEROIDS.filter((a) => a.missions.length > 0).length, "visited or to be visited");
  * ```
  */
-export const ASTEROIDS: readonly AsteroidRecord[] = ASTEROID_TABLE.map((body) => ({ ...body, name: { ...body.name, fr: ASTEROID_NAMES_FR[body.id] ?? body.name.en } }));
+export const ASTEROIDS: readonly Tagged<AsteroidRecord>[] = ASTEROID_TABLE.map((body) => ({ ...body, name: { ...body.name, fr: ASTEROID_NAMES_FR[body.id] ?? body.name.en }, tags: asteroidTags(body.kind) }));
 
 /**
  * The day the records were read from the Small-Body Database, "2026-11-11". Orbits are refined as bodies are observed, so a later read gives slightly different elements.
@@ -223,7 +224,7 @@ export const ASTEROIDS_FETCHED: string = ASTEROID_FETCHED;
  * console.log(asteroidList().map((a) => a.name.en).slice(0, 5).join(", "));
  * ```
  */
-export function asteroidList(): readonly AsteroidRecord[] {
+export function asteroidList(): readonly Tagged<AsteroidRecord>[] {
   return ASTEROIDS;
 }
 
@@ -241,7 +242,7 @@ export function asteroidList(): readonly AsteroidRecord[] {
  * console.log(asteroidsOfKind("trojan").map((a) => a.name.en).join(", "));
  * ```
  */
-export function asteroidsOfKind(kind: AsteroidKind, group?: AsteroidGroup): readonly AsteroidRecord[] {
+export function asteroidsOfKind(kind: AsteroidKind, group?: AsteroidGroup): readonly Tagged<AsteroidRecord>[] {
   return ASTEROIDS.filter((a) => a.kind === kind && (group === undefined || a.group === group));
 }
 
@@ -267,7 +268,7 @@ function plain(text: string): string {
  * console.log(findAsteroid(99942)?.name.en, findAsteroid("2024 yr4")?.id, findAsteroid("nothing"));
  * ```
  */
-export function findAsteroid(query: string | number): AsteroidRecord | undefined {
+export function findAsteroid(query: string | number): Tagged<AsteroidRecord> | undefined {
   if (typeof query === "number") return ASTEROIDS.find((a) => a.number === query);
   const key = plain(query);
   if (key === "") return undefined;
@@ -467,7 +468,7 @@ export function asteroidPeriodDays(body: AsteroidRef): number {
  * console.log(mine.kind, mine.group, asteroidPositionAu(mine, Date.UTC(2026, 10, 11)).map((au) => au.toFixed(2)));
  * ```
  */
-export function asteroidFromElements(name: string, elements: Omit<AsteroidElements, "n" | "q"> & Partial<Pick<AsteroidElements, "n" | "q">>): AsteroidRecord {
+export function asteroidFromElements(name: string, elements: Omit<AsteroidElements, "n" | "q"> & Partial<Pick<AsteroidElements, "n" | "q">>): Tagged<AsteroidRecord> {
   const { a, e } = elements;
   if (!(a > 0) || !Number.isFinite(a) || !(e >= 0 && e < 1)) throw new RangeError("the orbit must be an ellipse: a above 0 and e from 0 to just under 1");
   for (const key of ["epochJd", "i", "node", "peri", "ma"] as const) if (!Number.isFinite(elements[key])) throw new RangeError(`the element ${key} must be a finite number`);
@@ -488,6 +489,7 @@ export function asteroidFromElements(name: string, elements: Omit<AsteroidElemen
     designation: name,
     name: { en: name, ja: name, fr: name },
     kind,
+    tags: asteroidTags(kind),
     ...(group === undefined ? {} : { group }),
     orbitClass: "",
     hazardous: false,

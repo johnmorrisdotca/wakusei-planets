@@ -7,6 +7,7 @@ import { DAY_MS, UNIX_EPOCH_JD, toTerrestrialTime, ttMinusUtc } from "./clock.ts
 import { heliocentric } from "./ephemeris.ts";
 import { length, RAD, sub, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
+import { tagIds, type Tagged } from "./tag-assignments.ts";
 
 export type { When } from "./when.ts";
 
@@ -141,12 +142,14 @@ export const COMET_ACCURACY = {
   note: "The orbit is two-body motion on the elements of one epoch: the planets' pull and a comet's own jets move the real orbit away from it, so a position is good near the epoch and drifts away from it, by days or years later a comet's closest approach to the Sun may be off. A long-period comet is good only near its epoch; a periodic comet's last and next perihelion are JPL's own dates inside the span they cover and are repeated from the osculating period outside it. For a close look at one date use JPL Horizons.",
 } as const;
 
-const RECORDS: readonly CometRecord[] = COMET_TABLE.map((comet) => ({
+const COMET_TAGS = tagIds("comet");
+const RECORDS: readonly Tagged<CometRecord>[] = COMET_TABLE.map((comet) => ({
   ...comet,
+  tags: COMET_TAGS,
   name: { ...comet.name, fr: COMET_NAMES_FR[comet.id] ?? comet.name.en },
   showers: comet.showers.map((shower) => ({ ...shower, fr: SHOWER_NAMES_FR[shower.code] ?? shower.en })),
 }));
-const BY_KEY = new Map<string, CometRecord>();
+const BY_KEY = new Map<string, Tagged<CometRecord>>();
 for (const record of RECORDS) {
   BY_KEY.set(record.id, record);
   BY_KEY.set(record.designation.toLowerCase(), record);
@@ -167,7 +170,7 @@ for (const record of RECORDS) {
  * console.log(listComets("periodic").map((comet) => comet.designation).join(" "));
  * ```
  */
-export function listComets(kind?: CometKind): CometRecord[] {
+export function listComets(kind?: CometKind): Tagged<CometRecord>[] {
   return kind === undefined ? [...RECORDS] : RECORDS.filter((comet) => comet.kind === kind);
 }
 
@@ -185,7 +188,7 @@ export function listComets(kind?: CometKind): CometRecord[] {
  * console.log(comet?.name.en, comet?.name.ja, comet?.name.fr);
  * ```
  */
-export function findComet(key: string): CometRecord | undefined {
+export function findComet(key: string): Tagged<CometRecord> | undefined {
   return typeof key === "string" ? BY_KEY.get(key.trim().toLowerCase()) : undefined;
 }
 
@@ -494,7 +497,7 @@ export interface CometElementsInput {
  * console.log(cometPosition(comet, Date.UTC(2099, 5, 1)).map((v) => v.toFixed(3)).join(" "));
  * ```
  */
-export function cometFromElements(input: CometElementsInput): CometRecord {
+export function cometFromElements(input: CometElementsInput): Tagged<CometRecord> {
   if (input === null || typeof input !== "object") throw new TypeError("cometFromElements needs an object of elements");
   const named = (field: string, value: unknown): number => {
     if (typeof value !== "number" || !Number.isFinite(value)) throw new TypeError(`${field} must be a finite number, got ${String(value)}`);
@@ -522,6 +525,7 @@ export function cometFromElements(input: CometElementsInput): CometRecord {
     id: input.id ?? designation.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
     designation,
     fullName: input.name?.en === undefined ? designation : `${designation} (${input.name.en})`,
+    tags: COMET_TAGS,
     name: { en: input.name?.en ?? designation, ja: input.name?.ja ?? "", fr: input.name?.fr ?? "" },
     kind,
     e,

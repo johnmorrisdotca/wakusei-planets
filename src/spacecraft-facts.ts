@@ -4,6 +4,8 @@
 // date can differ from it by a day or more: where it was checked (2026-11-11) JUICE's second Earth flyby (ESA: 28 September 2026, 11:45 UTC) and Lucy at Eurybates (NASA: 11 August 2027, ET) agree with the path, and Lucy at Patroclus does
 // not (path 2033-02-27, NASA 2033-03-03 ET). Torifune is JAXA's own time, 18:30 JST on 2026-07-05, which the path matches to a minute.
 import type { PlanetId } from "./facts.ts";
+import { tagIds, type Tagged } from "./tag-assignments.ts";
+import type { WakuseiTagId } from "./tags.ts";
 
 /**
  * The nineteen craft: `voyager1`, `voyager2`, `newhorizons`, `pioneer10`, `pioneer11`, `cassini`, `galileo`, `juno`, `parker`, `webb`, `bepicolombo`, `psyche`, `europaclipper`, `lucy`, `juice`, `hayabusa2`, `osirisapex`, `solarorbiter` and `roadster` (Starman, the Tesla Roadster).
@@ -135,17 +137,7 @@ const parkerPerihelia: readonly [date: number, distanceKm: number, precision?: S
   [T(2026, 8, 4, 14, 53), 6_200_000],
 ];
 
-/**
- * The nineteen craft and their facts, keyed by id.
- *
- * @example
- * ```ts
- * import { SPACECRAFT } from "@johnmorrisdotca/wakusei-planets/spacecraft";
- *
- * console.log(SPACECRAFT.voyager1.name.ja, new Date(SPACECRAFT.voyager1.launch.date).toISOString());
- * ```
- */
-export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
+const MISSIONS: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
   voyager1: {
     id: "voyager1",
     name: { en: "Voyager 1", ja: "ボイジャー1号", fr: "Voyager 1" },
@@ -517,3 +509,34 @@ export const SPACECRAFT: Readonly<Record<SpacecraftId, SpacecraftFacts>> = {
     events: [ev("launch", T(2018, 1, 6, 20, 45), "minute", "Launch", "打ち上げ", "Lancement")],
   },
 };
+
+// The agency mission pages linked above describe these roles beyond the events in our track span.
+const plannedOrbiters = new Set<SpacecraftId>(["bepicolombo", "psyche", "europaclipper", "juice", "osirisapex"]);
+const outerMissions = new Set<SpacecraftId>(["lucy", "europaclipper", "juice"]);
+const outerBodies = new Set<PlanetId>(["jupiter", "saturn", "uranus", "neptune", "pluto"]);
+const flybyMissions = new Set<SpacecraftId>(["voyager1", "voyager2", "newhorizons", "pioneer10", "pioneer11", "lucy"]);
+
+function missionTags(craft: SpacecraftFacts): readonly WakuseiTagId[] {
+  const kinds: WakuseiTagId[] = ["spacecraft"];
+  if (craft.kind === "observatory") kinds.push("space-telescope");
+  if (flybyMissions.has(craft.id)) kinds.push("flyby-probe");
+  if (plannedOrbiters.has(craft.id) || craft.events.some((event) => event.kind === "orbit-insertion")) kinds.push("orbiter");
+  // The Cassini–Huygens mission carried the Titan lander.
+  if (craft.id === "cassini") kinds.push("lander");
+  if (outerMissions.has(craft.id) || craft.events.some((event) => event.body !== undefined && outerBodies.has(event.body))) kinds.push("outer-solar-system");
+  return tagIds(...kinds);
+}
+
+/**
+ * The nineteen craft and their facts, keyed by id.
+ *
+ * @example
+ * ```ts
+ * import { SPACECRAFT } from "@johnmorrisdotca/wakusei-planets/spacecraft";
+ *
+ * console.log(SPACECRAFT.voyager1.name.ja, new Date(SPACECRAFT.voyager1.launch.date).toISOString());
+ * ```
+ */
+export const SPACECRAFT = Object.fromEntries(
+  SPACECRAFT_IDS.map((id) => [id, { ...MISSIONS[id], tags: missionTags(MISSIONS[id]) }]),
+) as Readonly<Record<SpacecraftId, Tagged<SpacecraftFacts>>>;
