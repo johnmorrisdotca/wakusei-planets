@@ -8,6 +8,7 @@ import { heliocentric } from "./ephemeris.ts";
 import { length, RAD, sub, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 import { tagIds, type Tagged } from "./tag-assignments.ts";
+import { findTagged, type TagSelection } from "./tag-search.ts";
 
 export type { When } from "./when.ts";
 
@@ -190,6 +191,22 @@ export function listComets(kind?: CometKind): Tagged<CometRecord>[] {
  */
 export function findComet(key: string): Tagged<CometRecord> | undefined {
   return typeof key === "string" ? BY_KEY.get(key.trim().toLowerCase()) : undefined;
+}
+
+/**
+ * Finds comets by name, designation or tag in English, Japanese or French.
+ * A blank query lists all comets allowed by the kind and any-of tag filters.
+ *
+ * @example
+ * ```ts
+ * import { findComets } from "@johnmorrisdotca/wakusei-planets/comets";
+ * console.log(findComets("comets", { kind: "interstellar" }).map((comet) => comet.designation));
+ * ```
+ */
+export function findComets(query = "", options: { kind?: CometKind; tag?: TagSelection } = {}): Tagged<CometRecord>[] {
+  return findTagged(listComets(options.kind), query, (comet) => comet.tags, (comet) => [
+    comet.id, comet.designation, comet.fullName, comet.name.en, comet.name.ja, comet.name.fr ?? "",
+  ], options.tag);
 }
 
 function resolve(comet: CometRecord | string): CometRecord {

@@ -292,6 +292,23 @@ Sizes, flattening, poles and rotation are the IAU's and NASA's; Mercury to Neptu
 
 The same data comes as files for other languages: every release attaches CSV and Parquet tables of the bodies, their orbital elements, the spacecraft and their events, each with a schema, the data licence and checksums, for pandas, polars, R or Rust ([data files](docs/guides/data-files.md)). [Serve it yourself](docs/guides/serve-it-yourself.md) is a small Node server that answers a body's facts, its position on a date and the distance between two bodies; we host nothing, you run it.
 
+### Find bodies and missions by kind
+
+`TAGS` gives each kind's ID, labels and search words in English, Japanese and French, and its Japanese reading. Catalogue rows carry sorted `tags` with their broader kinds included. For example, Uranus has both `ice-giant` and `planet`. The space view's search box also accepts kinds.
+
+```ts
+import { findBodies } from "@johnmorrisdotca/wakusei-planets/space";
+import { findCatalogueMoons, moonCatalogueFacets } from "@johnmorrisdotca/wakusei-planets/moon-catalogue";
+import { findSpacecraft } from "@johnmorrisdotca/wakusei-planets/spacecraft";
+
+console.log(findBodies("Ice giants")); // Uranus and Neptune
+console.log(findCatalogueMoons("不規則衛星", { host: "saturn" }).length);
+console.log(moonCatalogueFacets("", { host: "saturn" }).tags["irregular-moon"]);
+console.log(findSpacecraft("outer solar system flyby probes"));
+```
+
+`findAsteroids`, `findComets` and `findLandingSites` are available from `/asteroids`, `/comets` and `/landing-sites`. Pass `tag` with one ID or a list of IDs to match any of them. Combine it with the catalogue's other filters, such as a moon's host or discovery year. The exact lookups, such as `findBody` and `findCatalogueMoon`, still resolve individual names and codes. The body and spacecraft data files carry the same tag IDs.
+
 ## Examples
 
 Every `ts` block in this README is type-checked and run against the package as npm packs it (`pnpm test:readme`).

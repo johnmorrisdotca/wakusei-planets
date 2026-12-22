@@ -8,7 +8,7 @@ import type { ReplayBarElement, ReplayDetail } from "@johnmorrisdotca/kazoku-ui/
 import type { ViewControlsElement, ViewChangeDetail } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
 import { setThreeLoader, type BodyInfo, type SpacePreset, type WakuseiSpace } from "../src/space/element.ts";
 import { BODIES, type BodyId, type HostId } from "../src/facts.ts";
-import { findBody } from "../src/space/bodies.ts";
+import { findBodies, findBody } from "../src/space/bodies.ts";
 import { creditLine } from "../src/door/index.ts";
 import { WORDS } from "./words.ts";
 import { opensPlaying } from "./opens-playing.ts";
@@ -699,6 +699,28 @@ const labelled = (button: HTMLButtonElement, info: BodyInfo, on: boolean): void 
   button.setAttribute("aria-pressed", String(on));
   button.classList.toggle("on", on);
 };
+const findInput = document.querySelector<HTMLInputElement>("#find")!;
+function renderBodyChoices(all: readonly BodyInfo[], here: BodyId): void {
+  const query = findInput.value.trim();
+  const matches = query === "" ? [] : findBodies(query);
+  const choices = matches.length > 0
+    ? matches.flatMap((id) => all.filter((info) => info.id === id))
+    : all.filter((info) => kindOf(info) === choice.kind && (choice.kind !== "moon" || info.host === choice.host));
+  document.querySelector<HTMLElement>("#hosts-row")!.hidden = matches.length > 0 || choice.kind !== "moon";
+  document.querySelector<HTMLElement>("#choices")!.replaceChildren(
+    ...choices.map((info) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      labelled(button, info, info.id === here);
+      button.addEventListener("click", () => {
+        findInput.value = "";
+        space.goTo(info.id);
+        renderBodyChoices(all, space.body);
+      });
+      return button;
+    }),
+  );
+}
 function renderPicker(): void {
   const all = space.bodyList();
   const here = space.body;
@@ -706,7 +728,6 @@ function renderPicker(): void {
   const hosts = [...new Set(all.filter((info) => info.kind === "moon").map((info) => info.host as BodyId))];
   if (choice.kind === "moon" && (!choice.host || !hosts.includes(choice.host as BodyId))) choice.host = hosts[0] ?? "";
   for (const b of $$("#kinds [data-kind]")) pressed(b, b.dataset["kind"] === choice.kind);
-  document.querySelector<HTMLElement>("#hosts-row")!.hidden = choice.kind !== "moon";
   document.querySelector<HTMLElement>("#hosts")!.replaceChildren(
     ...hosts.map((id) => {
       const button = document.createElement("button");
@@ -716,29 +737,23 @@ function renderPicker(): void {
       return button;
     }),
   );
-  const choices = all.filter((info) => kindOf(info) === choice.kind && (choice.kind !== "moon" || info.host === choice.host));
-  document.querySelector<HTMLElement>("#choices")!.replaceChildren(
-    ...choices.map((info) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      labelled(button, info, info.id === here);
-      button.addEventListener("click", () => space.goTo(info.id));
-      return button;
-    }),
-  );
+  renderBodyChoices(all, here);
   // the search list holds every body's name, in the page's language
   document.querySelector("#find-list")!.replaceChildren(...all.map((info) => Object.assign(document.createElement("option"), { value: info.name })));
-  document.querySelector<HTMLInputElement>("#find")!.placeholder = say("sp_search_placeholder");
+  findInput.placeholder = say("sp_search_placeholder");
   // a planet with moons can be shown with them
   const system = document.querySelector<HTMLButtonElement>("#system")!;
   const hasMoons = hereInfo !== undefined && hereInfo.kind !== "moon" && hosts.includes(hereInfo.id);
   system.hidden = !hasMoons;
   if (hasMoons) system.dataset["body"] = hereInfo.id;
 }
-document.querySelector("#find")!.addEventListener("change", (event) => {
-  const input = event.target as HTMLInputElement;
-  const found = findBody(input.value);
-  if (found && space.goTo(found)) input.value = "";
+findInput.addEventListener("input", () => renderBodyChoices(space.bodyList(), space.body));
+findInput.addEventListener("change", () => {
+  const found = findBody(findInput.value);
+  if (found && space.goTo(found)) {
+    findInput.value = "";
+    renderBodyChoices(space.bodyList(), space.body);
+  }
 });
 document.querySelector("#system")!.addEventListener("click", (event) => {
   const id = (event.currentTarget as HTMLElement).dataset["body"] as BodyId | undefined;
@@ -746,7 +761,11 @@ document.querySelector("#system")!.addEventListener("click", (event) => {
   const preset = (id === "earth" ? "moon" : `${id}-moons`) as SpacePreset;
   space.goTo(id, { zoom: space.zoomFor(preset) });
 });
-for (const b of $$("#kinds [data-kind]")) b.addEventListener("click", () => ((choice.kind = b.dataset["kind"] as typeof choice.kind), renderPicker()));
+for (const b of $$("#kinds [data-kind]")) b.addEventListener("click", () => {
+  findInput.value = "";
+  choice.kind = b.dataset["kind"] as typeof choice.kind;
+  renderPicker();
+});
 space.addEventListener("wakusei-hop", renderPicker);
 window.addEventListener("wakusei-language", () => queueMicrotask(renderPicker));
 space.addEventListener("wakusei-ready", renderPicker);

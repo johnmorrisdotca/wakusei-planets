@@ -4,6 +4,7 @@
 // Moon: NASA NSSDCA's "Table of Anthropogenic Impacts and Spacecraft on the Moon", read 2026-11-17 (every row below was checked against the page). Mars: the Mars Orbital Data Explorer's list of landing sites, NASA NSSDCA's Viking pages,
 // NASA GISS's Mars24 lander list and GCAT, each named in the record; where the record's own source is GCAT, a NASA page (`checkedAgainst`) agrees with it to the 0.01 degree the page prints.
 import { tagIds, type Tagged } from "./tag-assignments.ts";
+import { findTagged, type TagSelection } from "./tag-search.ts";
 
 const NSS = "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=";
 const LANDER_TAGS = tagIds("lander");
@@ -391,6 +392,21 @@ export function findLandingSite(text: string): Tagged<LandingSite> | undefined {
   if (typeof text !== "string") return undefined;
   const wanted = text.trim().toLowerCase();
   return LANDING_SITES.find((site) => site.id === wanted || site.place === wanted || site.alsoAt?.includes(wanted) === true || site.name.en.toLowerCase() === wanted || site.name.ja === text.trim() || site.name.fr.toLowerCase() === wanted || site.id.slice(site.id.indexOf("/") + 1) === wanted);
+}
+
+/**
+ * Finds the lander missions represented by landing sites by name, place ID or kind.
+ * A blank query lists the sites allowed by the body and any-of tag filters.
+ *
+ * @example
+ * ```ts
+ * import { findLandingSites } from "@johnmorrisdotca/wakusei-planets/landing-sites";
+ * console.log(findLandingSites("landers", { body: "mars" }).length);
+ * ```
+ */
+export function findLandingSites(text = "", options: { body?: LandingSite["body"]; tag?: TagSelection } = {}): Tagged<LandingSite>[] {
+  const sites = options.body === undefined ? LANDING_SITES : landingSitesOf(options.body);
+  return findTagged(sites, text, (site) => site.tags, (site) => [site.id, site.id.split("/")[1]!, site.place, ...(site.alsoAt ?? []), ...Object.values(site.name)], options.tag);
 }
 
 /**

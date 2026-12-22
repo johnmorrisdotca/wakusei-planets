@@ -10,6 +10,7 @@ import { heliocentric, kepler } from "./ephemeris.ts";
 import { length, RAD, sub, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 import { asteroidTags, type Tagged } from "./tag-assignments.ts";
+import { findTagged, matchesTagSelection, type TagSelection } from "./tag-search.ts";
 
 export type { When } from "./when.ts";
 
@@ -273,6 +274,25 @@ export function findAsteroid(query: string | number): Tagged<AsteroidRecord> | u
   const key = plain(query);
   if (key === "") return undefined;
   return ASTEROIDS.find((a) => plain(a.id) === key || plain(a.name.en) === key || a.name.ja === query.trim() || (a.name.fr !== undefined && plain(a.name.fr) === key) || plain(a.designation) === key || (a.number !== undefined && String(a.number) === key));
+}
+
+/**
+ * Finds catalogue asteroids and related small bodies by name, number, designation or tag.
+ * A blank query lists every row allowed by the kind, group and any-of tag filters.
+ *
+ * @example
+ * ```ts
+ * import { findAsteroids } from "@johnmorrisdotca/wakusei-planets/asteroids";
+ * console.log(findAsteroids("centaurs").map((body) => body.name.en));
+ * ```
+ */
+export function findAsteroids(query: string | number = "", options: { kind?: AsteroidKind; group?: AsteroidGroup; tag?: TagSelection } = {}): Tagged<AsteroidRecord>[] {
+  const { kind, group, tag } = options;
+  const bodies = ASTEROIDS.filter((body) => (kind === undefined || body.kind === kind) && (group === undefined || body.group === group));
+  if (typeof query === "number") return bodies.filter((body) => body.number === query && matchesTagSelection(body.tags, tag));
+  return findTagged(bodies, query, (body) => body.tags, (body) => [
+    body.id, body.designation, String(body.number ?? ""), body.name.en, body.name.ja, body.name.fr ?? "",
+  ], tag, plain);
 }
 
 /**

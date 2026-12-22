@@ -11,7 +11,7 @@ import { cross, fromRaDec, RAD, toEcliptic, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 import { MOON_FILTER_GROUPS, moonMatches, normalizeMoonFilter, type MoonFilter } from "./moon-filters.ts";
 import { moonTags } from "./tag-assignments.ts";
-import { findTagged, type TagSelection } from "./tag-search.ts";
+import { findTagged, matchesTagSelection, type TagSelection } from "./tag-search.ts";
 import type { WakuseiTagId } from "./tags.ts";
 
 export type { HostId } from "./facts.ts";
@@ -499,7 +499,7 @@ export function catalogueMoonsOf(host: HostId, group?: MoonGroup): readonly Cata
 }
 
 const plain = (text: string): string => text.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/[^a-z0-9぀-ヿ一-鿿]/g, "");
-const moonNames = (moon: CatalogueMoon): string[] => [moon.id, moon.label, moon.ja ?? "", moon.fr ?? "", moon.designation ?? "", moon.code === null ? "" : String(moon.code)];
+const moonNames = (moon: CatalogueMoon): string[] => [moon.id, moon.name ?? "", moon.ja ?? "", moon.fr ?? "", moon.designation ?? "", moon.code === null ? "" : String(moon.code)];
 
 /**
  * Finds a moon by its id, name (English, or Japanese or French for the moons that have one), designation (spaces and slashes do not matter: "S/2003 J 18", "s2003j18") or JPL code (501). Ignores case and accents.
@@ -534,11 +534,9 @@ export function findCatalogueMoon(query: string | number): CatalogueMoon | undef
 export function findCatalogueMoons(query: string | number = "", options: MoonFilter & { host?: HostId; full?: boolean; tag?: TagSelection } = {}): CatalogueMoon[] {
   const { host, full, tag } = options;
   const moons = filterMoonCatalogue(options).filter((moon) => (host === undefined || moon.host === host) && (full === undefined || moon.full === full));
-  if (typeof query === "number") return moons.filter((moon) => moon.code === query && (tag === undefined || (typeof tag === "string" ? moon.tags.includes(tag) : tag.some((id) => moon.tags.includes(id)))));
-  const hits = findTagged(moons, query, (moon) => moon.tags, moonNames, tag, plain);
-  if (query.trim() === "") return hits;
-  const exact = findCatalogueMoon(query);
-  return hits.sort((a, b) => Number(b === exact) - Number(a === exact) || Number(b.full) - Number(a.full) || Number(b.named) - Number(a.named));
+  if (typeof query === "number") return moons.filter((moon) => moon.code === query && matchesTagSelection(moon.tags, tag));
+  if (query.trim() !== "") moons.sort((a, b) => Number(b.full) - Number(a.full) || Number(b.named) - Number(a.named));
+  return findTagged(moons, query, (moon) => moon.tags, moonNames, tag, plain);
 }
 
 /**

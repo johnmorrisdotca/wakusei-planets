@@ -4,6 +4,7 @@ import { craftSpan, craftState, craftTable } from "./data/craft.ts";
 import { toTerrestrialTime } from "./clock.ts";
 import { heliocentric } from "./ephemeris.ts";
 import { SPACECRAFT, SPACECRAFT_IDS, type SpacecraftEvent, type SpacecraftId } from "./spacecraft-facts.ts";
+import { matchesTagSelection, tagMatcher, type TagSelection } from "./tag-search.ts";
 import { length, scale, sub, type Vec3 } from "./vec.ts";
 import { moment, type When } from "./when.ts";
 
@@ -326,10 +327,11 @@ export function spacecraftStats(id: SpacecraftId, when: When): SpacecraftStats {
 const fold = (text: string): string => text.normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
 
 /**
- * The craft a search matches: the id, any of the three names (English, Japanese or French), or an `otherNames` entry, with case, letter width, spaces and punctuation folded. `voyager` matches both Voyagers. An empty string matches nothing.
+ * Finds craft by name, alias or tag in English, Japanese or French. A tag selector matches any supplied ID.
+ * Exact names come first, followed by partial names and tag matches. An empty string matches nothing.
  *
  * @param text - What was typed.
- * @returns The matching ids, in the order of `SPACECRAFT_IDS`.
+ * @returns The matching ids, in catalogue order within each match group.
  *
  * @example
  * ```ts
@@ -338,11 +340,21 @@ const fold = (text: string): string => text.normalize("NFKC").toLowerCase().repl
  * console.log(findSpacecraft("tesla").join(","), findSpacecraft("スターマン").join(","));
  * ```
  */
-export function findSpacecraft(text: string): SpacecraftId[] {
+export function findSpacecraft(text: string, options: { tag?: TagSelection } = {}): SpacecraftId[] {
   const needle = fold(text.trim());
   if (needle.length === 0) return [];
-  return SPACECRAFT_IDS.filter((id) => {
+  const exact: SpacecraftId[] = [];
+  const partial: SpacecraftId[] = [];
+  const byTag: SpacecraftId[] = [];
+  const matches = tagMatcher(text);
+  for (const id of SPACECRAFT_IDS) {
     const craft = SPACECRAFT[id];
-    return [id, craft.name.en, craft.name.ja, craft.name.fr, ...(craft.otherNames ?? [])].some((part) => fold(part).includes(needle));
-  });
+    if (!matchesTagSelection(craft.tags, options.tag)) continue;
+    const names = [id, craft.name.en, craft.name.ja, craft.name.fr, ...(craft.otherNames ?? [])];
+    const foldedNames = names.map(fold);
+    if (foldedNames.includes(needle)) exact.push(id);
+    else if (foldedNames.some((name) => name.includes(needle))) partial.push(id);
+    else if (matches(craft.tags, names)) byTag.push(id);
+  }
+  return [...exact, ...partial, ...byTag];
 }
