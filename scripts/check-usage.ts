@@ -141,10 +141,11 @@ const unpkgAnswer = async (pathname: string): Promise<string | null> => {
 const pageOf = (file: string) => readFileSync(file, "utf8");
 
 await step("readme", () => {
-  // The README's TypeScript and JavaScript blocks: each one is type-checked, and run unless it says `no-run` (it needs a browser).
+  // The TypeScript and JavaScript blocks of the README and of the guides that hold the rest of its examples: each one is type-checked, and run unless it says `no-run` (it needs a browser).
   const folder = join(usage, "readme");
   mkdirSync(folder, { recursive: true });
-  const blocks = [...readFileSync(at("README.md"), "utf8").matchAll(/^```(ts|js|mjs)( [^\n]*)?\n([\s\S]*?)^```$/gm)];
+  const pages = ["README.md", "docs/guides/tour-looks.md", "docs/guides/tour-views.md", "docs/guides/reference.md", "docs/guides/versions-and-limits.md"];
+  const blocks = pages.flatMap((page) => [...readFileSync(at(page), "utf8").matchAll(/^```(ts|js|mjs)( [^\n]*)?\n([\s\S]*?)^```$/gm)]);
   if (blocks.length < 3) throw new Error("the README has no code blocks to check");
   const names = blocks.map((block, index) => {
     const name = `block-${index + 1}.${block[1] === "ts" ? "ts" : "mjs"}`;
@@ -637,13 +638,13 @@ const FILES: Record<string, string[]> = {
   "vite/index.html": ["docs/guides/bundlers.md", "docs/guides/ja/bundlers.md"],
   "webpack/src/index.js": ["docs/guides/bundlers.md", "docs/guides/ja/bundlers.md"],
   "webpack/webpack.config.mjs": ["docs/guides/bundlers.md", "docs/guides/ja/bundlers.md"],
-  "react/WakuseiBody.tsx": ["README.md", "docs/guides/frameworks.md", "docs/guides/ja/frameworks.md"],
+  "react/WakuseiBody.tsx": ["docs/guides/reference.md", "docs/guides/ja/reference.md", "docs/guides/frameworks.md", "docs/guides/ja/frameworks.md"],
   "react/wakusei-body.d.ts": ["docs/guides/frameworks.md", "docs/guides/ja/frameworks.md"],
   "vue/PlanetView.vue": ["docs/guides/frameworks.md", "docs/guides/ja/frameworks.md"],
   "vue/main.ts": ["docs/guides/frameworks.md", "docs/guides/ja/frameworks.md"],
   "svelte/WakuseiBody.svelte": ["docs/guides/frameworks.md", "docs/guides/ja/frameworks.md"],
   "angular/wakusei-body.component.ts": ["docs/guides/frameworks.md", "docs/guides/ja/frameworks.md"],
-  "door/source.mjs": ["README.md", "docs/guides/data-door.md", "docs/guides/ja/data-door.md"],
+  "door/source.mjs": ["docs/guides/reference.md", "docs/guides/ja/reference.md", "docs/guides/data-door.md", "docs/guides/ja/data-door.md"],
   "star/cdn.html": ["docs/guides/star-look.md", "docs/guides/ja/star-look.md"],
   "star/iframe.html": ["docs/guides/star-look.md", "docs/guides/ja/star-look.md"],
   "star/node.mjs": ["docs/guides/star-look.md", "docs/guides/ja/star-look.md"],

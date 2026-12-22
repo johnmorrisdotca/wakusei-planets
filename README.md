@@ -5,7 +5,12 @@
 <p align="center"><strong>The Sun, the planets and their moons, for the web.</strong><br>
 A clean line drawing, a realistic surface map, or the same pictures as a painted look, with each body's real size, axial tilt and rotation as data, and a planet's moons where they are at any date and time.</p>
 
+<p align="center" lang="ja"><strong>太陽と惑星、そしてその衛星を、ウェブで。</strong><br>
+すっきりした線画、写真の表面地図、同じ写真を使ったペイント風の見た目で描きます。各天体の実際の大きさ、地軸の傾き、自転をデータとして持ち、惑星の衛星は指定した日時の位置に表示します。</p>
+
 <p align="center">Part of <strong>Space Program X (SPX)</strong>, the space packages: <a href="https://github.com/johnmorrisdotca/wakusei-planets">Wakusei Planets</a> · <a href="https://github.com/johnmorrisdotca/hoshi-stars">Hoshi Stars</a> · <a href="https://github.com/johnmorrisdotca/chikyu-earth">Chikyu Earth</a> · <a href="https://github.com/johnmorrisdotca/uchusen-rockets">Uchusen Rockets</a></p>
+
+<p align="center" lang="ja">宇宙をテーマにした <strong>Space Program X (SPX)</strong> のパッケージの1つです。<a href="https://github.com/johnmorrisdotca/wakusei-planets">Wakusei Planets</a> · <a href="https://github.com/johnmorrisdotca/hoshi-stars">Hoshi Stars</a> · <a href="https://github.com/johnmorrisdotca/chikyu-earth">Chikyu Earth</a> · <a href="https://github.com/johnmorrisdotca/uchusen-rockets">Uchusen Rockets</a></p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/wakusei-planets/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/wakusei-planets/actions/workflows/ci.yml/badge.svg"></a>
@@ -15,43 +20,70 @@ A clean line drawing, a realistic surface map, or the same pictures as a painted
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/wakusei-planets/"><strong>Open the demo →</strong></a> · <a href="https://johnmorrisdotca.github.io/wakusei-planets/embed.html">Embed page</a> · <a href="https://johnmorrisdotca.github.io/wakusei-planets/docs/">Docs</a></p>
 
+<p align="center" lang="ja"><a href="https://johnmorrisdotca.github.io/wakusei-planets/"><strong>デモを開く →</strong></a> · <a href="https://johnmorrisdotca.github.io/wakusei-planets/embed.html">埋め込みページ</a> · <a href="https://johnmorrisdotca.github.io/wakusei-planets/docs/">ドキュメント</a></p>
+
 Wakusei Planets runs in the browser of a phone, a tablet or a computer: nothing to install, no account, and it is free.
+
+Wakusei Planets は、スマートフォン、タブレット、パソコンのブラウザーで動きます。インストールもアカウントも不要で、無料です。
 
 <p align="center"><img alt="The demo on a desk: Saturn in the painted look, turning in the big view, with the page's links to the portrait builder, the colouring sheets, the space view, the star page and the size line-up above it, and the choice of body and its moons below" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/main/docs/images/home-desk.webp" width="620"> <img alt="The same page on a phone: the same links in rows, and Saturn in the painted look below them" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/main/docs/images/home-phone.webp" width="200"></p>
 
 <p align="center"><img alt="Every body at one scale, the Earth among them: each small body has a magnified picture joined by a line, and the Sun shows only its edge" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.4.0/docs/images/lineup-desk.png" width="640"></p>
 
-## Who it is for
+
+
+## Who it is for / こんな方に
 
 - **Teachers and students:** [the size line-up](https://johnmorrisdotca.github.io/wakusei-planets/lineup.html) puts the Sun and the largest stars side by side at true relative size, each with its radius, its error and its paper, and [colouring sheets](https://johnmorrisdotca.github.io/wakusei-planets/kids.html) of the Sun, the planets and the big moons print on A4 or US Letter in English and Japanese, with the real colours and three facts each.
+  <br>**先生と生徒の方へ**。[大きさくらべ](https://johnmorrisdotca.github.io/wakusei-planets/lineup.html)では、太陽と最大級の恒星を実際の大きさの比のまま並べ、それぞれの半径、誤差、出典の論文を添えます。太陽、惑星、大きな衛星の[ぬりえ](https://johnmorrisdotca.github.io/wakusei-planets/kids.html)は、本当の色と3つの豆知識つきで、英語と日本語を A4 か US レターに印刷できます。
 - **Space enthusiasts:** [the space view](https://johnmorrisdotca.github.io/wakusei-planets/space.html) puts the Earth, the Moon, the Sun and the planets where they are now, or on any date you set, and zooms out to the whole solar system; [Jupiter and its moons as the Earth sees them now](https://johnmorrisdotca.github.io/wakusei-planets/?body=jupiter&sky=real&moons=1) is one click. The [spacecraft demo](https://johnmorrisdotca.github.io/wakusei-planets/craft.html) shows the paths of nineteen craft, including Voyager 1 and 2, New Horizons, Cassini, Juno and the Webb telescope. The [spacecraft guide](docs/guides/spacecraft.md) gives the dates covered by each path.
-- **Researchers and outreach staff:** every planet and the Moon is held within 6 arc-seconds of NASA's JPL Horizons on 60 dates from 1800 to 2200, and Jupiter's four big moons within 0.15 degree; [the accuracy guide](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/accuracy.html) gives each body's number and [NOTICE.md](NOTICE.md) names every source. The tables download as CSV and Parquet ([data files](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/data-files.html)). Read [Limits](#limits) first, and see [How to cite](#how-to-cite).
+  <br>**宇宙が好きな方へ**。[宇宙ビュー](https://johnmorrisdotca.github.io/wakusei-planets/space.html)は、地球、月、太陽、惑星を、今の位置か指定した日の位置に表示し、太陽系全体まで引いて見られます。[地球から見た今の木星と衛星](https://johnmorrisdotca.github.io/wakusei-planets/?body=jupiter&sky=real&moons=1)はワンクリックで開けます。[探査機のデモ](https://johnmorrisdotca.github.io/wakusei-planets/craft.html)では、ボイジャー1号と2号、ニュー・ホライズンズ、カッシーニ、ジュノー、ウェッブ望遠鏡など、19機の経路を見られます。各経路の期間は[探査機のガイド](docs/guides/ja/spacecraft.md)にあります。
+- **Researchers and outreach staff:** every planet and the Moon is held within 6 arc-seconds of NASA's JPL Horizons on 60 dates from 1800 to 2200, and Jupiter's four big moons within 0.15 degree; [the accuracy guide](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/accuracy.html) gives each body's number and [NOTICE.md](NOTICE.md) names every source. The tables download as CSV and Parquet ([data files](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/data-files.html)). Read [Limits](docs/guides/versions-and-limits.md#limits) first, and see [How to cite](#how-to-cite--引用方法).
+  <br>**研究や普及活動に関わる方へ**。すべての惑星と月は、1800年から2200年までの60の日付で、NASA の JPL Horizons との差が6秒角以内です。木星の4つの大きな衛星は0.15度以内です。天体ごとの数値は[精度のガイド](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/accuracy.html)に、すべての出典は [NOTICE.md](NOTICE.md) にあります。表は CSV と Parquet でダウンロードできます（[データファイル](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/data-files.html)）。先に[制限](docs/guides/ja/versions-and-limits.md#制限)を読み、[引用方法](#how-to-cite--引用方法)もご覧ください。
 - **Writers, museums and site owners:** [the code builder](https://johnmorrisdotca.github.io/wakusei-planets/builder.html) and [the portrait builder](https://johnmorrisdotca.github.io/wakusei-planets/portrait.html) write the code that puts a body, or a picture of several, in your page as an `<iframe>` or a tag, with no build step.
-- **Developers:** one `<wakusei-body>` tag, an SVG string with no browser at all, and typed data for the sizes, tilts, poles and places, and the bodies as objects for a three.js scene of your own; [One minute](#one-minute) and the [API](#api) are below.
+  <br>**文章を書く方、博物館、サイトの運営者へ**。[コード作成ツール](https://johnmorrisdotca.github.io/wakusei-planets/builder.html)と[集合写真ビルダー](https://johnmorrisdotca.github.io/wakusei-planets/portrait.html)は、天体や、いくつかの天体の絵を、`<iframe>` やタグとして自分のページに入れるコードを書き出します。ビルドは要りません。
+- **Developers:** one `<wakusei-body>` tag, an SVG string with no browser at all, and typed data for the sizes, tilts, poles and places, and the bodies as objects for a three.js scene of your own; [One minute](#one-minute--1分で始める) and the [API](docs/guides/reference.md#api) are below.
+  <br>**開発者へ**。`<wakusei-body>` タグ1つ、ブラウザーなしで作れる SVG 文字列、大きさ・傾き・自転軸・場所の型つきデータ、自分の three.js シーンで使う天体オブジェクトがあります。[1分で始める](#one-minute--1分で始める)と [API](docs/guides/ja/reference.md#api) をご覧ください。
 
-## Try it now, nothing to install
+## Try it now, nothing to install / インストールせずに試す
 
 **Learn:** **[Colouring sheets to print](https://johnmorrisdotca.github.io/wakusei-planets/kids.html)** · **[Saturn's sheet](https://johnmorrisdotca.github.io/wakusei-planets/kids.html?sheet=saturn)** · **[The size line-up, the Sun to the largest stars](https://johnmorrisdotca.github.io/wakusei-planets/lineup.html)**
 
+**学ぶ**　**[印刷用のぬりえ](https://johnmorrisdotca.github.io/wakusei-planets/kids.html)** · **[土星のぬりえ](https://johnmorrisdotca.github.io/wakusei-planets/kids.html?sheet=saturn)** · **[大きさくらべ（太陽から最大級の恒星まで）](https://johnmorrisdotca.github.io/wakusei-planets/lineup.html)**
+
 **Look:** **[Saturn, painted](https://johnmorrisdotca.github.io/wakusei-planets/?body=saturn&look=painted)** · **[Jupiter and its moons now](https://johnmorrisdotca.github.io/wakusei-planets/?body=jupiter&sky=real&moons=1)** · **[The space view](https://johnmorrisdotca.github.io/wakusei-planets/space.html)** · **[Every moon of Jupiter](https://johnmorrisdotca.github.io/wakusei-planets/jupiter.html)** · **[Every moon of Saturn](https://johnmorrisdotca.github.io/wakusei-planets/saturn.html)** · **[A star from its numbers: Vega](https://johnmorrisdotca.github.io/wakusei-planets/star.html?star=vega)**
+
+**見る**　**[ペイント風の土星](https://johnmorrisdotca.github.io/wakusei-planets/?body=saturn&look=painted)** · **[今の木星と衛星](https://johnmorrisdotca.github.io/wakusei-planets/?body=jupiter&sky=real&moons=1)** · **[宇宙ビュー](https://johnmorrisdotca.github.io/wakusei-planets/space.html)** · **[木星のすべての衛星](https://johnmorrisdotca.github.io/wakusei-planets/jupiter.html)** · **[土星のすべての衛星](https://johnmorrisdotca.github.io/wakusei-planets/saturn.html)** · **[数字から描く恒星：ベガ](https://johnmorrisdotca.github.io/wakusei-planets/star.html?star=vega)**
 
 **Make:** **[The portrait builder](https://johnmorrisdotca.github.io/wakusei-planets/portrait.html)** · **[The code builder](https://johnmorrisdotca.github.io/wakusei-planets/builder.html)**
 
+**作る**　**[集合写真ビルダー](https://johnmorrisdotca.github.io/wakusei-planets/portrait.html)** · **[コード作成ツール](https://johnmorrisdotca.github.io/wakusei-planets/builder.html)**
+
+<p align="center"><img alt="The Sun and the planets in an arc, painted, with their names, in the portrait builder" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.4.0/docs/images/portrait-family.png" width="640"></p>
+
 **Language:** **[日本語](https://johnmorrisdotca.github.io/wakusei-planets/?lang=ja)** · **[English](https://johnmorrisdotca.github.io/wakusei-planets/?lang=en)**
 
-## For teachers and families
+**言語**　**[日本語](https://johnmorrisdotca.github.io/wakusei-planets/?lang=ja)** · **[English](https://johnmorrisdotca.github.io/wakusei-planets/?lang=en)**
+
+## For teachers and families / 先生とご家族へ
 
 Wakusei Planets works on a phone or a tablet as well as on a computer, in the browser, and it is free: the code is MIT-licensed, and nothing is installed or signed up for. [The colouring-sheets guide](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/kids-sheets.html) says what each sheet is and how to print it, and [the size line-up guide](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/size-lineup.html) says where each star's radius comes from. Every source is credited in [NOTICE.md](NOTICE.md) and at the foot of each demo page.
 
+Wakusei Planets は、パソコンだけでなく、スマートフォンやタブレットのブラウザーでも無料で使えます。コードは MIT ライセンスで、インストールや登録は不要です。各ぬりえの内容と印刷方法は[ぬりえのガイド](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/kids-sheets.html)に、各恒星の半径の出典は[大きさくらべのガイド](https://johnmorrisdotca.github.io/wakusei-planets/docs/guides/size-lineup.html)にあります。すべての出典は [NOTICE.md](NOTICE.md) と各デモページの下部に記載しています。
+
 Compare your weight, age and next birthday on planets and moons in the [children’s demo](https://johnmorrisdotca.github.io/wakusei-planets/kids.html#world-title).
 
-## One minute
+[こども向けのデモ](https://johnmorrisdotca.github.io/wakusei-planets/kids.html#world-title)では、惑星や衛星での体重、年齢、次の誕生日を比べられます。
+
+## One minute / 1分で始める
 
 ```sh
 npm install @johnmorrisdotca/wakusei-planets
 ```
 
 A page with no build step needs one tag. `look="line"` is an SVG and needs nothing else:
+
+ビルドをしないページなら、タグ1つで足ります。`look="line"` は SVG なので、ほかには何も要りません。
 
 ```html
 <!doctype html>
@@ -69,6 +101,8 @@ A page with no build step needs one tag. `look="line"` is an SVG and needs nothi
 ```
 
 Every view already turns, zooms and pans with a drag, a pinch, Ctrl and the wheel and the keys (the plain wheel still scrolls the page). To add the shared [kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui) bar, with buttons and sliders, point it at the tag:
+
+どのビューも、ドラッグ、ピンチ、Ctrl を押しながらのホイール操作、キーで、回転、ズーム、移動ができます（ホイールだけならページがスクロールします）。共通の [kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui) の操作バー（ボタンとスライダー）を付けるには、操作バーの対象をそのタグにします。
 
 ```html
 <!doctype html>
@@ -96,19 +130,30 @@ Every view already turns, zooms and pans with a drag, a pinch, Ctrl and the whee
 
 A bundled app imports it: `import "@johnmorrisdotca/wakusei-planets/element"` (and `import { lineSvg } from "@johnmorrisdotca/wakusei-planets"` for the SVG string, which needs no browser). For the shaded look add the body's own entry point, `import "@johnmorrisdotca/wakusei-planets/jupiter"`, and `three` (an optional peer).
 
-## Features
+バンドラーを使うアプリでは、`import "@johnmorrisdotca/wakusei-planets/element"` で読み込みます（SVG 文字列なら `import { lineSvg } from "@johnmorrisdotca/wakusei-planets"` で、ブラウザーは要りません）。陰影のある見た目には、天体ごとのエントリーポイント `import "@johnmorrisdotca/wakusei-planets/jupiter"` と、`three`（任意の peer 依存）を加えます。
+
+## Features / 特長
 
 - The asteroid belts and the Kuiper belt: 3,340 real numbered small bodies from NASA/JPL's Small-Body Database in seven belts, drawn in the space view (one draw each) with a flight into the main belt, and as data (`/belts`).
+  <br>小惑星帯とカイパーベルト。NASA/JPL の Small-Body Database にある番号つきの小天体3,340個を7つの帯に分け、宇宙ビューに描きます（帯ごとに描画命令1回）。小惑星帯への飛行もできます。データとしても使えます（`/belts`）。
 - The Sun, the eight planets, five recognized dwarf planets, four dwarf planet candidates, eight minor bodies (the asteroids Bennu and Eros and the Kuiper belt object Arrokoth, the asteroids Vesta and Pallas, the centaurs Chiron and Pholus and Halley's comet) and 46 moons, each with its real size, flattening, axial tilt, pole and rotation as data.
+  <br>太陽、8つの惑星、公認の準惑星5つ、準惑星の候補4つ、小天体8つ（小惑星ベンヌとエロス、カイパーベルト天体アロコス、小惑星ベスタとパラス、ケンタウルス族のキロンとフォルス、ハレー彗星）、衛星46個。それぞれの実際の大きさ、扁平率、地軸の傾き、自転軸、自転をデータとして持っています。
 - Four looks: a clean `line` drawing (an SVG string), `realistic` and `painted` photo maps of the same pictures, and `illustrated`, a shaded drawing worked out in a shader and not a default.
+  <br>4つの見た目があります。すっきりした `line` の線画（SVG 文字列）、同じ写真の地図を使う `realistic` と `painted`、シェーダーで計算する陰影つきの絵 `illustrated`（既定ではありません）です。
 - The sky for any date and time: a body's pole, rotation, phase and ring opening as the Earth sees it, and a planet's moons where they are then.
+  <br>指定した日時の空。地球から見た天体の自転軸、自転、満ち欠け、環の開き具合と、そのときの衛星の位置が分かります。
 - One WebGL context for the page, nothing drawn at rest, at most thirty frames a second, and everything freed when an element leaves.
+  <br>WebGL コンテキストはページに1つです。止まっている間は何も描かず、動いている間も毎秒30フレームまでです。要素がページから消えると、すべて解放します。
 - A pure side that runs on a server: `BODIES`, `apparent`, `system`, `orbitPath`, `portrait` and `lineSvg`.
+  <br>サーバーでも動く純粋な部分として、`BODIES`、`apparent`、`system`、`orbitPath`、`portrait`、`lineSvg` があります。
 - `embedCode` writes the code that puts a body in a page for HTML, a module, React, Vue, Angular, Svelte or an iframe.
+  <br>`embedCode` は、天体をページに入れるコードを、HTML、モジュール、React、Vue、Angular、Svelte、iframe 向けに書き出します。
 - `painter.make` hands a body to a three.js scene of your own.
+  <br>`painter.make` は、自分の three.js シーンに天体を渡します。
 - Every guide in English and Japanese; the demo's words too.
+  <br>すべてのガイドとデモの言葉に、英語と日本語があります。
 
-## Use it in your project
+## Use it in your project / 自分のプロジェクトで使う
 
 ```sh
 npm install @johnmorrisdotca/wakusei-planets three
@@ -121,197 +166,31 @@ import "@johnmorrisdotca/wakusei-planets/saturn";
 
 Import the element once in client code, and the entry point of each body you draw in a shaded look (or `/all`). A line drawing needs neither `three` nor an entry point. [Bundlers](docs/guides/bundlers.md) and [Frameworks](docs/guides/frameworks.md) go through it.
 
-## Looks
+要素はクライアント側のコードで1回だけ読み込み、陰影のある見た目で描く天体ごとにエントリーポイントを読み込みます（`/all` でもかまいません）。線画には `three` もエントリーポイントも要りません。詳しくは[バンドラー](docs/guides/ja/bundlers.md)と[フレームワーク](docs/guides/ja/frameworks.md)のガイドをご覧ください。
 
-| Look | What it is | Needs |
-|---|---|---|
-| `line` | A clean outline drawing with the body's key features: bands, craters, rings and their gaps, caps, the dark side dashed off. An SVG. | nothing |
-| `realistic` | The photo maps, lit from the Sun's side, with the rings casting shadows. `painted` is the same maps, kept so an older page still works. Public-domain NASA, USGS and JPL imagery, or for Mercury, Jupiter, Saturn, Uranus, Neptune and the Sun a CC BY 4.0 map (`picturesCredit` writes each body's credit). The pictures in the package are 2.36 MB (66 of them). A sharper one is fetched when you zoom in, and finer map tiles for the part in view when you zoom right up, in a body, a portrait or the space view (Mars, the Moon, the Earth and ten moons: [close zoom](docs/guides/close-zoom.md)). | `three`, the body's entry point |
-| `painted` | The same photo maps as `realistic`. | `three`, the body's entry point |
-| `illustrated` | A shaded drawing from the body's colours and features, worked out in a shader. Not a default. No surface picture. | `three`, the body's entry point |
+## Every way to use it / いろいろな使い方
 
-Every body has its real size relative to the others (`scale-to="jupiter"`), its axial tilt and its rotation. The Sun, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto are drawn, and so are the four other recognized dwarf planets (Ceres, Haumea, Makemake and Eris), four candidates (Orcus, Quaoar, Gonggong and Sedna), eight minor bodies (Bennu, Eros and Arrokoth, each drawn as NASA's published mesh and picture, Vesta, with Dawn's own map, Pallas, Chiron, Pholus and Halley's comet, each its own shape, size and spin) and 46 moons (the Moon, Phobos and Deimos, Amalthea, Thebe and the four Galilean moons, Saturn's seven larger moons with Hyperion, Phoebe and ten of its small ones (Pan, Daphnis, Atlas, Prometheus, Pandora, Epimetheus, Janus, Telesto, Calypso and Helene), Uranus's five, Larissa, Proteus, Triton and Nereid, Charon, Styx, Nix, Kerberos and Hydra, and Vanth, Hiʻiaka, Namaka and Dysnomia, the moons of the dwarf planets whose orbits are published with a date). The Earth is drawn like the rest in the realistic and painted looks (NASA's Blue Marble), and its line look is an outline. With `/earth` and [chikyu-earth's element](docs/guides/two-packages.md) imported, the outline gives way to chikyu-earth's globe with countries. The [surface-map guide](docs/guides/surface-maps.md) lists the mapped bodies, sources and coverage. Saturn's rings use a Cassini image.
-
-## Cutaways
-
-Show an interior in 2D with `look="line" cutaway="quarter"`, or open a half or a quarter of the 3D globe with `cutaway="half"` or `cutaway="quarter"`. Add `cutaway-flow` to animate the liquid outer core of Earth or the Moon, or the metallic hydrogen in Jupiter. Ten Solar System bodies have sourced interiors, and the star page offers four named stellar models. [A cutaway of the interior](docs/guides/cutaway.md)
-
-![Earth in a 3D quarter cutaway](https://johnmorrisdotca.github.io/wakusei-planets/docs/images/cutaway/earth-quarter.webp)
-
-## A star from its numbers
-
-`<wakusei-body star="Betelgeuse" temperature-k="3650" radius-sun="1057" luminosity-class="Iab">` draws any star in 3D or as a line drawing, from a few numbers and with no catalogue: the temperature gives the colour, the radius the size beside the Sun, the luminosity class the grain of the surface, the rotation how it turns, and a flattened star such as Vega or Altair is squashed with hotter poles. Granulation boils, an active star has spots, prominences and flares, and a soft corona glows round it, all through the same shared renderer, with a cheaper `quality="low"` for weak devices. Every star says which parts are measured and which are drawn for looks: *drawn from its numbers, not a photo*. The Sun keeps its own look. See [A star from its numbers](docs/guides/star-look.md) and the [star page](https://johnmorrisdotca.github.io/wakusei-planets/star.html).
-
-```ts
-import { starLook } from "@johnmorrisdotca/wakusei-planets";
-
-const vega = starLook({ name: "Vega", temperatureK: 9660, radiusSun: 2.726, oblateness: 0.113, rotationDays: 0.71 });
-console.log(vega.colour, vega.parts.map((part) => part.status).join(", "));
-```
-
-## The size line-up
-
-`<wakusei-lineup stars="bright" planets at="betelgeuse">` shows the Sun, Sirius A, Vega, Arcturus, Aldebaran, Rigel, Antares, Betelgeuse and the largest stars known (VY Canis Majoris, WOH G64, UY Scuti, Stephenson 2-18) side by side or one above the next at **true relative size**, each drawn with the star look and labelled with its radius in Suns and kilometres, its error and its paper. A slider zooms smoothly from the Sun (or the Earth, with `planets`) up to the largest star; each star turns slowly and a drag turns the one it takes hold of. Every radius is from a refereed paper that measured the star's angular diameter, or says it did not (WOH G64 and Stephenson 2-18 are estimated from brightness, UY Scuti's distance is not a parallax); where the papers disagree, the label and [the guide](docs/guides/size-lineup.md) say so. The demo's [size line-up page](https://johnmorrisdotca.github.io/wakusei-planets/lineup.html) saves the picture as a PNG or SVG, prints it as a poster on A4 or US Letter, and writes the code for every way of putting it in a page. The table needs no browser:
-
-```ts
-import { lineupBodies, lineupText } from "@johnmorrisdotca/wakusei-planets";
-
-const largest = lineupBodies({ set: "largest" }).at(-1)!;
-const text = lineupText(largest, "en");
-console.log(`${text.name}: ${text.radius}, ${text.km}, ${text.source}`);
-```
-
-## The top-down plan
-
-`<wakusei-plan mark="mars">` is a small map of the solar system from above, or (`system="jupiter" mark="io"`) of one planet's moons from above its pole, with the body you are looking at marked. It is SVG with no WebGL, made to be read at 200 to 280 pixels, so it fits an inset beside a 3D view. Distances are squeezed with a logarithm so Mercury and Neptune both show, or to scale with `spacing="true"`. It draws only when its time, mark or another attribute changes, never on a timer. The pure side needs no browser; [the guide](docs/guides/plan.md) has the attributes and both spacings:
-
-```ts
-import { planAt } from "@johnmorrisdotca/wakusei-planets/plan";
-
-const io = planAt(Date.UTC(2026, 10, 11), { system: "jupiter", mark: "io", spacing: "true" }).dots.find((dot) => dot.id === "io");
-console.log(io?.distance.toFixed(1), "Jupiter radii from Jupiter");
-```
-
-## The moon pages of the giant planets
-
-`<wakusei-moon-pages planet="saturn">` is one giant planet's moons in four tabs: every orbit of `/moon-catalogue` drawn from above, at an angle or from the side with the prograde and retrograde ones in two colours, `<wakusei-plan>` and a portrait, a card for each moon drawn in full, and every moon in a table that sorts. Its numbers are worked out from the package's data when it is drawn, and its 3D parts load only when their tab opens. It never writes the page's address: a choice is reflected on its attributes (`tab`, `view`, `reach`, `colour`, `sort`, `order`) and sent as `wakusei-moon-pages-change`, for the page to keep. The demo's [Jupiter](https://johnmorrisdotca.github.io/wakusei-planets/jupiter.html), [Saturn](https://johnmorrisdotca.github.io/wakusei-planets/saturn.html), Uranus and Neptune pages are this element. The numbers alone need no browser:
-
-```ts
-import { moonPage } from "@johnmorrisdotca/wakusei-planets/moon-pages";
-
-const saturn = moonPage("saturn");
-console.log(saturn.counts.total, "moons,", saturn.counts.retrograde, "going against Saturn's spin");
-```
-
-## Flat maps of any planet or moon
-
-`<wakusei-flat body="mars">` is any of the 28 planets, dwarf planets and moons the package has a picture of on a flat map (`body="moon"`, `"jupiter"`, `"titan"`, `"pluto"` and the rest): in two looks, `look="photo"` (the body's own painted picture, the default) and `look="map"` (a line map drawn from the same picture: dark tones, a line where one meets the next, a grid with its degrees, the named features), with an optional Map / Photo control (`controls="centre look zoom key"`). It shows day and night for the time shown with the sunrise and sunset line and the Sun's mark, the landing, rover and crash sites and named features where the package has them, a key under the map and the picture's credit in one small line. Round the Moon and Mars it draws the spacecraft in orbit as dots that move over it with their coverage circles and ground tracks, and for any body a page can add marks of its own (`setMarks`). It is a canvas with no WebGL, takes `time`, `speed` and `paused`, sends `wakusei-flat-pick` when an orbiter, a mark or a place is pressed, works by keyboard and touch, and has the same attributes, key and events as chikyu-earth's `<chikyu-flat>`, so one control can swap the Earth, the Moon and Mars. It draws five lunar orbiters (LRO, Chandrayaan-2, Danuri, ARTEMIS P1 and P2) and six Martian ones (MRO, Odyssey, MAVEN, Mars Express, TGO and Hope); CAPSTONE and Tianwen-1 have no public path and are not drawn.
-
-The [surface maps guide](docs/guides/surface-maps.md) lists the image sources, photographed coverage and reconstructed areas for each mapped body.
-
-```ts
-import { flatOrbiter } from "@johnmorrisdotca/wakusei-planets/flat";
-
-const lro = flatOrbiter("lro", Date.UTC(2026, 10, 12));
-console.log(lro?.altitudeKm.toFixed(0), "km up");
-```
-
-## The flat solar system
-
-`<wakusei-flat-system>` is the solar system from above on a flat map: the Sun, the planets on their orbits at the time shown, the dwarf planets, the asteroid and Kuiper belts as clouds of points, 34 comets and the spacecraft with their whole paths, the Tesla Roadster among them. Distances are squeezed by the plan's logarithm so Mercury and Neptune both show, or true with `spacing="true"`. It is a canvas with no WebGL, takes `time`, `speed` and `paused`, sends `wakusei-flat-pick`, works by keyboard and touch, and has the attributes and events of `<wakusei-flat>`. [The flat solar system](docs/guides/flat-system.md) has the attributes.
-
-```ts
-import { loadSpacecraft } from "@johnmorrisdotca/wakusei-planets/spacecraft";
-import { systemMarks } from "@johnmorrisdotca/wakusei-planets/flat/system";
-
-await loadSpacecraft("roadster");
-const car = systemMarks(Date.UTC(2026, 10, 17), { layers: ["craft"], craft: ["roadster"] }).find((mark) => mark.id === "roadster");
-console.log(car?.distanceAu.toFixed(2), "au from the Sun");
-```
-
-## A name on the body
-
-`body-label="painted"` writes the body's name on its own globe, large and in capitals, lying on the surface and turning with it, as a film lays a title over the thing it names: on `<wakusei-body>` and on every body of `<wakusei-space>`, in the page's language, in Microma JP by default or a font of yours. Four looks (`painted`, `etched`, `outline`, `burned`), once or on both sides, at the equator or near a pole, turning with the body or always facing you; nothing on a body too small on the screen. Microma JP draws Latin letters and kana, with kanji drawn in the fallback font. If you host `MicromaJP-Regular.woff2` yourself, keep `OFL-Michroma.txt` and `OFL-M-PLUS-2.txt` beside it. [A name on the body](docs/guides/name-on-the-body.md) has the attributes.
-
-## Two packages: this one and chikyu-earth
-
-This package is the Sun, the planets, the dwarf planets and the moons, and where they are. [chikyu-earth](https://github.com/johnmorrisdotca/chikyu-earth) is the Earth in detail: its countries, day and night, places and satellites. Each works alone; install both and the Earth's line look becomes chikyu-earth's globe with the countries. The dependency runs one way: this package may use chikyu-earth, never the reverse. [Why two packages](docs/guides/two-packages.md) has the rule, a table of what lives where and how to use them together.
-
-## As the Earth sees it
-
-Give a body a `time` and it is drawn as the sky shows it then: its pole and rotation, how far the rings are open (Saturn's rings are edge-on in March 2025), the phase of the Moon or Venus, the Sun's direction.
-
-The [sky events guide](docs/guides/sky-events.md) shows how to find the dates of the four principal lunar phases, get a phase name in English or Japanese, and calculate the Moon's age in days.
-
-```html
-<wakusei-body body="saturn" look="realistic" time="2026-11-02T12:00:00Z"></wakusei-body>
-```
-
-## Every way to use it
-
-| How | Where |
+| How / 使い方 | Where / 場所 |
 |---|---|
-| A script tag from jsDelivr or unpkg, a shaded body from a CDN | [CDN guide](docs/guides/html-and-cdn.md) |
-| An ES module in Vite or webpack, only the bodies you need | [bundlers guide](docs/guides/bundlers.md) |
-| React, Vue, Svelte, Angular; Next.js, Nuxt, SvelteKit | [frameworks guide](docs/guides/frameworks.md) |
-| An `<iframe>` of the embed page, no script of your own | [iframe guide](docs/guides/embed-in-an-iframe.md) |
-| Set up a body in the demo and copy the code for HTML, React, Vue, Angular, Svelte or an iframe | [Put it in your page](docs/guides/put-it-in-your-page.md), or `embedCode()` |
-| TypeScript types, an SVG string on a server, Node | [TypeScript and Node guide](docs/guides/typescript-and-node.md) |
-| The looks, the entry points, one WebGL context | [looks and bodies](docs/guides/looks-and-bodies.md) |
-| Moons where they are on a date, time that runs fast | [moons and time](docs/guides/moons-and-time.md) |
-| Something does not appear | [troubleshooting](docs/guides/troubleshooting.md) |
+| A script tag from jsDelivr or unpkg, a shaded body from a CDN<br>jsDelivr や unpkg の script タグ、CDN から陰影のある天体 | [CDN guide](docs/guides/html-and-cdn.md)<br>[日本語](docs/guides/ja/html-and-cdn.md) |
+| An ES module in Vite or webpack, only the bodies you need<br>Vite や webpack の ES モジュールで、必要な天体だけ | [bundlers guide](docs/guides/bundlers.md)<br>[日本語](docs/guides/ja/bundlers.md) |
+| React, Vue, Svelte, Angular; Next.js, Nuxt, SvelteKit | [frameworks guide](docs/guides/frameworks.md)<br>[日本語](docs/guides/ja/frameworks.md) |
+| An `<iframe>` of the embed page, no script of your own<br>埋め込みページを `<iframe>` で表示（自分のスクリプトは不要） | [iframe guide](docs/guides/embed-in-an-iframe.md)<br>[日本語](docs/guides/ja/embed-in-an-iframe.md) |
+| Set up a body in the demo and copy the code for HTML, React, Vue, Angular, Svelte or an iframe<br>デモで天体を設定して、HTML、React、Vue、Angular、Svelte、iframe 向けのコードをコピー | [Put it in your page](docs/guides/put-it-in-your-page.md), or `embedCode()`<br>[自分のページに入れる](docs/guides/ja/put-it-in-your-page.md)、または `embedCode()` |
+| TypeScript types, an SVG string on a server, Node<br>TypeScript の型、サーバーで SVG 文字列、Node | [TypeScript and Node guide](docs/guides/typescript-and-node.md)<br>[日本語](docs/guides/ja/typescript-and-node.md) |
+| The looks, the entry points, one WebGL context<br>見た目、エントリーポイント、1つの WebGL コンテキスト | [looks and bodies](docs/guides/looks-and-bodies.md)<br>[日本語](docs/guides/ja/looks-and-bodies.md) |
+| Moons where they are on a date, time that runs fast<br>指定した日の衛星の位置、早送りする時間 | [moons and time](docs/guides/moons-and-time.md)<br>[日本語](docs/guides/ja/moons-and-time.md) |
+| Something does not appear<br>何かが表示されない | [troubleshooting](docs/guides/troubleshooting.md)<br>[日本語](docs/guides/ja/troubleshooting.md) |
 
 The guides are also in Japanese (日本語), one language to a page: [docs/guides/ja/](docs/guides/ja/getting-started.md).
 
-In React, with the browser-only import where a server render never reaches it:
+ガイドには日本語版もあります（1ページに1言語）：[docs/guides/ja/](docs/guides/ja/getting-started.md)。
 
-```tsx
-import { useEffect } from "react";
-
-export function WakuseiBody({ body = "saturn", look = "line" }: { body?: string; look?: "line" | "realistic" }) {
-  useEffect(() => {
-    // The element needs a browser, so it is imported here, never at the top of the file: a server render never reaches an effect.
-    void import("@johnmorrisdotca/wakusei-planets/element");
-    void import("@johnmorrisdotca/wakusei-planets/all");
-  }, []);
-  return <wakusei-body body={body} look={look} />;
-}
-```
-
-Vue, Svelte and Angular components, the Vite and webpack setups and an `<iframe>` are in the guides, each one built and opened in a browser by `pnpm test:usage`.
-
-## Light by design
-
-The body, space, portrait, moon orbit, spacecraft and flat-map demos advance from the present at a speed that makes movement visible. Pause saves the shown time in the link. Reduced-motion settings start the clock held.
-
-A page full of bodies stays light: one WebGL context for the page through kazoku-ui's shared renderer (the body in focus is live, the others are pictures), nothing drawn while nothing changes, at most thirty frames a second while it moves, a canvas held to 4096 pixels a side and six million pixels, everything freed when an element leaves, no drawing out of sight or in a hidden tab, a slower turn for a reader who prefers reduced motion (`turn="0"` is the only stop), and a lost WebGL context coming back by itself. The tests count draws, animation frames, contexts and GPU objects at rest and over many changes (`pnpm test:freeze`, and a soak with `pnpm test:soak`).
-
-## The element
-
-| Attribute | What it does | Default |
-| --- | --- | --- |
-| `body` | The body's name. | `earth` |
-| `look` | `line`, `realistic` or `painted`. | `line` |
-| `size` | The width in pixels. | `320` |
-| `time` | `now` or an ISO date: the body as the Earth sees it then. Left out, a portrait. | portrait |
-| `moons` | Show a planet's major moons with bare `moons` or `moons="major"`. Set `"all"` to add the smaller moons with catalogue orbits. | off |
-| `moon-orbits` | Set `"off"` to hide the planet view's moon paths. | on |
-| `moon-status`, `moon-size-class`, `moon-group`, `moon-direction`, `moon-discovered` | Filter the moons shown, as described in the [catalogue guide](docs/guides/moon-catalogue.md#filtering-the-catalogue). | all in the selected mode |
-| `rate` | Simulated seconds for each real second; `0` holds the clock and draws nothing. A dated picture sends `wakusei-timechange` (`{ time, running }`) while the clock runs and once when it holds. | `1` |
-| `turn` | A portrait turns this many degrees a second. | `0` |
-| `tilt`, `pitch`, `phase`, `meridian` | A portrait's pose in degrees. | the body's own |
-| `scale-to` | Draw to scale with another body. | fills its box |
-| `live` | `always`, `hover` or `off`: when a shaded body takes the page's one WebGL context. | `always` |
-| `lang` | `en`, `ja` or `fr` for names and labels. | `en` |
-
-The pure side has no DOM: `BODIES`, `apparent(id, time)`, `system(planet, time)`, `orbitPath`, `portrait` and `lineSvg(id, options)`.
-
-## The data
-
-Sizes, flattening, poles and rotation are the IAU's and NASA's; Mercury to Neptune are VSOP87B, cut down, and Pluto is a table fitted to Horizons; the Moon's are the lunar solution ELP2000-82B cut down; Jupiter's four big moons use L1.2 and eight Saturnian moons including Hyperion use TASS1.7 when their optional tables are loaded, and the others are fitted to JPL Horizons' positions, and every body is tested against Horizons ([accuracy](docs/guides/accuracy.md)). Nothing is fetched at run time by the line and shaded looks, which use no pictures. See [NOTICE.md](NOTICE.md).
-
-The same data comes as files for other languages: every release attaches CSV and Parquet tables of the bodies, their orbital elements, the spacecraft and their events, each with a schema, the data licence and checksums, for pandas, polars, R or Rust ([data files](docs/guides/data-files.md)). [Serve it yourself](docs/guides/serve-it-yourself.md) is a small Node server that answers a body's facts, its position on a date and the distance between two bodies; we host nothing, you run it.
-
-### Find bodies and missions by kind
-
-`TAGS` gives each kind's ID, labels and search words in English, Japanese and French, and its Japanese reading. Catalogue rows carry sorted `tags` with their broader kinds included. For example, Uranus has both `ice-giant` and `planet`. The space view's search box also accepts kinds.
-
-```ts
-import { findBodies } from "@johnmorrisdotca/wakusei-planets/space";
-import { findCatalogueMoons, moonCatalogueFacets } from "@johnmorrisdotca/wakusei-planets/moon-catalogue";
-import { findSpacecraft } from "@johnmorrisdotca/wakusei-planets/spacecraft";
-
-console.log(findBodies("Ice giants")); // Uranus and Neptune
-console.log(findCatalogueMoons("不規則衛星", { host: "saturn" }).length);
-console.log(moonCatalogueFacets("", { host: "saturn" }).tags["irregular-moon"]);
-console.log(findSpacecraft("outer solar system flyby probes"));
-```
-
-`findAsteroids`, `findComets` and `findLandingSites` are available from `/asteroids`, `/comets` and `/landing-sites`. Pass `tag` with one ID or a list of IDs to match any of them. Combine it with the catalogue's other filters, such as a moon's host or discovery year. The exact lookups, such as `findBody` and `findCatalogueMoon`, still resolve individual names and codes. The body and spacecraft data files carry the same tag IDs.
-
-## Examples
+## Examples / 使用例
 
 Every `ts` block in this README is type-checked and run against the package as npm packs it (`pnpm test:readme`).
+
+この README の `ts` のブロックは、すべて型チェックをし、npm が梱包したパッケージに対して実行しています（`pnpm test:readme`）。
 
 ```ts
 import { BODIES, MOONS_OF, PLANET_IDS } from "@johnmorrisdotca/wakusei-planets";
@@ -323,6 +202,8 @@ Object.values(MOONS_OF).flat().length; // 25
 
 The planets' state as the Earth sees them on a date:
 
+指定した日に地球から見た惑星の状態：
+
 ```ts
 import { apparent } from "@johnmorrisdotca/wakusei-planets";
 
@@ -331,6 +212,8 @@ console.log(saturn.subObserverLat.toFixed(1), saturn.illumination.toFixed(2));
 ```
 
 A planet's moons where they are on a date, as offsets from it in the planet's radii:
+
+指定した日の惑星の衛星の位置。惑星の半径を単位にした、惑星からのずれです。
 
 ```ts
 import { system } from "@johnmorrisdotca/wakusei-planets";
@@ -341,6 +224,8 @@ console.log(moons.map((moon) => `${moon.id} ${moon.x.toFixed(1)}`).join(", "));
 
 A line drawing as an SVG string, with no browser:
 
+ブラウザーなしで、線画を SVG 文字列にします。
+
 ```ts
 import { lineSvg } from "@johnmorrisdotca/wakusei-planets";
 
@@ -348,364 +233,92 @@ const svg = lineSvg("mars", { size: 200, tilt: 15, lang: "ja" });
 if (!svg.startsWith("<svg") || !svg.includes("火星")) throw new Error("not a Mars drawing");
 ```
 
-The code that puts a body in a page, for any of the ways a page is made:
+More examples (the embed code, orbit points, the Moon's phase, an iframe and three.js) are in [Element, data and API](docs/guides/reference.md#more-examples).
 
-```ts
-import { EMBED_KINDS, embedCode } from "@johnmorrisdotca/wakusei-planets";
+ほかの例（埋め込みコード、軌道上の点、月の満ち欠け、iframe、three.js など）は、[要素、データ、API](docs/guides/ja/reference.md#そのほかの使用例) にあります。
 
-for (const kind of EMBED_KINDS) console.log(kind, embedCode({ body: "mars", look: "line", size: 240 }, kind).split("\n")[0]);
-```
-
-A body for your own three.js scene, in the browser:
-
-The moons' places on an orbit, as points for a line you draw yourself:
-
-```ts
-import { orbitPath } from "@johnmorrisdotca/wakusei-planets";
-
-const path = orbitPath("io", Date.UTC(2026, 10, 2), 8);
-console.log(path.length / 3, "points");
-```
-
-How much of the Moon is lit on a date:
-
-```ts
-import { apparent } from "@johnmorrisdotca/wakusei-planets";
-
-const moon = apparent("moon", Date.UTC(2026, 10, 24, 14));
-if (moon.illumination < 0.9) throw new Error("the Moon is nearly full on 24 November 2026");
-```
-
-A page that cannot run script uses an iframe of the embed page:
-
-```html
-<iframe src="https://johnmorrisdotca.github.io/wakusei-planets/embed.html?body=mars&look=line" title="Mars" width="320" height="320" style="border:0"></iframe>
-```
-
-```ts no-run
-import * as THREE from "three";
-import { painter } from "@johnmorrisdotca/wakusei-planets/painter";
-
-const scene = new THREE.Scene();
-const jupiter = painter.make(THREE, "Jupiter", { look: "realistic", invalidate: () => {}, ratio: 1 });
-scene.add(jupiter.object);
-```
-
-A body that turns by itself and a moving sky, in HTML:
-
-```html
-<wakusei-body body="jupiter" look="line" moons time="now" rate="600" size="360"></wakusei-body>
-<wakusei-body body="venus" look="realistic" time="2026-11-02T12:00:00Z" turn="12" live="hover"></wakusei-body>
-```
-
-## Outside data
-
-The package draws; you bring the data. `@johnmorrisdotca/wakusei-planets/door` takes a finer map of a body, or a list of small bodies, as a **source**: a small object that carries its own licence and credit, so the page can always say whose data is on the screen. Without a source the package draws exactly what it did before, from its own pictures, tiles and series. A source of yours may be non-commercial or share-alike; the credit line says so beside the licence, and the package never bundles one.
-
-```js
-import { createSourceBook, creditLine, smallBodyAt } from "@johnmorrisdotca/wakusei-planets/door";
-
-// A source of your own: here two small bodies held in memory (the second has a number that is not one, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
-const mine = {
-  kind: "records",
-  info: {
-    id: "my-rocks",
-    name: { en: "My rocks", ja: "私の小天体" },
-    credit: { en: "My rocks, A. Person (2026)", ja: "私の小天体（A. Person、2026年）" },
-    licence: { name: "CC BY-NC 4.0", url: "https://creativecommons.org/licenses/by-nc/4.0/", nonCommercial: true },
-    url: "https://example.org/my-rocks",
-    retrieved: "2026-11-10",
-  },
-  records: () => [
-    { name: "Ceres", a: 2.7656, e: 0.0795, i: 10.588, node: 80.25, peri: 73.3, M0: 291.4, epoch: 2461000.5, H: 3.34 },
-    { name: "Broken", a: Number.NaN, e: 0.1, i: 5, node: 0, peri: 0, M0: 0, epoch: 2461000.5, H: 12 },
-  ],
-};
-
-// An element keeps a book like this one: `space.addSource(mine)` is `book.addSource(mine)`.
-const book = createSourceBook();
-book.addSource(mine);
-await book.ready();
-const [ceres] = book.smallBodies();
-const [x, y, z] = smallBodyAt(ceres, 2461000.5);
-console.log(`${book.smallBodies().length} small body, ${book.stats().records["my-rocks"].skipped} left out: ${ceres.name} is ${Math.hypot(x, y, z).toFixed(2)} au from the Sun`);
-const credits = [{ source: mine.info, own: false, used: book.smallBodies().length }];
-console.log(creditLine(credits, "en"));
-console.log(creditLine(credits, "ja"));
-
-book.enableSource("my-rocks", false);
-console.log(`${book.smallBodies().length} small bodies with the source off`);
-```
-
-`<wakusei-space>` draws small bodies as points in one instanced draw, and `<wakusei-body>` and `<wakusei-space>` both take a map of a body to lay over its own picture. Both have `sources` and `addSource(source)`, which checks the source at once and returns the way to remove it, `removeSource(id)`, `enableSource(id, false)` and the attribute `data="own"` to switch outside sources off (their loads abort and their tiles are freed), and `credits()` with the event `wakusei-creditschange` for the credit line.
-
-```js no-run
-import { creditLine, tilesSource } from "@johnmorrisdotca/wakusei-planets/door";
-import "@johnmorrisdotca/wakusei-planets/space/element";
-
-const space = document.querySelector("wakusei-space");
-space.addSource(mine); // the source above: its points are in the next frame
-space.addSource(tilesSource("/my-tiles/")); // what tiles="/my-tiles/" means
-space.addEventListener("wakusei-creditschange", () => console.log(creditLine(space.credits(), "en")));
-```
-
-The tiles of every body share one 48 MB budget, six loads at a time for a source, and nothing is sent at rest. `OWN_SOURCES` and `ownCredit` give the package's own credits, `mapKeys` helps a source of your own name the tiles of a place, and `readSmallBodies` and `smallBodyAt` read a list of small bodies and say where one is on a date. The [guide](docs/guides/data-door.md) has the shapes and the rules.
-
-## The code builder
-
-[The code builder](https://johnmorrisdotca.github.io/wakusei-planets/builder.html) is one screen: choose which planet's system, the body, the look, the size, the sky and the turning, then pick how your page is made and copy the code. It is the family's embed panel with those choices inside it, built from `embedCode`, so it writes what the package writes. [Put it in your page](docs/guides/put-it-in-your-page.md) is its guide.
-
-## The portrait builder
-
-<p align="center"><img alt="The Sun and the planets in an arc, painted, with their names, in the portrait builder" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.4.0/docs/images/portrait-family.png" width="640"></p>
-
-[The portrait builder](https://johnmorrisdotca.github.io/wakusei-planets/portrait.html) puts any bodies in one picture: drag them, size them, turn them, order them front to back, arrange them in a row, an arc, a grid or at true orbit distance (true or readable sizes, a planet's moons round it in orbit order), light them from one direction, and take the code, a PNG or an SVG. The scene is kept in the address, and every body is drawn in one WebGL scene, so the page holds one WebGL context. [The portrait builder](docs/guides/portrait-builder.md) is its guide.
-
-Choose **Stars** on the **Bodies** tab to draw a star from its temperature and radius. Add the Sun and choose **True scale** to compare their sizes. `addStar` adds the same kind of item in code.
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/wakusei-planets/portrait/+esm"></script>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/wakusei-planets/all/+esm"></script>
-
-<wakusei-portrait scene="look:painted~jupiter_0_0_0.3_0~io_0_0_0.1_0"></wakusei-portrait>
-```
-
-## What is nearby, and when bodies come close
-
-`/nearest` answers "what is next to this?" for the Sun, the planets, the dwarf planets and the moons. `nearest` and `within` list the bodies closest to one on a date, by the angle between them in the sky (of the Earth, a place on it or another body) or by the distance between them in space. `closestApproach` and `conjunctions` search a span of time: coarse steps, then each minimum narrowed to about a second. `distance` and `distanceRange` give two bodies' distance on a date and how near and far they get over a span (Earth and Mars: 0.373 to 2.676 au from 1900 to 2100, the guide has every planet pair). Every result carries the accuracy the theories are held to; against JPL Horizons the great conjunction of 2020 is within 270 s and 0.3 arc-seconds, and the Moon's approaches to the planets within 8 s and 1.5 arc-seconds. [The guide](docs/guides/nearest.md) has the options and the numbers.
-
-```ts
-import { closestApproach, distanceRange, nearest } from "@johnmorrisdotca/wakusei-planets/nearest";
-
-const planets = nearest("moon", { kind: "planet", count: 2, date: Date.UTC(2026, 11, 27, 16) });
-console.log(planets.map((row) => `${row.id} ${row.angle.toFixed(2)} degrees`).join(", "));
-
-const great = closestApproach("jupiter", "saturn", { from: Date.UTC(2020, 11, 1), to: Date.UTC(2021, 0, 1) });
-console.log(great.time.toISOString(), great.angle?.toFixed(2), "degrees");
-
-const mars = distanceRange("earth", "mars", { from: Date.UTC(1900, 0, 1), to: Date.UTC(2100, 0, 1) });
-console.log(mars.min.distanceAu.toFixed(2), "to", mars.max.distanceAu.toFixed(2), "au");
-```
-
-## The space view
-
-[The space view](https://johnmorrisdotca.github.io/wakusei-planets/space.html) puts the Earth, the Moon, the Sun and the planets in their places for any date and time, in one WebGL context: the Moon's phase and the Earth's day side come out of the real Sun's light. Zoom from the Earth out to the whole solar system, at true distances (how it opens) or in a compressed scale (every direction real, the distances squeezed), and run time forwards or backwards. Positions come from this package's own models.
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/wakusei-planets/space/element/+esm"></script>
-
-<wakusei-space time="2026-11-02T14:00Z" speed="0"></wakusei-space>
-```
-
-```ts
-import { frameAt } from "@johnmorrisdotca/wakusei-planets/space";
-
-const frame = frameAt(Date.UTC(2026, 10, 2, 14));
-console.log(Math.hypot(...frame.sun).toFixed(3), "au to the Sun");
-```
-
-## API
-
-The reference is a site, made from the source's own doc comments: every export has a summary, its parameters, what it returns and an example that runs when the site is built. [Open the reference](https://johnmorrisdotca.github.io/wakusei-planets/docs/).
-
-| Entry point | What it gives |
-| --- | --- |
-| `@johnmorrisdotca/wakusei-planets` | The pure side: `BODIES`, `apparent`, `system`, `orbitPath`, `portrait`, `lineSvg`, `embedCode`, `lineupCode`, `lineupBodies`, `starLook`, `starLineSvg`. No browser. |
-| `.../element` | `<wakusei-body>`; three.js is loaded only for a shaded look. |
-| `.../portrait` | `<wakusei-portrait>`: many bodies in one scene. The scene model (`addBody`, `layoutPortrait`, `encodeScene`, `decodeScene`) is in the main entry. |
-| `.../space` | Where the Sun, the Moon and the planets are for a date, in two scales, and where a camera riding along looks: `frameAt`, `createTrack`, `placeSun`, `placeAround`, `ridePose`. No browser. |
-| `.../space/element` | `<wakusei-space>`: the Earth, the Moon, the Sun and the planets in their places. |
-| `.../flat` | The flat maps' pure side: `flatSun`, `sunriseLine`, `flatOrbiter`, `shadeNight`, `circleOutline`, `flatTrack`, the line map's `toneMap`, the marks' `readMarks`, the geometry and the words. `.../flat/define` is `<wakusei-flat>`, any planet or moon on a flat map, as a photo or a line map, in a canvas with no WebGL. |
-| `.../flat/system` | The flat solar system's pure side: `systemMarks`, `systemBelts`, `systemOrbit`, `craftPath`, `squeezeAu`, the view and the words. `.../flat/system/define` is `<wakusei-flat-system>`, in a canvas with no WebGL. |
-| `.../plan` | The top-down plan: `planAt`, `planSvg`, `planText`. `.../plan/element` is `<wakusei-plan>`, in SVG with no WebGL. |
-| `.../moon-pages` | A giant planet's moon pages as numbers: `moonPage`, `MOON_PAGE_HOSTS`, `MOON_PAGE_TIME`. `.../moon-pages/element` is `<wakusei-moon-pages>`, the four tabs. |
-| `.../landing-sites` | The 39 soft landings on the Moon and Mars as plain data: `LANDING_SITES`, `landingSitesOf`, `findLandingSite`, `flagCodeOf`. No browser, no three.js. |
-| `.../nearest` | The bodies nearest to a body on a date (`nearest`, `within`), when two bodies come closest (`closestApproach`, `conjunctions`) and how far apart they are (`distance`, `distanceRange`). No browser. |
-| `.../sheets` | Printable colouring sheets for children: the Sun, the planets and the big moons in thick lines with the real colours and three facts, and all the planets at one scale, in English and Japanese (`kidsSvg`, `kidsSheet`, `kidsFacts`). |
-| `.../look` | What a body needs to be drawn with three.js. |
-| `.../painter` | The bodies as objects for a scene of your own. |
-| `.../all` | Every body's shaded look, at once. |
-| `.../saturn`, `.../jupiter` and the rest | One body's shaded look. `.../moons-jupiter` and its siblings: a planet's moons. |
-
-```ts
-import * as pure from "@johnmorrisdotca/wakusei-planets";
-
-console.log(Object.keys(pure).sort().join(", "));
-```
-
-## Guides
+## Guides / ガイド
 
 Each guide has a Japanese twin in [docs/guides/ja](docs/guides/ja/getting-started.md).
 
-| Guide | What it is for |
+各ガイドには、[docs/guides/ja](docs/guides/ja/getting-started.md) に日本語版があります。
+
+| Guide / ガイド | What it is for / 内容 |
 | --- | --- |
-| [Getting started](docs/guides/getting-started.md) | A body on a page |
-| [HTML and CDN](docs/guides/html-and-cdn.md) | A script tag from jsDelivr or unpkg |
-| [Bundlers](docs/guides/bundlers.md) | Vite and webpack, only the bodies you need |
-| [Frameworks](docs/guides/frameworks.md) | React, Vue, Svelte, Angular |
-| [Embed in an iframe](docs/guides/embed-in-an-iframe.md) | No script of your own |
-| [Put it in your page](docs/guides/put-it-in-your-page.md) | Set up a body and copy the code |
-| [The portrait builder](docs/guides/portrait-builder.md) | Many bodies in one picture |
-| [Looks and bodies](docs/guides/looks-and-bodies.md) | The looks and each body's entry point |
-| [A cutaway of the interior](docs/guides/cutaway.md) | 2D cross-sections, 3D cuts, flow and sources for the layers |
-| [A name on the body](docs/guides/name-on-the-body.md) | The body's name written on its globe: looks, how many, where, facing you, the font |
-| [Why two packages](docs/guides/two-packages.md) | This package and chikyu-earth: which to install, alone or together |
-| [Moons and time](docs/guides/moons-and-time.md) | The sky on a date, time that runs fast |
-| [The space view](docs/guides/space-view.md) | The Earth, Moon, Sun and planets in their places; two scales; time both ways; `pathOf` draws a body's path over a stretch of time |
-| [A star from its numbers](docs/guides/star-look.md) | Any star in 3D or as lines, what is measured and what is drawn, every way to put it in a page |
-| [The size line-up](docs/guides/size-lineup.md) | The Sun and the largest stars at true relative size, with each radius, its error and its paper, where the papers disagree, every way to put it in a page |
-| [Flat maps of any planet or moon](docs/guides/flat.md) | Any planet or moon on a flat map, as a photo or a line map: day and night with the sunrise line, the sites and named features, the Moon's and Mars's orbiters moving with their coverage and ground tracks, marks of your own, the same attributes, key and events as the Earth's flat map |
-| [The flat solar system](docs/guides/flat-system.md) | The Sun, planets, belts, comets and spacecraft (the Tesla Roadster) from above on a flat map: squeezed or true distances, the same attributes and events as the flat maps |
-| [The top-down plan](docs/guides/plan.md) | The solar system or one planet's moons from above, with one body marked: squeezed or to-scale distances, drawing only on change |
-| [Zoom and pan](docs/guides/zoom-and-pan.md) | Every view zooms and moves by itself: the range of each and why it ends there, the bar, the embed page |
-| [Close zoom and map tiles](docs/guides/close-zoom.md) | How far each body zooms and why, the finer map tiles for a close zoom (made from public-domain maps, served beside the demo, never in the package), the generic detail, what it costs |
-| [Outside data, the data door](docs/guides/data-door.md) | Hand the package your own maps of a body or small bodies with their licence and credit, switch them off, and show whose data is on the screen |
-| [Riding along](docs/guides/ride-along.md) | The camera on a moon, a planet or any moving point, looking at what it goes round |
-| [Standing on the Moon](docs/guides/surface.md) | A person at the Apollo 17 landing site: the measured ground, the Sun and the Earth where they are, hard shadows, and detail that is made and says so |
-| [Accuracy](docs/guides/accuracy.md) | How far each body is from JPL Horizons |
-| [In your own three.js scene](docs/guides/in-your-own-scene.md) | `painter.make` |
-| [Time](docs/guides/time.md) | Julian dates, calendars, time scales, sidereal time, Mars time |
-| [The stars you can see without a telescope](docs/guides/stars.md) | 5,080 stars with names, positions, proper motion, distance and colour |
-| [What is nearby, and when bodies come close](docs/guides/nearest.md) | The nearest bodies to a body on a date, closest approaches and conjunctions, and how close they are to Horizons |
-| [Colouring sheets for children](docs/guides/kids-sheets.md) | Printable sheets of the Sun, planets and big moons, A4 and US Letter, English and Japanese, and the ready-made PDFs |
-| [Famous spacecraft](docs/guides/spacecraft.md) | Voyager, New Horizons, Pioneer, Cassini, Galileo, Juno, Parker and Webb: where they are and their whole voyage |
-| [Starman and the Tesla Roadster](docs/guides/roadster.md) | where the car launched on the first Falcon Heavy is on any date from 2018 to the start of 2036, its distances, speeds, orbit and key moments |
-| [Comets](docs/guides/comets.md) | 34 well-known comets with orbits from JPL: where each is on any date, its distances, orbit line, last and next perihelion, meteor showers, and a door to add a new comet |
-| [Places on the Moon, Mars and 31 more bodies](docs/guides/places.md) | every landing, rover, crash, impact and atmospheric-entry site and the named features of 33 bodies, with positions, dates and sources, the famous ones marked, and the Sun's point, the terminator and the local solar time on any body |
-| [Landing sites, with their flags](docs/guides/landing-sites.md) | the 28 soft landings on the Moon and 11 on Mars as one small plain list (names in English and Japanese, day, point, agency, country, the page each coordinate is from), and `site-flags` on the 3D views: the sites named beside their dots with their country's flag, from `@johnmorrisdotca/hata` when the page has it |
-| [Which face of a body the view looks at](docs/guides/which-face.md) | `subCameraPoint()` and `faceTo()` on the space view and on a body's picture: the longitude and latitude under the camera, and a turn to a point, for a card picture that follows the view |
-| [Data files](docs/guides/data-files.md) | CSV and Parquet tables of the bodies, orbits and spacecraft, for Python, R and Rust |
-| [Serve it yourself](docs/guides/serve-it-yourself.md) | A small Node server over the package, that you host |
-| [The Sun and Moon from a place](docs/guides/suncalc.md) | Position, sunrise and sunset, Moon rise, set and phase; a drop-in for suncalc |
-| [Where the planets are in the sky](docs/guides/sky-bodies.md) | The Sun, the Moon and the planets for a moment and a place: right ascension and declination of date and J2000, magnitude, size, phase, elongation, azimuth and altitude, as plain data |
-| [Sky events (experimental)](docs/guides/sky-events.md) | When the seasons begin, through astronomy-engine as an optional peer; more events to come |
-| [Coordinate conversions](docs/guides/coordinates.md) | Pure spherical, ecliptic, equatorial and horizontal coordinate conversions |
-| [TypeScript and Node](docs/guides/typescript-and-node.md) | Types and the pure side |
-| [How it works](docs/guides/how-it-works.md) | Where the numbers come from |
-| [Asteroids and distant small bodies](docs/guides/asteroids.md) | 101 asteroids, trojans, centaurs and trans-Neptunian objects: orbits, sizes, the spacecraft that visited them, and where each is on any date |
-| [Every known moon](docs/guides/moon-catalogue.md) | every known moon of the planets and dwarf planets as JPL lists them: names, discovery, mean orbit, size, group, and where each is, with its measured accuracy; dots round the planets in the space view (each moon's orbit and rough place: many small outer moons are tens of degrees off within a year) |
-| [You are here, and places on the Earth](docs/guides/earth-places.md) | the reader's own place and places they keep on the space view's Earth: a beam, a pin or a ring standing out of the ground, hidden on the far side, dimmer at night, with names that never overlap, layers that switch on and off, a press event and how many it carries at 60 frames a second; the layout is chikyu-earth's through an optional peer |
-| [Close approaches to the Earth](docs/guides/approaches.md) | 4,183 approaches of near-Earth objects: every one within 0.05 au from 2026 to 2036 and the close ones since 1900, with dates, distances, speeds and sizes |
-| [Architecture](docs/guides/architecture.md) | How the layers fit |
-| [Troubleshooting](docs/guides/troubleshooting.md) | Something does not appear |
-| [Upgrading](docs/guides/upgrading.md) | What to act on between versions |
+| [Getting started](docs/guides/getting-started.md) · [日本語](docs/guides/ja/getting-started.md) | A body on a page<br>ページに天体を置く |
+| [HTML and CDN](docs/guides/html-and-cdn.md) · [日本語](docs/guides/ja/html-and-cdn.md) | A script tag from jsDelivr or unpkg<br>jsDelivr や unpkg の script タグ |
+| [Bundlers](docs/guides/bundlers.md) · [日本語](docs/guides/ja/bundlers.md) | Vite and webpack, only the bodies you need<br>Vite と webpack で、必要な天体だけ |
+| [Frameworks](docs/guides/frameworks.md) · [日本語](docs/guides/ja/frameworks.md) | React, Vue, Svelte, Angular<br>React、Vue、Svelte、Angular |
+| [Embed in an iframe](docs/guides/embed-in-an-iframe.md) · [日本語](docs/guides/ja/embed-in-an-iframe.md) | No script of your own<br>自分のスクリプトは不要 |
+| [Put it in your page](docs/guides/put-it-in-your-page.md) · [日本語](docs/guides/ja/put-it-in-your-page.md) | Set up a body and copy the code<br>天体を設定してコードをコピー |
+| [The portrait builder](docs/guides/portrait-builder.md) · [日本語](docs/guides/ja/portrait-builder.md) | Many bodies in one picture<br>いくつもの天体を1枚の絵に |
+| [Looks and bodies](docs/guides/looks-and-bodies.md) · [日本語](docs/guides/ja/looks-and-bodies.md) | The looks and each body's entry point<br>見た目と、天体ごとのエントリーポイント |
+| [Looks, cutaways and stars](docs/guides/tour-looks.md) · [日本語](docs/guides/ja/tour-looks.md) | The looks, cutaways, a star from its numbers, the size line-up, a name on the body, the two packages and the sky as the Earth sees it<br>見た目、断面、数字から描く恒星、大きさくらべ、天体の名前、2つのパッケージ、地球から見た姿 |
+| [Plans, maps and views](docs/guides/tour-views.md) · [日本語](docs/guides/ja/tour-views.md) | The top-down plan, the moon pages, flat maps, the flat solar system, the portrait builder, nearby bodies, the space view and the code builder<br>上から見た図、衛星ページ、平面地図、太陽系の平面図、集合写真ビルダー、近くの天体、宇宙ビュー、コード作成ツール |
+| [Element, data and API](docs/guides/reference.md) · [日本語](docs/guides/ja/reference.md) | The element's attributes, the data, outside data, the API, more examples, how it stays light and development<br>要素の属性、データ、外部のデータ、API、使用例、軽さの工夫、開発 |
+| [Versions and limits](docs/guides/versions-and-limits.md) · [日本語](docs/guides/ja/versions-and-limits.md) | Versions, limits, accessibility, browser and runtime support, languages and architecture<br>バージョン、制限、アクセシビリティ、対応環境、言語、アーキテクチャ |
+| [A cutaway of the interior](docs/guides/cutaway.md) · [日本語](docs/guides/ja/cutaway.md) | 2D cross-sections, 3D cuts, flow and sources for the layers<br>2D の断面図、3D の切り欠き、流れ、層の出典 |
+| [A name on the body](docs/guides/name-on-the-body.md) · [日本語](docs/guides/ja/name-on-the-body.md) | The body's name written on its globe: looks, how many, where, facing you, the font<br>天体の名前を球の上に書く：見た目、数、位置、こちら向き、フォント |
+| [Why two packages](docs/guides/two-packages.md) · [日本語](docs/guides/ja/two-packages.md) | This package and chikyu-earth: which to install, alone or together<br>このパッケージと chikyu-earth：単独か両方か、どれを入れるか |
+| [Moons and time](docs/guides/moons-and-time.md) · [日本語](docs/guides/ja/moons-and-time.md) | The sky on a date, time that runs fast<br>指定した日の空、早送りする時間 |
+| [The space view](docs/guides/space-view.md) · [日本語](docs/guides/ja/space-view.md) | The Earth, Moon, Sun and planets in their places; two scales; time both ways; `pathOf` draws a body's path over a stretch of time<br>地球、月、太陽、惑星をその位置に。2つの縮尺、時間は前にも後ろにも。`pathOf` は一定期間の天体の経路を描きます |
+| [A star from its numbers](docs/guides/star-look.md) · [日本語](docs/guides/ja/star-look.md) | Any star in 3D or as lines, what is measured and what is drawn, every way to put it in a page<br>どんな恒星も 3D か線画で。測った部分と描いた部分、ページに入れるすべての方法 |
+| [The size line-up](docs/guides/size-lineup.md) · [日本語](docs/guides/ja/size-lineup.md) | The Sun and the largest stars at true relative size, with each radius, its error and its paper, where the papers disagree, every way to put it in a page<br>太陽と最大級の恒星を実際の大きさの比で。半径、誤差、論文、論文どうしが食い違う点、ページに入れるすべての方法 |
+| [Flat maps of any planet or moon](docs/guides/flat.md) · [日本語](docs/guides/ja/flat.md) | Any planet or moon on a flat map, as a photo or a line map: day and night with the sunrise line, the sites and named features, the Moon's and Mars's orbiters moving with their coverage and ground tracks, marks of your own, the same attributes, key and events as the Earth's flat map<br>どの惑星や衛星も、写真か線の地図で平面地図に：昼と夜と日の出の線、地点と地形の名前、月と火星の周回機の動きと可視範囲と地上軌跡、自分の印。地球の平面地図と同じ属性、キー、イベント |
+| [The flat solar system](docs/guides/flat-system.md) · [日本語](docs/guides/ja/flat-system.md) | The Sun, planets, belts, comets and spacecraft (the Tesla Roadster) from above on a flat map: squeezed or true distances, the same attributes and events as the flat maps<br>太陽、惑星、帯、彗星、探査機（テスラ・ロードスター）を上から見た平面地図。圧縮した距離か実際の距離。平面地図と同じ属性とイベント |
+| [The top-down plan](docs/guides/plan.md) · [日本語](docs/guides/ja/plan.md) | The solar system or one planet's moons from above, with one body marked: squeezed or to-scale distances, drawing only on change<br>太陽系か、1つの惑星の衛星を上から見た図。天体を1つ目立たせ、距離は圧縮か実寸。変化したときだけ描きます |
+| [Zoom and pan](docs/guides/zoom-and-pan.md) · [日本語](docs/guides/ja/zoom-and-pan.md) | Every view zooms and moves by itself: the range of each and why it ends there, the bar, the embed page<br>どのビューも単独でズームと移動ができます：それぞれの範囲とその理由、操作バー、埋め込みページ |
+| [Close zoom and map tiles](docs/guides/close-zoom.md) · [日本語](docs/guides/ja/close-zoom.md) | How far each body zooms and why, the finer map tiles for a close zoom (made from public-domain maps, served beside the demo, never in the package), the generic detail, what it costs<br>各天体のズームの限界とその理由、近づいたときの細かい地図タイル（パブリックドメインの地図から作り、デモと一緒に配信し、パッケージには入れません）、汎用の細部、かかるコスト |
+| [Outside data, the data door](docs/guides/data-door.md) · [日本語](docs/guides/ja/data-door.md) | Hand the package your own maps of a body or small bodies with their licence and credit, switch them off, and show whose data is on the screen<br>自分の天体の地図や小天体を、ライセンスと出典つきで渡し、オフにし、画面にあるのは誰のデータかを示す |
+| [Riding along](docs/guides/ride-along.md) · [日本語](docs/guides/ja/ride-along.md) | The camera on a moon, a planet or any moving point, looking at what it goes round<br>衛星、惑星、動く点にカメラを置き、回っている中心を見る |
+| [Standing on the Moon](docs/guides/surface.md) · [日本語](docs/guides/ja/surface.md) | A person at the Apollo 17 landing site: the measured ground, the Sun and the Earth where they are, hard shadows, and detail that is made and says so<br>アポロ17号の着陸地点に立つ人の視点：測定された地面、実際の位置の太陽と地球、くっきりした影、作った細部（そう明記します） |
+| [Accuracy](docs/guides/accuracy.md) · [日本語](docs/guides/ja/accuracy.md) | How far each body is from JPL Horizons<br>各天体と JPL Horizons との差 |
+| [In your own three.js scene](docs/guides/in-your-own-scene.md) · [日本語](docs/guides/ja/in-your-own-scene.md) | `painter.make`<br>`painter.make` |
+| [Time](docs/guides/time.md) · [日本語](docs/guides/ja/time.md) | Julian dates, calendars, time scales, sidereal time, Mars time<br>ユリウス日、暦、時刻系、恒星時、火星の時刻 |
+| [The stars you can see without a telescope](docs/guides/stars.md) · [日本語](docs/guides/ja/stars.md) | 5,080 stars with names, positions, proper motion, distance and colour<br>5,080個の恒星の名前、位置、固有運動、距離、色 |
+| [What is nearby, and when bodies come close](docs/guides/nearest.md) · [日本語](docs/guides/ja/nearest.md) | The nearest bodies to a body on a date, closest approaches and conjunctions, and how close they are to Horizons<br>指定した日のいちばん近い天体、最接近と合、Horizons との差 |
+| [Colouring sheets for children](docs/guides/kids-sheets.md) · [日本語](docs/guides/ja/kids-sheets.md) | Printable sheets of the Sun, planets and big moons, A4 and US Letter, English and Japanese, and the ready-made PDFs<br>太陽、惑星、大きな衛星の印刷用ぬりえ。A4 と US レター、英語と日本語、できあがった PDF |
+| [Famous spacecraft](docs/guides/spacecraft.md) · [日本語](docs/guides/ja/spacecraft.md) | Voyager, New Horizons, Pioneer, Cassini, Galileo, Juno, Parker and Webb: where they are and their whole voyage<br>ボイジャー、ニュー・ホライズンズ、パイオニア、カッシーニ、ガリレオ、ジュノー、パーカー、ウェッブ：現在地と全行程 |
+| [Starman and the Tesla Roadster](docs/guides/roadster.md) · [日本語](docs/guides/ja/roadster.md) | where the car launched on the first Falcon Heavy is on any date from 2018 to the start of 2036, its distances, speeds, orbit and key moments<br>最初のファルコンヘビーで打ち上げた車の、2018年から2036年の初めまでの各日の位置、距離、速さ、軌道、主な出来事 |
+| [Comets](docs/guides/comets.md) · [日本語](docs/guides/ja/comets.md) | 34 well-known comets with orbits from JPL: where each is on any date, its distances, orbit line, last and next perihelion, meteor showers, and a door to add a new comet<br>JPL の軌道を持つ有名な彗星34個：各日の位置、距離、軌道の線、前回と次回の近日点、流星群、彗星を追加する入口 |
+| [Places on the Moon, Mars and 31 more bodies](docs/guides/places.md) · [日本語](docs/guides/ja/places.md) | every landing, rover, crash, impact and atmospheric-entry site and the named features of 33 bodies, with positions, dates and sources, the famous ones marked, and the Sun's point, the terminator and the local solar time on any body<br>33の天体の着陸、探査車、衝突、大気圏突入の地点と地形の名前。位置、日付、出典、有名な場所の印。どの天体でも太陽直下点、昼夜の境界線、地方太陽時 |
+| [Landing sites, with their flags](docs/guides/landing-sites.md) · [日本語](docs/guides/ja/landing-sites.md) | the 28 soft landings on the Moon and 11 on Mars as one small plain list (names in English and Japanese, day, point, agency, country, the page each coordinate is from), and `site-flags` on the 3D views: the sites named beside their dots with their country's flag, from `@johnmorrisdotca/hata` when the page has it<br>月の28件と火星の11件の軟着陸の一覧（英語と日本語の名前、日付、地点、機関、国、座標の出典ページ）と、3D ビューの `site-flags`：ページに `@johnmorrisdotca/hata` があれば、点の横に地点名と国旗を表示 |
+| [Which face of a body the view looks at](docs/guides/which-face.md) · [日本語](docs/guides/ja/which-face.md) | `subCameraPoint()` and `faceTo()` on the space view and on a body's picture: the longitude and latitude under the camera, and a turn to a point, for a card picture that follows the view<br>宇宙ビューと天体の絵の `subCameraPoint()` と `faceTo()`：カメラの真下の経度と緯度、指定した点への回転。ビューに合わせるカード画像に |
+| [Data files](docs/guides/data-files.md) · [日本語](docs/guides/ja/data-files.md) | CSV and Parquet tables of the bodies, orbits and spacecraft, for Python, R and Rust<br>天体、軌道、探査機の CSV と Parquet の表。Python、R、Rust 向け |
+| [Serve it yourself](docs/guides/serve-it-yourself.md) · [日本語](docs/guides/ja/serve-it-yourself.md) | A small Node server over the package, that you host<br>自分で動かす小さな Node サーバー |
+| [The Sun and Moon from a place](docs/guides/suncalc.md) · [日本語](docs/guides/ja/suncalc.md) | Position, sunrise and sunset, Moon rise, set and phase; a drop-in for suncalc<br>位置、日の出と日の入り、月の出と入りと満ち欠け。suncalc とそのまま置き換えられます |
+| [Where the planets are in the sky](docs/guides/sky-bodies.md) · [日本語](docs/guides/ja/sky-bodies.md) | The Sun, the Moon and the planets for a moment and a place: right ascension and declination of date and J2000, magnitude, size, phase, elongation, azimuth and altitude, as plain data<br>指定した時刻と場所の太陽、月、惑星：当日と J2000 の赤経・赤緯、等級、大きさ、満ち欠け、離角、方位角と高度を、ただのデータとして |
+| [Sky events (experimental)](docs/guides/sky-events.md) · [日本語](docs/guides/ja/sky-events.md) | When the seasons begin, through astronomy-engine as an optional peer; more events to come<br>季節の始まり（任意の peer 依存の astronomy-engine を使用）。ほかの出来事は今後追加 |
+| [Coordinate conversions](docs/guides/coordinates.md) · [日本語](docs/guides/ja/coordinates.md) | Pure spherical, ecliptic, equatorial and horizontal coordinate conversions<br>球面座標、黄道座標、赤道座標、地平座標の純粋な変換 |
+| [TypeScript and Node](docs/guides/typescript-and-node.md) · [日本語](docs/guides/ja/typescript-and-node.md) | Types and the pure side<br>型と純粋な部分 |
+| [How it works](docs/guides/how-it-works.md) · [日本語](docs/guides/ja/how-it-works.md) | Where the numbers come from<br>数値の出どころ |
+| [Asteroids and distant small bodies](docs/guides/asteroids.md) · [日本語](docs/guides/ja/asteroids.md) | 101 asteroids, trojans, centaurs and trans-Neptunian objects: orbits, sizes, the spacecraft that visited them, and where each is on any date<br>小惑星、トロヤ群、ケンタウルス族、太陽系外縁天体の101個：軌道、大きさ、訪れた探査機、各日の位置 |
+| [Every known moon](docs/guides/moon-catalogue.md) · [日本語](docs/guides/ja/moon-catalogue.md) | every known moon of the planets and dwarf planets as JPL lists them: names, discovery, mean orbit, size, group, and where each is, with its measured accuracy; dots round the planets in the space view (each moon's orbit and rough place: many small outer moons are tens of degrees off within a year)<br>JPL が載せている惑星と準惑星の既知の衛星すべて：名前、発見、平均軌道、大きさ、グループ、位置と測った精度。宇宙ビューでは惑星のまわりの点（各衛星の軌道とおよその位置。小さな外側の衛星の多くは1年で数十度ずれます） |
+| [You are here, and places on the Earth](docs/guides/earth-places.md) · [日本語](docs/guides/ja/earth-places.md) | the reader's own place and places they keep on the space view's Earth: a beam, a pin or a ring standing out of the ground, hidden on the far side, dimmer at night, with names that never overlap, layers that switch on and off, a press event and how many it carries at 60 frames a second; the layout is chikyu-earth's through an optional peer<br>宇宙ビューの地球に、現在地や保存した場所を表示：地面から立つ光線、ピン、輪。裏側では隠れ、夜は暗くなり、名前は重ならず、レイヤーの切り替えと押下イベントがあります。毎秒60フレームで表示できる数も。配置は任意の peer 依存の chikyu-earth を使います |
+| [Close approaches to the Earth](docs/guides/approaches.md) · [日本語](docs/guides/ja/approaches.md) | 4,183 approaches of near-Earth objects: every one within 0.05 au from 2026 to 2036 and the close ones since 1900, with dates, distances, speeds and sizes<br>地球近傍天体の接近4,183件：2026年から2036年の0.05天文単位以内のすべてと、1900年以降の近いもの。日付、距離、速さ、大きさ |
+| [Architecture](docs/guides/architecture.md) · [日本語](docs/guides/ja/architecture.md) | How the layers fit<br>層の組み合わせ方 |
+| [Troubleshooting](docs/guides/troubleshooting.md) · [日本語](docs/guides/ja/troubleshooting.md) | Something does not appear<br>何かが表示されない |
+| [Upgrading](docs/guides/upgrading.md) · [日本語](docs/guides/ja/upgrading.md) | What to act on between versions<br>バージョンを上げるときに対応すること |
 
-## Versions
-
-From 1.0.0 the package follows [semantic versioning](https://semver.org/):
-
-| Version | What changes in it |
-| --- | --- |
-| Patch (1.0.**1**) | Fixes that do not change any drawing. |
-| Minor (1.**1**.0) | New bodies, bodies redrawn, and new options. A redrawn body is always named in the [changelog](./CHANGELOG.md), and its `revision` goes up in `revisions.json`. |
-| Major (**2**.0.0) | Removing a body id or an export, or a breaking change to the API. |
-
-A body id is a promise: it is never removed, and never renamed so that it stops working. If a body is renamed, the old id still gives the same body, and `RENAMED_IDS` lists it.
-
-Each body has a `revision` (1, 2, 3 and on) and `revisedIn`, the version where its current line drawing first shipped. Both are in the body's facts, and `@johnmorrisdotca/wakusei-planets/revisions.json` holds the whole history. A revision follows the line drawing (`lineSvg(id)` with its default options). A change to the shaded look or to the painted maps is named in the changelog, but is not counted as a revision.
-
-```ts
-import { BODIES } from "@johnmorrisdotca/wakusei-planets";
-
-console.log(BODIES.mars.revision, BODIES.mars.revisedIn); // 1 0.1.0
-```
-
-If your pages need a body to look exactly as it does today, pin an exact version (`"@johnmorrisdotca/wakusei-planets": "1.0.0"`, or `wakusei-planets@1.0.0` in a CDN address) rather than a range. Old versions stay on npm and on the CDN. The package does not keep old drawings inside itself.
-
-## Limits
-
-```ts
-import { BODIES } from "@johnmorrisdotca/wakusei-planets";
-
-BODIES.pluto.kind; // "dwarf-planet"
-```
-
-- **What it is for.** Pictures, charts, teaching and stories about the sky. It is not an ephemeris for pointing a telescope or planning a flight: for that use [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) itself, which every position here is checked against.
-- **The planets** (Mercury to Neptune, VSOP87B cut to 995 of its 35,080 terms) are within 5 arc-seconds of Horizons on 60 dates from 1800 to 2200, Mars the worst at 4.8, and the tests hold each to 6 or less; the series is good for the years 1750 to 2250 and slowly worse beyond. Pluto's table is within 0.2.
-- **The Moon** (ELP2000-82B cut to its 540 largest terms, with a refitted mean longitude) is within 2.47 arc-seconds on the same 60 dates, held to 3.24.
-- **The moons** are less exact: Jupiter's four big moons are within 0.15 degree and Saturn's seven inner ones within 2.1, Uranus's Miranda within 3 and Neptune's Nereid within 6.3; one degree on a moon's orbit is about the width of the moon on a screen. [Accuracy](docs/guides/accuracy.md) has each moon's number.
-- **The minor bodies** (Vesta, Pallas, Chiron, Pholus, Halley) are within an arc-second of Horizons in the years their tables cover (Vesta and Pallas 1900 to 2100, the others 1800 to 2200; 0.5 at the worst on the dates checked); outside them they are plain ellipses from Horizons' elements of one epoch, a few degrees off a century away (and Halley's 31 degrees off in 2026 without its table: the space view loads it).
-- **The dwarf planets** are within 0.2 arc-seconds of Horizons in the years their tables cover (1800 to 2200, Ceres 1900 to 2100); outside them the positions are plain ellipses, good for a few years either side of June 2026. Their moons other than Pluto's are not checked against Horizons, and a dwarf planet's pole is estimated where it is not measured (NOTICE.md says which).
-- **The spacecraft** follow Horizons' own record, within 1,000 km near a planet and elsewhere a millionth of the distance from the Sun; a path after today is Horizons' prediction, not a fact.
-- **Star sizes** in the line-up are each from a refereed paper, with the paper's error; WOH G64's and Stephenson 2-18's are estimated (from the spectrum and the brightness, and from a dust-shell fit) and not measured, and UY Scuti's distance is not a parallax. A star's surface (cells, spots, glow) is drawn for looks and says so.
-- **Nothing is guessed.** A fact with no source is left out. [Accuracy](docs/guides/accuracy.md) has each body's number and how to run the check yourself.
-- `realistic` and `painted` are the photo maps (`painted` is the same maps, so an older page still works). `illustrated` is the shaded drawing from the numbers, and it is not a default. Saturn, Neptune and the Sun use Solar System Scope's maps (CC BY 4.0). Venus uses NASA/JPL's Magellan radar composite. Mercury uses the natural grey 8K map (Shady Tex and Solar System Scope, CC BY 4.0). Mars stays on the Viking mosaic, graded toward a butterscotch ochre, with the frost in Hellas toned to the basin and the polar ice left. Jupiter and Uranus use Nestaeric's maps (CC BY 4.0), and Saturn's poles use Nestaeric's caps (CC BY 4.0). The Earth and the Moon stay on their NASA maps until those have been compared. The rest are the public-domain maps in `NOTICE.md`.
-- A shaded look needs WebGL. Without it the line drawing is drawn.
-- Jupiter, Saturn, Uranus and Neptune have their rings drawn, each band's opacity from its sourced optical depth (`BodyFacts.rings[].tau`, NASA NSSDCA): Jupiter's is a faint line, Saturn's is bold. [Looks and bodies](docs/guides/looks-and-bodies.md) has the rule and its floor.
-- A portrait with no `turn` turns at 12 degrees a second, backwards when the body turns backwards. A picture with a date keeps that orientation and adds the same turn. `turn="0"` stays still.
-- Pictures for the realistic and painted looks are 2.36 MB in the package (66 pictures); a sharper picture is fetched when you zoom in.
-
-## How to cite
+## How to cite / 引用方法
 
 If this package helps a paper, a talk or a class, please cite it as software. GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff) and gives BibTeX and APA; in plain text:
 
+このパッケージが論文、発表、授業の役に立ったときは、ソフトウェアとして引用してください。GitHub の「Cite this repository」ボタンは [CITATION.cff](CITATION.cff) を読んで、BibTeX と APA の形式を出します。テキストで書く場合は次のとおりです。
+
 > Morris, J. (2026). *Wakusei Planets* (version 1.4.0) [Computer software]. https://github.com/johnmorrisdotca/wakusei-planets
+
+
 
 Cite the version you used (`npm ls @johnmorrisdotca/wakusei-planets`), and cite the sources of the numbers you use as well: [NOTICE.md](NOTICE.md) names each one, with the paper or the page it was read from (the IAU working group's report for sizes and poles, VSOP87B, ELP2000-82B, L1.2 and TASS1.7 for positions, and NASA's JPL Horizons for the fits and the spacecraft).
 
-## Accessibility
+使ったバージョンを引用してください（`npm ls @johnmorrisdotca/wakusei-planets`）。使った数値の出典もあわせて引用してください。[NOTICE.md](NOTICE.md) には、各出典と、読み取った論文やページが載っています（大きさと自転軸は IAU の作業部会の報告、位置は VSOP87B、ELP2000-82B、L1.2、TASS1.7、当てはめと探査機は NASA の JPL Horizons です）。
 
-- Every `<wakusei-body>` is an image with an accessible name from its body and look, such as "Saturn, line drawing", or the Japanese name with `lang="ja"`.
-- A reader who prefers reduced motion gets a quarter of the turn. `turn="0"` is the only stop.
-- A body can be turned, tipped, zoomed and panned with the keyboard, and the view controls are at least 48 pixels.
-- Names and labels are in English, Japanese and French (`lang="ja"`, `lang="fr"`).
-
-```html
-<wakusei-body body="saturn" look="line" lang="ja" size="320"></wakusei-body>
-```
-
-## Browser and runtime support
-
-- The package needs Node 24 or later. The pure side runs in Node and in any current browser; the element needs a current browser.
-- The shaded looks need WebGL and `three` `>=0.160.0` (an optional peer).
-- The tests run the demo in Chromium and WebKit, at a phone's width and a desk's, and draw WebGL in software.
-
-## Languages
-
-The names and labels in the element are in English, Japanese and French (`lang`), and the demo's words and every guide are in English and Japanese: each guide in [docs/guides](docs/guides) has a twin in [docs/guides/ja](docs/guides/ja/getting-started.md), one language to a page.
-
-```ts
-import { lineSvg } from "@johnmorrisdotca/wakusei-planets";
-
-console.log(lineSvg("saturn", { size: 160, lang: "ja" }).includes("土星"));
-```
-
-Japanese and French names and labels need only the `lang` attribute (`fr` and `fr-CA` both give French); the SVG string takes the same option. A moon, comet, asteroid or place with no French name of its own keeps its English name in French.
-
-## Architecture
-
-The lowest layers are pure and import with no browser: the facts, the positions, the pose and the line drawing. The shaded looks are one entry point for each body, registered by name, and every `<wakusei-body>` shares one WebGL context through kazoku-ui. [Architecture](docs/guides/architecture.md) has the layers.
-
-```ts
-import { portrait } from "@johnmorrisdotca/wakusei-planets";
-
-const pose = portrait("uranus");
-console.log(pose.pole.length);
-```
-
-## Development
-
-```sh
-pnpm install
-pnpm lint          # Biome
-pnpm test:coverage # Vitest with coverage floors
-pnpm check         # lint, strict TypeScript, coverage, build and package checks
-pnpm test:readme   # every ts block of the README, type-checked and run against the packed package
-pnpm test:usage    # every way of using it in the README and the guides, built and opened
-pnpm docs:check    # the reference site's checks
-pnpm test:demo     # Playwright with screenshots and axe for the demo and docs
-pnpm dev           # the demo on http://127.0.0.1:8225/wakusei-planets/
-```
-
-The pictures in `docs/images` are made by the package's own script:
-
-```sh
-ONLY=hero-saturn-painted,builder-desk pnpm screenshots
-```
-
-## Contributing
+## Contributing / 開発に参加する
 
 Work in a git worktree from `origin/main`, one branch per change:
+
+変更ごとにブランチを分け、`origin/main` から作った git worktree で作業してください。
 
 ```sh
 git worktree add ../wakusei-work -b my-change origin/main
@@ -713,19 +326,27 @@ git worktree add ../wakusei-work -b my-change origin/main
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The rules that matter most: draw from public facts and cite them, pictures only from public-domain sources, a fact with no source is left out, and performance is not optional.
 
-## Changes
+[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。大事なルールは次のとおりです。公開されている事実をもとに描き、出典を示します。画像はパブリックドメインの出典だけを使います。出典のない事実は載せません。性能は必ず守ります。
+
+## Changes / 変更履歴
 
 [CHANGELOG.md](CHANGELOG.md) lists every release with its date.
 
-## Licence
+[CHANGELOG.md](CHANGELOG.md) に、すべてのリリースを日付つきで載せています。
+
+## Licence / ライセンス
 
 MIT: see [LICENSE](LICENSE). The code is MIT. Some pictures are CC BY 4.0 (Solar System Scope, and Nestaeric for Jupiter, Uranus and Saturn's poles) and the rest are public-domain NASA, USGS and JPL imagery. Each file is credited in [NOTICE.md](NOTICE.md).
 
-## The name
+MIT ライセンスです。[LICENSE](LICENSE) をご覧ください。コードは MIT です。画像の一部は CC BY 4.0（Solar System Scope。木星、天王星、土星の極は Nestaeric）で、残りは NASA、USGS、JPL のパブリックドメインの画像です。各ファイルの出典は [NOTICE.md](NOTICE.md) にあります。
+
+## The name / 名前の由来
 
 Wakusei (惑星, わくせい) is Japanese for a planet.
 
-## The family
+「惑星」（わくせい）は、太陽のまわりを回る大きな星のことです。
+
+## The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Wakusei Planets is one of forty-four packages, each made for the same site, each at
