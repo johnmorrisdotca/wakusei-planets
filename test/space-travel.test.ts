@@ -1,5 +1,5 @@
 // The camera's move from one body to another, walked without a browser: the bodies are where the package's own models put them on one date, the first and last views are the ones the space view frames
-// (`besideMoon` for a moon, a whole-body view otherwise), and every move is sampled at 240 moments in both scales and three picture shapes. The rules are the owner's: never an empty picture, the destination
+// (`besideMoon` for a moon, a whole-body view otherwise), and every move is sampled at 240 moments in both scales and three picture shapes. The camera keeps these rules: never an empty picture, the destination
 // in view and growing from the end of the turn, one turn that is never undone, nothing passed close, and a bounded pace. Set TRAVEL_TABLE=1 to print the numbers for every pair.
 import assert from "node:assert/strict";
 import { test } from "vitest";

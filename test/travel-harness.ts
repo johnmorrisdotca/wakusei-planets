@@ -1,5 +1,5 @@
 // The walk of a camera move without a browser, shared by the unit tests and by scripts/travel-table.ts: the bodies are where the package's own models put them on one date, the first and last views are the
-// ones the space view frames, and a move is sampled at 240 moments. `walk` checks the owner's rules and reports every fault with the stage it is in; `survey` (below) walks one pair from the ten sides at the
+// ones the space view frames, and a move is sampled at 240 moments. `walk` checks the camera travel rules and reports every fault with the stage it is in; `survey` (below) walks one pair from the ten sides at the
 // three picture shapes and two scales and counts the faults by kind.
 import { createHash } from "node:crypto";
 import { BODIES, MOONS_OF, type BodyId, type MoonId } from "../src/facts.ts";
@@ -186,7 +186,7 @@ export interface Walk {
 }
 
 /**
- * The pairs where the owner's rules cannot all hold: the last view (beside the moon, with its planet behind it; or a planet from its lit side) does not look the way the destination lies from the body left,
+ * The pairs where the camera travel rules cannot all hold: the last view (beside the moon, with its planet behind it; or a planet from its lit side) does not look the way the destination lies from the body left,
  * so the camera must turn to bring the destination into the picture and then turn on to the last view. For these the look direction may get this many degrees (`back`) further from its last direction than
  * the nearest it had been, and may turn through `turned` degrees in all; every other rule holds as for the rest.
  */

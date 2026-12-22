@@ -132,7 +132,7 @@ test("the Venus, ice-giant and solar cutaways use the selected source radii", ()
   assert.deepEqual(interiorLegend("sun", "fr")?.map((row) => row.name), ["Zone convective", "Zone radiative", "Noyau"]);
 });
 
-test("the SVG shows the approved layers and only the approved flow bands move", () => {
+test("the SVG keeps Earth's layers fixed while its flow bands move", () => {
   const earth = lineSvg("earth", { cutaway: true, size: 240 });
   const flowing = lineSvg("earth", { cutaway: true, size: 240, cutawaySeconds: 2 });
   assert.match(earth, /aria-label="Earth cross-section"/);
