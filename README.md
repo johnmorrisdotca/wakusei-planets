@@ -28,7 +28,7 @@ Wakusei Planets は、スマートフォン、タブレット、パソコンの�
 
 <p align="center"><img alt="The demo on a desk: Saturn in the painted look, turning in the big view, with the page's links to the portrait builder, the colouring sheets, the space view, the star page and the size line-up above it, and the choice of body and its moons below" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/main/docs/images/home-desk.webp" width="620"> <img alt="The same page on a phone: the same links in rows, and Saturn in the painted look below them" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/main/docs/images/home-phone.webp" width="200"></p>
 
-<p align="center"><img alt="Every body at one scale, the Earth among them: each small body has a magnified picture joined by a line, and the Sun shows only its edge" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.4.0/docs/images/lineup-desk.png" width="640"></p>
+<p align="center"><img alt="Every body at one scale, the Earth among them: each small body has a magnified picture joined by a line, and the Sun shows only its edge" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.5.0/docs/images/lineup-desk.png" width="640"></p>
 
 
 
@@ -59,7 +59,7 @@ Wakusei Planets は、スマートフォン、タブレット、パソコンの�
 
 **作る**　**[集合写真ビルダー](https://johnmorrisdotca.github.io/wakusei-planets/portrait.html)** · **[コード作成ツール](https://johnmorrisdotca.github.io/wakusei-planets/builder.html)**
 
-<p align="center"><img alt="The Sun and the planets in an arc, painted, with their names, in the portrait builder" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.4.0/docs/images/portrait-family.png" width="640"></p>
+<p align="center"><img alt="The Sun and the planets in an arc, painted, with their names, in the portrait builder" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.5.0/docs/images/portrait-family.png" width="640"></p>
 
 **Language:** **[日本語](https://johnmorrisdotca.github.io/wakusei-planets/?lang=ja)** · **[English](https://johnmorrisdotca.github.io/wakusei-planets/?lang=en)**
 
@@ -306,7 +306,7 @@ If this package helps a paper, a talk or a class, please cite it as software. Gi
 
 このパッケージが論文、発表、授業の役に立ったときは、ソフトウェアとして引用してください。GitHub の「Cite this repository」ボタンは [CITATION.cff](CITATION.cff) を読んで、BibTeX と APA の形式を出します。テキストで書く場合は次のとおりです。
 
-> Morris, J. (2026). *Wakusei Planets* (version 1.4.0) [Computer software]. https://github.com/johnmorrisdotca/wakusei-planets
+> Morris, J. (2026). *Wakusei Planets* (version 1.5.0) [Computer software]. https://github.com/johnmorrisdotca/wakusei-planets
 
 
 
