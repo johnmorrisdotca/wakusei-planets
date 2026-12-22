@@ -79,6 +79,8 @@ test("mission search combines tag words and preserves existing names and aliases
   assert.deepEqual(findSpacecraft("voyager"), ["voyager1", "voyager2"]);
   assert.deepEqual(findSpacecraft("tesla"), ["roadster"]);
   assert.deepEqual(findSpacecraft("telescope spatial"), ["webb"]);
+  // words from two different tags are not one kind
+  assert.deepEqual(findSpacecraft("sonde solaire"), ["parker"]);
   assert.deepEqual(findSpacecraft("cassini", { tag: "lander" }), ["cassini"]);
   assert.deepEqual(findSpacecraft("juno", { tag: "flyby-probe" }), []);
   assert.deepEqual(findSpacecraft(""), []);
