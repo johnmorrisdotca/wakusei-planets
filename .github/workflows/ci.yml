@@ -72,14 +72,14 @@ jobs:
   demo:
     if: ${{ github.event.inputs.soak_only != 'true' }}
     # One job a Playwright project: the four are the same tests at a desk's and a phone's width in Chromium and in WebKit. The desk's Chromium draws every body in software, so it is dealt out to ten jobs (`--shard`).
-    # 25 minutes: shard 2 of 6 sat at 14:44 of 15 and was cancelled on 2026-11-10 (MODULES-766); eight shards and room for a slow apt mirror. Ten from 2026-11-19: shard 7 of 8 took 22 of its 25 minutes at 0.67.0, and with 0.68.0's specs it ran past 25 and was cancelled twice (run 44338921430).
+    # 25 minutes: shard 2 of 6 sat at 14:44 of 15 and was cancelled on 2026-11-10 (MODULES-766); eight shards and room for a slow apt mirror. Ten from 2026-11-19: shard 7 of 8 took 22 of its 25 minutes at 0.67.0, and with 0.68.0's specs it ran past 25 and was cancelled twice (run 44338921430). 40 minutes from 2026-12-23: the slowest shards take 21 to 23 minutes, and on slow runners shard 6 of 10 was cancelled twice at 25 with no test failed.
     name: demo (${{ matrix.project }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
     # In the Playwright image at the lockfile's version, which has the browsers' system libraries: no apt mirror (down on 2026-11-11).
     container:
       image: mcr.microsoft.com/playwright:v1.64.0-noble
       options: --ipc=host
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
