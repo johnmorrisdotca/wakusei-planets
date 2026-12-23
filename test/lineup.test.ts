@@ -12,7 +12,7 @@ const AU = 149_597_870.7 / SUN_RADIUS_KM;
 
 const row = (id: string): RadiusRow => LINEUP_STARS.find((one) => one.id === id)!;
 
-test("the table holds the twelve stars asked for, smallest first, each cited with an ADS bibcode and the date it was read", () => {
+test("the table holds twelve stars, smallest first, each cited with an ADS bibcode and the date it was read", () => {
   assert.deepEqual(
     LINEUP_STARS.map((one) => one.id),
     ["sun", "sirius-a", "vega", "arcturus", "aldebaran", "rigel", "antares", "betelgeuse", "vy-canis-majoris", "woh-g64", "uy-scuti", "stephenson-2-18"],

@@ -13,7 +13,7 @@ description: 天体の名前をその球面に書きます。映画のタイト�
 <wakusei-space time="2026-11-02T14:00Z" body-label="etched" body-label-repeat="both" lang="ja"></wakusei-space>
 ```
 
-オンにしたときの既定はオーナーが選んだ組み合わせです。**Microma JP、`painted`、強さは半分、名前は一つ、赤道上、天体とともに回る**。
+オンにすると、既定では **Microma JP** のフォントを使い、`painted` の見た目で強さは半分です。名前は赤道上に一つ表示され、天体とともに回ります。
 
 ## 属性
 

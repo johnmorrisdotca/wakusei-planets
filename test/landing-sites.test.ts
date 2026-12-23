@@ -66,7 +66,7 @@ test("the places beside a site are on the same spot and lead back to it", () => 
   }
 });
 
-test("the sites the work asked for are all there, and the ones that crashed are not", () => {
+test("the catalogue includes the expected Moon and Mars landings and excludes crash sites", () => {
   const names = (body: "moon" | "mars"): string[] => landingSitesOf(body).map((site) => site.name.en);
   for (const want of ["Apollo 11", "Apollo 12", "Apollo 14", "Apollo 15", "Apollo 16", "Apollo 17", "Luna 9", "Luna 13", "Luna 16", "Luna 17", "Luna 20", "Luna 21", "Luna 23", "Luna 24", "Surveyor 1", "Surveyor 3", "Surveyor 5", "Surveyor 6", "Surveyor 7", "Chang'e 3", "Chang'e 4", "Chang'e 5", "Chang'e 6", "Chandrayaan-3", "SLIM", "IM-1 Odysseus"]) assert.ok(names("moon").includes(want), want);
   for (const want of ["Mars 3", "Viking 1", "Viking 2", "Mars Pathfinder", "Spirit", "Opportunity", "Phoenix", "Curiosity", "InSight", "Perseverance", "Zhurong"]) assert.ok(names("mars").includes(want), want);

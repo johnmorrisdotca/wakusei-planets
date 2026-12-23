@@ -2,7 +2,7 @@
 
 **Status: a draft for the owner to read and change. Not published on the docs site, not in the README, not a promise.** Nothing here is built unless it says "today". Tickets: MODULES-540 and MODULES-552. Where each area stands is `docs/roadmap.md`. Each feature's own design page will name the ticket that builds it.
 
-**Reviewed by:** the owner, and a second developer (2026-11-07, two rounds), whose points are built in below and marked (R). Every open question of draft 2 is now answered.
+**Reviewed:** two rounds (2026-11-07), whose points are built in below and marked (R). Every open question of draft 2 is now answered.
 
 The area drafts are for review under [the roadmap](../roadmap.md). [設計案の概要](ja.md)
 
