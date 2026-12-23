@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-23
+
+- Jupiter uses NASA's Cassini map again, so the Great Red Spot is at its real latitude and the poles are back, and Jupiter's picture credit is now public domain. The Jupiter moon page and the portrait builder's Jupiter preset turn so the Spot stays in view (MODULES-2233). / 木星の地図を NASA のカッシーニの地図に戻しました。大赤斑が実際の緯度に描かれ、両極の模様も戻りました。木星の画像はパブリックドメインのものになり、出典表記も変わりました。大赤斑が見えるように、木星の衛星のページと、集合写真ビルダーの木星のプリセットの向きも調整しました (MODULES-2233)。
+
 ## [1.5.0] - 2026-12-23
 
 - Added English, Japanese and French kind tags and searches for bodies, catalogue moons, small bodies, spacecraft and lander missions, with tag counts for moon searches and tags in the data exports (MODULES-2200). The `/landing-sites` entry grows by about 1 kB gzipped for its search. / 天体、衛星、小天体、宇宙機、着陸ミッションに、英語・日本語・フランス語の種類タグと検索を追加しました。衛星はタグごとの件数を確認でき、データ出力にもタグが入ります (MODULES-2200)。`/landing-sites` は検索のぶん、gzip で約1 kB 大きくなります。
