@@ -33,6 +33,13 @@ const openMenu = async (page) => {
   if ((await opener.count()) > 0 && (await opener.getAttribute("aria-expanded")) !== "true") await opener.click();
 };
 
+/** The language links: behind the header's globe button from kazoku-ui 1.10, in the Menu (or in the header itself) before that. */
+const openLanguages = async (page) => {
+  const opener = page.locator("header .lang-opener");
+  if ((await opener.count()) > 0) await opener.click();
+  else await openMenu(page);
+};
+
 const SAMPLE = 40;
 const seeded = (text) => {
   let state = 0;
@@ -145,11 +152,11 @@ test.describe("the documentation site", () => {
     await serve(page);
     const path = pages().find((one) => /^docs\/guides\//.test(one));
     await page.goto(`${origin}/${path}`);
-    await openMenu(page);
+    await openLanguages(page);
     await page.locator('header .lang a[data-lang="ja"]').click();
     await expect(page).toHaveURL(`${origin}/${path.replace("docs/", "docs/ja/")}`);
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-    await openMenu(page);
+    await openLanguages(page);
     await page.locator('header .lang a[data-lang="en"]').click();
     await expect(page).toHaveURL(`${origin}/${path}`);
   });

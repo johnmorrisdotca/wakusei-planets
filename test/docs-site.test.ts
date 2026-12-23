@@ -24,7 +24,7 @@ const pkg = JSON.parse(read("package.json")) as { description: string; scripts: 
 
 const RECORDED = {
   version: "2026-11-29-tabs-parts",
-  "e2e/docs-site.demo.mjs": "c4f5b126506632dcc76879e38275fb803ebaa185febe181d1ced89b766d6ec75",
+  "e2e/docs-site.demo.mjs": "ee2405f2e4350420491151e77d54e1a2613966e269fa14d304a176c49ca8d350",
 };
 
 test("the generator and its browser test are the recorded files, byte for byte", () => {
