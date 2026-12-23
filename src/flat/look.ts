@@ -91,7 +91,7 @@ const WHO: Readonly<Record<FlatBodyId, string>> = {
   deimos: "USGS",
   ceres: "NASA",
   vesta: "NASA",
-  jupiter: "Nestaeric",
+  jupiter: "NASA / JPL",
   io: "NASA",
   europa: "U.S. Geological Survey",
   ganymede: "USGS",
@@ -113,7 +113,7 @@ const WHO: Readonly<Record<FlatBodyId, string>> = {
 };
 
 /**
- * Whose picture a body's map is, in a few words for one small line: `NASA / USGS` for Mars, `Nestaeric` for Jupiter. The whole credit is `picturesCredit`.
+ * Whose picture a body's map is, in a few words for one small line: `NASA / USGS` for Mars, `NASA / JPL` for Jupiter. The whole credit is `picturesCredit`.
  *
  * @param body - The body.
  * @returns The names.
@@ -128,7 +128,7 @@ const WHO: Readonly<Record<FlatBodyId, string>> = {
 export const creditWho = (body: FlatBodyId): string => WHO[body];
 
 /** The bodies whose picture is CC BY 4.0, as `NOTICE.md` has it (the unit tests hold this to `PICTURE_CREDITS`); every other picture is public domain. */
-const CC_BY: readonly FlatBodyId[] = ["mercury", "jupiter", "saturn", "uranus", "neptune"];
+const CC_BY: readonly FlatBodyId[] = ["mercury", "saturn", "uranus", "neptune"];
 
 /**
  * The licence of a body's picture, in a language, for the credit line: `public domain` (`domaine public` in French) or `CC BY 4.0`.
@@ -141,7 +141,7 @@ const CC_BY: readonly FlatBodyId[] = ["mercury", "jupiter", "saturn", "uranus", 
  * ```ts
  * import { creditLicence } from "@johnmorrisdotca/wakusei-planets/flat";
  *
- * console.log(creditLicence("mars", "en"), "|", creditLicence("mars", "ja"), "|", creditLicence("mars", "fr"), "|", creditLicence("jupiter", "en"));
+ * console.log(creditLicence("mars", "en"), "|", creditLicence("mars", "ja"), "|", creditLicence("mars", "fr"), "|", creditLicence("uranus", "en"));
  * ```
  */
 export function creditLicence(body: FlatBodyId, lang: FlatLang): string {

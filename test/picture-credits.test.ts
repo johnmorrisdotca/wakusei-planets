@@ -7,12 +7,16 @@ import { mercuryTilesCredit, PICTURE_CREDITS, picturesCredit } from "../src/pict
 import { forgetManifests } from "../src/scene/detail.ts";
 import { createPainter, type PaintInfo } from "../src/scene/painter.ts";
 
-test("Jupiter's picture is Nestaeric's, under CC BY 4.0, and the Moon and Mars name no CC BY source", () => {
+test("Jupiter's picture is NASA's and public domain, Uranus's is CC BY 4.0, and the Moon and Mars name no CC BY source", () => {
   const jupiter = picturesCredit(["Jupiter"], "en");
-  assert.match(jupiter, /Nestaeric/);
-  assert.match(jupiter, /CC BY 4.0/);
-  assert.match(jupiter, /Changes made/);
-  assert.match(jupiter, /https:\/\/sketchfab.com\/3d-models\/jupiter-6380860bdb4247b98b30643615c3afab/);
+  assert.match(jupiter, /NASA \/ JPL \/ Space Science Institute/);
+  assert.match(jupiter, /public domain/);
+  assert.doesNotMatch(jupiter, /CC BY|Nestaeric|Changes made/);
+  const uranus = picturesCredit(["Uranus"], "en");
+  assert.match(uranus, /NestaEric/);
+  assert.match(uranus, /CC BY 4.0/);
+  assert.match(uranus, /Changes made/);
+  assert.match(uranus, /https:\/\/sketchfab.com\/3d-models\/uranus-0009a69dbace44608c0bd09af9ba20db/);
   const plain = picturesCredit(["Moon", "Mars"], "en");
   assert.match(plain, /public domain/);
   assert.match(plain, /NASA/);
@@ -47,7 +51,7 @@ test("every picture credit has a French credit, a French change note where it ha
 
 test("every CC BY 4.0 picture names its author and the changes, and a public-domain picture does not", () => {
   const cc = PICTURE_CREDITS.filter((row) => row.licence === "CC BY 4.0").map((row) => row.id);
-  assert.deepEqual(cc, ["mercury", "jupiter", "saturn", "uranus", "neptune", "sun"]);
+  assert.deepEqual(cc, ["mercury", "saturn", "uranus", "neptune", "sun"]);
   for (const id of cc) {
     const line = picturesCredit([id], "en");
     assert.match(line, /CC BY 4.0/, id);
@@ -79,10 +83,15 @@ test("the painter credits the pictures it has made, every picture before that, a
   shaded.dispose();
 
   const jupiter = painter.make(THREE, "Jupiter", { look: "painted" });
-  assert.match(painter.credit.en, /Nestaeric/);
-  assert.doesNotMatch(painter.credit.en, /Shady Tex/);
+  assert.match(painter.credit.en, /NASA \/ JPL \/ Space Science Institute \(public domain\)/);
+  assert.doesNotMatch(painter.credit.en, /Nestaeric|CC BY|Shady Tex/);
   jupiter.dispose();
   assert.equal(painter.credit.en, "", "letting the body go drops its picture");
+
+  const uranus = painter.make(THREE, "Uranus", { look: "painted" });
+  assert.match(painter.credit.en, /NestaEric/);
+  assert.match(painter.credit.en, /CC BY 4.0/);
+  uranus.dispose();
 
   const moon = painter.make(THREE, "Moon", { look: "painted" });
   const mars = painter.make(THREE, "Mars", { look: "painted" });

@@ -250,8 +250,10 @@ test("the words of the look, the key and the credit: both languages, the same ke
   assert.equal(FLAT_WORDS.fr.key, "Légende");
   assert.equal(FLAT_WORDS.en.keyShow, "Show the key to the map");
   assert.equal(say("en", "creditWide", { body: "Mars", who: creditWho("mars"), licence: creditLicence("mars", "en") }), "Mars: NASA / USGS (public domain)");
-  assert.equal(say("ja", "creditShort", { body: "木星", who: creditWho("jupiter") }), "木星：Nestaeric");
+  assert.equal(say("ja", "creditShort", { body: "木星", who: creditWho("jupiter") }), "木星：NASA / JPL");
+  assert.equal(say("ja", "creditShort", { body: "天王星", who: creditWho("uranus") }), "天王星：NestaEric");
   assert.equal(say("fr", "creditWide", { body: "Mars", who: creditWho("mars"), licence: creditLicence("mars", "fr") }), "Mars\u00a0: NASA / USGS (domaine public)");
-  assert.equal(creditLicence("jupiter", "fr"), "CC BY 4.0");
+  assert.equal(creditLicence("jupiter", "fr"), "domaine public");
+  assert.equal(creditLicence("uranus", "fr"), "CC BY 4.0");
   assert.equal(say("ja", "announceMark", { name: "イオ", lat: "北緯1.00°", lon: "東経2.00°" }), "イオ、北緯1.00°、東経2.00°");
 });

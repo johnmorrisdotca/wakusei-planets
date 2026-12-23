@@ -328,7 +328,13 @@ test("the key names every mark drawn now and nothing else, in English and in Jap
   await settled(page);
   const jupiter = await items();
   expect(jupiter.some((text) => text.includes("An orbiter") || text.includes("Footprint") || text.includes("Ground track"))).toBe(false);
-  expect(jupiter.some((text) => text.includes("Nestaeric") && text.includes("CC BY 4.0"))).toBe(true);
+  expect(jupiter.some((text) => text.includes("NASA / JPL / Space Science Institute") && text.includes("public domain"))).toBe(true);
+  expect(jupiter.some((text) => text.includes("Nestaeric") || text.includes("CC BY"))).toBe(false);
+  await setBody(page, "uranus");
+  await settled(page);
+  expect((await items()).some((text) => text.includes("NestaEric") && text.includes("CC BY 4.0"))).toBe(true);
+  await setBody(page, "jupiter");
+  await settled(page);
   // the button folds it, and a screen reader is told
   const toggle = key.locator("button[data-act=key]");
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
@@ -378,11 +384,15 @@ test("the credit is one small line at the map's edge, whole on a wide map, opens
   await expect(credit).toHaveAttribute("aria-expanded", "false");
   expect(await credit.getAttribute("aria-label")).toContain("NASA / Jet Propulsion Lab / USGS");
   // a picture with CC BY 4.0 names its author and its licence in the line
-  await setBody(page, "jupiter");
-  expect((await read()).text).toBe("Jupiter: Nestaeric (CC BY 4.0)");
+  await setBody(page, "uranus");
+  expect((await read()).text).toBe("Uranus: NestaEric (CC BY 4.0)");
   expect(await credit.getAttribute("title")).toContain("sketchfab.com/Nestaeric");
   await flat(page).evaluate((el) => el.setAttribute("lang", "ja"));
-  expect((await read()).text).toBe("木星：Nestaeric（CC BY 4.0）");
+  expect((await read()).text).toBe("天王星：NestaEric（CC BY 4.0）");
+  await setBody(page, "jupiter");
+  expect((await read()).text).toBe("木星：NASA / JPL（パブリックドメイン）");
+  await flat(page).evaluate((el) => el.setAttribute("lang", "en"));
+  expect((await read()).text).toBe("Jupiter: NASA / JPL (public domain)");
 });
 
 test("a picture that cannot be fetched leaves the ground, the grid and the marks, says so, and hides the credit; both looks", async ({ page }) => {

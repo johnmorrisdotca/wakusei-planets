@@ -47,7 +47,7 @@ const pd = (id: BodyId, en: string, ja: string, fr: string): PictureCredit => ({
 
 /**
  * The surface picture of every body that has one, in the order of the table in `NOTICE.md`. A body with no row is drawn from numbers and has no picture to credit.
- * The English of a CC BY 4.0 row is that table's credit column. Jupiter and Uranus keep the authors' own attribution sentences, including the spelling of the name.
+ * The English of a CC BY 4.0 row is that table's credit column. Uranus keeps its author's own attribution sentence, including the spelling of the name.
  *
  * @example
  * ```ts
@@ -68,15 +68,7 @@ export const PICTURE_CREDITS: readonly PictureCredit[] = [
   ),
   pd("venus", "NASA / Jet Propulsion Laboratory, Magellan radar", "NASA / Jet Propulsion Laboratory（マゼランのレーダー画像）", "NASA / Jet Propulsion Laboratory, radar de Magellan"),
   pd("mars", "NASA / Jet Propulsion Lab / USGS", "NASA / Jet Propulsion Lab / USGS", "NASA / Jet Propulsion Lab / USGS"),
-  cc(
-    "jupiter",
-    'This work is based on "Jupiter" (https://sketchfab.com/3d-models/jupiter-6380860bdb4247b98b30643615c3afab) by Nestaeric (https://sketchfab.com/Nestaeric) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)',
-    "Nestaeric（https://sketchfab.com/Nestaeric）による「Jupiter」（https://sketchfab.com/3d-models/jupiter-6380860bdb4247b98b30643615c3afab）をもとにしています。ライセンスは CC-BY-4.0（http://creativecommons.org/licenses/by/4.0/）です",
-    "Cette œuvre est basée sur «\u00a0Jupiter\u00a0» (https://sketchfab.com/3d-models/jupiter-6380860bdb4247b98b30643615c3afab) de Nestaeric (https://sketchfab.com/Nestaeric), sous licence CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-    "The band half of the texture, with the Great Red Spot and turbulent detail, resized to 512, 1024 and 2048.",
-    "大赤斑と細かい乱れのある帯の半分を使い、512、1024、2048に縮小しました。",
-    "La moitié de la texture qui porte les bandes, avec la Grande Tache rouge et les détails turbulents, redimensionnée à 512, 1024 et 2048.",
-  ),
+  pd("jupiter", "NASA / JPL / Space Science Institute", "NASA / JPL / Space Science Institute", "NASA / JPL / Space Science Institute"),
   cc(
     "saturn",
     "Solar System Scope; pole caps by Nestaeric",
@@ -221,7 +213,7 @@ const phrase = (row: PictureCredit, lang: "en" | "ja" | "fr"): string => {
 
 /**
  * The credit line for the surface pictures of the named bodies, in one language. A name is a body id in any case (`Jupiter`, `moon`). A body with no picture is left out.
- * Only the named bodies are credited: Jupiter names Nestaeric and CC BY 4.0, and the Moon and Mars, whose maps are public domain, name no CC BY 4.0 source.
+ * Only the named bodies are credited: Uranus names NestaEric and CC BY 4.0, and the Moon and Mars, whose maps are public domain, name no CC BY 4.0 source.
  * An empty list, or a list of bodies with no pictures, is an empty string.
  *
  * @param bodies - The bodies a page is showing.
@@ -232,7 +224,7 @@ const phrase = (row: PictureCredit, lang: "en" | "ja" | "fr"): string => {
  * ```ts
  * import { picturesCredit } from "@johnmorrisdotca/wakusei-planets";
  *
- * console.log(picturesCredit(["Jupiter"], "en").includes("Nestaeric"));
+ * console.log(picturesCredit(["Uranus"], "en").includes("NestaEric"));
  * console.log(picturesCredit(["Moon", "Mars"], "en").includes("CC BY") === false);
  * ```
  */

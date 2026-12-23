@@ -908,7 +908,7 @@ const POSTER_ARC: Record<PosterHost, readonly BodyId[]> = {
 
 /** The turn that puts the familiar face toward the moons. Jupiter and Saturn look over the pole so the near half of the rings crosses the lower globe and the ring is an ellipse. */
 const POSTER_POSE: Record<PosterHost, { spin: number; tilt: number; pitch?: number }> = {
-  jupiter: { spin: 70, tilt: 14, pitch: 22 },
+  jupiter: { spin: 0, tilt: 14, pitch: 22 },
   saturn: { spin: 30, tilt: 26.73, pitch: 22 },
   uranus: { spin: 10, tilt: 16 },
   neptune: { spin: 20, tilt: 16 },

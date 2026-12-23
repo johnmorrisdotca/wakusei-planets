@@ -26,12 +26,12 @@
     "usage": "Public domain. The Viking mosaic, graded toward a butterscotch ochre. The seasonal frost in Hellas is toned to the basin, and the polar ice stays."
   },
   "jupiter": {
-    "file": "Uv1_jupiter1_diff.png",
-    "page": "https://sketchfab.com/3d-models/jupiter-6380860bdb4247b98b30643615c3afab",
-    "licence": "CC BY 4.0",
-    "credit": "This work is based on \"Jupiter\" (https://sketchfab.com/3d-models/jupiter-6380860bdb4247b98b30643615c3afab) by Nestaeric (https://sketchfab.com/Nestaeric) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-    "artist": "Nestaeric",
-    "usage": "The band half of the texture, which has the Great Red Spot and turbulent detail, resized to 512, 1024 and 2048. The polar caps are not folded in yet."
+    "file": "Jupiter Cylindrical Map - Dec 2000 PIA07782.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jupiter_Cylindrical_Map_-_Dec_2000_PIA07782.jpg",
+    "licence": "Public domain",
+    "credit": "http://photojournal.jpl.nasa.gov/catalog/PIA07782 ( image link )",
+    "artist": "NASA/JPL/Space Science Institute",
+    "usage": "Public domain"
   },
   "saturn": {
     "file": "2k_saturn.jpg",

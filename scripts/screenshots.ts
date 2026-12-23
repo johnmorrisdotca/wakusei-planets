@@ -27,7 +27,7 @@ async function stage(page: Page, bodies: [string, number][]): Promise<Buffer> {
     row.style.cssText = "display:flex;align-items:center;gap:12px;padding:8px;width:max-content";
     for (const [body, size] of bodies) {
       const one = document.createElement("wakusei-body");
-      for (const [name, value] of Object.entries({ body, look: "realistic", size: String(size), live: "off", labels: "off" })) one.setAttribute(name, value);
+      for (const [name, value] of Object.entries({ body, look: "realistic", size: String(size), live: "off", labels: "off", "texture-base": "textures/" })) one.setAttribute(name, value);
       one.style.cssText = `display:block;width:${size}px;height:${size}px;background:transparent`;
       row.append(one);
     }
@@ -94,7 +94,7 @@ try {
   }
   // the code builder, the embed frame and the documentation site (`pnpm docs:site` first)
   const pages: [string, { width: number; height: number }, string, string][] = [
-    ["builder-desk", { width: 1280, height: 1000 }, "builder.html", 'html[data-ready="true"]'],
+    ["builder-desk", { width: 1280, height: 1150 }, "builder.html", 'html[data-ready="true"]'],
     ["embed-frame", { width: 600, height: 600 }, "embed.html?body=jupiter&look=line&time=2026-11-02T12:00Z&moons=1", "wakusei-body"],
     ["docs-site", { width: 1200, height: 800 }, "docs/index.html", "main, body"],
   ];

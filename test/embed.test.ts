@@ -145,9 +145,11 @@ test("there is a snippet for every kind, and the credit names what is used", () 
   assert.doesNotMatch(embedCredit({ body: "mars", look: "illustrated" }), /public domain/);
   assert.match(embedCredit({ body: "earth", look: "painted" }), /Blue Marble/);
   assert.doesNotMatch(embedCredit({ body: "mars", look: "painted" }), /CC BY/);
-  assert.match(embedCredit({ body: "jupiter", look: "painted" }), /Nestaeric/);
-  assert.match(embedCredit({ body: "jupiter", look: "painted" }), /CC BY 4.0/);
-  assert.match(embedCredit({ body: "jupiter", look: "painted" }), /Changes made/);
+  assert.match(embedCredit({ body: "jupiter", look: "painted" }), /NASA \/ JPL \/ Space Science Institute \(public domain\)/);
+  assert.doesNotMatch(embedCredit({ body: "jupiter", look: "painted" }), /CC BY|Nestaeric|Changes made/);
+  assert.match(embedCredit({ body: "uranus", look: "painted" }), /NestaEric/);
+  assert.match(embedCredit({ body: "uranus", look: "painted" }), /CC BY 4.0/);
+  assert.match(embedCredit({ body: "uranus", look: "painted" }), /Changes made/);
   assert.match(embedCredit({ body: "mercury", look: "realistic" }), /Shady Tex/);
 });
 
