@@ -349,6 +349,8 @@ The code is MIT-licensed: see [LICENSE](LICENSE). Some pictures are CC BY 4.0 (S
 
 MIT ライセンスです。[LICENSE](LICENSE) をご覧ください。コードは MIT です。画像の一部は CC BY 4.0（Solar System Scope。天王星の地図と土星の極は Nestaeric）で、残りは NASA、USGS、JPL のパブリックドメインの画像です。各ファイルの出典は [NOTICE.md](NOTICE.md) にあります。
 
+<a name="the-name"></a>
+
 ## The name / 名前の由来
 
 Wakusei (惑星, わくせい) is Japanese for a planet.
