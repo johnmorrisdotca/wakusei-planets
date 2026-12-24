@@ -148,7 +148,7 @@ export const WORDS: Record<"en" | "ja", Record<string, string>> = {
     sp_near_sky: "Angle in Earth's sky",
     sp_near_target: "Near {name}",
     sp_near_date: "At {date}",
-    sp_near_earth: "Sky angles are measured from Earth. Distances are for {date}.",
+    sp_near_earth: "Sky angles are measured from Earth. Distances are for {date}",
     sp_near_window: "The next {days} days from {date}, within 5° in Earth's sky.",
     sp_near_pair: "{a} and {b}",
     sp_near_highlight: "Highlighted {a} and {b}.",
