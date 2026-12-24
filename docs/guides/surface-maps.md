@@ -2,7 +2,7 @@
 title: Surface maps
 section: how-to
 order: 20
-description: The sources of the surface maps, how much spacecraft saw, and where the maps use painted detail or a plain fill.
+description: Where the surface maps come from, how much of each body spacecraft saw, and where the maps use painted detail or a plain fill.
 ---
 
 [日本語](ja/surface-maps.md)
@@ -11,7 +11,7 @@ The `realistic` and `painted` looks use the same surface maps. Each row describe
 
 ## Where the detail comes from
 
-Sharp photographed terrain supplies the visible features. In blurred areas of the newer moon maps, the broad light and dark pattern and colour from the spacecraft images are kept where available. Fine detail there, and terrain in gaps where there are no images, are painted with an image model to continue the photographed ground, and are not observed. Some gaps instead fade to a plain tone based on nearby ground. The rows below say where each treatment was used.
+Sharp photographed terrain provides the visible features. In blurred areas of the newer moon maps, the broad light and dark patterns and colours from the spacecraft images are kept where possible. The fine detail there, and the terrain in gaps with no images, were painted with an image model to continue the photographed ground; none of it was observed. Some gaps instead fade to a plain tone based on the surrounding ground. The table says which treatment each map uses.
 
 | Body | Mission and source map | Photographed coverage | Processing and reconstruction | Credit |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Sharp photographed terrain supplies the visible features. In blurred areas of th
 | Moon | Lunar Reconnaissance Orbiter Wide Angle Camera, [NASA CGI Moon Kit colour map](https://svs.gsfc.nasa.gov/4720/) | Global map with filled poles. The source record gives no area figure. | Uses the colour mosaic with the Moon Kit’s pole fill. Close polar views light local slopes with [LOLA altimetry](close-zoom.md). | NASA Scientific Visualization Studio (Ernie Wright, Noah Petro) / LROC. Polar elevations from the LOLA Team (NASA/GSFC), via NASA PDS. |
 | Mars | Viking Orbiter, [colour Mars Digital Image Mosaic 2.1](https://commons.wikimedia.org/wiki/File:Mars_Viking_MDIM21_ClrMosaic_1km.jpg) | Global mosaic. The finer mosaic has polar gaps. | The colour is graded toward ochre. Seasonal frost in Hellas is toned to the basin and the polar ice is kept. | NASA / JPL / USGS |
 | Phobos | Viking Orbiter, [Phobos Viking Global Mosaic, 5 m](https://astrogeology.usgs.gov/search/map/phobos_viking_global_mosaic_5m) | Global brightness mosaic. The source record gives no area figure. | Tinted to the body’s colour and aligned with Gaskell’s shape model. | P. Stooke / USGS Astrogeology / DLR / NASA / JPL |
-| Deimos | Viking Orbiter, [Deimos Global Mosaic, VIKING layer](https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/deimos_simp_cyl.map&request=GetCapabilities&service=WMS) | Global brightness mosaic. The source record gives no area figure. | Tinted to the body’s colour. The source files leave its longitude tie to the shape model uncertain. | P. Stooke / USGS Astrogeology / NASA / JPL |
+| Deimos | Viking Orbiter, [Deimos Global Mosaic, VIKING layer](https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/deimos_simp_cyl.map&request=GetCapabilities&service=WMS) | Global brightness mosaic. The source record gives no area figure. | Tinted to the body’s colour. The source files do not settle how its longitudes line up with the shape model. | P. Stooke / USGS Astrogeology / NASA / JPL |
 | Vesta | Dawn Framing Camera, [USGS Gazetteer Vesta photomap](https://commons.wikimedia.org/wiki/File:Vesta_map_for_GeoHack.png) | Global mosaic except the north in shadow, about 7.5% of the map height. | The grey is warmed slightly. The north fades to a plain tone a little darker than the mapped ground. | NASA / JPL-Caltech / UCLA / MPS / DLR / IDA. Hosted by USGS Astrogeology. |
 | Ceres | Dawn FC2, [October 2015 global mosaic and north and south HAMO polar mosaics](https://dawngis.dlr.de/data/Ceres/mosaic_ceres.php) | The maps used cover all but about 0.34% of Ceres’s surface, a small south-cap gap. Dawn imaged this cap later. | The polar mosaics are reprojected and their tones matched to the released middle band. The small gap fades to the mean tone of nearby measured ground. | NASA / JPL-Caltech / UCLA / MPS / DLR / IDA (Roatsch et al.) |
 | Jupiter | Cassini, [NASA cylindrical map PIA07782](https://commons.wikimedia.org/wiki/File:Jupiter_Cylindrical_Map_-_Dec_2000_PIA07782.jpg) | Global cylindrical map from December 2000 images. The source record gives no area figure. | The source map is resized for display. | NASA / JPL / Space Science Institute |

@@ -2,10 +2,10 @@
 title: The top-down plan
 section: how-to
 order: 21
-description: A small plan of the solar system from above, or of one planet's moons from above its pole, with one body marked, for any date. SVG with no WebGL, light enough for an inset, with distances squeezed by a logarithm or to scale.
+description: A small top-down plan of the solar system, or of a planet's moons seen from above its pole, with one body marked, for any date. It is SVG without WebGL, light enough for an inset, with distances to scale or compressed logarithmically.
 ---
 
-`<wakusei-plan>` is a map you look down on: a drawing of where the planets are round the Sun, or where one planet's moons are round it, with the body you are looking at marked. It is the "where am I" inset that sits beside a 3D view. It is SVG, with no WebGL and no three.js, and it is made to be read at 200 to 280 pixels across. Its positions are the package's own (the same models as [the space view](space-view.md)) for the moment you give it.
+`<wakusei-plan>` is a top-down map showing where the planets are around the Sun, or where one planet's moons are around it, with the body you are looking at marked. It works as a "where am I" inset beside a 3D view. It is SVG, with no WebGL or three.js, designed to be readable at 200 to 280 pixels across. Positions come from the package's own models (the same as [the space view](space-view.md)) for the time you give.
 
 ```html
 <!doctype html>
@@ -27,19 +27,19 @@ The first plan is the solar system seen from above the ecliptic's north pole, wi
 
 ## The two plans
 
-**The solar system** (`system="sun"`, the default). The Sun is at the middle and the eight planets and Pluto go round it anticlockwise, as seen from above the ecliptic's north pole. Each planet is a dot at its place for the `time`, with its orbit as a line. The body in `mark` has a ring, its name in bold and its orbit in the accent colour. A body that is not one of these nine joins the plan when it is marked: a dwarf planet (Ceres, Eris, Sedna), a minor body (Halley's comet, Chiron) or a spacecraft from [`/spacecraft`](spacecraft.md) such as `voyager1`. A moon in `mark` marks its planet, so a page that follows the body in a 3D view can hand the same id to both.
+**The solar system** (`system="sun"`, the default). The Sun is in the middle, and the eight planets and Pluto orbit it anticlockwise, as seen from above the ecliptic's north pole. Each planet is a dot at its position for `time`, with its orbit drawn as a line. The body named in `mark` gets a ring, a bold name and an accent-coloured orbit. A body outside these nine is added when you mark it: a dwarf planet (Ceres, Eris, Sedna), a minor body (Halley's comet, Chiron) or a spacecraft from [`/spacecraft`](spacecraft.md) such as `voyager1`. Marking a moon marks its planet, so a page that follows the body in a 3D view can pass the same id to both.
 
-**Several craft marked.** `marks` (the attribute, ids separated by commas or spaces, or the property `plan.marks`, a list) marks more bodies beside `mark`, each ringed and named like it: the favourites among the craft, say. A craft's path is fetched the first time it is marked, and an id that names nothing marks nothing. The screen-reader label names every body marked ("The solar system from above, Voyager 1, Voyager 2 marked"). `planAt(time, { mark, marks, extras })` takes the same list, and `plan.marks` says which were marked, `mark` first. The solar-system plan only: a moon system has the one mark.
+**Several marked bodies.** `marks` (an attribute with ids separated by commas or spaces, or the list property `plan.marks`) marks more bodies in addition to `mark`, each with a ring and a name, for example your favourite spacecraft. A craft's path is fetched the first time it is marked, and an unknown id marks nothing. The screen-reader label names every marked body ("The solar system from above, Voyager 1, Voyager 2 marked"). `planAt(time, { mark, marks, extras })` takes the same list, and `plan.marks` reports what was marked, with `mark` first. This applies to the solar system plan only; a moon system has a single mark.
 
-**One planet's moons** (`system="jupiter"`, or any planet or dwarf planet that has moons: `earth`, `mars`, `jupiter`, `saturn`, `uranus`, `neptune`, `pluto`, `orcus`, `haumea`, `eris`). The planet is at the middle and each moon goes round it, seen from above the planet's north pole (the IAU pole), so what you see is the sense of a moon's turn about that pole. The moons of the Earth, Mars, Jupiter and Saturn go anticlockwise. Uranus spins backward about its IAU north pole (its axis is tilted 98 degrees), and its moons go round the way it spins, so they go clockwise in this view; so does Triton, which goes against Neptune's spin, and so do Orcus's Vanth and Haumea's two moons. A test holds the sense of every moon. `mark` is a moon, or the planet; a moon of another planet marks nothing.
+**One planet's moons** (`system="jupiter"`, or any planet or dwarf planet with moons: `earth`, `mars`, `jupiter`, `saturn`, `uranus`, `neptune`, `pluto`, `orcus`, `haumea`, `eris`). The planet is in the middle with its moons around it, seen from above the planet's north pole (the IAU pole), so you see the direction each moon orbits about that pole. The moons of the Earth, Mars, Jupiter and Saturn orbit anticlockwise. Uranus spins backwards relative to its IAU north pole (its axis is tilted 98 degrees), and its moons orbit in the direction it spins, so they appear clockwise here. So does Triton, which orbits against Neptune's spin, as do Orcus's Vanth and Haumea's two moons. A test checks the orbit direction of every moon. `mark` can be a moon or the planet; a moon of another planet marks nothing.
 
-## The attributes
+## Attributes
 
 | Attribute | What it does |
 |---|---|
 | `system` | `sun` (the default), or a planet or dwarf planet with moons |
 | `mark` | the body the plan is about, in any case: `mars`, `ceres`, `halley`, `io`, `voyager1` |
-| `time` | an ISO date or milliseconds since 1970 (a bare number is always milliseconds: `2026` is two seconds into 1970, not a year). Left out or `now`, it is the moment the plan is first drawn, and it then stands still: set `time` again to move it |
+| `time` | an ISO date or milliseconds since 1970 (a bare number is always milliseconds: `2026` is two seconds into 1970, not a year). If omitted or `now`, the plan uses the time it is first drawn and does not advance: set `time` again to move it |
 | `spacing` | `squeezed` (the default) or `true` |
 | `names` | `off` hides every name but the marked body's |
 | `lang` | `en` or `ja`; the page's `lang` when left out |
@@ -50,12 +50,12 @@ The element also has a `time` property (a number or `"now"`), a `plan` property 
 
 ## Squeezed and to scale
 
-The solar system is mostly empty: Neptune is 78 times as far from the Sun as Mercury. To scale at 240 pixels, Mercury, Venus, the Earth and Mars would all sit within 4 pixels of the Sun. So the plan has two spacings, and says which it is using on the line at its foot.
+The solar system is mostly empty: Neptune is 78 times as far from the Sun as Mercury is. To scale at 240 pixels, Mercury, Venus, the Earth and Mars would all be within 4 pixels of the Sun. The plan therefore offers two spacings, and the line at the bottom says which one is in use.
 
-- **Squeezed (the default).** A body goes at the logarithm of its distance: `ln(1 + d / inner) / ln(1 + edge / inner)`, with `inner` 0.1 au in the solar system and one planet radius in a moon system. Every planet gets room, the inner ones a good deal and the outer ones a little, and the order is the order of distance. The orbit lines are squeezed the same way (each point of an orbit is moved along its line from the middle), so a squeezed orbit is a distorted ellipse, never a circle drawn in its place. Distances are not proportional: read the order and the directions, not the gaps.
-- **To scale** (`spacing="true"`). A body goes at its distance divided by the distance at the edge. The gaps are true and the inner planets crowd the middle.
+- **Squeezed (the default).** Bodies are placed by the logarithm of their distance: `ln(1 + d / inner) / ln(1 + edge / inner)`, where `inner` is 0.1 au in the solar system and one planet radius in a moon system. Every planet gets room, the inner ones more and the outer ones less, and they stay in order of distance. Orbit lines are compressed the same way (each point moves along its line from the centre), so an orbit appears as a distorted ellipse rather than being replaced by a circle. Distances are not proportional: trust the order and directions, not the gaps.
+- **To scale** (`spacing="true"`). A body is placed at its distance divided by the distance at the edge. The gaps are true, and the inner planets crowd the middle.
 
-Where each planet falls on a plan with the edge at 50 au, as a share of the way from the middle to the edge:
+The position of each planet on a plan with its edge at 50 au, as a fraction of the way from the centre to the edge:
 
 | Body | Distance (au) | Squeezed | To scale |
 |---|---|---|---|
@@ -69,15 +69,15 @@ Where each planet falls on a plan with the edge at 50 au, as a share of the way 
 | Neptune | 30.1 | 92 per cent | 60 per cent |
 | Pluto (mean) | 39.5 | 96 per cent | 79 per cent |
 
-**The edge.** In the solar system the edge is the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that holds every dot: 50 au for the eight planets and Pluto, 100 for Sedna or Eris, 200 for Voyager 1. It moves in whole steps, so the planets keep their places while you mark one body after another. A body beyond 2,000 au is held on the edge. An orbit that goes beyond the edge is cut by it. In a moon system the edge is 8 per cent past the furthest point of the furthest moon, so Jupiter's plan reaches 28.7 Jupiter radii and Neptune's 421 (Nereid goes that far).
+**The edge.** In the solar system, the edge is the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that contains every dot: 50 au for the eight planets and Pluto, 100 for Sedna or Eris, 200 for Voyager 1. It changes only in these steps, so the planets stay put as you mark one body after another. A body beyond 2,000 au is drawn on the edge, and orbits that go past the edge are clipped. In a moon system, the edge is 8 per cent beyond the furthest point of the furthest moon's orbit, so Jupiter's plan reaches 28.7 Jupiter radii and Neptune's 421 (that is how far Nereid goes).
 
-## It draws only when something changes
+## Redrawing only on changes
 
-The element has no timer and no animation. It draws once when it first has a size and is in view, and again when `system`, `mark`, `time`, `spacing`, `names`, `lang`, `size` or `theme` changes, or the page's `lang` changes when it has none of its own. Writing the value an attribute already has changes nothing. Many changes in one go make one draw. While the element is out of sight (scrolled away, or in a closed tab) it does not draw: the latest change is drawn when it is seen again. A page that runs time sets `time` as often as it likes, at the rate it likes; each set costs one small SVG (about 15 kB of text) and the work of placing the bodies, about a millisecond. The orbit lines are cut once a year of plan time in the solar system and once a week for moons, a difference of less than a pixel, and are kept, so a day-by-day clock does not recompute them.
+The element has no timer or animation. It draws once when it first has a size and is in view, and again when `system`, `mark`, `time`, `spacing`, `names`, `lang`, `size` or `theme` changes, or the page's `lang` changes if the element has none of its own. Setting an attribute to its current value does nothing, and several changes made at once cause one redraw. While the element is out of view (scrolled away or in a closed tab), it does not draw; the latest state is drawn when it becomes visible. A page that animates time can set `time` as often as it likes: each update costs one small SVG (about 15 kB of text) plus about a millisecond to position the bodies. Orbit lines are recalculated once per year of plan time in the solar system and once per week for moons (a difference of under a pixel) and then cached, so stepping the clock day by day does not recompute them.
 
-## Pressing a dot
+## Clicking a dot
 
-A press on a dot sends `wakusei-plan-pick` from the element, with `detail: { id, kind }` (`kind` is `planet`, `moon`, `dwarf-planet`, `comet`, `star` for the Sun, and so on). The plan does not change its own mark: the page decides, and sets `mark`. Each dot is a button with the body's name for a screen reader and can be reached with Tab; Enter or Space presses it, and the focus stays on the dot when the plan draws again.
+Clicking a dot fires `wakusei-plan-pick` on the element, with `detail: { id, kind }` (`kind` is `planet`, `moon`, `dwarf-planet`, `comet`, `star` for the Sun, and so on). The plan does not change its own mark; your page decides whether to set `mark`. Each dot is a button labelled with the body's name for screen readers. It can be reached with Tab and pressed with Enter or Space, and keeps focus when the plan redraws.
 
 ```ts no-run
 import type { WakuseiPlan } from "@johnmorrisdotca/wakusei-planets/plan/element";
@@ -88,17 +88,17 @@ plan.addEventListener("wakusei-plan-pick", (event) => plan.setAttribute("mark", 
 
 ## Light, dark and language
 
-The colours follow the page's `color-scheme`, which is how the family's theme switch works: a page with `data-theme="dark"` gets the dark plan with no code of your own, and `theme="light"` or `theme="dark"` on the element forces one. The plan has its own paper (`--wakusei-plan-bg`), so it reads the same on a light page, a dark page or a coloured panel. Set `--wakusei-plan-ink`, `-muted`, `-line`, `-sun`, `-dot` or `-mark` to use your own colours. Names are each body's own name in the package's facts, in English or Japanese, and the scale line and the label for a screen reader are in the same language.
+The colours follow the page's `color-scheme`, which is how the family's theme switch works, so a page with `data-theme="dark"` gets the dark plan without extra code. `theme="light"` or `theme="dark"` on the element forces one. The plan has its own background (`--wakusei-plan-bg`), so it looks the same on a light page, a dark page or a coloured panel. Set `--wakusei-plan-ink`, `-muted`, `-line`, `-sun`, `-dot` or `-mark` to use your own colours. Body names, the scale line and the screen-reader label are in English or Japanese.
 
-Names are chosen so that none overlap: the marked body's first, then the Sun, planets, dwarf planets and the rest, and a name that would cover a surer one is left out. With `names="off"` only the marked body is named.
+Names are placed so that none overlap. The marked body's name has priority, followed by the Sun, planets, dwarf planets and the rest; a name that would cover a higher-priority one is omitted. With `names="off"`, only the marked body is named.
 
-## What is exact and what is not
+## What is exact and what is approximate
 
-The dots are exact: each is the package's own position for the moment (VSOP87B for the planets, a fitted table for Pluto, the moon theories for moons; see [accuracy](accuracy.md)), with no allowance for the time light takes to arrive. The other dwarf planets and the minor bodies (Ceres, Eris, Sedna, Halley, Chiron) come from the osculating elements of one epoch, good for years either side of it, unless their fitted tables are loaded: `<wakusei-plan>` loads the table of a body when it is first marked, and for `planAt` you import `@johnmorrisdotca/wakusei-planets/tables` (or `/tables/ceres`, `/tables/dwarfs`, `/tables/minor`) yourself. A spacecraft's path is fetched when the craft is first marked, and each craft is fetched once. A dot reached with the keyboard shows a focus ring, and each dot is a target 24 pixels across. They are drawn at one size, not to scale, so a dot says nothing about how big a body is. The plan is a flat view from above: a body that is well above or below the plane of the ecliptic (Pluto, Sedna, a spacecraft) is drawn where it is above that plane, and its distance is its distance in that plane. A spacecraft is drawn only while the moment is inside the record of its path.
+Each dot is at the package's own position for the moment (VSOP87B for the planets, a fitted table for Pluto, the moon theories for moons; see [accuracy](accuracy.md)), without a correction for light travel time. Other dwarf planets and minor bodies (Ceres, Eris, Sedna, Halley, Chiron) use osculating elements from one epoch, good for a few years either side, unless their fitted tables are loaded. `<wakusei-plan>` loads a body's table when it is first marked; for `planAt`, import `@johnmorrisdotca/wakusei-planets/tables` (or `/tables/ceres`, `/tables/dwarfs`, `/tables/minor`) yourself. Each spacecraft's path is fetched once, when the craft is first marked. A dot focused with the keyboard shows a focus ring, and each dot's target is 24 pixels across. All dots are the same size, so they say nothing about the size of a body. The plan is a flat view from above, so a body well above or below the ecliptic (Pluto, Sedna, a spacecraft) is drawn at its projection onto the plane, and its distance is the distance within that plane. A spacecraft is drawn only while the time is within the record of its path.
 
 ## Without a browser
 
-The pure side is `@johnmorrisdotca/wakusei-planets/plan`: `planAt` works out the plan, `planSvg` draws it as SVG text (for a README, a server or a print), `planText` and `planName` give the words, and `planRadius` and `planSunExtent` are the spacing. It runs in Node and anywhere else.
+The pure module is `@johnmorrisdotca/wakusei-planets/plan`: `planAt` computes the plan, `planSvg` renders it as SVG text (for a README, a server or printing), `planText` and `planName` provide the words, and `planRadius` and `planSunExtent` handle spacing. It runs in Node and anywhere else.
 
 ```js
 import { planAt, planSvg } from "@johnmorrisdotca/wakusei-planets/plan";

@@ -2,7 +2,7 @@
 title: Element, data and API
 section: how-to
 order: 38
-description: The element's attributes, the data, outside data, the API, more examples and how the package stays light.
+description: The element's attributes, the data, external data sources, the API, more examples and how the package stays light.
 ---
 
 [日本語](ja/reference.md)
@@ -14,7 +14,7 @@ description: The element's attributes, the data, outside data, the API, more exa
 | `body` | The body's name. | `earth` |
 | `look` | `line`, `realistic` or `painted`. | `line` |
 | `size` | The width in pixels. | `320` |
-| `time` | `now` or an ISO date: the body as the Earth sees it then. Left out, a portrait. | portrait |
+| `time` | `now` or an ISO date: shows the body as seen from the Earth at that time. Without it, the body is shown as a portrait. | portrait |
 | `moons` | Show a planet's major moons with bare `moons` or `moons="major"`. Set `"all"` to add the smaller moons with catalogue orbits. | off |
 | `moon-orbits` | Set `"off"` to hide the planet view's moon paths. | on |
 | `moon-status`, `moon-size-class`, `moon-group`, `moon-direction`, `moon-discovered` | Filter the moons shown, as described in the [catalogue guide](moon-catalogue.md#filtering-the-catalogue). | all in the selected mode |
@@ -25,17 +25,17 @@ description: The element's attributes, the data, outside data, the API, more exa
 | `live` | `always`, `hover` or `off`: when a shaded body takes the page's one WebGL context. | `always` |
 | `lang` | `en`, `ja` or `fr` for names and labels. | `en` |
 
-The pure side has no DOM: `BODIES`, `apparent(id, time)`, `system(planet, time)`, `orbitPath`, `portrait` and `lineSvg(id, options)`.
+The pure module needs no DOM: `BODIES`, `apparent(id, time)`, `system(planet, time)`, `orbitPath`, `portrait` and `lineSvg(id, options)`.
 
 ## The data
 
-Sizes, flattening, poles and rotation are the IAU's and NASA's; Mercury to Neptune are VSOP87B, cut down, and Pluto is a table fitted to Horizons; the Moon's are the lunar solution ELP2000-82B cut down; Jupiter's four big moons use L1.2 and eight Saturnian moons including Hyperion use TASS1.7 when their optional tables are loaded, and the others are fitted to JPL Horizons' positions, and every body is tested against Horizons ([accuracy](accuracy.md)). Nothing is fetched at run time by the line and shaded looks, which use no pictures. See [NOTICE.md](../../NOTICE.md).
+Sizes, flattening, poles and rotation come from the IAU and NASA. Positions for Mercury to Neptune use a truncated VSOP87B, Pluto uses a table fitted to Horizons, and the Moon uses a truncated version of the ELP2000-82B lunar theory. With their optional tables loaded, Jupiter's four large moons use L1.2 and eight of Saturn's moons, including Hyperion, use TASS1.7; the other moons are fitted to positions from JPL Horizons. Every body is tested against Horizons ([accuracy](accuracy.md)). The line and shaded looks use no pictures and fetch nothing at run time. See [NOTICE.md](../../NOTICE.md).
 
-The same data comes as files for other languages: every release attaches CSV and Parquet tables of the bodies, their orbital elements, the spacecraft and their events, each with a schema, the data licence and checksums, for pandas, polars, R or Rust ([data files](data-files.md)). [Serve it yourself](serve-it-yourself.md) is a small Node server that answers a body's facts, its position on a date and the distance between two bodies; we host nothing, you run it.
+The same data is available as files for other languages. Every release attaches CSV and Parquet tables of the bodies, their orbital elements, and the spacecraft and their events, each with a schema, the data licence and checksums, for use with pandas, polars, R or Rust ([data files](data-files.md)). [Serve it yourself](serve-it-yourself.md) describes a small Node server that returns a body's facts, its position on a date and the distance between two bodies. The project hosts no server; you run it.
 
 ### Find bodies and missions by kind
 
-`TAGS` gives each kind's ID, labels and search words in English, Japanese and French, and its Japanese reading. Catalogue rows carry sorted `tags` with their broader kinds included. For example, Uranus has both `ice-giant` and `planet`. The space view's search box also accepts kinds.
+`TAGS` gives each kind's id, its labels and search words in English, Japanese and French, and its Japanese reading. Catalogue rows have a sorted `tags` list that includes the broader kinds; Uranus, for example, has both `ice-giant` and `planet`. The space view's search box also accepts kinds.
 
 ```ts
 import { findBodies } from "@johnmorrisdotca/wakusei-planets/space";
@@ -48,11 +48,11 @@ console.log(moonCatalogueFacets("", { host: "saturn" }).tags["irregular-moon"]);
 console.log(findSpacecraft("outer solar system flyby probes"));
 ```
 
-`findAsteroids`, `findComets` and `findLandingSites` are available from `/asteroids`, `/comets` and `/landing-sites`. Pass `tag` with one ID or a list of IDs to match any of them. Combine it with the catalogue's other filters, such as a moon's host or discovery year. The exact lookups, such as `findBody` and `findCatalogueMoon`, still resolve individual names and codes. The body and spacecraft data files carry the same tag IDs.
+`findAsteroids`, `findComets` and `findLandingSites` are exported from `/asteroids`, `/comets` and `/landing-sites`. Pass `tag` with one id or a list of ids to match any of them, and combine it with a catalogue's other filters, such as a moon's host or discovery year. Exact lookups such as `findBody` and `findCatalogueMoon` still resolve individual names and codes. The body and spacecraft data files use the same tag ids.
 
-## Outside data
+## External data
 
-The package draws; you bring the data. `@johnmorrisdotca/wakusei-planets/door` takes a finer map of a body, or a list of small bodies, as a **source**: a small object that carries its own licence and credit, so the page can always say whose data is on the screen. Without a source the package draws exactly what it did before, from its own pictures, tiles and series. A source of yours may be non-commercial or share-alike; the credit line says so beside the licence, and the package never bundles one.
+The package does the drawing and you can supply data. `@johnmorrisdotca/wakusei-planets/door` accepts a more detailed map of a body, or a list of small bodies, as a **source**: a small object that carries its own licence and credit, so the page can always show whose data is on screen. Without sources, the package draws exactly as before, from its own pictures, tiles and series. Your source may be non-commercial or share-alike; the credit line shows this beside the licence, and the package never bundles such data.
 
 ```js
 import { createSourceBook, creditLine, smallBodyAt } from "@johnmorrisdotca/wakusei-planets/door";
@@ -89,7 +89,12 @@ book.enableSource("my-rocks", false);
 console.log(`${book.smallBodies().length} small bodies with the source off`);
 ```
 
-`<wakusei-space>` draws small bodies as points in one instanced draw, and `<wakusei-body>` and `<wakusei-space>` both take a map of a body to lay over its own picture. Both have `sources` and `addSource(source)`, which checks the source at once and returns the way to remove it, `removeSource(id)`, `enableSource(id, false)` and the attribute `data="own"` to switch outside sources off (their loads abort and their tiles are freed), and `credits()` with the event `wakusei-creditschange` for the credit line.
+`<wakusei-space>` draws small bodies as points in a single instanced draw call, and both `<wakusei-body>` and `<wakusei-space>` can lay a map of a body over its own picture. Both elements provide:
+
+- `sources`, and `addSource(source)`, which validates the source immediately and returns a function that removes it.
+- `removeSource(id)` and `enableSource(id, false)`.
+- The attribute `data="own"`, which turns off all external sources (aborting their loads and freeing their tiles).
+- `credits()` and the `wakusei-creditschange` event, for the credit line.
 
 ```js no-run
 import { creditLine, tilesSource } from "@johnmorrisdotca/wakusei-planets/door";
@@ -101,28 +106,28 @@ space.addSource(tilesSource("/my-tiles/")); // what tiles="/my-tiles/" means
 space.addEventListener("wakusei-creditschange", () => console.log(creditLine(space.credits(), "en")));
 ```
 
-The tiles of every body share one 48 MB budget, six loads at a time for a source, and nothing is sent at rest. `OWN_SOURCES` and `ownCredit` give the package's own credits, `mapKeys` helps a source of your own name the tiles of a place, and `readSmallBodies` and `smallBodyAt` read a list of small bodies and say where one is on a date. The [guide](data-door.md) has the shapes and the rules.
+The tiles for all bodies share a 48 MB budget, with six loads at a time per source, and nothing is requested while the view is at rest. `OWN_SOURCES` and `ownCredit` give the package's own credits, `mapKeys` helps your source name the tiles of a place, and `readSmallBodies` and `smallBodyAt` read a list of small bodies and give a body's position on a date. The [guide](data-door.md) describes the data formats and rules.
 
 ## API
 
-The reference is a site, made from the source's own doc comments: every export has a summary, its parameters, what it returns and an example that runs when the site is built. [Open the reference](https://johnmorrisdotca.github.io/wakusei-planets/docs/).
+The reference site is generated from the source's doc comments. Every export has a summary, its parameters, its return value and an example that runs when the site is built. [Open the reference](https://johnmorrisdotca.github.io/wakusei-planets/docs/).
 
-| Entry point | What it gives |
+| Entry point | What it provides |
 | --- | --- |
-| `@johnmorrisdotca/wakusei-planets` | The pure side: `BODIES`, `apparent`, `system`, `orbitPath`, `portrait`, `lineSvg`, `embedCode`, `lineupCode`, `lineupBodies`, `starLook`, `starLineSvg`. No browser. |
+| `@johnmorrisdotca/wakusei-planets` | The pure module: `BODIES`, `apparent`, `system`, `orbitPath`, `portrait`, `lineSvg`, `embedCode`, `lineupCode`, `lineupBodies`, `starLook`, `starLineSvg`. No browser. |
 | `.../element` | `<wakusei-body>`; three.js is loaded only for a shaded look. |
 | `.../portrait` | `<wakusei-portrait>`: many bodies in one scene. The scene model (`addBody`, `layoutPortrait`, `encodeScene`, `decodeScene`) is in the main entry. |
 | `.../space` | Where the Sun, the Moon and the planets are for a date, in two scales, and where a camera riding along looks: `frameAt`, `createTrack`, `placeSun`, `placeAround`, `ridePose`. No browser. |
 | `.../space/element` | `<wakusei-space>`: the Earth, the Moon, the Sun and the planets in their places. |
-| `.../flat` | The flat maps' pure side: `flatSun`, `sunriseLine`, `flatOrbiter`, `shadeNight`, `circleOutline`, `flatTrack`, the line map's `toneMap`, the marks' `readMarks`, the geometry and the words. `.../flat/define` is `<wakusei-flat>`, any planet or moon on a flat map, as a photo or a line map, in a canvas with no WebGL. |
-| `.../flat/system` | The flat solar system's pure side: `systemMarks`, `systemBelts`, `systemOrbit`, `craftPath`, `squeezeAu`, the view and the words. `.../flat/system/define` is `<wakusei-flat-system>`, in a canvas with no WebGL. |
+| `.../flat` | The pure part of the flat maps: `flatSun`, `sunriseLine`, `flatOrbiter`, `shadeNight`, `circleOutline`, `flatTrack`, the line map's `toneMap`, the marks' `readMarks`, the geometry and the words. `.../flat/define` is `<wakusei-flat>`: any planet or moon on a flat map, as a photo or line map, on a canvas without WebGL. |
+| `.../flat/system` | The pure part of the flat solar system: `systemMarks`, `systemBelts`, `systemOrbit`, `craftPath`, `squeezeAu`, the view and the words. `.../flat/system/define` is `<wakusei-flat-system>`, on a canvas without WebGL. |
 | `.../plan` | The top-down plan: `planAt`, `planSvg`, `planText`. `.../plan/element` is `<wakusei-plan>`, in SVG with no WebGL. |
 | `.../moon-pages` | A giant planet's moon pages as numbers: `moonPage`, `MOON_PAGE_HOSTS`, `MOON_PAGE_TIME`. `.../moon-pages/element` is `<wakusei-moon-pages>`, the four tabs. |
 | `.../landing-sites` | The 39 soft landings on the Moon and Mars as plain data: `LANDING_SITES`, `landingSitesOf`, `findLandingSite`, `flagCodeOf`. No browser, no three.js. |
 | `.../nearest` | The bodies nearest to a body on a date (`nearest`, `within`), when two bodies come closest (`closestApproach`, `conjunctions`) and how far apart they are (`distance`, `distanceRange`). No browser. |
-| `.../sheets` | Printable colouring sheets for children: the Sun, the planets and the big moons in thick lines with the real colours and three facts, and all the planets at one scale, in English and Japanese (`kidsSvg`, `kidsSheet`, `kidsFacts`). |
+| `.../sheets` | Printable colouring sheets for children: the Sun, planets and large moons drawn with thick lines, with their real colours and three facts, and all the planets at one scale, in English and Japanese (`kidsSvg`, `kidsSheet`, `kidsFacts`). |
 | `.../look` | What a body needs to be drawn with three.js. |
-| `.../painter` | The bodies as objects for a scene of your own. |
+| `.../painter` | Bodies as objects for your own scene. |
 | `.../all` | Every body's shaded look, at once. |
 | `.../saturn`, `.../jupiter` and the rest | One body's shaded look. `.../moons-jupiter` and its siblings: a planet's moons. |
 
@@ -134,7 +139,7 @@ console.log(Object.keys(pure).sort().join(", "));
 
 ## More examples
 
-The code that puts a body in a page, for any of the ways a page is made:
+The code that puts a body in a page, for each way of building a page:
 
 ```ts
 import { EMBED_KINDS, embedCode } from "@johnmorrisdotca/wakusei-planets";
@@ -142,7 +147,7 @@ import { EMBED_KINDS, embedCode } from "@johnmorrisdotca/wakusei-planets";
 for (const kind of EMBED_KINDS) console.log(kind, embedCode({ body: "mars", look: "line", size: 240 }, kind).split("\n")[0]);
 ```
 
-The moons' places on an orbit, as points for a line you draw yourself:
+Points along a moon's orbit, for drawing a line yourself:
 
 ```ts
 import { orbitPath } from "@johnmorrisdotca/wakusei-planets";
@@ -160,13 +165,13 @@ const moon = apparent("moon", Date.UTC(2026, 10, 24, 14));
 if (moon.illumination < 0.9) throw new Error("the Moon is nearly full on 24 November 2026");
 ```
 
-A page that cannot run script uses an iframe of the embed page:
+A page that cannot run scripts can put the embed page in an iframe:
 
 ```html
 <iframe src="https://johnmorrisdotca.github.io/wakusei-planets/embed.html?body=mars&look=line" title="Mars" width="320" height="320" style="border:0"></iframe>
 ```
 
-A body for your own three.js scene, in the browser:
+A body for your own three.js scene (browser only):
 
 ```ts no-run
 import * as THREE from "three";
@@ -177,14 +182,14 @@ const jupiter = painter.make(THREE, "Jupiter", { look: "realistic", invalidate: 
 scene.add(jupiter.object);
 ```
 
-A body that turns by itself and a moving sky, in HTML:
+In HTML, a body that rotates by itself and one with a moving sky:
 
 ```html
 <wakusei-body body="jupiter" look="line" moons time="now" rate="600" size="360"></wakusei-body>
 <wakusei-body body="venus" look="realistic" time="2026-11-02T12:00:00Z" turn="12" live="hover"></wakusei-body>
 ```
 
-In React, with the browser-only import where a server render never reaches it:
+In React, import only in the browser, so that server rendering never runs it:
 
 ```tsx
 import { useEffect } from "react";
@@ -199,13 +204,22 @@ export function WakuseiBody({ body = "saturn", look = "line" }: { body?: string;
 }
 ```
 
-Vue, Svelte and Angular components, the Vite and webpack setups and an `<iframe>` are in the guides, each one built and opened in a browser by `pnpm test:usage`.
+The guides have Vue, Svelte and Angular components, Vite and webpack setups and an `<iframe>`, each built and opened in a browser by `pnpm test:usage`.
 
-## Light by design
+## Designed to stay light
 
-The body, space, portrait, moon orbit, spacecraft and flat-map demos advance from the present at a speed that makes movement visible. Pause saves the shown time in the link. Reduced-motion settings start the clock held.
+The body, space, portrait, moon orbit, spacecraft and flat-map demos start at the current time and run fast enough to show movement. Pausing saves the displayed time in the link. With reduced motion turned on, the clock starts paused.
 
-A page full of bodies stays light: one WebGL context for the page through kazoku-ui's shared renderer (the body in focus is live, the others are pictures), nothing drawn while nothing changes, at most thirty frames a second while it moves, a canvas held to 4096 pixels a side and six million pixels, everything freed when an element leaves, no drawing out of sight or in a hidden tab, a slower turn for a reader who prefers reduced motion (`turn="0"` is the only stop), and a lost WebGL context coming back by itself. The tests count draws, animation frames, contexts and GPU objects at rest and over many changes (`pnpm test:freeze`, and a soak with `pnpm test:soak`).
+A page full of bodies stays light:
+
+- The page uses one WebGL context through kazoku-ui's shared renderer: the body in focus is live and the others are still images.
+- Nothing is drawn while nothing changes, and moving views draw at most thirty frames a second.
+- Canvases are limited to 4096 pixels per side and six million pixels.
+- Everything is freed when an element is removed, and nothing is drawn out of view or in a hidden tab.
+- Rotation slows for readers who prefer reduced motion (only `turn="0"` stops it).
+- A lost WebGL context recovers by itself.
+
+The tests count draws, animation frames, contexts and GPU objects at rest and across many changes (`pnpm test:freeze`, plus a soak test with `pnpm test:soak`).
 
 ## Development
 
