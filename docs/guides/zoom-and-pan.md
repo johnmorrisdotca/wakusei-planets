@@ -2,57 +2,57 @@
 title: Zoom and pan
 section: how-to
 order: 19
-description: Every view in the package zooms and moves with a drag, a pinch, the wheel and the keys, with no controls on the page. The zoom range of each element, why each ends where it does, and how to turn the hands off or add the family's bar.
+description: Every view zooms and pans with drag, pinch, wheel and keys, with no controls on the page. Covers each element's zoom range and why it ends there, and how to turn built-in gestures off or add the family's control bar.
 ---
 
-`<wakusei-body>`, `<wakusei-portrait>` and `<wakusei-space>` carry the shared [kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui) view controls themselves. A reader who finds the tag on a page can use it: no `<kazoku-view-controls>`, no wiring.
+`<wakusei-body>`, `<wakusei-portrait>` and `<wakusei-space>` include the shared [kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui) view controls, so readers can use them without a `<kazoku-view-controls>` element or any wiring.
 
 ```html
 <wakusei-body body="jupiter" look="realistic" size="420"></wakusei-body>
 ```
 
-## What the reader can do
+## Gestures and keys
 
-- **Drag.** At Fit a drag turns the body (or, for the portrait, moves the picture); zoomed in, a drag moves the view. The surface under the pointer follows the pointer.
+- **Drag.** At Fit, dragging rotates the body (in the portrait, it moves the picture); when zoomed in, it pans. The surface follows the pointer.
 - **Pinch.** Two fingers zoom, move and twist.
-- **The wheel.** At Fit the plain wheel scrolls the page, so the picture is never a trap. Ctrl, Command or Alt with the wheel zooms about the pointer; once zoomed in, the plain wheel moves the view.
-- **Keys.** Focus the element (it gets `tabindex="0"`): the arrows turn, `+` and `-` zoom, `0` or Home goes back to Fit. A double tap goes to 2x and back.
-- **On a phone.** `touch-action` is `pan-y` at Fit, so a finger can still scroll the page, and `none` once zoomed.
+- **Wheel.** At Fit, the plain wheel scrolls the page, so the picture never traps scrolling. Ctrl, Command or Alt with the wheel zooms about the pointer; once zoomed in, the plain wheel pans.
+- **Keys.** With the element focused (it gets `tabindex="0"`), the arrows rotate, `+` and `-` zoom and `0` or Home returns to Fit. A double tap toggles 2x.
+- **Phones.** `touch-action` is `pan-y` at Fit, so a finger can still scroll the page, and `none` when zoomed in.
 
-## The zoom range
+## Zoom ranges
 
-Zoom draws no more pixels: the canvas is a fixed size, inside the renderer's cap of 4096 pixels a side and 6 million pixels, and zooming only scales what is drawn. So the floor is arbitrary and the ceiling is the point where the picture's detail runs out.
+Zooming adds no pixels: the canvas has a fixed size, within the renderer's limit of 4096 pixels per side and 6 million pixels, and zoom only scales what is drawn. The lower limit is therefore arbitrary, and the upper limit is where the picture runs out of detail.
 
 | Element | Range | Why |
 |---|---|---|
-| `<wakusei-body>`, line look | 0.1x to 50x | The floor leaves room to see the whole body small. The line drawing is vector (an SVG), so it has detail at any scale; 50x shows a single band or crater rim large. |
-| `<wakusei-body>`, `realistic` and `painted` | 0.1x up to where the body's detail runs out: 8x at least, 1000x at most | The 2048 pixel map is sharp to about twice the size at Fit; finer map tiles (for Mars, the Moon, the Earth and ten moons) and the shader's generic detail carry a body further, and every body has its own limit, the table in [Close zoom and map tiles](close-zoom.md). In a moons picture the planet is a small disc in a wide picture, so the same detail is a much larger zoom: Saturn goes to 1000x. |
-| `<wakusei-portrait>` | 0.1x up to where its farthest-reaching body's detail runs out: 8x at least, 1000x at most | The same table, body by body, with the finer map tiles laid over each body that is big in the view ([Close zoom and map tiles](close-zoom.md)): a body's limit is measured in the radii its picture reaches from the middle of the short side of the view at Fit, so a big body in a plain scene goes as far as a body alone, a small one further, and a scene of bodies with no finer maps stays at 8x until they have some. Before the tiles are found the range is 8x. A line portrait goes to 50x, the same ceiling as a body's line drawing, and the range follows the look. |
-| `<wakusei-space>` | a millionth to 3.6x | The floor takes the camera out past Neptune in the true scale (a millionth of the Earth's size shows the planets as specks). The camera is held 1.05 radii from the surface (`4.1 / zoom` radii away), so past a zoom of about 3.9 nothing moves. The ceiling, 3.6x, is where the detail runs out: 0.14 radii above the ground, the finest tiles of the Earth, Mars and the Moon are about two pixels a texel, which is where the table says their detail runs out, so 3.6x is as near as the detail goes; the tiles make that picture sharp where the 2048 pixel map was enlarged eight times. |
+| `<wakusei-body>`, line look | 0.1x to 50x | The lower limit leaves room to see the whole body small. The line drawing is a vector SVG with detail at any scale; at 50x a single band or crater rim appears large. |
+| `<wakusei-body>`, `realistic` and `painted` | 0.1x to the limit of the body's detail: at least 8x, at most 1000x | The 2048-pixel map stays sharp to about twice the size at Fit. Finer map tiles (for Mars, the Moon, the Earth and ten moons) and the shader's generated detail go further, and each body has its own limit (see the table in [Close zoom and map tiles](close-zoom.md)). In a picture with moons, the planet is a small disc in a wide frame, so the same detail is a much larger zoom: Saturn goes to 1000x. |
+| `<wakusei-portrait>` | 0.1x to the detail limit of its farthest-reaching body: at least 8x, at most 1000x | Uses the same table, body by body, laying finer tiles on each body that appears large ([Close zoom and map tiles](close-zoom.md)). A body's limit is measured in the radii its picture extends from the middle of the view's shorter side at Fit, so a large body in a plain scene zooms as far as a single body, a small one further, and a scene with no finer maps stays at 8x. The range is 8x until the tiles are found. A line portrait goes to 50x, like a body's line drawing, and the range follows the look. |
+| `<wakusei-space>` | a millionth to 3.6x | The lower limit takes the camera beyond Neptune at true scale (at a millionth of the Earth's size, planets are specks). The camera stays at least 1.05 radii from the centre (it is `4.1 / zoom` radii away), so zooming past about 3.9 has no effect. The upper limit, 3.6x, is where detail runs out: 0.14 radii above the ground, the finest tiles of the Earth, Mars and the Moon are about two pixels per texel. The tiles keep the picture sharp where the 2048-pixel map would be enlarged eight times. |
 
-Set your own with `zoom-min` and `zoom-max` on the tag (`zoom-min` is held to 1 or less and `zoom-max` to `zoom-min` or more, so Fit is always inside):
+Set your own range with `zoom-min` and `zoom-max` on the tag. `zoom-min` is capped at 1 and `zoom-max` is at least `zoom-min`, so Fit is always within range.
 
 ```html
 <wakusei-body body="mars" look="realistic" zoom-max="4"></wakusei-body>
 ```
 
-## Turning it off, or adding the bar
+## Turning gestures off, or adding the bar
 
-`controls="none"` takes the hands off. A body with `live="off"` (a thumbnail, a still) starts without them; `controls` with no value brings them back.
+`controls="none"` turns off the built-in gestures. A body with `live="off"` (a thumbnail or still image) starts without them; `controls` with no value turns them on.
 
-A page that wants buttons adds the bar, and the bar takes over while it is there. Apply its events as before with `setView`, and it reads the element's range, so you set it once, on the tag:
+To add buttons, add the control bar, which takes over while present. Apply its events with `setView` as before. It reads the element's zoom range, so you only set that once, on the tag:
 
 ```html
 <wakusei-body id="planet" body="saturn" look="line" tabindex="0"></wakusei-body>
 <kazoku-view-controls for="planet" address controls="advanced" speed="0"></kazoku-view-controls>
 ```
 
-Point `for` at the element itself, not at a box around it, or the element's own hands and the bar's both handle a drag. The bar needs the element to have a `tabindex` for the keys.
+Point `for` at the element itself, not a box around it, or both the built-in gestures and the bar handle each drag. The bar needs the element to have a `tabindex` for keyboard control.
 
-## Telling the page
+## View events
 
-Every change of the view, from the hands or from `setView`, sends `wakusei-view` on the element, with its `yaw`, `tilt`, `roll`, `zoom`, `panX` and `panY` (the portrait sends `zoom`, `panX` and `panY`; the space view `yaw`, `tilt` and `zoom`). The space view's `controller` is the shared controller behind it: `space.controller.set({ zoom: space.zoomFor("moon") })` goes to a distance.
+Every view change, from gestures or `setView`, fires `wakusei-view` on the element with `yaw`, `tilt`, `roll`, `zoom`, `panX` and `panY` (the portrait sends `zoom`, `panX` and `panY`; the space view `yaw`, `tilt` and `zoom`). The space view's `controller` is the underlying shared controller: `space.controller.set({ zoom: space.zoomFor("moon") })` moves to that distance.
 
-## The embed page and the builder
+## Embed page and code builder
 
-`embed.html` zooms with a drag, a pinch, Ctrl and the wheel, the keys and a pair of + and - buttons (a frame under 240 pixels across has no room for the buttons, and no address; the hands stay), and writes the view into its own address: `?body=saturn&look=realistic&zoom=2` opens at 2x. The tilt of the view is `vtilt`, because `tilt` is the pose's. The [code builder](https://johnmorrisdotca.github.io/wakusei-planets/builder.html) follows the zoom of its picture, and the iframe code it writes carries `zoom=` once you have zoomed; the element's code does not, for a tag always starts at Fit.
+`embed.html` zooms with dragging, pinching, Ctrl+wheel, keys and + and - buttons and records the view in its URL (a frame under 240 pixels wide or high has no room for the control bar, so it has no buttons and does not update the URL, but gestures still work): `?body=saturn&look=realistic&zoom=2` opens at 2x. The view's tilt is `vtilt`, because `tilt` is the body's pose. The [code builder](https://johnmorrisdotca.github.io/wakusei-planets/builder.html) follows the zoom of its preview, and its iframe code includes `zoom=` once you have zoomed. The element code does not, because a tag always starts at Fit.

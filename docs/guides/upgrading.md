@@ -2,14 +2,14 @@
 title: Upgrading
 section: upgrading
 order: 11
-description: What changed in each version that you must act on, and what is new that you may want.
+description: The changes in each version that need action, and new features you may want.
 ---
 
-Read [CHANGELOG.md](../../CHANGELOG.md) for the full list; this page says what to act on. Before 1.0.0 the package was at 0.x, and a minor version could change behaviour.
+[CHANGELOG.md](../../CHANGELOG.md) has the full list; this page covers what you need to act on. Before 1.0.0 the package was at 0.x, and a minor version could change behaviour.
 
 ## 1.0: ids and versions
 
-A body id is a promise: from 1.0.0 no id is removed, and none is renamed so that it stops working. If a body is renamed, its old id still gives the same body, and `RENAMED_IDS` lists it.
+Body ids are permanent: from 1.0.0, no id is removed or renamed in a way that breaks it. If a body is renamed, its old id still returns the same body, and `RENAMED_IDS` lists it.
 
 The package follows semantic versioning:
 
@@ -17,7 +17,7 @@ The package follows semantic versioning:
 - Minor (1.1.0): new bodies, bodies redrawn, and new options.
 - Major (2.0.0): removing an id or an export, or a breaking change to the API.
 
-A body's line drawing changes only in a minor version, and the changelog names it. Each time it does, the body's `revision` goes up by one and `revisedIn` says the version. Every revision is listed in `@johnmorrisdotca/wakusei-planets/revisions.json`. The shaded and painted looks are not counted as revisions, but the changelog names a change to them.
+A body's line drawing changes only in a minor version, and the changelog names it. Each change raises the body's `revision` by one, and `revisedIn` gives the version. `@johnmorrisdotca/wakusei-planets/revisions.json` lists every revision. Changes to the shaded and painted looks are listed in the changelog but are not counted as revisions.
 
 ```ts
 import { BODIES } from "@johnmorrisdotca/wakusei-planets";
@@ -25,23 +25,23 @@ import { BODIES } from "@johnmorrisdotca/wakusei-planets";
 console.log(BODIES.mars.revision, BODIES.mars.revisedIn);
 ```
 
-To keep a body looking exactly as it does now, pin one exact version of the package. Old versions stay on npm and on the CDN, and the package does not carry old drawings.
+To keep a body looking exactly as it does now, pin an exact version of the package. Old versions stay on npm and the CDN; the package does not include old drawings.
 
-## 0.55: a drag in the rover's chase view turns your head
+## 0.55: dragging in the rover's chase view turns the camera
 
-In the rover's chase view (`<wakusei-surface drive="on">`) a drag used to take the camera round the rover; now it turns the view where the camera is, like turning your head, and the rover leaves the picture as you look away. Nothing to change unless you want the old look-around: set `drive-drag="orbit"` on the element (property `driveDrag`). If you call `driveView` yourself it works as before; pass `"head"` as its last argument for the new look.
+In the rover's chase view (`<wakusei-surface drive="on">`), dragging used to orbit the camera around the rover. Now it turns the camera in place, like turning your head, and the rover leaves the picture as you look away. To get the old behaviour, set `drive-drag="orbit"` on the element (property `driveDrag`). Direct calls to `driveView` work as before; pass `"head"` as the last argument for the new behaviour.
 
-## 0.24: every view zooms by itself
+## 0.24: every view has built-in zoom
 
-`<wakusei-body>`, `<wakusei-portrait>` and `<wakusei-space>` now carry the shared view controls, so a plain tag takes a drag, a pinch, Ctrl and the wheel, and the keys. Nothing to change for a page with no controls, except that a tag is now a tab stop and a drag on it turns the body; `controls="none"` brings back the old still tag. A page that adds `<kazoku-view-controls>` should point its `for` at the element itself (not at a box round it), or the element's hands and the bar's both handle a drag, and it can drop the `zoom-min` and `zoom-max` it used to write: the bar reads the element's range, now 0.1x to 8x for a shaded body (it was 1x to 5x on the bar's default), 0.1x to 50x for a line drawing and a millionth to 3x for the space view. The [zoom and pan](zoom-and-pan.md) guide has the reason for each end. This needs kazoku-ui 0.21.1 or later.
+`<wakusei-body>`, `<wakusei-portrait>` and `<wakusei-space>` now include the shared view controls, so a plain tag responds to dragging, pinching, Ctrl+wheel and keys. A page without controls needs no changes, except that the tag is now a tab stop and dragging it rotates the body; `controls="none"` restores the old static tag. A page that adds `<kazoku-view-controls>` should point its `for` at the element itself, not a box around it, or both the element's built-in controls and the bar handle each drag. It can also drop the `zoom-min` and `zoom-max` it used to set: the bar now reads the element's range (0.1x to 8x for a shaded body, previously 1x to 5x from the bar's default; 0.1x to 50x for a line drawing; and a millionth to 3x for the space view). The [zoom and pan](zoom-and-pan.md) guide explains each limit. This needs kazoku-ui 0.21.1 or later.
 
 ## From 0.4 to 0.5
 
-Nothing to change. 0.5 adds `@johnmorrisdotca/wakusei-planets/painter`: `painter.make(three, "Jupiter", { look, invalidate, ratio })` makes the Sun, a planet, Pluto or a moon as an object of radius 1 for a perspective-camera scene of your own, in the realistic or the painted look. `orientation(id, ms)` and `moonOffset(id, ms)` give a body's pole and prime meridian, and a moon's place from its planet, in the same axes. See [In your own three.js scene](in-your-own-scene.md).
+No changes needed. 0.5 adds `@johnmorrisdotca/wakusei-planets/painter`: `painter.make(three, "Jupiter", { look, invalidate, ratio })` creates the Sun, a planet, Pluto or a moon as an object of radius 1 for your own perspective-camera scene, in the realistic or painted look. `orientation(id, ms)` and `moonOffset(id, ms)` give a body's pole and prime meridian, and a moon's position relative to its planet, in the same axes. See [In your own three.js scene](in-your-own-scene.md).
 
 ## From 0.3 to 0.4
 
-Nothing to change in what you wrote. 0.4 adds `embedCode(options, kind, settings)` and `embedCredit(options)`, which write the code that puts a body in a page (`EMBED_KINDS`: `html`, `module`, `react`, `vue`, `angular`, `svelte`, `iframe`), and moves to kazoku-ui 0.11. If you use the shared view controls, the Centre button appears once the body is dragged away, and a pan keeps a quarter of the body in sight.
+No changes needed. 0.4 adds `embedCode(options, kind, settings)` and `embedCredit(options)`, which generate the code that puts a body in a page (`EMBED_KINDS`: `html`, `module`, `react`, `vue`, `angular`, `svelte`, `iframe`), and moves to kazoku-ui 0.11. With the shared view controls, the Centre button appears once you drag the body away, and panning keeps at least a quarter of the body in view.
 
 ```ts
 import { EMBED_KINDS, embedCode } from "@johnmorrisdotca/wakusei-planets";
@@ -52,15 +52,15 @@ console.log(embedCode({ body: "mars", look: "line", size: 240 }, "html").split("
 
 ## From 0.3.0 to 0.3.1
 
-- **The Earth draws in every look.** In the realistic and painted looks it used to be handed to chikyu-earth's own live element and showed an empty view. It is now drawn by this package like every other body, from NASA's Blue Marble picture. If you had worked round an empty Earth, remove the workaround.
-- **"To scale"** is a lineup: every body at one scale, a magnified picture joined by a line for each body too small to see. The new attribute `span-km` is the half-width of a picture in kilometres.
-- **Every moon is a `body`**: `body="io"` works in every look.
-- **A body cannot be dragged out of its view**: a quarter of it always stays in, and Fit centres it.
+- **The Earth is drawn in every look.** In the realistic and painted looks it used to be passed to chikyu-earth's live element, which showed an empty view. This package now draws it like every other body, from NASA's Blue Marble picture. If you worked around an empty Earth, remove the workaround.
+- **"To scale"** is a line-up: every body at one scale, with a magnified picture, joined by a line, for each body too small to see. The new `span-km` attribute is the half-width of a picture in kilometres.
+- **Every moon works as a `body`**: `body="io"` works in every look.
+- **A body cannot be dragged out of view**: at least a quarter of it stays visible, and Fit centres it.
 
 ## From 0.2 to 0.3.0
 
-- **A drag up now moves the surface up**, in every look. It moved it down. If you drove the view yourself and turned the tilt's sign to compensate, take that out.
-- **The Moon is in `/all`**: it was left out, so the Moon was drawn as a plain ball.
+- **Dragging up now moves the surface up** in every look; before, it moved down. If you drove the view yourself and negated the tilt to compensate, remove that.
+- **The Moon is now in `/all`.** It was missing, so the Moon was drawn as a plain ball.
 - **Painted moons**: nine moons have painted maps, and Saturn's rings in the painted look are a Cassini picture.
 - **The package's pictures grew** from 0.53 MB to 1.31 MB. If you serve the pictures yourself, copy the new ones.
 
@@ -72,8 +72,8 @@ console.log(embedCode({ body: "mars", look: "line", size: 240 }, "html").split("
 
 The first release: line drawings, shaded drawings, the sky for a date and time, and one WebGL context per page. Each shaded body is its own optional entry point. Nothing to change.
 
-## Before you move
+## Before you upgrade
 
-1. Read the CHANGELOG between your version and the new one.
+1. Read the CHANGELOG entries between your version and the new one.
 2. Run your pages in a browser: a shaded body needs `three` (an optional peer, `>=0.160.0`) and its own entry point, or `/all`.
-3. If you store embed code, write it again: `embedCode` writes the version of the package it was made with.
+3. If you store embed code, regenerate it: `embedCode` includes the package version that generated it.
