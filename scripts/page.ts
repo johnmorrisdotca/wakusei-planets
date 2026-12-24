@@ -72,7 +72,7 @@ export const renderKids = (): string => render("kids.html", "Wakusei Planets 惑
 
 /** The space view's page. */
 export const renderSpace = (): string =>
-  render("space.html", "Wakusei Planets 惑星: the space view", "The Earth, the Moon, the Sun and the planets in their places for any date and time, with the Moon's phase and the Earth's day side produced by the lighting. Zoom from the Earth out to the whole solar system.");
+  render("space.html", "Wakusei Planets 惑星: the space view", "The Earth, the Moon, the Sun and the planets in their places for any date and time, with the Moon's phase and the Earth's day side produced by the lighting. Zoom from the Earth out to the whole solar system.", "宇宙ビュー");
 
 /** The full-screen space page: the element on its own, filling the window. */
 export const renderSpaceFull = (): string =>
