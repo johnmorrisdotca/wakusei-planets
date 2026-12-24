@@ -65,7 +65,7 @@ Each has its own table, with the same record format. `scripts/make-places-more-d
 | Enceladus |  | 87 |  | 7 | 6 |
 | Mimas |  | 42 |  | 1 | 3 |
 | Tethys |  | 53 |  | 2 | 3 |
-| Dione |  | 98 |  | 3 | 6 |
+| Dione |  | 95 (in 98 entries) |  | 3 | 6 |
 | Rhea |  | 144 |  | 4 | 9 |
 | Iapetus |  | 70 |  | 5 | 4 |
 | Miranda |  | 18 |  | 4 | 1 |

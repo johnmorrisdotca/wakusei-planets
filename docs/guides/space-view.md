@@ -199,7 +199,7 @@ Measured in Chromium with software rendering (24 draws each, with the test stepp
 | Frame time, median and 95th percentile | 66 ms, 89 ms | 74 ms, 106 ms |
 | The same with the CPU throttled to a quarter | 81 ms, 100 ms | 77 ms, 119 ms |
 
-Turning the option off again returns the counts to 14 and 105, frame for frame. Placing the 104 bodies took a median of 0.1 ms per draw and at most 0.9 ms (`stats.asteroids.ms`). Nothing is drawn at rest. `stats.asteroids` reports how many were placed and named. To turn the option on, set the attribute:
+Turning the option off again returns the counts to 14 and 105, frame for frame. Placing the bodies (104 at the time) took a median of 0.1 ms per draw and at most 0.9 ms (`stats.asteroids.ms`). Nothing is drawn at rest. `stats.asteroids` reports how many were placed and named. To turn the option on, set the attribute:
 
 ```html
 <!doctype html>

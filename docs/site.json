@@ -241,8 +241,8 @@
       "platform": "node"
     },
     "./places/dione": {
-      "en": "Every place on Dione: all 98 named features; 3 marked famous (about 6 kB gzipped)",
-      "ja": "ディオネのすべての場所: 名前のある地形98件すべて。有名な場所の印は3件 (gzip で約6 kB)",
+      "en": "Every place on Dione: all 95 named features in 98 entries (three are listed in two parts); 3 marked famous (about 6 kB gzipped)",
+      "ja": "ディオネのすべての場所: 名前のある地形95件すべて (3件は2つに分けて載せるので、記録は98件)。有名な場所の印は3件 (gzip で約6 kB)",
       "platform": "node"
     },
     "./places/rhea": {
@@ -628,8 +628,8 @@
       "ja": "各惑星、準惑星、くわしく描く衛星が、いつ、どこで、どのように、だれによって見つかったか、仮符号と番号、名前の由来 (事実ごとに出どころつき)"
     },
     "./sky": {
-      "en": "Sky events, experimental: seasons, Moon phases, eclipses (worldwide and from a place), rise, set and transit, conjunctions and oppositions, peak magnitude, libration, apsides, nodes and greatest elongation, through astronomy-engine as an optional peer",
-      "ja": "空の出来事 (実験的): 季節、月相、食 (世界全体と観測地点ごと)、出・南中・入り、合と衝、最大光度、秤動、近地点・遠地点と交点、最大離角。astronomy-engine を任意の peer として使います",
+      "en": "Sky events: seasons, Moon phases, eclipses (worldwide and from a place), rise, set and transit, conjunctions and oppositions, peak magnitude, libration, apsides, nodes and greatest elongation, through astronomy-engine as an optional peer",
+      "ja": "空の出来事: 季節、月相、食 (世界全体と観測地点ごと)、出・南中・入り、合と衝、最大光度、秤動、近地点・遠地点と交点、最大離角。astronomy-engine を任意の peer として使います",
       "platform": "node"
     },
     "./suncalc": {
