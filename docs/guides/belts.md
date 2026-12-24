@@ -19,7 +19,7 @@ description: Seven belts of real small bodies (including the main belt, Hildas, 
 | `resonant` | in resonance with Neptune, 36.4 to 62.6 au (the plutinos are 3:2) | 2,306 | 500 |
 | `scattered` | long, tilted orbits flung outwards by Neptune, with semi-major axes from 30 to 2687 au | 2,266 | 300 |
 
-*Known* is the database's count on 2026-11-10 (1,580,096 asteroids in total, 895,910 of them numbered). *Drawn* is the number of brightest numbered bodies shown from each belt, which is all that a few thousand dots can honestly represent. The Hildas and the three Kuiper belt groups are selected by their orbital elements (a true resonance depends on libration, which the elements alone cannot show). Ceres, Vesta, Pallas, Chiron, Pholus, Pluto and the other dwarf planets are drawn as separate bodies, so they are not repeated in a belt. The Oort cloud has no orbits to draw; on the compressed scale the view shows its inner edge, about 2,000 au out, as a shell of three labelled circles.
+*Known* is the database's count on 2026-11-10 (1,580,096 asteroids in total, 895,910 of them numbered). *Drawn* is the number of brightest numbered bodies shown from each belt, which is about as much as a few thousand dots can represent. The Hildas and the three Kuiper belt groups are selected by their orbital elements (a true resonance depends on libration, which the elements alone cannot show). Ceres, Vesta, Pallas, Chiron, Pholus, Pluto and the other dwarf planets are drawn as separate bodies, so they are not repeated in a belt. The Oort cloud has no orbits to draw; on the compressed scale the view shows its inner edge, about 2,000 au out, as a shell of three labelled circles.
 
 ## In the view
 

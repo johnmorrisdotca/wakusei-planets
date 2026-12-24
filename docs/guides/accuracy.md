@@ -73,7 +73,7 @@ console.log(Math.hypot(x, y, z).toFixed(2));
 
 `@johnmorrisdotca/wakusei-planets/tables` loads both.
 
-| Body | Worst measured | Held to | Years |
+| Body | Worst measured | Limit | Years |
 |---|---|---|---|
 | Ceres | 0.16″ | 0.3″ | 1900 to 2100 |
 | Orcus | 0.04″ | 0.1″ | 1800 to 2200 |
@@ -100,7 +100,7 @@ console.log(Math.hypot(x, y, z).toFixed(3)); // its perihelion: 0.587 au from th
 
 `@johnmorrisdotca/wakusei-planets/tables` loads these along with the others, and `<wakusei-space>` loads them itself (`<wakusei-body>` fetches them when a minor body is given a date). The errors below are measured from the Sun against Horizons on 12 dates, with one request per date. (For a list of times, Horizons applies the difference between terrestrial and universal time of the list's *first* date to all of them. A list starting in 1835 is therefore a minute off in 2026, which is 6 arc-seconds for Halley at perihelion.)
 
-| Body | Worst measured | Held to | Years |
+| Body | Worst measured | Limit | Years |
 |---|---|---|---|
 | Vesta | 0.18″ | 1″ | 1900 to 2100 |
 | Pallas | 0.13″ | 1″ | 1900 to 2100 |

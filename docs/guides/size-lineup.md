@@ -88,7 +88,7 @@ The element is `<wakusei-lineup>`. Its entry point, `/lineup`, includes the star
 | `quality` | `full` or `low` (a static surface for a weak device; `low` is selected automatically on devices with 2 GB of memory or two cores) |
 | `live` | `always` (default), `hover` or `off`: when it takes the page's one WebGL context |
 
-Drag a star to turn it (swipe horizontally on a touch screen). Scroll with Ctrl, Command or Alt held to zoom. With the element focused, the arrow keys move to the next body, `+` and `-` zoom in small steps, Home and End jump to the ends, and a double-click resets every star. `zoomTo("betelgeuse")` glides to a body (instantly under reduced motion) and resolves on arrival. `zoom` holds the current number and `focused` the framed body's id, and `wakusei-lineup-zoom` fires whenever the zoom changes.
+Drag a star to turn it (swipe horizontally on a touch screen). To zoom, hold Ctrl, Command or Alt and scroll. With the element focused, the arrow keys move to the next body, `+` and `-` zoom in small steps, Home and End jump to the ends, and a double-click resets every star. `zoomTo("betelgeuse")` glides to a body (instantly under reduced motion) and resolves on arrival. `zoom` holds the current number and `focused` the framed body's id, and `wakusei-lineup-zoom` fires whenever the zoom changes.
 
 ## As an ES module
 

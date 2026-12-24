@@ -57,7 +57,7 @@
               <button type="button" data-goto="jupiter-moons" aria-pressed="false" data-say="sp_goto_jupiter">Jupiter and its moons</button>
             </div>
           </div>
-          <div class="fam-row" data-help-en="Backing out from the Sun by stages: the inner planets, the asteroid belt, the outer planets, the Kuiper belt, then the whole system. Step out goes one stage further out, Step in one stage back in (to the Sun from the first); at a stage a zoom gesture does the same. The stage's name is shown in the corner of the view." data-help-ja="太陽から段階を追って引いていきます。内太陽系、小惑星帯、外太陽系、カイパーベルト、太陽系全体の順です。「外側へ」は一段階外側へ、「内側へ」は一段階内側へ (最初の段階からは太陽へ) 進みます。段階にいるときは、ズーム操作も同じ働きをします。段階の名前はビューの隅に出ます。">
+          <div class="fam-row" data-help-en="Zoom out from the Sun in stages: the inner planets, the asteroid belt, the outer planets, the Kuiper belt, then the whole system. Step out moves one stage farther out and Step in one stage back (from the first stage, to the Sun). At a stage, a zoom gesture does the same. The corner of the view shows the stage's name." data-help-ja="太陽から段階を追って引いていきます。内太陽系、小惑星帯、外太陽系、カイパーベルト、太陽系全体の順です。「外側へ」は一段階外側へ、「内側へ」は一段階内側へ (最初の段階からは太陽へ) 進みます。段階にいるときは、ズーム操作も同じ働きをします。段階の名前はビューの隅に出ます。">
             <span class="fam-label" data-say="sp_stages">Stages</span>
             <div class="group fam-seg" role="group" aria-label="Stages" data-say-label="sp_stages">
               <button type="button" class="fam-button" id="step-in" data-say="sp_step_in">Step in</button>
@@ -65,7 +65,7 @@
             </div>
             <output id="stage-name" class="fam-fine" aria-live="polite"></output>
           </div>
-          <div class="fam-row" data-help-en="How the camera moves from one body to the next. Turn then travel turns beside the body you are leaving until the next one is in the picture, then travels to it with it in view the whole way; Direct goes straight at it; Look back pulls away watching the body you are leaving; Auto is Direct when the next body is already in view and Turn then travel when it is not; Cut jumps. Length scales how long a move takes (2× is twice as long)." data-help-ja="カメラが天体から天体へどう動くかです。「回ってから進む」は、離れる天体のそばで次の天体が画面に入るまで向きを変え、そのあとは次の天体を見たまま進みます。「まっすぐ」は次の天体へまっすぐ向かい、「振り返る」は離れる天体を見ながら遠ざかります。「自動」は、次の天体がすでに見えていれば「まっすぐ」、見えていなければ「回ってから進む」になります。「ジャンプ」は一瞬で切り替わります。「かかる時間」は、移動にかかる時間の倍率です (2なら倍の時間がかかります)。">
+          <div class="fam-row" data-help-en="How the camera moves from one body to the next. Turn then travel turns beside the body you are leaving until the next one is in view, then flies to it, keeping it in view. Direct flies straight to it. Look back pulls away while watching the body you are leaving. Auto uses Direct if the next body is already in view and Turn then travel if not. Cut jumps there. Length scales how long a move takes (2× is twice as long)." data-help-ja="カメラが天体から天体へどう動くかです。「回ってから進む」は、離れる天体のそばで次の天体が画面に入るまで向きを変え、そのあとは次の天体を見たまま進みます。「まっすぐ」は次の天体へまっすぐ向かい、「振り返る」は離れる天体を見ながら遠ざかります。「自動」は、次の天体がすでに見えていれば「まっすぐ」、見えていなければ「回ってから進む」になります。「ジャンプ」は一瞬で切り替わります。「かかる時間」は、移動にかかる時間の倍率です (2なら倍の時間がかかります)。">
             <span class="fam-label" data-say="sp_transition">Travel</span>
             <div class="group fam-seg" id="transitions" role="group" aria-label="Travel" data-say-label="sp_transition">
               <button type="button" data-transition="turn-travel" aria-pressed="true" data-say="sp_tr_turn">Turn then travel</button>
@@ -129,7 +129,7 @@
               <button type="button" data-look="painted" aria-pressed="false" data-say="look_painted">Painted</button>
             </div>
           </div>
-          <div class="fam-row" data-help-en="Orbits draws each path with small arrows that show which way the body goes. Names puts the name by each body. With Help on, the body in the middle also shows its axis and a curved arrow for the way it spins. Above the pole draws that arrow as a small ring around the north-pole line. Across the body draws the wide arrow through the disc, which is how it was drawn before." data-help-ja="「軌道」は天体の通り道を線で描き、小さな矢印で進む向きを示します。「名前」は天体の横に名前を出します。「説明」をオンにすると、真ん中の天体の軸と、自転の向きを示す曲がった矢印も出ます。「極の上」はその矢印を、北極の線のまわりの小さな輪にします。「天体を横切る」は、円盤を横切る大きな矢印で、以前の描き方です。">
+          <div class="fam-row" data-help-en="Orbits draws each path with small arrows showing the direction of travel. Names labels each body. With Help on, the centred body also shows its axis and a curved arrow for its direction of spin. Above the pole draws that arrow as a small ring around the north-pole line. Across the body draws it as a wide arrow across the disc." data-help-ja="「軌道」は天体の通り道を線で描き、小さな矢印で進む向きを示します。「名前」は天体の横に名前を出します。「説明」をオンにすると、真ん中の天体の軸と、自転の向きを示す曲がった矢印も出ます。「極の上」はその矢印を、北極の線のまわりの小さな輪にします。「天体を横切る」は、円盤を横切る大きな矢印で、以前の描き方です。">
             <span class="fam-label" data-say="sp_light">Light</span>
             <div class="group fam-seg" id="lights" role="group" aria-label="Light" data-say-label="sp_light">
               <button type="button" data-light="sun" aria-pressed="true" data-say="sp_light_sun">The Sun's</button>
@@ -153,7 +153,7 @@
               <button type="button" data-place="across" aria-pressed="false" data-say="sp_spin_across">Across the body</button>
             </div>
           </div>
-          <div class="fam-row" id="orbiter-row" hidden data-help-en="Pick a craft to see its numbers, where its path comes from, and its next pass over a famous landing site. Tracked is within the fit to Horizons' track; predicted is that fit carried on past it; modelled is a mean orbit only, drawn dim." data-help-ja="探査機を選ぶと、数値、経路のもとになったデータ、有名な着陸地点の上を次に通る時刻が出ます。「追跡」はHorizonsの経路に合わせた期間の中、「予測」は合わせた軌道をその期間のあとへのばしたもの、「モデル」は平均の軌道だけで、暗く描きます。">
+          <div class="fam-row" id="orbiter-row" hidden data-help-en="Pick a craft to see its numbers, where its path comes from, and its next pass over a famous landing site. Tracked means the position is fitted to the Horizons track; predicted means the fit is extrapolated past the end of the track; modelled means a mean orbit only, drawn dim." data-help-ja="探査機を選ぶと、数値、経路のもとになったデータ、有名な着陸地点の上を次に通る時刻が出ます。「追跡」はHorizonsの経路に合わせた期間の中、「予測」は合わせた軌道をその期間のあとへのばしたもの、「モデル」は平均の軌道だけで、暗く描きます。">
             <span class="fam-label" data-say="sp_craft">Craft</span>
             <span class="orbiter-pair"><span class="fam-fine" data-say="sp_craft_moon">Around the Moon</span><span class="group fam-seg" id="orbiter-picks-moon" role="group" aria-label="Round the Moon" data-say-label="sp_craft_moon"></span></span>
             <span class="orbiter-pair"><span class="fam-fine" data-say="sp_craft_mars">Around Mars</span><span class="group fam-seg" id="orbiter-picks-mars" role="group" aria-label="Round Mars" data-say-label="sp_craft_mars"></span></span>
@@ -168,7 +168,7 @@
             <button type="button" class="fam-button" id="orbiter-track" aria-pressed="false" data-say="sp_otrack">Ground track</button>
           </div>
           <div class="fam-fine orbiter-card" id="orbiter-card" role="status" hidden></div>
-          <div class="fam-row" data-help-en="Paint draws the path of one orbiter on the body it goes round, for the last day, week or month of the clock. Clear takes it off. The line grows only while time is moving." data-help-ja="「塗る」は、周回機の通り道を、その天体の表面に、時計の直近の1日、1週間、または1か月ぶん描きます。「消す」で消えます。線が伸びるのは、時刻が進んでいるあいだだけです。">
+          <div class="fam-row" data-help-en="Paint draws one orbiter's path on the body it orbits, covering the last day, week or month of clock time. Clear removes it. The line grows only while time is running." data-help-ja="「塗る」は、周回機の通り道を、その天体の表面に、時計の直近の1日、1週間、または1か月ぶん描きます。「消す」で消えます。線が伸びるのは、時刻が進んでいるあいだだけです。">
             <span class="fam-label" data-say="sp_paint_label">Paint</span>
             <button type="button" class="fam-button" id="paint" aria-pressed="false" data-say="sp_paint">Paint</button>
             <button type="button" class="fam-button" id="paint-clear" data-say="sp_paint_clear">Clear</button>
@@ -178,7 +178,7 @@
               <button type="button" data-paint-length="1m" aria-pressed="false" data-say="sp_paint_1m">1 month</button>
             </div>
           </div>
-          <div class="fam-row" data-help-en="Path draws where the body in the middle was and will be, a fortnight or a month in all, as a line of dots on the picture, in the scale and from the camera the picture has (a moon's is a ring round its planet). It is worked out in your browser from the places the view draws: pathOf." data-help-ja="「軌跡」は、真ん中の天体が過去と未来にたどる道を、いまの縮尺といまのカメラの向きのまま、点の列で画面に描きます。期間は前後あわせて2週間か1か月です (衛星の軌跡は惑星のまわりの輪になります)。計算はブラウザーの中で、ビューが画面に置く位置から行います (pathOf)。">
+          <div class="fam-row" data-help-en="Path shows where the centred body has been and where it is going, over two weeks or a month in total, as a dotted line drawn at the view's current scale and camera angle. A moon's path is a ring around its planet. Your browser calculates it from the positions the view draws (pathOf)." data-help-ja="「軌跡」は、真ん中の天体が過去と未来にたどる道を、いまの縮尺といまのカメラの向きのまま、点の列で画面に描きます。期間は前後あわせて2週間か1か月です (衛星の軌跡は惑星のまわりの輪になります)。計算はブラウザーの中で、ビューが画面に置く位置から行います (pathOf)。">
             <span class="fam-label" data-say="sp_track_label">Path</span>
             <button type="button" class="fam-button" id="track" aria-pressed="false" data-say="sp_track">Show</button>
             <div class="group fam-seg" id="track-lengths" role="group" aria-label="How long" data-say-label="sp_track_len">
@@ -186,7 +186,7 @@
               <button type="button" data-track-length="1m" aria-pressed="false" data-say="sp_track_1m">1 month</button>
             </div>
           </div>
-          <div class="fam-row" data-help-en="Name on the body writes each body's name on its globe, like a title laid over the thing it names: it turns with the body (or faces you), once or on both sides, at the equator or near a pole, in four looks and three strengths. Nothing is drawn on a body too small on the screen." data-help-ja="「天体に名前」は、天体の名前をその球面に書きます。映画のタイトルのように天体に重なり、天体とともに回ります (「こちらを向く」なら見る人のほうを向いたまま)。一つか両側か、赤道か極の近くか、四つの見た目と三つの強さを選べます。画面上で小さい天体には描きません。">
+          <div class="fam-row" data-help-en="Name on the body writes each body's name on its globe. The name turns with the body or faces you, appears once, on both sides or all round, and sits at the equator or near a pole, in four styles and three strengths. It is left off bodies that are too small on screen." data-help-ja="「天体に名前」は、天体の名前をその球面に書きます。映画のタイトルのように天体に重なり、天体とともに回ります (「こちらを向く」なら見る人のほうを向いたまま)。一つか両側か、赤道か極の近くか、四つの見た目と三つの強さを選べます。画面上で小さい天体には描きません。">
             <span class="fam-label" data-say="bl">Name on the body</span>
             <div class="group fam-seg" id="body-labels" role="group" aria-label="Name on the body" data-say-label="bl">
               <button type="button" data-bl="" aria-pressed="true" data-say="bl_off">Off</button>
@@ -212,7 +212,7 @@
             </div>
             <button type="button" class="fam-button" id="body-label-facing" aria-pressed="false" data-say="bl_facing">Facing you</button>
           </div>
-          <div class="fam-row" data-help-en="Places marks where craft landed, drove, crashed or are planned to land, and the named features, on the Moon, Mars and 31 more bodies. Each layer goes on and off by itself. Hover or touch a mark for its name; the marks turn with the body and hide on the far side." data-help-ja="「場所」は、探査機が着陸した場所や墜落した場所、探査車が走った場所、着陸する予定の場所、名前のある地形に印をつけます。月、火星など33の天体で使えます。種類ごとにオンとオフを切り替えられます。印にカーソルを合わせるかタッチすると名前が出ます。印は天体といっしょに回り、裏側では隠れます。">
+          <div class="fam-row" data-help-en="Places marks where spacecraft have landed, driven or crashed, or plan to land, along with named features, on the Moon, Mars and 31 more bodies. Each layer can be switched on or off. Hover over or touch a mark to see its name. Marks turn with the body and are hidden on the far side." data-help-ja="「場所」は、探査機が着陸した場所や墜落した場所、探査車が走った場所、着陸する予定の場所、名前のある地形に印をつけます。月、火星など33の天体で使えます。種類ごとにオンとオフを切り替えられます。印にカーソルを合わせるかタッチすると名前が出ます。印は天体といっしょに回り、裏側では隠れます。">
             <span class="fam-label" data-say="pl">Places</span>
             <div class="group fam-seg" id="place-layers" role="group" aria-label="Places" data-say-label="pl">
               <button type="button" data-layer="landing" aria-pressed="false" data-say="pl_landing">Landings</button>
