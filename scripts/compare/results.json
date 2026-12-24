@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "runtime": {
-    "node": "v24.24.0",
-    "nodeZlib": "1.2.12",
-    "python": "3.14.4",
+    "node": "v26.15.1",
+    "nodeZlib": "1.4-02826db",
+    "python": "3.15.3",
     "pythonZlib": "1.2.12"
   },
   "observerFixtureSha256": "d09b1f96a74917e92976f48bf3970871397762c262925a2a1c943bd214b8c4d7",
@@ -25,18 +25,18 @@
   },
   "packages": {
     "wakusei": {
-      "version": "1.2.0",
-      "sourceRevision": "0824e8fff3ffdcedc3a761652079e8ddb7c4a4a2",
+      "version": "1.5.2",
+      "sourceRevision": "dc779a6b4b78fd64645cf5d0e5854052da95762a",
       "license": "MIT",
-      "minifiedBytes": 402076,
-      "gzipBytes": 157267,
-      "bundleSha256": "c6dd785006a4c2fa8ddfebc9a23af36289a542d60c83ebdbb2ce09aae0664608"
+      "minifiedBytes": 426147,
+      "gzipBytes": 163501,
+      "bundleSha256": "93325909a576daaa4863b9f868080c42b37d90c6641b02ff23474859c814b7a0"
     },
     "astronomyEngine": {
       "version": "2.1.19",
       "license": "MIT",
       "minifiedBytes": 107095,
-      "gzipBytes": 43971,
+      "gzipBytes": 43912,
       "sourceFiles": 1,
       "bundleSha256": "dbe07509b72ca4129fd0a92cd918205221ecc38e61a170e6fab0e32945cf9f8f"
     },
@@ -50,7 +50,7 @@
       "version": "2.1.2",
       "license": "BSD-2-Clause",
       "minifiedBytes": 8024,
-      "gzipBytes": 3893,
+      "gzipBytes": 3908,
       "sourceFiles": 1,
       "bundleSha256": "a0c18d44910059f8617a1e15818886f07d03828a7b43ebfcb66fd46c6496358b"
     }

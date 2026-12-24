@@ -210,7 +210,7 @@ A planet is drawn within a few arc-seconds of its true direction, and a moon wit
 
 Each package was given the same moments in time, and its direction error was measured against JPL Horizons. The results show **how closely each agrees on this small sample**. They do not guarantee accuracy over a whole date range, and they are not checked against physical observations. Smaller is better. A dash means unsupported or not measured, never zero error.
 
-The wakusei code measured is package.json version 1.2.0, **source revision [0824e8f](https://github.com/johnmorrisdotca/wakusei-planets/tree/0824e8fff3ffdcedc3a761652079e8ddb7c4a4a2)**, the last commit that changed src/. These results do not cover a later release that has the same version number but a different src/.
+The wakusei code measured is package.json version 1.5.2, **source revision [dc779a6](https://github.com/johnmorrisdotca/wakusei-planets/tree/dc779a6b4b78fd64645cf5d0e5854052da95762a)**, the last commit that changed src/. These results do not cover a later release that has the same version number but a different src/.
 
 ### Shared samples from 1950–2050
 
@@ -311,12 +311,12 @@ SunCalc 2.1.2's TT−UT polynomial targets approximately 1900–2150; 1800 is ou
 
 | Package/version | Measured code | Gzip bytes | Licence |
 |---|---|---:|---|
-| wakusei 1.2.0 | All main exports + all /suncalc exports + every optional table (not the finer planet series, tables/vsop) | 157,267 | MIT |
-| astronomy-engine 2.1.19 | All ESM entry exports | 43,971 | MIT |
+| wakusei 1.5.2 | All main exports + all /suncalc exports + every optional table (not the finer planet series, tables/vsop) | 163,501 | MIT |
+| astronomy-engine 2.1.19 | All ESM entry exports | 43,912 | MIT |
 | solarsystem 0.1.8 | All Python module source (see caveat) | 11,351 | MIT |
-| suncalc 2.1.2 | All ESM entry exports | 3,893 | BSD-2-Clause |
+| suncalc 2.1.2 | All ESM entry exports | 3,908 | BSD-2-Clause |
 
-For JavaScript packages, every export is bundled as ESM with esbuild 0.25.12, minified, then gzipped at level 9. The wakusei profile includes the optional data used by these rows, /suncalc, and the main entry's SVG/facts API. The Python figure is all the .py source, concatenated in filename order and gzipped, so it cannot be compared directly with a JavaScript bundle. No size includes language runtimes, installation metadata or images. Gzip can vary slightly with Python/Node versions. Sizes were recorded with Node v24.24.0 (zlib 1.2.12) and Python 3.14.4 (zlib 1.2.12). A rerun reproduces the results only when its minified byte counts and code hashes are identical to these. Differences in compressed size are reported but do not count as a failure.
+For JavaScript packages, every export is bundled as ESM with esbuild 0.25.12, minified, then gzipped at level 9. The wakusei profile includes the optional data used by these rows, /suncalc, and the main entry's SVG/facts API. The Python figure is all the .py source, concatenated in filename order and gzipped, so it cannot be compared directly with a JavaScript bundle. No size includes language runtimes, installation metadata or images. Gzip can vary slightly with Python/Node versions. Sizes were recorded with Node v26.15.1 (zlib 1.4-02826db) and Python 3.15.3 (zlib 1.2.12). A rerun reproduces the results only when its minified byte counts and code hashes are identical to these. Differences in compressed size are reported but do not count as a failure.
 
 Each package receives the same UTC instant. Wakusei runs its theories in TT; Astronomy Engine uses its own Delta-T model; SunCalc uses its TT−UT polynomial; Python solarsystem uses UT day counts directly in its theory. For past dates, Horizons' UT differs from modern UTC, and the handling of UT1, the Earth's orientation and future Delta T also affects the errors. No input time is adjusted to improve another package's score. The same UTC input does not mean that every package assumes the same TT.
 
