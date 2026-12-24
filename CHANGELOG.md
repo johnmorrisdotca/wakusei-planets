@@ -5,10 +5,10 @@
 ## [1.5.2] - 2026-12-24
 
 - Sky events (`/sky`) are no longer marked experimental: they follow the same version rules as the rest of the package. / 空の出来事 (`/sky`) の「実験的」という表示を外しました。パッケージのほかの部分と同じバージョンの決まりに従います。
-- Error messages, doc comments and the English text the elements show are written more plainly. / エラーメッセージ、型定義の説明、要素が表示する英語の文章を、わかりやすく書き直しました。
-- The package now needs kazoku-ui 1.17.1 or newer, the family's current shared parts. The controls that come from it are smaller for a mouse, with less rounded corners. / kazoku-ui 1.17.1 以上が必要になりました。ファミリー共通の部品の最新版です。そこから来る操作ボタンは、マウスでは小さくなり、角の丸みも控えめになりました。
-- Corrected the docs: how accurate the moon positions are, the number of named features on Dione (95, in 98 entries), and nine guides that were missing from the README's list. / ドキュメントを直しました。衛星の位置の精度の数値、ディオネの地形の数 (95件、記録は98件)、README の一覧に抜けていた9つのガイドを修正しています。
-- The demo pages show their credits once, and their header lines are in Japanese on Japanese pages. Text that could not be read on the full-screen space page is gone, and its credits link is in the top row. / デモのページの出典表記を1回にし、日本語のページでは見出しの行も日本語にしました。全画面の宇宙のページの読めなかった文字をなくし、出典へのリンクは上の列に置きました。
+- Error messages, doc comments and the English text the elements show are written more plainly. / エラーメッセージ、ドキュメントコメント、要素が表示する英語の文章を、わかりやすく書き直しました。
+- The package now needs kazoku-ui 1.17.1 or newer, the family's current shared parts. The controls that come from it are smaller for a mouse, with less rounded corners. / kazoku-ui 1.17.1 以上が必要になりました。これはファミリー共通の部品の最新版です。kazoku-ui の操作部品は、マウスで使うときは小さくなり、角の丸みも控えめになりました。
+- Corrected the docs: how accurate the moon positions are, the number of named features on Dione (95, in 98 entries), and nine guides that were missing from the README's list. / ドキュメントを直しました。衛星の位置の精度の数値と、ディオネの名前のある地形の数 (95件、記録は98件) を修正し、README の一覧から抜けていた9つのガイドを追加しました。
+- The demo pages show their credits once, and their header lines are in Japanese on Japanese pages. Text that could not be read on the full-screen space page is gone, and its credits link is in the top row. The moons on the giant planets' cards no longer overlap. / デモのページの出典表記は1回だけにし、日本語のページでは見出しの行も日本語にしました。全画面の宇宙のページから読めなかった文字を取り除き、出典へのリンクは画面の上の行に置きました。巨大惑星のカードでは、衛星が重ならないようにしました。
 
 ## [1.5.1] - 2026-12-23
 
