@@ -1,11 +1,11 @@
 {
   "job": "The Sun, planets and moons for the web",
   "pitch": {
-    "en": "The Sun, the planets and their moons as a clean line drawing, a realistic surface map or the same pictures as a painted look, with real sizes, tilt and rotation, and the moons where they are at any date and time.",
+    "en": "The Sun, planets and moons as clean line art, realistic surface maps or painted views, with real sizes, tilt and rotation, and moon positions for any date and time.",
     "ja": "太陽・惑星・衛星を、線画か、写真の表面地図で描きます。リアルも表面の地図も、同じ写真です。実際の大きさ・傾き・自転つきで、任意の日時の衛星の位置も分かります。"
   },
   "name": {
-    "en": "Wakusei is the Japanese word 惑星 for a planet.",
+    "en": "Wakusei (惑星) is Japanese for a planet.",
     "ja": "「惑星」(わくせい) は、太陽のまわりを回る大きな星のことです。"
   },
   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1424'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%2313203a' stroke='%238fa1b8' stroke-width='4'/%3E%3Cellipse cx='50' cy='50' rx='42' ry='12' fill='none' stroke='%238fa1b8' stroke-width='3' transform='rotate(-20 50 50)'/%3E%3C/svg%3E",
@@ -61,7 +61,7 @@
       "platform": "browser"
     },
     "./flat": {
-      "en": "The flat map's pure parts: the Sun's place over any body, the sunrise line, the orbiters over the ground, the night's shading, the two looks, the marks a page adds, coverage circles, ground tracks, the map's geometry and words",
+      "en": "DOM-free functions for the flat map: the subsolar point on any body, the sunrise line, orbiters, night shading, the two looks, your own marks, coverage circles, ground tracks, map geometry and words",
       "ja": "平面地図の計算部分: どの天体の上でも太陽の位置、日の出・日の入りの線、周回機の真下の地点、夜の陰影、二つの見た目、ページが足す印、可視範囲の円、地上軌跡、地図の座標計算、言葉",
       "platform": "node"
     },
@@ -71,7 +71,7 @@
       "platform": "browser"
     },
     "./flat/system": {
-      "en": "The flat solar system's pure parts: the planets, dwarf planets, belts, comets and spacecraft (the Tesla Roadster among them) on a top-down map, the squeezed scale, the view's geometry and the words",
+      "en": "DOM-free functions for the flat solar system: planets, dwarf planets, belts, comets and spacecraft (including the Tesla Roadster) on a top-down map, with the squeezed scale, view geometry and words",
       "ja": "太陽系の平面図の計算部分: 惑星・準惑星・小惑星帯・彗星・探査機 (テスラ・ロードスターを含む) の上から見た位置、圧縮した距離、座標計算、言葉",
       "platform": "node"
     },
@@ -81,7 +81,7 @@
       "platform": "browser"
     },
     "./door": {
-      "en": "The data door: hand the package your own maps of a body or small bodies as a source with its own licence and credit, and see whose data is on the screen",
+      "en": "The data door: add your own body maps or small bodies as a source with its own licence and credit, and see whose data is on screen",
       "ja": "データの入口（自分で用意した天体の地図や小天体を、ライセンスと出典つきのソースとして渡し、いま画面にあるのは誰のデータかを示します）",
       "platform": "neutral"
     },
@@ -96,7 +96,7 @@
       "platform": "node"
     },
     "./belts": {
-      "en": "The asteroid belts and the Kuiper belt as data: a few thousand numbered small bodies from NASA/JPL's Small-Body Database in seven belts, a source of them for the space view, where they are on a date, counts, density by distance and how far apart the bodies really are",
+      "en": "The asteroid belts and the Kuiper belt as data: a few thousand numbered small bodies from NASA/JPL's Small-Body Database in seven belts, a data source for the space view, where they are on a date, counts, density by distance and how far apart the bodies really are",
       "ja": "小惑星帯とカイパーベルトのデータ。NASA/JPL小天体データベースの番号つきの小天体を数千個、7つの帯に分けて持ちます。宇宙の表示に渡すデータのソース、日付ごとの位置、数、距離ごとの密度、天体どうしの実際の間隔を返します",
       "platform": "node"
     },
@@ -111,7 +111,7 @@
       "platform": "browser"
     },
     "./tables": {
-      "en": "Every dwarf planet's and minor body's fitted position table (Ceres, the seven slower dwarf planets, Vesta, Pallas, Chiron, Pholus and Halley) and the moon theories for Jupiter's and Saturn's moons, so heliocentric and moonVector are as close as the accuracy guide says",
+      "en": "Every dwarf planet's and minor body's fitted position table (Ceres, the seven slower dwarf planets, Vesta, Pallas, Chiron, Pholus and Halley) and the moon theories for Jupiter's and Saturn's moons, which give heliocentric and moonVector the accuracy stated in the accuracy guide",
       "ja": "すべての準惑星と小天体の位置の表 (ケレス、動きの遅い7つの準惑星、ベスタ、パラス、キロン、フォルス、ハレー彗星) と、木星と土星の衛星の理論。heliocentric と moonVector が精度ガイドの値まで正確になります",
       "platform": "node"
     },
@@ -151,17 +151,17 @@
       "platform": "node"
     },
     "./orbiters": {
-      "en": "The spacecraft in orbit round the Moon and Mars: where each is at a moment from mean elements fitted to JPL Horizons, its numbers, and what is known about it (about 9 kB)",
+      "en": "The spacecraft in orbit round the Moon and Mars: where each is at a moment from mean elements fitted to JPL Horizons, with figures and facts for each (about 9 kB)",
       "ja": "月と火星を周回する探査機: JPL Horizonsに合わせた平均軌道要素から任意の時刻の位置、数値、各機の情報 (約9 kB)",
       "platform": "node"
     },
     "./ground-track": {
-      "en": "The ground track of a craft: the date-line split, the pole split, and the circle where it stands 10° above the horizon. No DOM and no three.js, so another package can import it",
+      "en": "The ground track of a craft: the date-line split, the pole split, and the circle within which it is at least 10° above the horizon. No DOM and no three.js, so another package can import it",
       "ja": "探査機の地上軌跡: 日付変更線での分割、極での分割、高度10度以上に見える範囲の円。DOMもthree.jsも使わないので、ほかのパッケージから取り込めます",
       "platform": "node"
     },
     "./roadster": {
-      "en": "Starman and the Tesla Roadster: where it is on any date from 2018 to the start of 2036, its distances, speeds, orbit and the moments worth looking at (about 20 kB gzipped)",
+      "en": "Starman and the Tesla Roadster: where it is on any date from 2018 to the start of 2036, its distances, speeds, orbit and notable moments (about 20 kB gzipped)",
       "ja": "スターマンとテスラ・ロードスター: 2018年から2036年初めまでの任意の日の位置、距離、速さ、軌道、場所の日時 (gzip で約20 kB)",
       "platform": "node"
     },
@@ -176,7 +176,7 @@
       "platform": "node"
     },
     "./places": {
-      "en": "Places on a body: the record's shape, lookups by kind, name and nearness, distances over the surface, and the sub-solar point, the terminator and the local solar time at any moment",
+      "en": "Places on a body: the record type, lookups by kind, name and nearness, distances over the surface, and the sub-solar point, the terminator and the local solar time at any moment",
       "ja": "天体上の場所: 記録の形、種類・名前・近さによる検索、地表上の距離、任意の時刻の太陽直下点・明暗境界線・地方太陽時",
       "platform": "node"
     },
@@ -356,12 +356,12 @@
       "platform": "node"
     },
     "./places/search/mars": {
-      "en": "Search list of Mars: 2,146 points of interest (2,054 named features, 25 sites, 1 planned landings, 66 pieces of hardware) (about 38 kB gzipped)",
+      "en": "Search list of Mars: 2,146 points of interest (2,054 named features, 25 sites, 1 planned landing, 66 pieces of hardware) (about 38 kB gzipped)",
       "ja": "火星の検索用の一覧: 場所2,146件 (名前のある地形2,054件、地点25件、着陸予定1件、機器・部品66件) (gzip で約38 kB)",
       "platform": "node"
     },
     "./places/search/mercury": {
-      "en": "Search list of Mercury: 614 points of interest (613 named features, 1 sites) (about 13 kB gzipped)",
+      "en": "Search list of Mercury: 614 points of interest (613 named features, 1 site) (about 13 kB gzipped)",
       "ja": "水星の検索用の一覧: 場所614件 (名前のある地形613件、地点1件) (gzip で約13 kB)",
       "platform": "node"
     },
@@ -391,7 +391,7 @@
       "platform": "node"
     },
     "./places/search/titan": {
-      "en": "Search list of Titan: 305 points of interest (304 named features, 1 sites) (about 7 kB gzipped)",
+      "en": "Search list of Titan: 305 points of interest (304 named features, 1 site) (about 7 kB gzipped)",
       "ja": "タイタンの検索用の一覧: 場所305件 (名前のある地形304件、地点1件) (gzip で約7 kB)",
       "platform": "node"
     },
@@ -476,7 +476,7 @@
       "platform": "node"
     },
     "./places/search/eros": {
-      "en": "Search list of Eros: 42 points of interest (41 named features, 1 sites) (about 3 kB gzipped)",
+      "en": "Search list of Eros: 42 points of interest (41 named features, 1 site) (about 3 kB gzipped)",
       "ja": "エロスの検索用の一覧: 場所42件 (名前のある地形41件、地点1件) (gzip で約3 kB)",
       "platform": "node"
     },
@@ -486,22 +486,22 @@
       "platform": "node"
     },
     "./places/search/bennu": {
-      "en": "Search list of Bennu: 37 points of interest (36 named features, 1 sites) (about 3 kB gzipped)",
+      "en": "Search list of Bennu: 37 points of interest (36 named features, 1 site) (about 3 kB gzipped)",
       "ja": "ベンヌの検索用の一覧: 場所37件 (名前のある地形36件、地点1件) (gzip で約3 kB)",
       "platform": "node"
     },
     "./places/search/dimorphos": {
-      "en": "Search list of Dimorphos: 12 points of interest (11 named features, 1 sites) (about 2 kB gzipped)",
+      "en": "Search list of Dimorphos: 12 points of interest (11 named features, 1 site) (about 2 kB gzipped)",
       "ja": "ディモルフォスの検索用の一覧: 場所12件 (名前のある地形11件、地点1件) (gzip で約2 kB)",
       "platform": "node"
     },
     "./places/search/tempel-1": {
-      "en": "Search list of comet Tempel 1: 1 points of interest (1 sites) (about 2 kB gzipped)",
+      "en": "Search list of comet Tempel 1: 1 point of interest (1 site) (about 2 kB gzipped)",
       "ja": "テンペル第1彗星の検索用の一覧: 場所1件 (地点1件) (gzip で約2 kB)",
       "platform": "node"
     },
     "./places/search/67p": {
-      "en": "Search list of comet 67P/Churyumov-Gerasimenko: 1 points of interest (1 sites) (about 2 kB gzipped)",
+      "en": "Search list of comet 67P/Churyumov-Gerasimenko: 1 point of interest (1 site) (about 2 kB gzipped)",
       "ja": "チュリュモフ・ゲラシメンコ彗星の検索用の一覧: 場所1件 (地点1件) (gzip で約2 kB)",
       "platform": "node"
     },
@@ -511,7 +511,7 @@
       "platform": "node"
     },
     "./places/search/saturn": {
-      "en": "Search list of Saturn: 1 points of interest (1 sites) (about 2 kB gzipped)",
+      "en": "Search list of Saturn: 1 point of interest (1 site) (about 2 kB gzipped)",
       "ja": "土星の検索用の一覧: 場所1件 (地点1件) (gzip で約2 kB)",
       "platform": "node"
     },
@@ -596,7 +596,7 @@
       "platform": "node"
     },
     "./places/search/proteus": {
-      "en": "Search list of Proteus: 1 points of interest (1 named features) (about 2 kB gzipped)",
+      "en": "Search list of Proteus: 1 point of interest (1 named feature) (about 2 kB gzipped)",
       "ja": "プロテウスの検索用の一覧: 場所1件 (名前のある地形1件) (gzip で約2 kB)",
       "platform": "node"
     },
@@ -606,7 +606,7 @@
       "platform": "node"
     },
     "./places/search/thebe": {
-      "en": "Search list of Thebe: 1 points of interest (1 named features) (about 2 kB gzipped)",
+      "en": "Search list of Thebe: 1 point of interest (1 named feature) (about 2 kB gzipped)",
       "ja": "テーベの検索用の一覧: 場所1件 (名前のある地形1件) (gzip で約2 kB)",
       "platform": "node"
     },
@@ -633,7 +633,7 @@
       "platform": "node"
     },
     "./suncalc": {
-      "en": "The Sun and Moon from a place: position, sunrise and sunset, Moon rise, set and phase, with suncalc 2's names and a better engine",
+      "en": "The Sun and Moon from a place: position, sunrise and sunset, Moon rise, set and phase, with suncalc 2's names and more accurate models",
       "ja": "場所から見た太陽と月: 位置、日の出と日の入り、月の出入りと月相。suncalc 2 と同じ名前で、より正確です",
       "platform": "node"
     },
@@ -768,12 +768,12 @@
       "platform": "node"
     },
     "./asteroids": {
-      "en": "104 asteroids, trojans, centaurs and trans-Neptunian objects from JPL's Small-Body Database: orbits, sizes, the spacecraft that visited them, and where each is on any date (about 18 kB gzipped)",
-      "ja": "JPL の小天体データベースから、小惑星・トロヤ群・ケンタウルス族・太陽系外縁天体104個: 軌道、大きさ、訪れた探査機、任意の日の位置 (gzip で約18 kB)",
+      "en": "101 asteroids, trojans, centaurs and trans-Neptunian objects from JPL's Small-Body Database: orbits, sizes, the spacecraft that visited them, and where each is on any date (about 18 kB gzipped)",
+      "ja": "JPL の小天体データベースから、小惑星・トロヤ群・ケンタウルス族・太陽系外縁天体101個: 軌道、大きさ、訪れた探査機、任意の日の位置 (gzip で約18 kB)",
       "platform": "node"
     },
     "./approaches": {
-      "en": "4,183 close approaches of near-Earth objects to the Earth (every one within 0.05 au from 2026 to 2036, and the close ones since 1900) from JPL: dates, distances, speeds, sizes, and searches (about 134 kB gzipped)",
+      "en": "4,183 close approaches of near-Earth objects to the Earth (every one within 0.05 au from 2026 to 2036, and close ones since 1900) from JPL: dates, distances, speeds, sizes, and searches (about 134 kB gzipped)",
       "ja": "地球近傍天体の地球への接近4,183件 (2026年から2036年の 0.05 au 以内すべてと、1900年以降の近いもの) を JPL から: 日時、距離、速さ、大きさと検索 (gzip で約134 kB)",
       "platform": "node"
     },

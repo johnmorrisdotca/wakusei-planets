@@ -15,7 +15,7 @@ const NOTICE = "https://github.com/johnmorrisdotca/wakusei-planets/blob/main/NOT
 /** The family's footer, with a link to every credit beside the one-line credit, so a reader need not open anything to find the sources. */
 const footer = (): string => familyFooter({ id }).replace('<span data-say="foot"></span>', `<span><span data-say="foot"></span> <a href="${NOTICE}" data-say="creditsAll"></a></span>`);
 const TITLE = "Wakusei Planets 惑星: the Sun, planets and moons for the web";
-const DESCRIPTION = "The Sun, the planets and their moons as a clean line drawing, a realistic surface map or the same pictures as a painted look, with real sizes, axial tilt and rotation, and the moons where they are at any date and time. A web component and an SVG string.";
+const DESCRIPTION = "The Sun, planets and moons as clean line art, realistic surface maps or painted views, with real sizes, axial tilt and rotation, and moon positions for any date and time. A web component and SVG strings.";
 // No header link to the moon pages (the groups, all, counts, dots and chart pages are linked from the home page's moons section): a header of more rows on a phone pushes the first picture below the first screen.
 const LINKS = [{ href: "surface.html", say: "pageSurface" }, { href: "portrait.html", say: "pagePortrait" }, { href: "kids.html", say: "pageKids" }, { href: "space.html", say: "pageSpace" }, { href: "star.html", say: "pageStar" }, { href: "craft.html", say: "pageCraft" }, { href: "lineup.html", say: "pageLineup" }, { href: "plan.html", say: "pagePlan" }, { href: "flat.html", say: "pageFlat" }, { href: "system.html", say: "pageSystem" }, { href: "docs/index.html", say: "pageDocs" }, { href: "embed.html", say: "pageEmbed" }];
 
@@ -61,51 +61,51 @@ export const renderIndex = (): string =>
 
 /** The portrait builder's page. */
 export const renderPortrait = (): string =>
-  render("portrait.html", "Wakusei Planets 惑星: portrait builder", "Put any bodies of the solar system in one picture: drag, size, turn and light them, arrange them in a row, an arc or a grid, then copy the code or save a PNG or SVG.");
+  render("portrait.html", "Wakusei Planets 惑星: portrait builder", "Put any solar system bodies in one picture: drag, resize, turn and light them, arrange them in a row, arc or grid, then copy the code or save a PNG or SVG.");
 
 /** The colouring sheets' page. */
 export const renderKids = (): string => render("kids.html", "Wakusei Planets 惑星: colouring sheets for children", "Printable colouring sheets of the Sun, the planets and the big moons, with the real colours and three facts, on A4 or US Letter, in English and Japanese. Print them or save a PDF.");
 
 /** The space view's page. */
 export const renderSpace = (): string =>
-  render("space.html", "Wakusei Planets 惑星: the space view", "The Earth, the Moon, the Sun and the planets in their places for any date and time, with the Moon's phase and the Earth's day side coming out of the light. Zoom from the Earth out to the whole solar system.");
+  render("space.html", "Wakusei Planets 惑星: the space view", "The Earth, the Moon, the Sun and the planets in their places for any date and time, with the Moon's phase and the Earth's day side produced by the lighting. Zoom from the Earth out to the whole solar system.");
 
 /** The full-screen space page: the element on its own, filling the window. */
 export const renderSpaceFull = (): string =>
-  render("space-full.html", "Wakusei Planets 惑星: the space view, full screen", "The Earth, the Moon, the Sun and the planets filling the whole window: drag anywhere to turn, the wheel to zoom, from the Earth out to the whole solar system.");
+  render("space-full.html", "Wakusei Planets 惑星: the space view, full screen", "The Earth, the Moon, the Sun and the planets filling the whole window: drag anywhere to turn, and use the wheel to zoom from the Earth out to the whole solar system.");
 
 /** The spacecraft page. */
 export const renderCraft = (): string =>
-  render("craft.html", "Wakusei Planets 惑星: spacecraft", "Nineteen spacecraft, from Pioneer 10 to Solar Orbiter, and Starman in the Tesla Roadster: the path and the place on a date, the facts and the voyage, in English and Japanese. Each craft's table loads only when it is chosen.");
+  render("craft.html", "Wakusei Planets 惑星: spacecraft", "Nineteen spacecraft, from Pioneer 10 to Solar Orbiter, and Starman in the Tesla Roadster: each one's path, position on a date, facts and journey, in English and Japanese. A spacecraft's data loads only when you choose it.");
 
-export const renderMoonCard = (): string => render("moon-card.html", "Wakusei Planets 惑星: the Moon on a date", "See the Moon's phase and libration at a date and place and save the drawing and its observing data as a wallpaper.");
+export const renderMoonCard = (): string => render("moon-card.html", "Wakusei Planets 惑星: the Moon on a date", "See the Moon's phase and libration for a date and place, and save the drawing and its observing data as a wallpaper.");
 
 /** The star page. */
 export const renderStar = (): string =>
-  render("star.html", "Wakusei Planets 惑星: a star from its numbers", "Any star drawn from a few numbers: its temperature gives the colour, its radius the size, its class the grain of the surface, its rotation how it turns. Line or shaded, turnable, with each part marked measured or drawn for looks, and the code to put it in your page.");
+  render("star.html", "Wakusei Planets 惑星: a star from its numbers", "Draw any star from a few numbers: temperature sets the colour, radius the size, class the surface grain and rotation how it turns. Line or shaded, with each part marked as measured or illustrative, and code to add it to your page.");
 
 /** The size line-up page. */
 export const renderLineup = (): string =>
-  render("lineup.html", "Wakusei Planets 惑星: the size line-up", "The Sun and the largest stars known side by side at true relative size, each drawn from its numbers and labelled with its radius, its error and its source. Zoom from the Sun up to the largest star, turn each star by hand, add the Earth and Jupiter, then save a picture or print a poster.");
+  render("lineup.html", "Wakusei Planets 惑星: the size line-up", "The Sun and the largest known stars side by side at true relative size, each drawn from its numbers and labelled with its radius, uncertainty and source. Zoom from the Sun to the largest star, turn each star, add the Earth and Jupiter, then save a picture or print a poster.");
 
 /** The plan page. */
 export const renderPlan = (): string =>
-  moonLinks(render("plan.html", "Wakusei Planets 惑星: the top-down plan", "A small plan of the solar system from above, or of one planet's moons from above its pole, with one body marked, for any date: squeezed with a logarithm so the inner planets show, or to scale. SVG, no WebGL, light enough for an inset."));
+  moonLinks(render("plan.html", "Wakusei Planets 惑星: the top-down plan", "A small plan of the solar system from above, or of one planet's moons from above its pole, with one body marked, for any date: with distances squeezed logarithmically so the inner planets are visible, or to scale. SVG, no WebGL, light enough for an inset."));
 
 export const renderKepler = (): string =>
   render("kepler.html", "Wakusei Planets 惑星: Kepler’s laws", "Compare the semimajor axes and periods of real orbits, see equal areas swept in equal time, and adjust a practice orbit. English and Japanese.");
 
 /** The flat map page. */
 export const renderFlat = (): string =>
-  render("flat.html", "Wakusei Planets 惑星: flat maps of any body", "Any planet, dwarf planet or moon the package has a picture of, flat: as the photograph or as a line map, with day and night for any time, the sunrise line, the landing, rover and crash sites and named features, and the spacecraft in orbit round the Moon and Mars. English and Japanese, no WebGL.");
+  render("flat.html", "Wakusei Planets 惑星: flat maps of any body", "A flat map of any planet, dwarf planet or moon the package has a picture of, as a photo or line map, with day and night for any time, the sunrise line, the landing, rover and crash sites and named features, and the spacecraft in orbit round the Moon and Mars. English and Japanese, no WebGL.");
 
 /** The flat solar system page. */
 export const renderSystem = (): string =>
-  render("system.html", "Wakusei Planets 惑星: the flat solar system", "The Sun, the planets, the belts, the comets and our spacecraft, the Tesla Roadster among them, from above for any time, with squeezed distances so the inner planets show. English and Japanese, no WebGL.");
+  render("system.html", "Wakusei Planets 惑星: the flat solar system", "The Sun, the planets, belts, comets and spacecraft, including the Tesla Roadster, seen from above at any time, with squeezed distances so the inner planets are visible. English and Japanese, no WebGL.");
 
 /** The planet on top, and every moon below it in its group. */
 export const renderGroups = (): string =>
-  render("groups.html", "Wakusei Planets 惑星: every moon, by group", "A giant planet, then every moon in its group: a full drawing where the package has one, and an estimated rock where it does not. English and Japanese.");
+  render("groups.html", "Wakusei Planets 惑星: every moon, by group", "Each giant planet and its moons by group, drawn in full where the package has a drawing and as an estimated rock where it does not. English and Japanese.");
 
 /** Mercury through Pluto, with the catalogue's moon count and a few moons drawn. */
 export const renderAll = (): string =>
@@ -119,7 +119,7 @@ export const renderFacts = (): string =>
   render("facts.html", "Wakusei Planets 惑星: the Sun, the planets and Pluto", "A fact sheet for the Sun, each planet and Pluto, with the painted picture: radius, distance from the Sun, year, day, known moons and surface gravity. English and Japanese.");
 /** The planet's edge with its moons I to XVI as dots sized by diameter. */
 export const renderDots = (): string =>
-  render("dots.html", "Wakusei Planets 惑星: moons by distance", "A giant planet's edge, and the moons numbered I to XVI as dots sized by their diameters, nearest at the top. English and Japanese. The moons are not photographs.");
+  render("dots.html", "Wakusei Planets 惑星: moons by distance", "The edge of a giant planet, with moons I to XVI as dots sized by diameter, nearest at the top. English and Japanese. The moons are not photographs.");
 
 /** Every moon of Jupiter as a circle: larger for a larger moon, higher for one farther out. */
 export const renderChart = (): string =>
@@ -127,7 +127,7 @@ export const renderChart = (): string =>
 
 /** The standing page. */
 export const renderSurface = (): string =>
-  render("surface.html", "Wakusei Planets 惑星: standing on the Moon", "A person at the Apollo 17 landing site, drawn from the measured ground, with the Sun and the Earth where they are, hard shadows, and made detail that says it is made.");
+  render("surface.html", "Wakusei Planets 惑星: standing on the Moon", "The view from the Apollo 17 landing site: measured ground, the Sun and Earth in their true positions, hard shadows, and generated detail labelled as such.");
 
 /** A link to each giant planet's moon page, by the planet's name. */
 const moonLinks = (html: string): string => html.replace("<!--moons:links-->", () => MOON_PAGE_HOSTS.map((host) => `<a href="${host}.html" data-host="${host}" data-say="gi_${host}">${BODIES[host].name.en}</a>`).join(""));
@@ -137,7 +137,7 @@ export function renderMoons(host: MoonPageHost): string {
   const data = moonPage(host);
   const planets = MOON_PAGE_HOSTS.map((one) => `<a href="${one}.html" data-host="${one}" data-en="${BODIES[one].name.en}" data-ja="${BODIES[one].name.ja}"${one === host ? ' aria-current="page"' : ""}>${BODIES[one].name.en}</a>`).join("");
   const title = `Wakusei Planets 惑星: ${data.name.en} and its ${data.counts.total} moons`;
-  const description = `Every known moon of ${data.name.en}, ${data.counts.total} of them: their orbits drawn with the prograde and retrograde ones in two colours, a map from above and a family portrait, the ${data.counts.featured} moons drawn in full, and a table to sort by size, distance, period and discovery. English and Japanese.`;
+  const description = `Every known moon of ${data.name.en}, ${data.counts.total} of them: orbit diagrams with prograde and retrograde moons in different colours, a map from above, a family portrait, the ${data.counts.featured} moons drawn in full, and a table to sort by size, distance, period and discovery. English and Japanese.`;
   return render("moons.html", title, description)
     .replace('<wakusei-moon-pages id="moons"', `<wakusei-moon-pages id="moons" planet="${host}"`)
     .replace("<!--moons:planets-->", () => planets);
