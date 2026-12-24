@@ -57,7 +57,7 @@ console.log(findSpacecraft("outer solar system flyby probes"));
 ```js
 import { createSourceBook, creditLine, smallBodyAt } from "@johnmorrisdotca/wakusei-planets/door";
 
-// A source of your own: here two small bodies held in memory (the second has a number that is not one, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
+// A source of your own: here two small bodies held in memory (the second contains NaN, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
 const mine = {
   kind: "records",
   info: {
