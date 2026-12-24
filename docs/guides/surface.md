@@ -136,7 +136,7 @@ The demo's Standing on the surface page shows the seven sites in a row and has a
 
 Below the 5 m resolution of the data, the package adds detail of its own:
 
-- Small craters from half a metre to twenty metres across, following the lunar size-frequency law (many small, few large). Most are old: only about one in twenty-five is fresh, with a sharp rim and a depth a fifth of its width, and three in four are worn, shallow bowls with soft rims. Only half as many of the larger ones are placed, and they may overlap, so the ground does not look like a tray of identical stamped circles.
+- Small craters from half a metre to twenty metres across, following the lunar size-frequency law (many small, few large). Most are old: only about one in twenty-five is fresh, with a sharp rim and a depth a fifth of its width, and three in four are worn, shallow bowls with soft rims. The larger ones are placed at half the density, and may overlap, so the ground does not look like a tray of identical stamped circles.
 - Fine roughness in the dust (in the surface normals).
 - Rocks, mostly smaller than 30 centimetres and none larger than a metre and a half, rounded and partly buried, lit like the ground (with lit faces a little brighter than the dust), and fewer away from fresh crater rims.
 

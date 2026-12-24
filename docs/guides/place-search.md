@@ -37,7 +37,7 @@ console.log(resolvePlaceId("mercury/kunisada-2"), "is what a favourite saved as 
 
 The other lists are 3 to 4 kB each, the smallest under 3. Named feature counts: `callisto` 154, `rhea` 144, `europa` 129, `vesta` 106, `dione` 95, `enceladus` 87, `pluto` 73, `iapetus` 70, `triton` 63, `tethys` 53, `mimas` 42, `ariel` 26, `miranda` 18, `titania` 18, `charon` 15, `umbriel` 13 and `oberon` 10; `eros` 41 and 1 site, `bennu` 36 and 1 site, `dimorphos` 11 and 1 site, `ryugu` 13, 4 sites and 2 pieces of hardware. `jupiter` (2 sites), `saturn`, `tempel-1` and `67p` (1 site each) have no Gazetteer names. The 19 small bodies are `lutetia` 37, `gaspra` 34, `ida` 25, `phoebe` 25, `steins` 24, `mathilde` 23, `phobos` 20, `itokawa` 17, `donaldjohanson` 10, `hyperion` 5, `dinkinesh` 4, `amalthea` 4, `janus` 4, `dactyl` 2, `deimos` 2, `didymos` 2, `epimetheus` 2, `proteus` 1 and `thebe` 1.
 
-Every list includes about 2 kB of decoder and type words, which a bundler shares between lists. For the 19 small bodies above, the Gazetteer names features on them, but `/places/<body>` has no full records for them, so the search list is all there is. Puck and Nix have no list, because none of their Gazetteer names has a position (see below).
+Every list includes about 2 kB of decoder and type words, which a bundler shares between lists. For the 19 small bodies above, the Gazetteer names features, but `/places/<body>` has no full records for them, so the search list is all there is. Puck and Nix have no list, because none of their Gazetteer names has a position (see below).
 
 A row (`PlaceHit`) has:
 

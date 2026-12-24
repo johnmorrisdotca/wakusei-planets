@@ -74,4 +74,4 @@ Leap seconds come from IERS Bulletin C and are exact from 1972. Before 1972, the
 
 ## Not included
 
-Future leap seconds, delta T forecasts beyond 2017 and general conversion between units of time is not included. UT1 needs IERS data, which changes weekly and is not shipped.
+Future leap seconds, delta T forecasts beyond 2017 and general conversion between units of time are not included. UT1 needs IERS data, which changes weekly and is not shipped.

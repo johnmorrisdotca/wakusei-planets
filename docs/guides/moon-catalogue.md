@@ -82,7 +82,7 @@ Distances are semi-major axes, and angles are inclinations to the ecliptic. The 
 
 ## By family
 
-`moonFamilies(host)` lists a planet's moons by family, the nearest family first and the moons in each by distance from the planet. Families regroup the `group` values planet by planet, used only for sorting lists, and every moon of a planet is in exactly one.
+`moonFamilies(host)` lists a planet's moons by family, the nearest family first and the moons in each by distance from the planet. A family is a regrouping of the `group` values for each planet, used only for sorting lists, and every moon of a planet is in exactly one.
 
 | Planet | Families and their number of moons |
 |---|---|

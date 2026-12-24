@@ -62,7 +62,7 @@ The places come from the package's data for each body: on the Moon, 22 landings,
 | Moons | `moon`; `phobos`, `deimos`; `io`, `europa`, `ganymede`, `callisto`; `mimas`, `enceladus`, `tethys`, `dione`, `rhea`, `titan`, `iapetus`, `phoebe`; `triton`; `charon` |
 | Minor body | `vesta` |
 
-Each of these has a surface picture (so it has a photo look), a credit, a pole and rotation for placing the Sun, and its own twilight. The gas and ice giants show their cloud tops, which turn at the planet's rotation rate (the one `subSolarPoint` uses), so the terminator and the night are correct for the clouds. Six pictures are CC BY 4.0 (Mercury, Venus, Jupiter, Saturn, Uranus and Neptune) and the rest are public domain; both looks show the credit. The Sun itself has no flat map, since it has no surface with a night side.
+Each of these has a surface picture (so it has a photo look), a credit, a pole and rotation for placing the Sun, and its own twilight. The gas and ice giants show their cloud tops, which turn at the planet's rotation rate (the one `subSolarPoint` uses), so the terminator and the night are correct for the clouds. Four pictures are CC BY 4.0 (Mercury, Saturn, Uranus and Neptune) and the rest are public domain; both looks show the credit. The Sun itself has no flat map, since it has no surface with a night side.
 
 ## The attributes
 
