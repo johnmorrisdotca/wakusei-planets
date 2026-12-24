@@ -93,7 +93,7 @@ system.center = "roadster";
 
 ## Time and drawing
 
-The demo opens at the current time and advances one simulated day per second. At that speed the movement of the inner planets is visible in the whole-system view. Pause preserves the date and speed in the link. Reduced motion starts held.
+The demo opens at the current time and advances one simulated day per second. At that speed the movement of the inner planets is visible in the whole-system view. Pause preserves the date and speed in the link. With reduced motion, the demo starts paused.
 
 The map keeps the same clock as [the space view](space-view.md): it advances by the actual time elapsed between updates, not by a fixed step per frame. Every position is calculated for the exact moment of each draw. While the clock runs, the map redraws as often as needed for Mercury, the fastest planet shown, to move half a pixel (at most once per frame and at least once every 30 seconds). At ten days per second or more, each body gets a short streak, because the planets would otherwise appear to jump. Nothing is drawn, and no timer runs, while the clock is stopped or paused, the map is scrolled out of view or the tab is hidden. Canvases are limited to 6 million pixels and 4,096 per side. The disc, rings and orbit lines are redrawn only when the view, scale or layers change (the orbit lines also once per year of map time); moving objects are on a second canvas.
 

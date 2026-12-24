@@ -8,7 +8,7 @@ description: The available looks, per-body entry points, three.js, pictures and 
 ## The looks
 
 - `line`: a clean outline drawing, an SVG string. It needs nothing else.
-- `realistic`: the surface maps, lit from the Sun's side. `painted` is the same maps, kept so an older page still works. The demo's one button for them is Realistic.
+- `realistic`: the surface maps, lit from the Sun's side. `painted` is the same maps, kept so that older pages still work. The demo has a single button for both, labelled Realistic.
 - `illustrated`: the shaded drawing that `realistic` used to be, computed in the shader from the body's colours and features. It is never used by default.
 
 A small picture loads first, and a sharper one is fetched when you zoom in close. If a picture cannot be fetched, the shaded drawing stays. [Surface maps](surface-maps.md) lists each mapped body’s source, photographed coverage and reconstructed areas.
@@ -40,7 +40,7 @@ Each body's shaded look has its own code and data, so each has its own import: `
 
 ## The Earth
 
-The Earth is drawn like any other body. Its realistic and painted looks use NASA's Blue Marble picture, lit and turned like the others, with a rim of atmosphere (a convincing Earth cannot be generated from numbers alone, so both looks use the picture); `/all` includes it. Both share the page's one WebGL context and have still images in a row of bodies. The line look is the package's own outline unless the page also has [chikyu-earth](https://github.com/johnmorrisdotca/chikyu-earth)'s globe with countries. For that, install `@johnmorrisdotca/chikyu-earth` (an optional peer dependency, 0.10.0 or later) and import its element alongside `/earth`:
+The Earth is drawn like any other body. Its realistic and painted looks use NASA's Blue Marble picture, lit and turned like the others, with a rim of atmosphere (a convincing Earth cannot be generated from numbers alone, so both looks use the picture); `/all` includes it. Both share the page's one WebGL context and show still images when there is a row of bodies. The line look is the package's own outline unless the page also has [chikyu-earth](https://github.com/johnmorrisdotca/chikyu-earth)'s globe with countries. For that, install `@johnmorrisdotca/chikyu-earth` (an optional peer dependency, 0.10.0 or later) and import its element alongside `/earth`:
 
 ```js no-check
 import "@johnmorrisdotca/chikyu-earth/element";
@@ -90,7 +90,7 @@ Eight more bodies each have their own `body` name in every look: the asteroids B
 - **Vesta, Pallas, Chiron, Pholus and Halley** are positioned from fitted JPL Horizons tables, to within an arc-second (the accuracy guide has the figures). Sizes, poles and spins come from the Small-Body Database, with sources in NOTICE.md.
 - **Vesta** (569 x 554 x 453 km, rotating every 5.3 hours) has the elongated shape Dawn measured and uses Dawn's photomap for both its painted and realistic looks.
 - **Pallas** is tipped on its side (84 degrees) and has the elongated shape given by its published dimensions.
-- **Chiron, Pholus and Halley** are drawn from their numbers, as rocks of the right size, shape and colour with invented craters, and NOTICE.md says so. Chiron and Pholus have never been photographed as more than points of light. A probe photographed Halley's nucleus, but this package may not use those pictures. Where their poles have not been measured, the spin axis follows the orbit's pole, and Halley, whose nucleus tumbles, does not rotate.
+- **Chiron, Pholus and Halley** are drawn from their numbers, as rocks of the right size, shape and colour with invented craters, and NOTICE.md says so. Chiron and Pholus have never been photographed as more than points of light. A probe photographed Halley's nucleus, but this package is not allowed to use those pictures. Where their poles have not been measured, the spin axis follows the orbit's pole, and Halley, whose nucleus tumbles, does not rotate.
 - **Bennu, Eros and Arrokoth** use the mesh and texture NASA published for each (from OSIRIS-REx, NEAR Shoemaker and New Horizons), drawn face by face rather than as a map wrapped on a globe. Their orbits are Small-Body Database ellipses rather than fitted tables.
 
 `?body=vesta` opens the demo on Vesta, and `?body=eros` on Eros.

@@ -56,7 +56,7 @@ document.querySelector("#print")?.addEventListener("click", () => printSheet(she
 
 - **The picture.** The body's outline and main features: bands (Jupiter, Saturn, Neptune), dark regions (Moon, Mars), craters, cracks (Europa), the Earth's continents, Pluto's heart and the rings of Saturn and Uranus. Features too small to colour are enlarged or left out, and no two overlap. The Sun has rays.
 - **Colour me!** Two to four squares of the body's real colours, each with its name.
-- **Three facts.** For a planet: its width compared with the Earth, its rotation period and its orbital period. For a moon: its width, its orbital period and the face it shows. For the Sun: its width, rotation period and distance. Widths have three significant figures; orbital periods are calculated from the size of the orbit (Kepler's third law).
+- **Three facts.** For a planet: its width compared with the Earth, its rotation period and its orbital period. For a moon: its width, its orbital period and which face it turns to its planet. For the Sun: its width, rotation period and distance. Widths have three significant figures; orbital periods are calculated from the size of the orbit (Kepler's third law).
 - **The line-up.** The eight planets in a row at one scale, numbered, with names listed below and three facts, including how wide the Sun would be at this scale.
 
 The Japanese is simple and mostly hiragana, with a name's kanji in brackets after its reading.

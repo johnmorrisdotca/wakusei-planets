@@ -21,7 +21,7 @@ Add the bare `cutaway` attribute to open a quarter of the globe in the classic n
 
 ## 2D cross-section
 
-Use the line look with either explicit cut size to draw a flat cross-section showing the complete rings. This view runs without WebGL and also serves as the fallback for an explicit cut if WebGL fails. The legend goes below the cross-section on phones.
+Use the line look with `cutaway` set to `half` or `quarter` to draw a flat cross-section showing the complete rings. This view runs without WebGL and also serves as the fallback for an explicit cut if WebGL fails. The legend goes below the cross-section on phones.
 
 ```html
 <wakusei-body body="earth" look="line" cutaway="quarter"></wakusei-body>
@@ -135,7 +135,7 @@ The volumetric mean radius is 3389.5 km and the core's radius is 1830 km (NASA M
 
 ## The Moon
 
-The volumetric mean radius is 1737.4 km (NASA Moon Fact Sheet). The layers come from NASA Science's Moon facts, read 2026-11-26: a solid, iron-rich inner core 240 km in radius, a liquid iron shell 90 km thick (ending at a radius of 330 km), and a crust about 40 km thick on the near side. The crust is up to about 60 km thick on the far side, but that figure is not the one drawn. The page mentions a partly molten layer without giving its thickness, so it is not drawn as a separate shell. The mantle is what the page calls most likely olivine and pyroxene.
+The volumetric mean radius is 1737.4 km (NASA Moon Fact Sheet). The layers come from NASA Science's Moon facts, read 2026-11-26: a solid, iron-rich inner core 240 km in radius, a liquid iron shell 90 km thick (ending at a radius of 330 km), and a crust about 40 km thick on the near side. The crust is up to about 60 km thick on the far side, but that figure is not the one drawn. The page mentions a partly molten layer without giving its thickness, so it is not drawn as a separate shell. According to the page, the mantle is most likely olivine and pyroxene.
 
 | Layer | Depth from the surface | Made of |
 |---|---|---|

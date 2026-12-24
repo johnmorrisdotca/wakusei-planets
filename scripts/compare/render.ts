@@ -145,7 +145,7 @@ Over the full range, the largest errors can come from dates a package does not s
 
 ${table(modern,limits,false)}
 
-**Astronomy Engine is more accurate for some bodies.** On these dates its maximum error is smaller for the Earth, the geocentric Sun and Io. Over all the reference dates it is smaller only for the Earth and the geocentric Sun, by less than 0.05 arc-second. Wakusei's maximum error is smaller for the other eight rows (the planets and Pluto), the Moon, Europa, Ganymede and Callisto (and Io over all the dates), though not on every single date. Wakusei is not the smallest package either.
+**Astronomy Engine is more accurate for some bodies.** On these dates its maximum error is smaller for the Earth, the geocentric Sun and Io. Over all the reference dates it is smaller only for the Earth and the geocentric Sun, by less than 0.05 arc-second. Wakusei's maximum error is smaller for eight other rows (Pluto and the planets other than the Earth), and for the Moon, Europa, Ganymede and Callisto (and Io over all the dates), though not on every single date. Wakusei is not the smallest package either.
 
 ### Geometric positions: all reference dates
 
@@ -171,7 +171,7 @@ SunCalc 2.1.2's TT−UT polynomial targets approximately 1900–2150; 1800 is ou
 
 ${sizes(data,false)}
 
-For JavaScript packages, every export is bundled as ESM with esbuild 0.25.12, minified, then gzipped at level 9. The wakusei profile includes the optional data used by these rows, /suncalc, and the main entry's SVG/facts API. The Python figure is all the .py source, concatenated in filename order and gzipped, so it cannot be compared directly with a JavaScript bundle. No size includes language runtimes, installation metadata and images. Gzip can vary slightly with Python/Node versions. Sizes were recorded with Node ${data.runtime.node} (zlib ${data.runtime.nodeZlib}) and Python ${data.runtime.python} (zlib ${data.runtime.pythonZlib}). To reproduce the results, the minified byte counts and code hashes must be identical. Differences in compressed size are reported but do not count as a failure.
+For JavaScript packages, every export is bundled as ESM with esbuild 0.25.12, minified, then gzipped at level 9. The wakusei profile includes the optional data used by these rows, /suncalc, and the main entry's SVG/facts API. The Python figure is all the .py source, concatenated in filename order and gzipped, so it cannot be compared directly with a JavaScript bundle. No size includes language runtimes, installation metadata or images. Gzip can vary slightly with Python/Node versions. Sizes were recorded with Node ${data.runtime.node} (zlib ${data.runtime.nodeZlib}) and Python ${data.runtime.python} (zlib ${data.runtime.pythonZlib}). A run reproduces the results only if the minified byte counts and code hashes are identical. Differences in compressed size are reported but do not count as a failure.
 
 Each package receives the same UTC instant. Wakusei runs its theories in TT; Astronomy Engine uses its own Delta-T model; SunCalc uses its TT−UT polynomial; Python solarsystem uses UT day counts directly in its theory. For past dates, Horizons' UT differs from modern UTC, and the handling of UT1, the Earth's orientation and future Delta T also affects the errors. No input time is adjusted to improve another package's score. The same UTC input does not mean that every package assumes the same TT.
 

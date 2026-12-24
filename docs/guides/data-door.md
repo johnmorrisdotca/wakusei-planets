@@ -93,4 +93,4 @@ space.enableSource("my-rocks", false); // a layers panel's switch
 
 ## Behaviour without sources
 
-All attributes and functions work as before. Without sources you get the same picture from the same tiles, and `credits()` lists only the package's own sources. `tiles`, `texture-base` and `texture-far-base` are unchanged in meaning. One thing has changed: tiles that failed to load are no longer retried after 30 seconds, only when the view changes.
+All attributes and functions work as before. Without sources you get the same picture from the same tiles, and `credits()` lists only the package's own sources. `tiles`, `texture-base` and `texture-far-base` are unchanged in meaning. One thing has changed: tiles that failed to load are now retried only when the view changes, not after 30 seconds.

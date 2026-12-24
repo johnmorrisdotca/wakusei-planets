@@ -40,7 +40,7 @@ null null 95 390
 | `gm` | the gravitational parameter, in km3/s2 |
 | `surfaceGravity` | in m/s2: the mean at the surface, the Sun's at its equator, and the gas giants' at the 1 bar level |
 | `airDensity` | the air's density at the surface in kg/m3, or at the 1 bar level for the gas giants. `null` for the Sun, Mercury, the Moon and Pluto, whose pages give none |
-| `pressure` | the pressure in pascals: at the surface, at the 1 bar level (100,000 Pa) for the gas giants, whose pages give no surface, and at the top of the Sun's photosphere |
+| `pressure` | the pressure in pascals: at the surface, at the 1 bar level (100,000 Pa) for the gas giants, whose pages give no surface values, and at the top of the Sun's photosphere |
 | `temperature` | in kelvin: the mean at the surface, the gas giants' at the 1 bar level, the Sun's effective temperature. `value` is `null` where the page gives only a range (the Moon and Pluto), and `low` and `high` hold it |
 
 Each figure is an object: `value` and `unit`, `source` (`name`, `url`, `pageUpdated` the day the page says it was last updated, and `read` the day it was read for this package), and, where they apply, `quoted` (the page's own wording, `"~0.016 +/- 0.006 kg/m3"`), `bound` (`"below"` for an upper limit, `"about"` for an approximate figure), `uncertainty`, `low` and `high` (a season's or a day's range), `level` (`"1 bar"`) and `note`.

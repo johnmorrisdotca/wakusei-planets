@@ -28,7 +28,7 @@ console.log("x, y, z in au:", asteroidPositionAu(itokawa, day).map((au) => au.to
 | `centaur` | 7 | Chariklo, Nessus, Asbolus |
 | `trans-neptunian` | 13 | Salacia, Varuna, Ixion, Varda, Albion, Leleākūhonua |
 
-Near-Earth asteroids also have a `group`: 1 Atira, 4 Aten, 19 Apollo and 3 Amor. Bodies the package already covers are not repeated. Ceres, Pallas, Vesta, Eros, Bennu, Arrokoth, Chiron, Pholus, Halley, Pluto and the dwarf planets Orcus, Haumea, Quaoar, Makemake, Gonggong, Eris and Sedna have their own, more detailed tables, so the largest asteroid here is Hygiea, the fourth largest. `hazardous` is JPL's flag for potentially hazardous asteroids. `H`, `diameterKm`, `albedo`, `rotationHours`, `spectral` and the discovery year are omitted where the source does not give them.
+Near-Earth asteroids also have a `group`: Atira (1 body), Aten (4), Apollo (19) or Amor (3). Bodies the package already covers are not repeated. Ceres, Pallas, Vesta, Eros, Bennu, Arrokoth, Chiron, Pholus, Halley, Pluto and the dwarf planets Orcus, Haumea, Quaoar, Makemake, Gonggong, Eris and Sedna have their own, more detailed tables, so the largest asteroid here is Hygiea, the fourth largest. `hazardous` is JPL's flag for potentially hazardous asteroids. `H`, `diameterKm`, `albedo`, `rotationHours`, `spectral` and the discovery year are omitted where the source does not give them.
 
 ## Functions
 

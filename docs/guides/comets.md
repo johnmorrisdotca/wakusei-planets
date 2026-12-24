@@ -28,7 +28,7 @@ console.log("1P Halley, last and next perihelion:", cometPerihelia("1P", Date.UT
 
 `listComets()` returns all of them in that order, and `listComets("periodic")` returns one kind. `findComet(key)` accepts an id (`halley`), a designation (`1P`, `C/1995 O1`) or the English name, in any case. A record has the `name` in `en` and `ja`, the `kind`, the orbital elements, the orbit's quality (`condition`, the database's code from 0, best, to 9, where available), the number of observations and the number of days they span, the nucleus's diameter where known, and `showers`.
 
-The comet `halley` has the same id as Halley's comet in the space view. It is the same comet computed to two levels of accuracy. `heliocentric("halley", ...)` and the space view use a table fitted to Horizons from 1800 to 2200, which includes the planets' gravity. `/comets` uses the plain two-body orbit from the Small-Body Database, which is exact at its epoch (1968-01-20) and drifts away from it. Within a year of the epoch the two agree to 1e-5 au. If you need Halley's position at a particular date, use `heliocentric`; use `/comets` for the orbital elements, the orbit line and the showers.
+The comet `halley` has the same id as Halley's comet in the space view. They are the same comet, computed at two levels of accuracy. `heliocentric("halley", ...)` and the space view use a table fitted to Horizons from 1800 to 2200, which includes the planets' gravity. `/comets` uses the plain two-body orbit from the Small-Body Database, which is exact at its epoch (1968-01-20) and drifts away from it. Within a year of the epoch the two agree to 1e-5 au. If you need Halley's position at a particular date, use `heliocentric`; use `/comets` for the orbital elements, the orbit line and the showers.
 
 ## Where a comet is
 
@@ -49,7 +49,7 @@ console.log(line.length / 3, "points to draw Halley's orbit through, closed");
 
 ## Accuracy and limits
 
-`COMET_ACCURACY` describes it in words, and `cometTrust(comet, when)` says how far a time is from the comet's epoch and whether it is within a year of it. The elements describe a single osculating orbit, exact at its epoch. Planets pull on a comet and its jets push it, so the real orbit drifts from the ellipse. A long-period comet's position is accurate only near its epoch. Compared with JPL Horizons, using the same orbit solution, at seven dates within a year of each epoch for twelve comets (`test/data/comets-horizons.json`):
+`COMET_ACCURACY` describes the accuracy in words, and `cometTrust(comet, when)` says how far a time is from the comet's epoch and whether it is within a year of it. The elements describe a single osculating orbit, exact at its epoch. Planets pull on a comet and its jets push it, so the real orbit drifts from the ellipse. A long-period comet's position is accurate only near its epoch. Compared with JPL Horizons, using the same orbit solution, on seven dates within a year of each epoch for twelve comets (`test/data/comets-horizons.json`):
 
 | What | Worst error |
 |---|---|

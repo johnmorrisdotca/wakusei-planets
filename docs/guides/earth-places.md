@@ -47,7 +47,7 @@ npm install @johnmorrisdotca/wakusei-planets @johnmorrisdotca/chikyu-earth
 ## What is drawn
 
 - **Kinds.** `kind: "here"` marks the reader's location: taller, brighter and with a larger ring. Any other place is a `favourite`: shorter, thinner and fainter. The colours come from `--wakusei-place-here` and `--wakusei-place-favourite` on the element or page. `color` sets one place's colour (a hex colour, `rgb()` or `hsl()` with numbers, or a colour name; anything else is ignored).
-- **Visible wherever the camera looks.** The markers stay with the Earth's surface, so if the camera is over longitude 10, latitude 20, a place there is in the middle of the picture. They are drawn while the Earth has a radius of at least 40 CSS pixels on screen, whichever body the camera looks at. In the view of the whole solar system the Earth is a dot and nothing is drawn on it.
+- **Drawn whichever body the camera looks at.** The markers stay with the Earth's surface, so if the camera is over longitude 10, latitude 20, a place there is in the middle of the picture. They are drawn while the Earth has a radius of at least 40 CSS pixels on screen, whichever body the camera looks at. In the view of the whole solar system the Earth is a dot and nothing is drawn on it.
 - **Names.** A place's `label` is shown at the top of its marker when there is room, `here` first and then in list order. Names never overlap other place names or body names (the Moon's or the Earth's). A name with no room is hidden, but its marker is still drawn. Names are measured in the page's font (`--wakusei-place-font`).
 - **Dimmed at night.** A place on the night side is drawn at half strength and its name slightly dimmer, so it is still readable. With `light="lit"` nothing is dimmed.
 - **At most 32 markers.** The first 32 visible places are drawn: `here` first, then list order, with places whose `namePriority` is `low` last. The other visible places are counted in `earthPlacesShown.omitted` but not drawn, so put the most important places first. A list is limited to 5,000 places, and places with a longitude outside -180 to 180 or a latitude outside -90 to 90 are dropped.
@@ -97,7 +97,7 @@ space.earthPlaces = [
 
 - **`size: "small"`** makes the stick about half as long and the ring about 30 per cent smaller than normal for the kind. The default is the kind's normal size.
 - **`look`** is `beam`, `pin` or `ring`, and overrides `earth-places-look` for this place. If omitted, the place uses `earth-places-look`.
-- **`namePriority: "low"`** places this place's name (and, when more than 32 are visible, its marker) after all the others, so its name is the one hidden where space is short. In chikyu-earth, `low` also gives way to city names; this view has none, so the other names are those of places and bodies.
+- **`namePriority: "low"`** puts this place's name (and, when more than 32 are visible, its marker) after all the others, so its name is the one hidden where space is short. In chikyu-earth, `low` also gives way to city names; this view has none, so the other names are those of places and bodies.
 - **No newer chikyu-earth is needed.** `layer`, `size`, `look` and `namePriority` are read and drawn by this package, with any chikyu-earth from version 0.36.0.
 
 ## The reader's location

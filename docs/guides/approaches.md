@@ -18,7 +18,7 @@ console.log(APPROACH_NOTE.text);
 
 ## These are predictions
 
-Each approach is a prediction from the orbit JPL had on the day the data was read. It changes as new observations refine the orbit, and objects discovered after that day are missing (nearly all small ones are found only days before they pass). `APPROACH_NOTE` says this, with the fetch date and the two parts of the table (`coverage.wide` and `coverage.close`), and each record has `predicted`, true for dates after the fetch. Show the note wherever you show the table. To refresh the table, run `scripts/make-approaches-data.py --refresh`, which queries JPL again.
+Each approach is a prediction from the orbit JPL had on the day the data was read. It changes as new observations refine the orbit, and objects discovered after that day are missing (nearly all small ones are found only days before they pass). `APPROACH_NOTE` says this, with the fetch date and the two parts of the table (`coverage.wide` and `coverage.close`), and each record has a `predicted` flag, which is true for dates after the fetch. Show the note wherever you show the table. To refresh the table, run `scripts/make-approaches-data.py --refresh`, which queries JPL again.
 
 ## Record fields
 

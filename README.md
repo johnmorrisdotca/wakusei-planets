@@ -336,7 +336,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). The rules that matter most: draw from pu
 
 ## Licence / ライセンス
 
-MIT: see [LICENSE](LICENSE). The code is MIT. Some pictures are CC BY 4.0 (Solar System Scope, and Nestaeric for Uranus and Saturn's poles) and the rest are public-domain NASA, USGS and JPL imagery. Each file is credited in [NOTICE.md](NOTICE.md).
+The code is MIT-licensed: see [LICENSE](LICENSE). Some pictures are CC BY 4.0 (Solar System Scope, plus Nestaeric for the Uranus map and Saturn's poles) and the rest are public-domain NASA, USGS and JPL imagery. Each file is credited in [NOTICE.md](NOTICE.md).
 
 MIT ライセンスです。[LICENSE](LICENSE) をご覧ください。コードは MIT です。画像の一部は CC BY 4.0（Solar System Scope。天王星の地図と土星の極は Nestaeric）で、残りは NASA、USGS、JPL のパブリックドメインの画像です。各ファイルの出典は [NOTICE.md](NOTICE.md) にあります。
 

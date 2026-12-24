@@ -11,7 +11,7 @@ Each section says what a check measures and what it compares against. Any failin
 
 `pnpm test` runs `test/*.test.ts` with Node's test runner, covering the maths, data tables, pure entry points and element logic, without a browser. `pnpm test:coverage` runs the same tests with Node's built-in coverage over `src/` and fails if a figure falls below its floor. `pnpm check` runs it, and CI runs `pnpm check`.
 
-The floors are set just under the values measured on 2026-11-17 (96.28 per cent of lines, 93.48 of branches, 95.86 of functions): **96 lines, 93 branches, 95 functions**. They are in the `test:coverage` script in `package.json`. Floors only go up: when a change raises a figure by a whole point, raise the floor in the same change, and never lower one to get a change through.
+The floors are set just under the values measured on 2026-11-17 (96.28 per cent of lines, 93.48 of branches, 95.86 of functions): **96 per cent of lines, 93 of branches, 95 of functions**. They are in the `test:coverage` script in `package.json`. Floors only go up: when a change raises a figure by a whole point, raise the floor in the same change, and never lower one to get a change through.
 
 ## Browser tests: demo and docs site
 

@@ -52,7 +52,7 @@ const site: LandingSite = {
 console.log(site.id);
 ```
 
-`source` is where the numbers were read, and every record has one. `checkedAgainst` is a second NASA page giving the same location (when the record's source is GCAT, it is the NASA page that agrees to the 0.01 degree it shows). `page` is the mission's NSSDCA page, where one loads. `approximate` is set where the source says "about" (Mars 3, and Luna 9, whose position comes from the first Soviet report and is probably at least 10 km out). A `note` says how a landing ended where a source does.
+`source` is where the numbers were read, and every record has one. `checkedAgainst` is a second NASA page giving the same location (when the record's source is GCAT, it is the NASA page that agrees to the 0.01 degree it shows). `page` is the mission's NSSDCA page, where one loads. `approximate` is set where the source says "about" (Mars 3, and Luna 9, whose position comes from the first Soviet report and is probably at least 10 km out). Where a source says how a landing ended, a `note` records it.
 
 **Sources of the coordinates.** For the Moon: NASA NSSDCA's "Table of Anthropogenic Impacts and Spacecraft on the Moon", read on 2026-11-17 and compared row by row with every Moon record (28 of 28 agree). For Mars:
 

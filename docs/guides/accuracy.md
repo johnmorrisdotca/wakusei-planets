@@ -21,7 +21,7 @@ Mercury to Neptune use the VSOP87B series (Bretagnon and Francou, IMCCE), evalua
 
 The series comes in two sizes, so that a page only downloads the accuracy it needs:
 
-- **The default**: 995 of the 35,080 terms (13.8 kB gzipped for all eight planets, the same as before). Every caller gets this series with no code change.
+- **The default**: 995 of the 35,080 terms (13.8 kB gzipped for all eight planets). Every caller gets this series with no code change.
 - **`tables/vsop`** (optional): 2,584 terms (about 32 kB gzipped). Importing it, separately from `tables`, makes `heliocentric` use the finer series.
 
 The body and space views use the default series at every zoom level. Over the same 60 dates and eight planets, the finer series would change apparent orientation and diameter by less than 0.20 pixels on a planet disc 4,096 pixels wide. The space view centres the scene on the focused body, so a small change in that body's position does not move its disc on screen. Import the finer series when your own calculation needs more precise positions.
@@ -128,14 +128,14 @@ const titan = system("saturn", Date.UTC(2026, 10, 7, 12)).moons.find((moon) => m
 console.log(Math.round(titan?.distance ?? 0));
 ```
 
-All other moons, and all moons before you import those tables, use orbits fitted to Horizons positions and velocities for 1800 to 2199: a mean orbital plane, a mean longitude that advances at a steady rate, and a periapsis (closest point) and node (where the orbit crosses the reference plane) that rotate at steady rates. Where steady rates are not enough, a moon gets one more term. Phobos, whose orbit is shrinking, has an acceleration term. Mimas and Tethys, which pull on each other, oscillate with a period of about 70 years. The fit used to cover only 1950 to 2050, which left Phobos off by 4 degrees in 1800 and Ariel by 1.4 degrees in 2194; those errors are now 0.41 and 0.22. The moons of Uranus and Neptune use fitted orbits.
+All other moons, and all moons before you import those tables, use orbits fitted to Horizons positions and velocities for 1800 to 2199: a mean orbital plane, a mean longitude that advances at a steady rate, and a periapsis (closest point) and node (where the orbit crosses the reference plane) that rotate at steady rates. Where steady rates are not enough, a moon gets one more term. Phobos, whose orbit is shrinking, has an acceleration term. Mimas and Tethys, which pull on each other, oscillate with a period of about 70 years. The fit used to cover only 1950 to 2050, which left Phobos off by 4 degrees in 1800 and Ariel by 1.4 degrees in 2194; those errors are now 0.41 and 0.22 degrees. The moons of Uranus and Neptune use fitted orbits.
 
 On 192 separate dates within the 100 years that Jacobson's model covers, the largest angular error seen from Mars fell from 0.22° to 0.14° for Phobos and from 0.38° to 0.17° for Deimos, including the blended periods. On the 154 dates where the Jacobson model alone supplies the position, the largest errors were 0.042° and 0.091°. The regular 60-date comparison below also includes dates outside the paper's range.
 
 | Body | Theory | Before, 7 dates 1900 to 2100 | Now, the same 7 dates | Now, 60 dates 1800 to 2200 | Limit (60 dates) |
 |---|---|---|---|---|---|
 | The Moon | ELP2000-82B with refitted mean longitude | 0.0005° | 0.46″ | 2.47″ | 3.24″ |
-| Phobos | Jacobson (1950–2050 blend), fitted outside | 0.57° | 0.34° | 0.41° | 0.55° |
+| Phobos | Jacobson (1950–2050 blend), fitted orbit outside that range | 0.57° | 0.34° | 0.41° | 0.55° |
 | Deimos | Jacobson (1950–2050 blend), fitted outside | 0.32° | 0.28° | 0.39° | 0.55° |
 | Io | L1.2 | 0.08° | 0.056° | 0.11° | 0.15° |
 | Europa | L1.2 | 0.09° | 0.022° | 0.037° | 0.05° |
@@ -165,7 +165,7 @@ On the 60 dates, the errors for the Galilean moons are 6 to 11 times smaller tha
 - **Hyperion** is in a 4:3 orbital resonance with Titan. On 192 separate Horizons dates from 1800 to 2199, the maximum error in its direction from Saturn's centre fell from 14.40° with the fitted orbit to 0.82° with TASS1.7. The test requires the loaded table to be within 1° on these dates. The reduced series differs from the full Orbiter series by at most 0.015° on the same dates. The fitted orbit is used until the optional table loads.
 - **Mimas, Enceladus, Miranda and Nereid** have corrections to the phase (the moon's position along its orbit): a drift plus a few periodic terms, fitted to 768 Horizons dates from 1800 to 2199. On a separate set of 192 dates, the maximum errors were 0.395°, 0.036°, 0.306° and 2.08° respectively. Nereid's orbit has an eccentricity of 0.75, so a small timing error near periapsis still causes a large angular error.
 - **Nix and Hydra** orbit the barycentre of the Pluto system, but their positions in a moon system are given relative to Pluto's centre. The conversion uses Charon's share of the system's mass and its current position relative to Pluto. The new fits and the previous models were compared with the same Pluto-centred Horizons vectors: on 192 separate dates, the maximum error fell from 2.01° to 0.363° for Nix and from 1.68° to 0.686° for Hydra. The **Before** figures in the table are the older measurements relative to the barycentre.
-- **Styx and Kerberos** use the mean elements from the moon catalogue (JPL Planetary Satellite Mean Elements, ephemeris PLU060, epoch 2026-01-01). They are not part of this Horizons check. A distance that involves them has a 5° limit.
+- **Styx and Kerberos** use the mean elements from the moon catalogue (JPL Planetary Satellite Mean Elements, ephemeris PLU060, epoch 2026-01-01). They are not part of this Horizons check. [Nearest and conjunction results](nearest.md) assume an error of 5° for them.
 - The moons of the dwarf planets other than Pluto (Eris, Haumea, Makemake, Orcus, Quaoar and the rest) use orbits from the papers named in `src/data/dwarf.ts`, and are not part of this check.
 
 ### Moons added with their shape models
@@ -190,7 +190,7 @@ Fifteen more moons are drawn in full, each with the shape measured by a spacecra
 | Daphnis | 1990 to 2018 | 0.54° | 0.8° |
 | Larissa | 1800 to 2199 | 0.25° | 0.4° |
 
-These were measured on 5 to 7 dates within each moon's range (`test/data/horizons-more-moons.json`, generated by `scripts/fetch-horizons-reference.py more-moons`), not on 60, and each limit is about 1.5 times the worst error. At Saturn, an error of 10° is about 25,000 km. The large errors are for moons whose motion a steady rate and one periodic term cannot describe:
+These were measured on 5 to 7 dates within each moon's range (`test/data/horizons-more-moons.json`, generated by `scripts/fetch-horizons-reference.py more-moons`), not on 60, and each limit is about 1.5 times the worst error. At Saturn, an error of 10° is about 25,000 km. The large errors belong to moons whose motion cannot be described by a steady rate and one periodic term:
 
 - **Janus and Epimetheus** swap orbits every four years (one moves out a little as the other moves in), so neither orbits at a constant rate.
 - **Prometheus, Pandora and Atlas** pull on each other and on Saturn's rings and are in resonances with Mimas. The fit leaves 4 to 7° of scatter.
@@ -238,7 +238,7 @@ Over the full range, the largest errors can come from dates a package does not s
 | sun (horizon) | 3.925 | 6.000 | 4.502 | — | 30.927 |
 | moon (horizon) | 4.720 | 8.000 | 10.560 | — | 34.195 |
 
-**Astronomy Engine is more accurate for some bodies.** On these dates its maximum error is smaller for the Earth, the geocentric Sun and Io. Over all the reference dates it is smaller only for the Earth and the geocentric Sun, by less than 0.05 arc-second. Wakusei's maximum error is smaller for the other eight rows (the planets and Pluto), the Moon, Europa, Ganymede and Callisto (and Io over all the dates), though not on every single date. Wakusei is not the smallest package either.
+**Astronomy Engine is more accurate for some bodies.** On these dates its maximum error is smaller for the Earth, the geocentric Sun and Io. Over all the reference dates it is smaller only for the Earth and the geocentric Sun, by less than 0.05 arc-second. Wakusei's maximum error is smaller for eight other rows (Pluto and the planets other than the Earth), and for the Moon, Europa, Ganymede and Callisto (and Io over all the dates), though not on every single date. Wakusei is not the smallest package either.
 
 ### Geometric positions: all reference dates
 
@@ -316,7 +316,7 @@ SunCalc 2.1.2's TT−UT polynomial targets approximately 1900–2150; 1800 is ou
 | solarsystem 0.1.8 | All Python module source (see caveat) | 11,351 | MIT |
 | suncalc 2.1.2 | All ESM entry exports | 3,893 | BSD-2-Clause |
 
-For JavaScript packages, every export is bundled as ESM with esbuild 0.25.12, minified, then gzipped at level 9. The wakusei profile includes the optional data used by these rows, /suncalc, and the main entry's SVG/facts API. The Python figure is all the .py source, concatenated in filename order and gzipped, so it cannot be compared directly with a JavaScript bundle. No size includes language runtimes, installation metadata and images. Gzip can vary slightly with Python/Node versions. Sizes were recorded with Node v24.24.0 (zlib 1.2.12) and Python 3.14.4 (zlib 1.2.12). To reproduce the results, the minified byte counts and code hashes must be identical. Differences in compressed size are reported but do not count as a failure.
+For JavaScript packages, every export is bundled as ESM with esbuild 0.25.12, minified, then gzipped at level 9. The wakusei profile includes the optional data used by these rows, /suncalc, and the main entry's SVG/facts API. The Python figure is all the .py source, concatenated in filename order and gzipped, so it cannot be compared directly with a JavaScript bundle. No size includes language runtimes, installation metadata or images. Gzip can vary slightly with Python/Node versions. Sizes were recorded with Node v24.24.0 (zlib 1.2.12) and Python 3.14.4 (zlib 1.2.12). A run reproduces the results only if the minified byte counts and code hashes are identical. Differences in compressed size are reported but do not count as a failure.
 
 Each package receives the same UTC instant. Wakusei runs its theories in TT; Astronomy Engine uses its own Delta-T model; SunCalc uses its TT−UT polynomial; Python solarsystem uses UT day counts directly in its theory. For past dates, Horizons' UT differs from modern UTC, and the handling of UT1, the Earth's orientation and future Delta T also affects the errors. No input time is adjusted to improve another package's score. The same UTC input does not mean that every package assumes the same TT.
 

@@ -72,13 +72,13 @@ for (const term of SOLAR_SYSTEM_TERMS) {
 }
 ```
 
-A planet and a dwarf planet both orbit the Sun directly and are rounded by their own gravity. A planet has also gained gravitational control of the neighbourhood around its orbit. [IAU General Assembly Resolution 5A (2006)](https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx)
+A planet and a dwarf planet both orbit the Sun directly and are rounded by their own gravity. A planet also dominates the neighbourhood around its orbit gravitationally. [IAU General Assembly Resolution 5A (2006)](https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx)
 
 A moon has another body as its main source of gravity. Even an asteroid can have a moon of its own. Many asteroids go around the Sun between Mars and Jupiter. Solar heating can give a comet a cloud of gas and dust and bring out its tails. [NASA Science on moons](https://science.nasa.gov/solar-system/moons/), [asteroids](https://science.nasa.gov/solar-system/asteroids/) and [comets](https://science.nasa.gov/solar-system/comets/)
 
-A piece of rock in interplanetary space may be a **meteoroid**. If it enters an atmosphere at high speed, the light and other effects are a **meteor**. A solid piece that survives the meteor phase is a **meteorite**. Some reach the ground. About 30 micrometres to 1 metre is the IAU's usual size range for a meteoroid. The word can cover any size of object in meteor observations. [IAU Commission F1 meteor terms (2017)](https://www.iau.org/common/Uploaded%20files/Definitions%20of%20terms%20in%20meteor%20astronomy_F1.pdf), [NASA Science on meteors and meteorites](https://science.nasa.gov/solar-system/meteors-meteorites/)
+A piece of rock in interplanetary space may be a **meteoroid**. If it enters an atmosphere at high speed, the light and other effects are a **meteor**. A solid piece that survives the meteor phase is a **meteorite**. Some reach the ground. The IAU's usual size range for a meteoroid is about 30 micrometres to 1 metre. In meteor observations, the word can cover an object of any size. [IAU Commission F1 meteor terms (2017)](https://www.iau.org/common/Uploaded%20files/Definitions%20of%20terms%20in%20meteor%20astronomy_F1.pdf), [NASA Science on meteors and meteorites](https://science.nasa.gov/solar-system/meteors-meteorites/)
 
-On Venus, a turn measured against the stars takes about 243 Earth days. Its year lasts about 225 Earth days, and successive solar noons are about 117 Earth days apart. [NASA Venus Facts](https://science.nasa.gov/venus/venus-facts/), [NASA GISS on the Venus solar day](https://science.nasa.gov/earth/climate-change/nasa-climate-modeling-suggests-venus-may-have-been-habitable/)
+On Venus, one rotation measured against the stars takes about 243 Earth days. Its year lasts about 225 Earth days, and successive solar noons are about 117 Earth days apart. [NASA Venus Facts](https://science.nasa.gov/venus/venus-facts/), [NASA GISS on the Venus solar day](https://science.nasa.gov/earth/climate-change/nasa-climate-modeling-suggests-venus-may-have-been-habitable/)
 
 ## Data sources
 
@@ -86,4 +86,4 @@ Radius and rotation are the IAU working group's values, and distance comes from 
 
 ## Migrating from npm-solar-system
 
-If you used npm-solar-system's `getMars()` and similar functions, this module has the same facts and more. It is ES modules only, and since `require()` of an ES module works on Node 24 and later, `const { factSheet } = require("@johnmorrisdotca/wakusei-planets/fact-sheets")` works too. A list of meteor showers and a demo page are not available yet.
+If you used npm-solar-system's `getMars()` and similar functions, this module has the same facts and more. It is ES modules only, and since `require()` of an ES module works on Node 24 and later, `const { factSheet } = require("@johnmorrisdotca/wakusei-planets/fact-sheets")` works too. A list of meteor showers is not available yet.
