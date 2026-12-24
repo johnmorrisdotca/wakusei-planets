@@ -12,8 +12,8 @@ const id = "wakusei-planets";
 /** Where every data credit is written in full. */
 const NOTICE = "https://github.com/johnmorrisdotca/wakusei-planets/blob/main/NOTICE.md";
 
-/** The family's footer, with a link to every credit beside the one-line credit, so a reader need not open anything to find the sources. */
-const footer = (): string => familyFooter({ id }).replace('<span data-say="foot"></span>', `<span><span data-say="foot"></span> <a href="${NOTICE}" data-say="creditsAll"></a></span>`);
+/** The family's footer without its credit line: the page's own credit line, just above it, already says it. */
+const footer = (): string => familyFooter({ id }).replace('<span data-say="foot"></span>', "");
 const TITLE = "Wakusei Planets 惑星: the Sun, planets and moons for the web";
 const DESCRIPTION = "The Sun, planets and moons as clean line art, realistic surface maps or painted views, with real sizes, axial tilt and rotation, and moon positions for any date and time. A web component and SVG strings.";
 // No header link to the moon pages (the groups, all, counts, dots and chart pages are linked from the home page's moons section): a header of more rows on a phone pushes the first picture below the first screen.
@@ -26,19 +26,23 @@ const scripts = (script: string): string =>
 const said = WORDS as { en: Record<string, string>; ja: Record<string, string> };
 
 /** The family's page frame: what the page is and where its data comes from, in place of `<!--frame:header-->` and `<!--frame:credits-->`. */
-function frame(html: string, title: string, description: string, embed = false): string {
+function frame(html: string, title: string, description: string, embed = false, jaWhat?: string): string {
   const name = "Wakusei Planets 惑星";
   const what = title.startsWith(name) ? title.slice(name.length).replace(/^[:\s]+/, "") || title : title;
   const texts: PageTexts = { en: { name, what, description } };
+  if (jaWhat) texts.ja = { name: "惑星 Wakusei Planets", what: jaWhat, description };
   const credits = pageCreditsHtml({ en: said.en.credits!, ja: said.ja.credits! }, { href: NOTICE, embed });
   const header = embed ? "" : pageHeaderHtml(texts, { meta: true, sheets: "kids.html" });
   return html.replace("<!--frame:header-->", header).replace("<!--frame:credits-->", credits);
 }
 
+/** Each page's Japanese header line, from the words the page already has. */
+const JA_HEADINGS: Record<string, string> = { "portrait.html": "pt_title", "kids.html": "kd_title", "space.html": "pageSpace", "space-full.html": "sf_title", "craft.html": "pageCraft", "moon-card.html": "mc_title", "star.html": "pageStar", "lineup.html": "pageLineup", "plan.html": "pagePlan", "kepler.html": "kp_title", "flat.html": "pageFlat", "system.html": "pageSystem", "groups.html": "gp_title", "all.html": "am_title", "counts.html": "ct_title", "facts.html": "fs_title", "dots.html": "dt_title", "chart.html": "jc_title", "surface.html": "pageSurface" };
+
 /** A page of the demo with the family's blocks put in where its comments say. */
-function render(file: string, title: string, description: string): string {
+function render(file: string, title: string, description: string, jaWhat = said.ja[JA_HEADINGS[file]!]): string {
   const html = readFileSync(new URL(`../demo/${file}`, import.meta.url), "utf8");
-  return frame(html, title, description)
+  return frame(html, title, description, false, jaWhat)
     .replace("<!--family:head-->", familyHead({ id, title, description }))
     .replace("<!--family:header-->", familyHeader({ id, links: LINKS }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
@@ -55,7 +59,7 @@ const cardBody = (id: string): string => `<wakusei-body body="${id}" live="off" 
 
 /** The demo's page, with a card for each giant planet's moon page: the planet and three moons drawn, and the count of moons from the moon list. */
 export const renderIndex = (): string =>
-  render("index.html", TITLE, DESCRIPTION).replace("<!--moons:index-->", () =>
+  render("index.html", TITLE, DESCRIPTION, "ウェブ用の太陽・惑星・衛星").replace("<!--moons:index-->", () =>
     MOON_PAGE_HOSTS.map((host) => `<li><a class="giant" href="${host}.html" data-host="${host}"><div class="giant-pics">${cardBody(host)}${cardMoons(host).map(cardBody).join("")}</div><b data-say="gi_${host}">${BODIES[host].name.en}</b><span><span>${moonPage(host).counts.total}</span><span data-say="gi_count"></span></span></a></li>`).join(""),
   );
 
@@ -138,7 +142,7 @@ export function renderMoons(host: MoonPageHost): string {
   const planets = MOON_PAGE_HOSTS.map((one) => `<a href="${one}.html" data-host="${one}" data-en="${BODIES[one].name.en}" data-ja="${BODIES[one].name.ja}"${one === host ? ' aria-current="page"' : ""}>${BODIES[one].name.en}</a>`).join("");
   const title = `Wakusei Planets 惑星: ${data.name.en} and its ${data.counts.total} moons`;
   const description = `Every known moon of ${data.name.en}, ${data.counts.total} of them: orbit diagrams with prograde and retrograde moons in different colours, a map from above, a family portrait, the ${data.counts.featured} moons drawn in full, and a table to sort by size, distance, period and discovery. English and Japanese.`;
-  return render("moons.html", title, description)
+  return render("moons.html", title, description, `${data.name.ja}の衛星`)
     .replace('<wakusei-moon-pages id="moons"', `<wakusei-moon-pages id="moons" planet="${host}"`)
     .replace("<!--moons:planets-->", () => planets);
 }

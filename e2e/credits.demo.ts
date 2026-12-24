@@ -1,4 +1,4 @@
-// The credits: every page of the demo links to every credit without opening a menu, and says in a line where its numbers come from. The family pages carry the link in the footer, the code builder in its own footer,
+// The credits: every page of the demo links to every credit without opening a menu, and says in a line where its numbers come from. The family pages and the code builder carry both in the page's credit line,
 // and the bare frame made for an iframe in a corner of its own, which must not cover a button, on a phone or on a desk.
 import "./load.ts";
 import { expect, test } from "@playwright/test";
@@ -9,13 +9,13 @@ const FRAMES = ["embed.html?body=saturn&look=line", "embed.html?lineup=1&stars=b
 
 for (const lang of ["en", "ja"] as const) {
   for (const path of PAGES) {
-    test(`${path || "the home page"} in ${lang} shows its credits in the footer`, async ({ page }) => {
+    test(`${path || "the home page"} in ${lang} writes its credits once, with a link to every credit`, async ({ page }) => {
       await page.goto(`/wakusei-planets/${path}${path.includes("?") ? "&" : "?"}lang=${lang}`);
-      const footer = page.locator("footer");
-      await expect(footer.locator('[data-say="foot"]')).toContainText(lang === "ja" ? "出典の一覧にある論文" : "the papers named in the credits");
-      const all = footer.locator(`a[href="${NOTICE}"]`);
-      await expect(all).toBeVisible();
-      await expect(all).toContainText(lang === "ja" ? "出典" : "credit");
+      const line = lang === "ja" ? "大きさ・傾き・自転は" : "Sizes, tilt and rotation:";
+      await expect(page.locator("p, footer").filter({ hasText: line, visible: true })).toHaveCount(1);
+      const all = page.locator(`a[href="${NOTICE}"]`).filter({ visible: true });
+      await expect(all).toHaveCount(1);
+      await expect(all).toContainText(lang === "ja" ? "出典" : "credits");
     });
   }
   for (const path of FRAMES) {
@@ -39,10 +39,10 @@ for (const lang of ["en", "ja"] as const) {
   }
 }
 
-test("the code builder links to every credit and back to the demo, in its footer", async ({ page }) => {
+test("the code builder links to every credit once, and back to the demo", async ({ page }) => {
   await page.goto("/wakusei-planets/builder.html");
   const footer = page.locator("main > footer");
-  await expect(footer.locator(`a[href="${NOTICE}"]`)).toBeVisible();
+  await expect(page.locator(`a[href="${NOTICE}"]`).filter({ visible: true })).toHaveCount(1);
   await expect(footer.locator('a[href="./"]')).toBeVisible();
 });
 
