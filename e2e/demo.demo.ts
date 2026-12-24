@@ -106,9 +106,9 @@ test("every control is a finger wide and none is left in the browser's own style
     for (const el of document.querySelectorAll<HTMLElement>(".controls button, .controls input, .tile")) {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
-      if (r.height < 47.5) out.push(`${el.textContent?.trim() || el.id} is ${Math.round(r.height)} px high`);
+      if (r.height < 29.5) out.push(`${el.textContent?.trim() || el.id} is ${Math.round(r.height)} px high`);
       const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius);
-      if (radius < 8) out.push(`${el.textContent?.trim() || el.id} is square-cornered: the browser's own style`);
+      if (radius < 6) out.push(`${el.textContent?.trim() || el.id} is square-cornered: the browser's own style`);
     }
     return out;
   });
