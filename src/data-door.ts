@@ -231,10 +231,10 @@ function isDay(value: unknown): boolean {
 }
 
 /**
- * Rejects a source that cannot be shown with proper credit: it throws a `TypeError` as soon as the source is added, not at the first draw. An empty credit (either language), a licence with no name or no
- * link, a bad or already used id, a missing name, page or day, or a missing function is rejected.
- * @param source The source the caller passed in.
- * @param taken The ids already in the view, so that a duplicate is rejected.
+ * Refuses a source that cannot be shown honestly: it throws a `TypeError` at once, when a source is added, not at the first draw. An empty credit (either language), a licence with no name or no
+ * link, a bad or already used id, a missing name, page or day, or a missing function is refused.
+ * @param source What the caller handed in.
+ * @param taken The ids already in the view, so that a clash is refused.
  * @example
  * ```ts no-check
  * import { validateSource } from "./data-door.ts";
@@ -335,7 +335,7 @@ export interface RecordsRead<R> {
 
 /**
  * Reads a record source once, when it is added: the list is frozen, a record with a non-finite number (a `NaN` or an infinity in any number `finite` names) is skipped and counted, and a list over
- * `MAX_RECORDS` is rejected entirely (bigger data must be tiles). It never throws: a source that throws or rejects is a failed read, and a read the signal aborted is `aborted`.
+ * `MAX_RECORDS` is refused whole (bigger data must be tiles). It never throws: a source that throws or rejects is a failed read, and a read the signal aborted is `aborted`.
  * @param source The record source.
  * @param signal Aborts the read (the source is removed or switched off).
  * @param finite The numbers of one record that must be finite, if any: `(star) => [star.ra, star.dec, star.mag]`.
@@ -478,10 +478,10 @@ interface Account<Tile> {
 const joinKey = (id: string, key: string): string => `${id}\u0000${key}`;
 
 /**
- * A tile store for a view: loads the tiles of every source by key and keeps them within a single byte budget (default 48 MB, all sources together).
- * - At most `maxInFlight` loads (6) run at once for a source, and a load starts only because the keys changed: when nothing changes, the store requests nothing, and a tile that failed waits for the next change.
- * - The least recently used tile goes first when room is needed, and never a tile the view needs now. If a new tile does not fit even so, it is rejected and counted: the bytes held never exceed the budget (and the number of tiles never exceeds `maxTiles`, if set).
- * - A tile that throws, returns nothing or reports a size that is not a finite number is counted in `failed` and never stored, so it is never drawn.
+ * A tile store for a view: loads the tiles of every source by key and keeps them under one budget of bytes (default 48 MB, all sources together).
+ * - At most `maxInFlight` loads (6) run at once for a source, and a load starts only because the keys changed: at rest the store sends nothing, and a tile that failed waits for the next change.
+ * - The least recently used tile goes first when room is needed, and never a tile the view needs now. If a new tile does not fit even so, it is refused and counted: the held bytes never pass the budget (nor the count, if `maxTiles` is set).
+ * - A tile that throws, comes back empty or reports a size that is not a finite number is counted in `failed` and never held, so it is never drawn.
  * - `drop(sourceId)` aborts the source's loads and frees its tiles.
  * @param options Budget, loads in flight, and a callback for a redraw.
  * @returns The store.
