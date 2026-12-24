@@ -2,10 +2,10 @@
 title: A star from its numbers
 section: how-to
 order: 6
-description: Draw any star from a few numbers (temperature, radius, class, how it turns) in 3D or as a line drawing, and say honestly what is measured and what is drawn for looks.
+description: Draw any star from a few numbers (temperature, radius, class, rotation) in 3D or as a line drawing, with a clear statement of what is measured and what is added for looks.
 ---
 
-`<wakusei-body star="...">` draws a star the way it draws a planet: turnable in 3D (`realistic`) or as an outline (`line`), through the page's one shared WebGL context. The package holds no catalogue of stars. You give it the numbers and it draws from them; it never copies a picture.
+`<wakusei-body star="...">` draws a star the way it draws a planet, as a rotatable 3D view (`realistic`) or an outline (`line`), using the page's one shared WebGL context. The package has no star catalogue: you supply the numbers and it draws from them, never from a picture.
 
 | Number | What it sets |
 |---|---|
@@ -14,15 +14,15 @@ description: Draw any star from a few numbers (temperature, radius, class, how i
 | `luminosityClass` | the grain of the surface: `Ia`, `Iab`, `Ib` a few giant cells, `III` coarse, `V` fine, `D` (a white dwarf) smooth |
 | `rotationDays` | how it turns on the page: faster stars turn faster, sped up and labelled (the Sun is shown 73,000 times faster than real). Left out, a slow turn is drawn and the picture says so |
 | `activity` | spots, and prominences and flares on the edge. Left out it follows the temperature and the class: none on hot stars, many on cool dwarfs and red dwarfs |
-| `oblateness` | the squashed shape, and the hotter poles with a darker equator (gravity darkening): Vega is about 0.11 and Altair 0.2 |
-| `inclinationDeg` | how far the axis leans toward you, 0 to 90. 0 is equator-on, 90 looks straight at the pole. Left out, the usual small lean |
+| `oblateness` | the flattening, with hotter poles and a darker equator (gravity darkening): Vega is about 0.11 and Altair 0.2 |
+| `inclinationDeg` | how far the axis tilts toward you, 0 to 90: 0 is equator-on and 90 looks straight down on the pole. If omitted, a slight default tilt |
 | `corona` | the strength of the soft glow, 0 to 1 |
 | `variablePeriodDays`, `variableAmplitude` | the period in days and the swing either side of the mean brightness, 0 to 1. Give both. The wave is a sine, invented. Left out, the brightness stays steady |
 | `estimated` | the numbers above that are estimates, so the picture can say so |
 
 ## In a plain page
 
-The numbers go in attributes, with `star` naming the star. The star's own look is inside the element, so there is one script and no entry point per body.
+Pass the numbers as attributes, with `star` giving the name. The star's look is built into the element, so you need only one script, with no per-body entry point.
 
 ```html
 <!doctype html>
@@ -39,7 +39,7 @@ The numbers go in attributes, with `star` naming the star. The star's own look i
 </html>
 ```
 
-`star` can also hold the numbers as JSON, `star='{"temperatureK":3650,"radiusSun":1057}'`, or the name of a star you registered with `registerStarLook` (below). Attributes laid beside it win. The `star` property takes an object. A star with numbers that do not fit says what is wrong in `data-error` and draws nothing.
+`star` can also hold the numbers as JSON, `star='{"temperatureK":3650,"radiusSun":1057}'`, or the name of a star registered with `registerStarLook` (below). Attributes set alongside take precedence. The `star` property takes an object. If a star's numbers are invalid, `data-error` says what is wrong and nothing is drawn.
 
 You can supply `spectralType: "M1-2 Iab"` in the object or `spectral-type="M1-2 Iab"` on the element. The drawing uses the luminosity class `Iab`. The supported forms are O, B, A, F, G, K or M with a subtype or subtype range and one of the listed luminosity classes, or a white dwarf designation such as `DA2`. An explicit `luminosityClass` wins. Supply the temperature and radius separately. [Morgan–Keenan spectral classification](https://arxiv.org/abs/2410.07301)
 
@@ -203,11 +203,11 @@ The embed page takes the same names in its address: `star`, `temperature-k`, `ra
 </html>
 ```
 
-The demo's [star page](https://johnmorrisdotca.github.io/wakusei-planets/star.html) writes this code, and the other ways above, for the star you set up.
+The demo's [star page](https://johnmorrisdotca.github.io/wakusei-planets/star.html) generates this code, and the other options above, for your star.
 
 ## Without a page
 
-`starLook` works the numbers out, `starLineSvg` draws the outline, and neither needs a browser:
+`starLook` processes the numbers and `starLineSvg` draws the outline. Neither needs a browser:
 
 ```js
 import { starLineSvg, starLook } from "@johnmorrisdotca/wakusei-planets";
@@ -218,7 +218,7 @@ const drawn = betelgeuse.parts.filter((part) => part.status === "illustrative").
 console.log(betelgeuse.colour, starLineSvg(betelgeuse).startsWith("<svg"), drawn.join(","));
 ```
 
-A page that draws a few stars by name registers them once and writes only the name:
+A page that draws several named stars can register each once and then use only the name:
 
 ```ts
 import { registerStarLook, starLookOf } from "@johnmorrisdotca/wakusei-planets/look";
@@ -229,19 +229,19 @@ console.log(starLookOf("proxima centauri")?.parts.length);
 
 ## What is measured and what is drawn
 
-Every star carries `parts`, and the element's `starLook` property and its label say it too: *drawn from its numbers, not a photo.* Each part is one of four:
+Every star has `parts`, and the element's `starLook` property and label say the same: *drawn from its numbers, not a photo.* Each part is one of four kinds:
 
 - **measured**: a number you gave;
 - **estimated**: a number you gave and marked in `estimated`;
-- **derived**: worked out from those numbers by a stated rule (the colour from the temperature, the darkening toward the edge, the hot poles of a flattened star);
-- **illustrative**: invented to look right: the pattern of the cells, where the spots are, the prominences and flares, the glow. They follow the numbers (how many, how coarse) but they are not observations.
+- **derived**: calculated from those numbers by a stated rule (colour from temperature, limb darkening, the hot poles of a flattened star);
+- **illustrative**: invented to look right (the pattern of cells, the positions of spots, prominences and flares, the glow). Their number and coarseness follow the numbers, but they are not observations.
 
 The Star page also shows the interiors of four named evolutionary models. [Stellar cutaways](cutaway.md#named-stellar-models)
 
 ## Quality and speed
 
-The star goes through the same shared renderer as every body: one WebGL context, at most 30 frames a second, nothing drawn at rest or out of sight, still turning under reduced motion (a quarter as fast), a lost context recovered. In `full` quality the granulation boils and an active star has prominences and flares on its edge, but only while frames are being drawn. `quality="low"` (or `starLook(numbers, { quality: "low" })`) gives a still surface and a soft glow for weak devices; the element chooses it by itself on a device with 2 GB of memory or fewer, or two cores or fewer, unless `quality="full"` says otherwise.
+Stars use the same shared renderer as other bodies: one WebGL context, at most 30 frames a second, nothing drawn at rest or out of sight, rotation slowed to a quarter speed under reduced motion, and automatic recovery from a lost context. In `full` quality the granulation churns and an active star has prominences and flares on its limb, but only while frames are being drawn. `quality="low"` (or `starLook(numbers, { quality: "low" })`) gives a static surface and soft glow for weak devices. The element selects it automatically on a device with 2 GB of memory or less, or two cores or fewer, unless `quality="full"` is set.
 
 ## The Sun
 
-The Sun keeps its own look, painted map and line drawing (`body="sun"`), unchanged. `STAR_SUN` holds its numbers if you want it drawn as a star beside the others.
+The Sun (`body="sun"`) keeps its own look, painted map and line drawing, unchanged. `STAR_SUN` has its numbers if you want to draw it as a star alongside others.
