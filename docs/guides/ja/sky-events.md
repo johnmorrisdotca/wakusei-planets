@@ -1,11 +1,11 @@
 ---
-title: 空の出来事 (実験的)
+title: 空の出来事
 section: how-to
 order: 37
-description: 春分・夏至・秋分・冬至、月の満ち欠け、食 (世界全体と観測地点ごと)、暦日ごとの天体の出入り、合と衝、最大光度、秤動、月の近地点・遠地点と交点、最大離角を、任意の peer の astronomy-engine で。0.x では実験的です。
+description: 春分・夏至・秋分・冬至、月の満ち欠け、食 (世界全体と観測地点ごと)、暦日ごとの天体の出入り、合と衝、最大光度、秤動、月の近地点・遠地点と交点、最大離角を、任意の peer の astronomy-engine で。
 ---
 
-`@johnmorrisdotca/wakusei-planets/sky` は「いつ」に答えます。季節がいつ始まるか、月がいつ新月、満月、上弦・下弦になるか、どの食がいつ起こるか (自分の立つ場所からどう見えるかも)、自分のタイムゾーンの暦日に天体がいつ出ていつ沈むか、惑星がいつ合や衝になるか、金星がどれだけ明るくなるか、月の秤動、近地点・遠地点、交点、水星と金星の最大離角、などです。0.x の間は**実験的**で、名前、探す期間、結果が 1.0 の前に変わることがあります (すべての export に `@experimental` が付いています)。[空のどこに惑星があるか](sky-bodies.md) が「ある瞬間に天体がどこにあるか」を答えるのに対し、この入口は「出来事が起こる瞬間」を見つけます。
+`@johnmorrisdotca/wakusei-planets/sky` は「いつ」に答えます。季節がいつ始まるか、月がいつ新月、満月、上弦・下弦になるか、どの食がいつ起こるか (自分の立つ場所からどう見えるかも)、自分のタイムゾーンの暦日に天体がいつ出ていつ沈むか、惑星がいつ合や衝になるか、金星がどれだけ明るくなるか、月の秤動、近地点・遠地点、交点、水星と金星の最大離角、などです。[空のどこに惑星があるか](sky-bodies.md) が「ある瞬間に天体がどこにあるか」を答えるのに対し、この入口は「出来事が起こる瞬間」を見つけます。
 
 これは [astronomy-engine](https://github.com/cosinekitty/astronomy) に型を付けた薄い層で、astronomy-engine は**任意の peer dependency** です。`/sky` を読み込まないページには必要ありません。パッケージのほかの部分が `/sky` を読み込むこともありません (すべての入口の import の依存関係をたどって、テストが確かめています)。
 
@@ -85,7 +85,7 @@ console.log(`Jupiter opposition ${opposition.time.toISOString().slice(0, 16)}Z`)
 
 ## 約束事
 
-新しい名前は API の約束事の草案 (リポジトリの docs/design/api-conventions.md) に従います。角度は単位の接尾辞なしの度、長さは単位つき、時刻は `Date`、期間内に起こらない出来事は `null` です。古い `skyBodies` の項目には `Deg` の接尾辞が付いていて、1.0 までは両者が異なったままです。
+新しい名前は API の約束事の草案 (リポジトリの docs/design/api-conventions.md) に従います。角度は単位の接尾辞なしの度、長さは単位つき、時刻は `Date`、期間内に起こらない出来事は `null` です。古い `skyBodies` の項目には `Deg` の接尾辞が付いていて、両者の違いはそのまま残ります。
 
 ## 既定値
 
@@ -94,5 +94,4 @@ console.log(`Jupiter opposition ${opposition.time.toISOString().slice(0, 16)}Z`)
 - `./sky` の入口と、任意の peer としての astronomy-engine (`peerDependencies` は `>=2.1.19 <3`、`peerDependenciesMeta` で optional)。
 - peer がないときは、ふつうの静的 import による実行環境自身のエラー。トップレベルの `await import()` と専用のエラー文のほうが親切ですが、パッケージのサイズ計測は ES2020 が対象でトップレベル await を受け付けず (読者の ES2020 のバンドラーも同じです)、使えません。
 - 結果の型には `Deg` の接尾辞を付けない (`SkyBody` とは異なる)。
-- 出来事は 0.x の間 `@experimental`。
 - 木星の衛星と星座は、このパッケージでは扱わない。このパッケージ自身の衛星はすでにテスト済みで、星座の境界は hoshi-stars のものです。

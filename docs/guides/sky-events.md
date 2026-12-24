@@ -1,11 +1,11 @@
 ---
-title: Sky events (experimental)
+title: Sky events
 section: how-to
 order: 37
-description: Equinoxes and solstices, Moon phases, eclipses (global and local), rise and set times for a calendar day, conjunctions and oppositions, peak magnitude, libration, lunar apsides and nodes, and greatest elongation, using astronomy-engine as an optional peer dependency. Experimental in 0.x.
+description: Equinoxes and solstices, Moon phases, eclipses (global and local), rise and set times for a calendar day, conjunctions and oppositions, peak magnitude, libration, lunar apsides and nodes, and greatest elongation, using astronomy-engine as an optional peer dependency.
 ---
 
-`@johnmorrisdotca/wakusei-planets/sky` finds when things happen: the start of the seasons; new, full and quarter Moons; eclipses (and what one looks like from your location); rise and set times on a calendar day in your time zone; conjunctions and oppositions; how bright Venus gets; the Moon's libration, apsides (perigee and apogee) and nodes; and a planet's greatest elongation (its widest angle from the Sun). It is **experimental during 0.x**: names, search windows and results may change before 1.0 (every export is marked `@experimental`). [Where the planets are in the sky](sky-bodies.md) gives where a body is at a given moment; this entry point finds the moment something happens.
+`@johnmorrisdotca/wakusei-planets/sky` finds when things happen: the start of the seasons; new, full and quarter Moons; eclipses (and what one looks like from your location); rise and set times on a calendar day in your time zone; conjunctions and oppositions; how bright Venus gets; the Moon's libration, apsides (perigee and apogee) and nodes; and a planet's greatest elongation (its widest angle from the Sun). [Where the planets are in the sky](sky-bodies.md) gives where a body is at a given moment; this entry point finds the moment something happens.
 
 It is a thin, typed wrapper around [astronomy-engine](https://github.com/cosinekitty/astronomy), an **optional peer dependency**. A page that never imports `/sky` does not need it, and no other part of the package imports it (a test checks the import graph of every entry point).
 
@@ -86,7 +86,7 @@ On three dates in 2026, the sub-Earth and subsolar coordinates and the position 
 
 ## Conventions
 
-New names follow the draft API conventions (`docs/design/api-conventions.md` in the repository): angles in degrees without a suffix, lengths with their unit, times as `Date` and `null` for an event that does not happen within the window. The older `skyBodies` fields have a `Deg` suffix, and the two styles will stay different until 1.0.
+New names follow the draft API conventions (`docs/design/api-conventions.md` in the repository): angles in degrees without a suffix, lengths with their unit, times as `Date` and `null` for an event that does not happen within the window. The older `skyBodies` fields have a `Deg` suffix, and the two styles stay different.
 
 ## Design choices
 
@@ -95,5 +95,4 @@ This entry point:
 - is `./sky`, with astronomy-engine as an optional peer (`peerDependencies` `>=2.1.19 <3`, marked optional in `peerDependenciesMeta`);
 - uses a plain static import, so a missing peer gives the runtime's own error. A top-level `await import()` with a custom message would be friendlier, but the package's size check targets ES2020, which does not allow top-level await (nor would a user's ES2020 bundler);
 - returns types without the `Deg` suffix, unlike `SkyBody`;
-- marks its events `@experimental` during 0.x;
 - does not wrap astronomy-engine's Jupiter moons or constellations: the package's own moons are already tested, and constellation boundaries belong in hoshi-stars.

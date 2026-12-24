@@ -1,7 +1,7 @@
 // Sky events (seasons, Moon phases, eclipses, rise/set/transit, calendar-day rise and set, alignments, peak magnitude, local solar eclipses, libration, lunar apsides and nodes, greatest elongation) through astronomy-engine, an OPTIONAL peer dependency: `pnpm add astronomy-engine` (2.1.19 or newer, below 3) beside this package.
 // This is the only file under src/ that imports it, so the core, /suncalc and /sky-bodies never reach it (test/sky-events.test.ts holds that). A page that never imports `/sky` never needs the peer.
 // A missing peer cannot be caught here: a static import fails before any code runs, with the runtime's own "cannot find package astronomy-engine", which names it. (A top-level await would let this file word its own error, but
-// the package's size measure and any ES2020 bundler refuse top-level await; see the CHANGELOG, "default, for the owner to confirm".) Everything is experimental during 0.x. Pure: no DOM, no clock read, no three.js.
+// the package's size measure and any ES2020 bundler refuse top-level await; see the CHANGELOG, "default, for the owner to confirm".) Pure: no DOM, no clock read, no three.js.
 import { ApsisKind, Body, Equator, GeoMoon, GeoVector, Horizon, Ecliptic, KM_PER_AU, Libration, MakeTime, MoonPhase, NextGlobalSolarEclipse, NextLunarApsis, NextLunarEclipse, NextMoonNode, NextMoonQuarter, NodeEventKind, Observer as EngineObserver, Search, SearchAltitude, SearchGlobalSolarEclipse, SearchHourAngle, SearchLocalSolarEclipse, SearchLunarApsis, SearchLunarEclipse, SearchMaxElongation, SearchMoonNode, SearchMoonPhase, SearchMoonQuarter, SearchPeakMagnitude, SearchRiseSet, SearchTransit, Seasons, type AstroTime, type EclipseEvent, type FlexibleDateTime } from "astronomy-engine";
 import { AngleBetween, C_AUDAY, HelioState, NextTransit as NextEngineTransit, ObserverVector, RotateVector, Rotation_EQJ_EQD, Vector, type TransitInfo } from "astronomy-engine";
 import { julianCenturies } from "./clock.ts";
@@ -26,7 +26,6 @@ function interval(from: When, to: When): [number, number] {
 /**
  * The four moments of a year when the Sun's apparent ecliptic longitude is 0, 90, 180 and 270 degrees, as `Date`s (UTC). The seasons of the northern hemisphere start at the March equinox (spring) and the December solstice (winter).
  *
- * @experimental
  * @example
  * ```ts
  * import { seasons, type SkySeasons } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -52,7 +51,6 @@ export interface SkySeasons {
  *
  * @param year - A calendar year, an integer (UTC).
  * @returns The four moments, in order.
- * @experimental
  * @example
  * ```ts
  * import { seasons } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -70,7 +68,6 @@ export function seasons(year: number): SkySeasons {
 /**
  * The four phases of the Moon's cycle: the Moon at ecliptic longitude 0, 90, 180 and 270 degrees from the Sun, seen from Earth.
  *
- * @experimental
  * @example
  * ```ts
  * import { type MoonPhaseName } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -114,7 +111,6 @@ function refinePhase(time: Date, angle: number): Date {
 /**
  * One phase of the Moon at the moment it happens.
  *
- * @experimental
  * @example
  * ```ts
  * import { moonPhases, type MoonPhaseEvent } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -135,7 +131,6 @@ export interface MoonPhaseEvent {
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
  * @returns The phases in time order; empty when the interval contains none.
- * @experimental
  * @example
  * ```ts
  * import { moonPhases } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -162,7 +157,6 @@ export function moonPhases(from: When, to: When): MoonPhaseEvent[] {
  * @param from - Where to start looking, included.
  * @param options - `phase` is required; `within.days` bounds the search (a positive number).
  * @returns The moment, or `null` when none falls inside the window.
- * @experimental
  * @example
  * ```ts
  * import { nextMoonPhase } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -212,7 +206,6 @@ function lookOf(degrees: number): number {
  *
  * @param when - The moment, a `Date` or milliseconds.
  * @returns Days since the previous new moon.
- * @experimental
  * @example
  * ```ts
  * import { moonAge } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -240,7 +233,6 @@ const BROWN_AT_2000 = 953;
  *
  * @param when - The moment, a `Date` or milliseconds.
  * @returns The lunation number in progress.
- * @experimental
  * @example
  * ```ts
  * import { moonLunation } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -264,7 +256,6 @@ export function moonLunation(when: When): number {
  * @param when - The moment, a `Date` or milliseconds.
  * @param lang - `"en"`, `"ja"` or `"fr"`.
  * @returns The localized phase label.
- * @experimental
  * @example
  * ```ts
  * import { moonPhaseName } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -393,7 +384,6 @@ export function moonCardData(when: When, options: { observer?: Observer } = {}):
  * One eclipse of the Sun or the Moon: which, what kind, the moment of greatest eclipse (UT, as a `Date`) and, for a solar eclipse that has one, the fraction of the Sun's disc covered at that moment (`obscuration`, 0 to 1).
  * A lunar eclipse is `"penumbral"`, `"partial"` or `"total"` and has its umbral `magnitude`; a solar one `"partial"`, `"annular"` or `"total"` (astronomy-engine calls a hybrid eclipse by the kind at its greatest moment).
  *
- * @experimental
  * @example
  * ```ts
  * import { findEclipses, type SkyEclipse } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -424,7 +414,6 @@ export interface SkyEclipse {
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
  * @returns The eclipses in time order; empty when the interval contains none.
- * @experimental
  * @example
  * ```ts
  * import { findEclipses } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -501,7 +490,6 @@ function windowDays(within: { days: number } | undefined): number {
 /**
  * The options of the rise, set and transit searches: where to stand and how far to look.
  *
- * @experimental
  * @example
  * ```ts
  * import { nextRise, type SkyHorizonOptions } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -525,7 +513,6 @@ export interface SkyHorizonOptions {
  * @param from - Where to start looking, included (an event within a quarter of a second before it counts as at it: the search converges to about 0.1 s).
  * @param options - The observer, and how far to look.
  * @returns The moment, or `null` when there is none inside the window.
- * @experimental
  * @example
  * ```ts
  * import { nextRise } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -545,7 +532,6 @@ export function nextRise(body: SkyBodyId, from: When, options: SkyHorizonOptions
  * @param from - Where to start looking, included.
  * @param options - The observer, and how far to look.
  * @returns The moment, or `null` when there is none inside the window.
- * @experimental
  * @example
  * ```ts
  * import { nextSet } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -583,7 +569,6 @@ function atOrAfter(start: number, find: (from: Date) => Date | null): Date | nul
  * @param from - Where to start looking, included.
  * @param options - The observer, and how far to look.
  * @returns The moment, or `null` when there is none inside the window.
- * @experimental
  * @example
  * ```ts
  * import { nextTransit } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -605,7 +590,6 @@ export function nextTransit(body: SkyBodyId, from: When, options: SkyHorizonOpti
  * The Moon's libration: how far the Moon's disc is turned from its mean Earth-facing position, as seen from the centre of the Earth, with the Moon's distance and size. `longitude` is the libration in longitude (positive when the Moon's east limb is turned toward Earth) and `latitude` the libration in latitude (positive
  * when its north pole is tipped toward Earth), both in degrees, as astronomy-engine gives them (optical libration; the physical libration of up to 0.04 degrees is not added).
  *
- * @experimental
  * @example
  * ```ts
  * import { moonLibration, type MoonLibration } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -626,7 +610,6 @@ export interface MoonLibration {
  *
  * @param when - A `Date` or milliseconds since 1970 (UTC).
  * @returns The libration in longitude and latitude, the Moon's distance in kilometres and its angular diameter in degrees.
- * @experimental
  * @example
  * ```ts
  * import { moonLibration } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -643,7 +626,6 @@ export function moonLibration(when: When): MoonLibration {
 /**
  * One closest or farthest point of the Moon's orbit: the kind, the moment and the distance between the centres of the Earth and the Moon.
  *
- * @experimental
  * @example
  * ```ts
  * import { lunarApsides, type LunarApsis } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -664,7 +646,6 @@ export interface LunarApsis {
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
  * @returns The apsides in time order; empty when the interval contains none.
- * @experimental
  * @example
  * ```ts
  * import { lunarApsides } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -684,7 +665,6 @@ export function lunarApsides(from: When, to: When): LunarApsis[] {
 /**
  * One crossing of the ecliptic by the Moon's centre: going north (`"ascending"`) or south (`"descending"`).
  *
- * @experimental
  * @example
  * ```ts
  * import { lunarNodes, type LunarNode } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -704,7 +684,6 @@ export interface LunarNode {
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
  * @returns The crossings in time order; empty when the interval contains none.
- * @experimental
  * @example
  * ```ts
  * import { lunarNodes } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -741,7 +720,6 @@ export function lunarMeanNode(when: When): { ascendingLongitudeDeg: number; desc
 /**
  * The greatest elongation of Mercury or Venus: the moment, the angle between the planet and the Sun as seen from Earth in degrees, and which side of the Sun it is on (`"east"`: an evening star, `"west"`: a morning star).
  *
- * @experimental
  * @example
  * ```ts
  * import { nextGreatestElongation, type GreatestElongation } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -762,7 +740,6 @@ export interface GreatestElongation {
  * @param body - `"mercury"` or `"venus"`.
  * @param from - Where to start looking.
  * @returns The moment, the elongation in degrees and the side of the Sun.
- * @experimental
  * @example
  * ```ts
  * import { nextGreatestElongation } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -781,7 +758,6 @@ export function nextGreatestElongation(body: "mercury" | "venus", from: When): G
 /**
  * One passage of Mercury or Venus across the face of the Sun, as seen from the Earth's centre.
  *
- * @experimental
  * @example
  * ```ts
  * import { nextSolarTransit, type SolarTransit } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -807,7 +783,6 @@ export interface SolarTransit {
  * @param body - `"mercury"` or `"venus"`.
  * @param from - Where to start looking, included.
  * @returns The start, the closest moment, the finish, and the separation in arcminutes.
- * @experimental
  * @example
  * ```ts
  * import { nextSolarTransit } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -953,7 +928,6 @@ export function lunarOccultations(target: Exclude<SkyBodyId, "sun" | "moon"> | {
 /**
  * The day's rise, transit and set of a body for an observer, over one calendar day of a time zone. `horizon` says what a missing rise or set means: `"crosses"` when the body rises or sets that day, `"above"` when it stays above the horizon all day and `"below"` when it stays below.
  *
- * @experimental
  * @example
  * ```ts
  * import { riseSetTimes, type SkyRiseSet } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -976,7 +950,6 @@ export interface SkyRiseSet {
 /**
  * The options of `riseSetTimes`: where to stand and which time zone's calendar day to take.
  *
- * @experimental
  * @example
  * ```ts
  * import { riseSetTimes, type SkyRiseSetOptions } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1039,7 +1012,6 @@ function calendarDay(timeZone: string, at: number): [number, number] {
  * @param date - Any moment inside the day wanted.
  * @param options - The observer and the IANA time zone.
  * @returns The three events as `Date`s or `null`, and the horizon state.
- * @experimental
  * @example
  * ```ts
  * import { riseSetTimes } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1144,7 +1116,6 @@ function bestIn(transit: number | null, start: number, end: number, altitude: (w
  * @param date - Any moment inside the day wanted.
  * @param options - The observer and the IANA time zone, as for `riseSetTimes`.
  * @returns The moment, or `null` when there is no dark period with the body up.
- * @experimental
  * @example
  * ```ts
  * import { bestTimeToLook } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1180,7 +1151,6 @@ export function bestTimeToLook(body: SkyBodyId, date: When, options: SkyRiseSetO
 /**
  * Which alignment of a body with the Sun, by ecliptic longitude as seen from the Earth: `"conjunction"` (same longitude), `"opposition"` (180 degrees apart) or `"quadrature"` (90 degrees, east or west). Not the closest approach of two bodies in the sky, which `/nearest` finds.
  *
- * @experimental
  * @example
  * ```ts
  * import { type AlignmentKind } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1194,7 +1164,6 @@ export type AlignmentKind = "conjunction" | "opposition" | "quadrature";
 /**
  * One alignment of a body with the Sun by ecliptic longitude.
  *
- * @experimental
  * @example
  * ```ts
  * import { nextAlignment, type SkyAlignment } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1228,7 +1197,6 @@ function offsetFrom(body: Body, target: number, at: FlexibleDateTime): number {
  * @param from - Where to start looking, included.
  * @param options - `kind` is required; `within.days` bounds the search (a positive number).
  * @returns The moment with the kind, or `null` when none falls inside the window.
- * @experimental
  * @example
  * ```ts
  * import { nextAlignment } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1278,7 +1246,6 @@ function alignment(body: Body, kind: AlignmentKind, target: number, time: Date):
 /**
  * The brightest the planet gets, and when.
  *
- * @experimental
  * @example
  * ```ts
  * import { nextPeakMagnitude, type PeakMagnitude } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1300,7 +1267,6 @@ export interface PeakMagnitude {
  * @param body - `"venus"`.
  * @param from - Where to start looking.
  * @returns The moment and the magnitude.
- * @experimental
  * @example
  * ```ts
  * import { nextPeakMagnitude } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1319,7 +1285,6 @@ export function nextPeakMagnitude(body: "venus", from: When): PeakMagnitude {
 /**
  * One moment of a local solar eclipse: when, and how high the Sun's centre stands then (degrees above the horizon, negative below it; the Sun's centre, with the refraction of the standard atmosphere as astronomy-engine applies it).
  *
- * @experimental
  * @example
  * ```ts
  * import { type EclipseContact } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1337,7 +1302,6 @@ export interface EclipseContact {
  * A solar eclipse as one observer sees it. The contacts are NASA's: `partialBegin` is the first contact (C1), `centralBegin` the second (C2, totality or the ring begins), `peak` the greatest eclipse, `centralEnd` the third (C3) and `partialEnd` the fourth (C4).
  * A partial eclipse has no `centralBegin` or `centralEnd`. Any of them can fall with the Sun below the horizon: read the altitude.
  *
- * @experimental
  * @example
  * ```ts
  * import { localSolarEclipse, type LocalSolarEclipse } from "@johnmorrisdotca/wakusei-planets/sky";
@@ -1364,7 +1328,6 @@ export interface LocalSolarEclipse {
  * @param from - Where to start looking, included (an eclipse whose greatest moment is before it is not found).
  * @param options - The observer (degrees north and east, metres), and `within.days`.
  * @returns The eclipse or `null`.
- * @experimental
  * @example
  * ```ts
  * import { localSolarEclipse } from "@johnmorrisdotca/wakusei-planets/sky";
