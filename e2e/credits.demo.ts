@@ -11,7 +11,7 @@ for (const lang of ["en", "ja"] as const) {
   for (const path of PAGES) {
     test(`${path || "the home page"} in ${lang} writes its credits once, with a link to every credit`, async ({ page }) => {
       await page.goto(`/wakusei-planets/${path}${path.includes("?") ? "&" : "?"}lang=${lang}`);
-      const line = lang === "ja" ? "大きさ・傾き・自転は" : "Sizes, tilt and rotation:";
+      const line = lang === "ja" ? "大きさ・傾き・自転は" : "Sizes, tilt and rotation: the IAU";
       await expect(page.locator("p, footer").filter({ hasText: line, visible: true })).toHaveCount(1);
       const all = page.locator(`a[href="${NOTICE}"]`).filter({ visible: true });
       await expect(all).toHaveCount(1);
