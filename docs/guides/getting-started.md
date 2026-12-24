@@ -5,13 +5,13 @@ order: 1
 description: Put a planet on a page, tilt it, and let the reader turn it, in about five minutes.
 ---
 
-This guide puts Saturn on a page and lets the reader turn, tip and zoom it. You need a text editor and a browser. Nothing is installed: the page loads the package from a CDN.
+This guide puts Saturn on a page and lets the reader rotate, tilt and zoom it. You need a text editor and a browser. There is nothing to install: the page loads the package from a CDN.
 
 ![The documentation site: a search box, the entry points, the guides in sections and every export with its example.](../images/docs-site.png)
 
 ## 1. A page with a planet
 
-Save this as `saturn.html` and open it. The `<wakusei-body>` tag is the body; the script above it makes the tag work.
+Save this as `saturn.html` and open it. The `<wakusei-body>` tag is the body, and the script above it defines the tag.
 
 ```html
 <!doctype html>
@@ -28,11 +28,11 @@ Save this as `saturn.html` and open it. The `<wakusei-body>` tag is the body; th
 </html>
 ```
 
-`body` is the name of the body (`sun`, `mercury`, `venus`, `earth`, `mars`, `jupiter`, `saturn`, `uranus`, `neptune`, `pluto`, the dwarf planets `ceres`, `orcus`, `haumea`, `quaoar`, `makemake`, `gonggong`, `eris` and `sedna`, the minor bodies `vesta`, `pallas`, `chiron`, `pholus` and `halley`, `moon` and the moons of the planets). `look="line"` is a clean outline drawing, an SVG that needs nothing else. The disc leans at Saturn's own axial tilt, 26.73 degrees, and the rings are open as a viewer above the north pole would see them. `size` is the width in pixels.
+`body` is the body's name: `sun`, `mercury`, `venus`, `earth`, `mars`, `jupiter`, `saturn`, `uranus`, `neptune`, `pluto`, the dwarf planets `ceres`, `orcus`, `haumea`, `quaoar`, `makemake`, `gonggong`, `eris` and `sedna`, the minor bodies `vesta`, `pallas`, `chiron`, `pholus` and `halley`, `moon` or another planet's moon. `look="line"` is a clean outline drawing, an SVG that needs nothing else. The disc is tilted at Saturn's axial tilt, 26.73 degrees, and the rings are open as seen by a viewer above the north pole. `size` is the width in pixels.
 
-## 2. Let the reader turn it
+## 2. Let the reader rotate it
 
-The tag already lets the reader turn and zoom it: drag to turn, pinch, Ctrl and the wheel to zoom (the plain wheel still scrolls the page), the arrows and `+` and `-` once it is focused. [Zoom and pan](zoom-and-pan.md) has the range and the reason for each end. To add buttons, a slider and the view in the address, add the shared [kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui) view controls beside it, pointed at the tag, and pass what they say to the body with one listener:
+The tag already lets the reader rotate and zoom: drag to rotate; pinch, or Ctrl with the wheel, to zoom (the plain wheel still scrolls the page); and use the arrow, `+` and `-` keys when it has focus. [Zoom and pan](zoom-and-pan.md) explains the zoom range. To add buttons, a slider and a view saved in the URL, add the shared [kazoku-ui](https://github.com/johnmorrisdotca/kazoku-ui) view controls beside it, pointed at the tag, and pass their output to the body with one listener:
 
 ```html
 <!doctype html>
@@ -58,13 +58,15 @@ The tag already lets the reader turn and zoom it: drag to turn, pinch, Ctrl and 
 </html>
 ```
 
-`setView(view)` takes the controls' camera: `yaw` turns the body about its own pole, `tilt` tips the pole toward or away from you, and `roll` turns the picture clockwise about the line of sight, `zoom` scales it, and `panX` and `panY` move it by that many CSS pixels from the middle. A line drawing is redrawn at once; a shaded one is drawn again by the shared renderer, at most thirty times a second and only while it moves. The bar takes the tag's hands over while it is there, and reads its zoom range (`zoom-min` and `zoom-max` on the tag). The surface under the pointer follows the pointer, so a drag moves the ground the way the hand goes; to make the touched point stay under the pointer, give the bar the disc's radius in pixels: `controls.setAttribute("grab-radius", String(Math.round(body.discRadius)))` (`discRadius` is the radius of the body's disc on the screen, which changes with the size of the element and with `scale-to`). Without the bar the tag does that itself.
+`setView(view)` takes the controls' camera: `yaw` rotates the body about its own pole, `tilt` tips the pole toward or away from you, `roll` rotates the picture clockwise about the line of sight, `zoom` scales it, and `panX` and `panY` move it that many CSS pixels from the centre. A line drawing is redrawn immediately; a shaded one is redrawn by the shared renderer, at most thirty times a second and only while it moves. While the control bar is present it takes over the tag's own gestures and reads its zoom range (`zoom-min` and `zoom-max` on the tag).
 
-## 3. Where next
+The surface follows the pointer when you drag. To keep the exact point you touched under the pointer, give the bar the disc's radius in pixels: `controls.setAttribute("grab-radius", String(Math.round(body.discRadius)))`. `discRadius` is the radius of the body's disc on screen, which changes with the element's size and with `scale-to`. Without the bar, the tag does this itself.
 
-- Shade it, from the real colours and features: [looks and bodies](looks-and-bodies.md).
+## 3. Next steps
+
+- Shade it, using real colours and features: [looks and bodies](looks-and-bodies.md).
 - Show a planet's moons where they are on a date: [moons and time](moons-and-time.md).
 - Use it from a bundler or a framework: [bundlers](bundlers.md) and [frameworks](frameworks.md).
-- Show it in someone else's page without a script of your own: [embed in an iframe](embed-in-an-iframe.md).
+- Add it to someone else's page without writing a script: [embed in an iframe](embed-in-an-iframe.md).
 - Draw it on a server, or with types: [TypeScript and Node](typescript-and-node.md).
-- Something does not appear: [troubleshooting](troubleshooting.md).
+- If something does not appear: [troubleshooting](troubleshooting.md).

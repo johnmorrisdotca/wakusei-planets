@@ -7,7 +7,7 @@ description: Download tables of bodies, orbits, spacecraft and places.
 
 [日本語](ja/data-files.md)
 
-Release assets include UTF-8 CSV and Parquet tables, a JSON schema per table, `LICENCE-DATA.md`, and `SHA256SUMS`. CSV uses `\N` for missing values; Parquet uses null. Numbers retain the source precision. Schema columns give types, units, meanings and sources.
+Each release includes UTF-8 CSV and Parquet tables, a JSON schema for each table, `LICENCE-DATA.md` and `SHA256SUMS`. CSV files use `\N` for missing values; Parquet uses null. Numbers keep the source's precision. The schemas give column types, units, meanings and sources.
 
 ## Tables and columns
 
@@ -17,13 +17,13 @@ Release assets include UTF-8 CSV and Parquet tables, a JSON schema per table, `L
 - `spacecraft-events`: `craftId`, `order`, `kind`, `dateMs`, `precision`, `nameEn`, `nameJa`, `body`, `distanceKm`.
 - `places`: `id`, `body`, `kind`, `nameEn`, `nameJa`, `lat`, `lon`, `approximate`, `famous`, `date`, `until`, `mission`, `operator`, `country`, `outcome`, `site`, `featureType`, `featureWordEn`, `featureWordJa`, `diameterKm`, `approved`, `origin`, `plannedDate`, `plannedDateOf`, `plannedStatus`, `plannedRead`, `sourceId`, `sourceRead`, `sourceUrl`, `sourceLatitude`, `sourceFrame`: every place on the 33 bodies of `/places` (see the guide "Places on the Moon, Mars and 31 more bodies"). Latitude is planetocentric and longitude east, -180 to 180; each row's credit is its `sourceId`'s in `LICENCE-DATA.md`.
 
-The code is MIT. Data sources retain their own terms; read `LICENCE-DATA.md` for the exact credits and conditions. Theory coefficient tables are excluded while their redistribution terms are unsettled.
+The code is MIT. Data sources keep their own terms; see `LICENCE-DATA.md` for exact credits and conditions. Theory coefficient tables are excluded until their redistribution terms are settled.
 
 The `tags` column is a JSON array of sorted kind IDs, including inherited tags.
 
 ## Loading examples
 
-These examples are untested; install the relevant tools yourself.
+These examples are untested. Install the tools yourself.
 
 Pandas:
 

@@ -2,10 +2,10 @@
 title: TypeScript and Node
 section: how-to
 order: 6
-description: Draw a body as an SVG string on a server, ask where a moon is, and use the types.
+description: Draw a body as an SVG string on a server, find where a moon is, and use the types.
 ---
 
-The main entry has no DOM and no browser globals, so a server, a build step or a test can draw the same line drawing and ask the same questions.
+The main entry point uses no DOM or browser globals, so a server, build step or test can draw the same line drawings and run the same queries.
 
 ## On a server
 
@@ -20,7 +20,7 @@ console.log(page.length > 1000, apparent("saturn", Date.UTC(2026, 10, 2, 12)).su
 
 ## Types
 
-Every function and option is typed; a name that is not a body is a compile error:
+Every function and option is typed, so an invalid body name is a compile error:
 
 ```ts no-run
 import { BODIES, lineSvg, system, type BodyId, type LineOptions } from "@johnmorrisdotca/wakusei-planets";
@@ -44,4 +44,4 @@ export function misspelt(): string {
 
 ## What is in the main entry
 
-`BODIES` holds each body's radius, flattening, axial tilt, pole, rotation, colour, rings and drawn features. `apparent(id, time)` gives the pose, phase and size of a body as the Earth sees it; `system(planet, time)` gives the planet with its moons, in planet radii, in the viewer's frame; `orbitPath` gives one moon's orbit; `lineSvg` draws. The pure parts take milliseconds since 1970, as `Date.now()` gives.
+`BODIES` holds each body's radius, flattening, axial tilt, pole, rotation, colour, rings and drawn features. `apparent(id, time)` gives a body's pose, phase and size as seen from the Earth; `system(planet, time)` gives a planet with its moons, in planet radii, in the viewer's frame; `orbitPath` gives one moon's orbit; and `lineSvg` draws. The pure functions take time in milliseconds since 1970, as `Date.now()` returns.

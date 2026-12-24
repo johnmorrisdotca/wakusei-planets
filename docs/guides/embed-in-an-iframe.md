@@ -2,10 +2,10 @@
 title: Embed in an iframe
 section: how-to
 order: 5
-description: Show a body in somebody else's page with one iframe and no script of your own.
+description: Show a body on someone else's page with one iframe and no script of your own.
 ---
 
-The embed page draws what its address says and fetches nothing but its own files, so it is safe to put in any page. The example was run in a browser by the package's tests.
+The embed page draws what its URL specifies and fetches only its own files, so it is safe to use on any page. The package's tests run this example in a browser.
 
 ![The embed frame: Jupiter with its four large moons on their orbits, drawn on a transparent page.](../images/embed-frame.png)
 
@@ -30,19 +30,19 @@ The embed page draws what its address says and fetches nothing but its own files
 </html>
 ```
 
-The address takes these choices:
+The URL accepts these parameters:
 
 | Query | Meaning |
 |---|---|
 | `body` | which body, `jupiter` by default |
 | `look` | `line` (the default), `realistic` or `painted`; the shaded looks need WebGL and fall back to the line drawing |
-| `time` | `now` or an ISO date: the body as the Earth sees it then. A portrait when left out |
+| `time` | `now` or an ISO date: the body as seen from the Earth then. A portrait if omitted |
 | `moons` | `1` or `major` draws the major moons. `all` also draws the catalogue’s small moons with known orbits |
 | `moon-orbits` | `off` hides paths |
 | `moon-status`, `moon-size-class`, `moon-group`, `moon-direction`, `moon-discovered` | [Filter the moons](moon-catalogue.md#filtering-the-catalogue) using the same values as the element |
-| `turn` | degrees a second it turns by itself; still by default |
+| `turn` | rotation in degrees per second; still by default |
 | `tilt`, `pitch`, `phase`, `meridian` | a portrait's pose, in degrees |
-| `zoom`, `yaw`, `vtilt` | how far in the view starts, and the angle and tilt it is turned to. The frame zooms with a drag, a pinch, Ctrl and the wheel, the keys and its + and - buttons, and keeps these in its own address as the reader moves, so the address can be copied. 1 is the whole body; see [zoom and pan](zoom-and-pan.md) for the range |
+| `zoom`, `yaw`, `vtilt` | the starting zoom, rotation and tilt of the view. The frame zooms with dragging, pinching, Ctrl+wheel, keys and its + and - buttons, and updates these in its own URL as the reader moves, so the URL can be copied. `zoom=1` shows the whole body; see [zoom and pan](zoom-and-pan.md) for the range |
 | `scale-to` | draw to scale with another body |
 
-Give the frame a title. The embed page draws only when something changes, and nothing while it is out of sight.
+Give the frame a title. The embed page redraws only when something changes and draws nothing while out of view.

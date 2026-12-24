@@ -2,14 +2,14 @@
 title: In a plain HTML page, from a CDN
 section: how-to
 order: 2
-description: Add a planet to any page with one script tag from jsDelivr or unpkg, and a shaded one the same way.
+description: Add a planet to any page with one script tag from jsDelivr or unpkg, including a shaded one.
 ---
 
-A page with no build step loads the package from a CDN. Each snippet below was run in a browser by the package's tests, with the CDN's answers made from the built package.
+A page with no build step can load the package from a CDN. The package's tests run each snippet below in a browser, with CDN responses generated from the built package.
 
 ## From jsDelivr
 
-jsDelivr bundles the package and its dependencies into one module when an address ends in `/+esm`, so one tag is enough:
+When a URL ends in `/+esm`, jsDelivr bundles the package and its dependencies into one module, so one tag is enough:
 
 ```html
 <!doctype html>
@@ -28,7 +28,7 @@ jsDelivr bundles the package and its dependencies into one module when an addres
 
 ## From unpkg
 
-unpkg serves the package's own files, and `?module` turns the bare imports in them into unpkg addresses:
+unpkg serves the package's own files, and `?module` rewrites their bare imports to unpkg URLs:
 
 ```html
 <!doctype html>
@@ -47,7 +47,7 @@ unpkg serves the package's own files, and `?module` turns the bare imports in th
 
 ## A shaded body
 
-The shaded looks are drawn with three.js, which jsDelivr's `/+esm` brings in too (it is an optional peer of the package, so a page of line drawings never loads it). Each body's shaded look is its own file, loaded beside the element:
+The shaded looks use three.js, which jsDelivr's `/+esm` also includes (it is an optional peer dependency, so a page of line drawings never loads it). Each body's shaded look is a separate file, loaded alongside the element:
 
 ```html
 <!doctype html>
@@ -65,4 +65,4 @@ The shaded looks are drawn with three.js, which jsDelivr's `/+esm` brings in too
 </html>
 ```
 
-Many bodies on one page share one WebGL context: the one in focus is drawn live and the others show pictures. See [looks and bodies](looks-and-bodies.md).
+Multiple bodies on a page share one WebGL context: the one in focus is rendered live and the others show still images. See [looks and bodies](looks-and-bodies.md).

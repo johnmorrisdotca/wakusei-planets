@@ -2,10 +2,10 @@
 title: In React, Vue, Svelte and Angular
 section: how-to
 order: 4
-description: A component for each framework, with the browser-only import done where a server render never reaches it.
+description: A component for each framework, importing the browser-only code where server rendering never runs it.
 ---
 
-`<wakusei-body>` is a custom element, so it works in any framework. The one rule is that it needs a browser: import it where a server render does not run (an effect, a mounted hook). Every component below was built and opened by the package's tests.
+`<wakusei-body>` is a custom element, so it works in any framework. The one rule is that it needs a browser: import it where server rendering does not run (an effect or mounted hook). Every component below was built and opened by the package's tests.
 
 ## React
 
@@ -22,7 +22,7 @@ export function WakuseiBody({ body = "saturn", look = "line" }: { body?: string;
 }
 ```
 
-React needs to be told the tag's attributes. A type file does it:
+React needs type declarations for the tag's attributes:
 
 ```ts no-run
 import type { DetailedHTMLProps, HTMLAttributes } from "react";
@@ -36,7 +36,7 @@ declare module "react" {
 }
 ```
 
-The component renders to a string on a server and the element fills in when the page loads, so Next.js works the same way.
+On a server, the component renders to a string and the element fills in when the page loads, so this works with Next.js too.
 
 ## Vue
 
@@ -57,7 +57,7 @@ onMounted(() => {
 </template>
 ```
 
-Tell Vue that the tag is not one of its own:
+Tell Vue that the tag is a custom element:
 
 ```ts no-check
 import { createApp } from "vue";
@@ -109,4 +109,4 @@ export class WakuseiBodyComponent implements OnInit {
 
 ## Nuxt, SvelteKit, Next.js
 
-The same components apply. Only the import of the element must stay inside the mounted hook, the effect or `onMount`.
+Use the same components. Just keep the element's import inside the mounted hook, effect or `onMount`.
