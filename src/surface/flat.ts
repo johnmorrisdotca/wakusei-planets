@@ -16,7 +16,7 @@ const LEVELS = [
 ] as const;
 
 /**
- * The manifest of a flat stand-in for a site: the same shape as a measured site's, with one tile to a level (the ground does not change, so a wider step costs nothing), no picture and no baked horizon, and the ground
+ * The manifest of a flat placeholder for a site: the same shape as a measured site's, with one tile to a level (the ground does not change, so a wider step costs nothing), no picture and no baked horizon, and the ground
  * at the datum (height 0). Its credit and accuracy lines say it is not measured.
  *
  * @param site - A site (any, though only a `flat` one is drawn from it).
@@ -46,12 +46,12 @@ export function flatManifest(site: SurfaceSite): TerrainManifest {
     picture: null,
     horizon: null,
     credit: "no height model for this site yet",
-    accuracy: "ground: flat stand-in until height data is added; nothing on it is measured",
+    accuracy: "ground: flat placeholder until height data is added; nothing on it is measured",
   };
 }
 
 /**
- * The terrain of a flat stand-in, whole at once with nothing fetched: every level is the datum.
+ * The terrain of a flat placeholder, whole at once with nothing fetched: every level is the datum.
  *
  * @param site - The site.
  * @returns The terrain, as `loadTerrain` gives it (`complete` is already settled, no bytes were fetched).

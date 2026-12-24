@@ -100,7 +100,7 @@ test("a picked craft: its card, its line alone or none, its ground track, a ride
   const card = page.locator("#orbiter-card");
   await expect(card).toContainText("Mars Reconnaissance Orbiter: NASA");
   await expect(card).toContainText(/\d+ km up, [\d.]+ km\/s, once round in 11\d min, 92\.\d° to the equator\./);
-  await expect(card).toContainText(/Tracked: within the fit to Horizons' track, \d+ km off at worst\./);
+  await expect(card).toContainText(/Tracked: fitted to the Horizons track, off by \d+ km at worst\./);
   await expect(card).toContainText(/Next pass over Perseverance: .+, \d+° up at best\./, { timeout: 30_000 });
   expect(await page.locator('#orbiter-picks-mars [data-orbiter="mro"]').getAttribute("aria-pressed")).toBe("true");
   expect((await drawnOrbiters(page)).lines).toBeGreaterThan(1);

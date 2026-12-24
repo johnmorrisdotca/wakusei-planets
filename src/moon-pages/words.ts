@@ -31,7 +31,7 @@ export const MOON_PAGE_WORDS = {
     prograde: "Prograde",
     retrograde: "Retrograde",
     plan_caption: "{planet}'s moons drawn in full, from above its north pole, on {date}. Press a moon to mark it.",
-    portrait_caption: "{planet} and the moons drawn in full, nearest first. The sizes are squeezed so the small moons can be seen.",
+    portrait_caption: "{planet} and the moons drawn in full, nearest first. The sizes are compressed so the small moons can be seen.",
     cards_intro: "The {n} moons this package draws in full, nearest to {planet} first.",
     cards_shaped: "{shaped} of them are drawn with the shape that was measured.",
     card_size: "Diameter",

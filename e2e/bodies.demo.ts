@@ -346,7 +346,7 @@ test("To scale: the Earth against the Earth is the reference, drawn full size in
   await expect(page.locator("#main")).toHaveAttribute("scale-to", "earth");
   await expect(page.locator("#scale-inset")).toBeHidden();
   await expect(page.locator("#scale-leader")).toBeHidden();
-  await expect(page.locator("#caption")).toHaveText("Earth is the one the others are measured against, drawn full size.");
+  await expect(page.locator("#caption")).toHaveText("Earth is the reference for the others and is drawn at full size.");
   await page.goto(`${URL}?look=line&scale=1&body=mars`);
   await expect(page.locator("#main")).toHaveAttribute("scale-to", "earth");
   await expect(page.locator("#scale-inset")).toBeHidden();

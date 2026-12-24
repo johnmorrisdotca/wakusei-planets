@@ -1,5 +1,5 @@
 // The standing view's sites on the Moon and Mars: every site the landing table says can be stood at is in the standing view's table at the same point, Mars has its own gravity and sky, and a site with no height model
-// is a flat stand-in that says so and carries no relief.
+// is a flat placeholder that says so and carries no relief.
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { LANDING_SITES } from "../src/landing-sites.ts";
@@ -31,7 +31,7 @@ test("only Apollo 17 has measured heights; the rest say flat", () => {
   assert.equal(siteById("apollo-15")!.gravity, MOON_GRAVITY);
 });
 
-test("a flat stand-in is the datum everywhere, with nothing to fetch, and says so", () => {
+test("a flat placeholder is the datum everywhere, with nothing to fetch, and says so", () => {
   const site = siteById("perseverance")!;
   const terrain = flatTerrain(site);
   assert.equal(terrain.bytes, 0);
@@ -40,7 +40,7 @@ test("a flat stand-in is the datum everywhere, with nothing to fetch, and says s
   assert.equal(terrain.pictures.length, 0);
   assert.equal(terrain.levels.length, 4);
   for (const [east, north] of [[0, 0], [123.4, -56.7], [4000, 4000], [-60_000, 20_000], [200_000, -200_000]] as const) assert.equal(groundAt(terrain.levels, terrain.manifest.height, east, north), 0, `${east} ${north}`);
-  assert.match(flatManifest(siteById("curiosity")!).accuracy, /flat stand-in until height data is added/);
+  assert.match(flatManifest(siteById("curiosity")!).accuracy, /flat placeholder until height data is added/);
 });
 
 test("Mars's gravity is 3.71: a free-falling rover and a thrown grain fall 2.29 times as fast as on the Moon", () => {

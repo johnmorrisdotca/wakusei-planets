@@ -56,7 +56,7 @@ export const FLAT_WORDS: Readonly<Record<FlatLang, Readonly<Record<string, strin
     kind_hardware: "hardware",
     kind_orbiter: "orbiter",
     status_tracked: "path fitted to tracking",
-    status_predicted: "path carried on from tracking",
+    status_predicted: "path extrapolated from tracking",
     status_modelled: "mean orbit only, position approximate",
     status_none: "no public path",
     announceOrbiter: "{name}, orbiting {body}, {altitude} km up{note}",
