@@ -2,10 +2,12 @@
 title: Flat maps of any planet or moon
 section: how-to
 order: 35
-description: "Any planet, dwarf planet or moon the package has a picture of, flat: as the photograph or as a line map, with day and night for any time, the sunrise line, the sites and named features, the spacecraft in orbit round the Moon and Mars, and marks of your own. A canvas with no WebGL, the same attributes, key and events as chikyu-earth's flat map."
+description: "A flat map of any planet, dwarf planet or moon the package has a picture of: the photograph or a line map, with day and night for any time, the sunrise line, landing sites and named features, the spacecraft orbiting the Moon and Mars, and your own markers. It draws on a 2D canvas without WebGL and has the same attributes, key and events as chikyu-earth's flat map."
 ---
 
-`<wakusei-flat>` is a flat map of a body you can also see in 3D: any of the 28 planets, dwarf planets and moons the package has a picture of (Mercury to Charon, Earth's Moon and the moons of Mars, Jupiter, Saturn, Neptune and Pluto's Charon among them), drawn from the same painted picture the 3D views use, with the night side shaded from the Sun's direction for the time you give it and the line where the Sun is rising or setting drawn on it. It has two looks, **Photo** (the picture itself) and **Map** (a line map drawn from the same picture), and an optional Map / Photo control. Round the Moon and Mars the orbiters are dots that move over the map as time runs and the landing, rover and crash sites are marks on it; for any body a page can add marks of its own. A press on any of them sends an event. It is two 2D canvases: no WebGL, no three.js, nothing to install beside the package.
+`<wakusei-flat>` draws a flat map of any of 28 planets, dwarf planets and moons that the package has a picture of (from Mercury to Charon, including the Moon and the moons of Mars, Jupiter, Saturn, Neptune and Pluto). It uses the same surface map as the 3D views, shades the night side for the time you give it and draws the sunrise and sunset line.
+
+It has two looks: **Photo** (the picture itself) and **Map** (a line map made from that picture), with an optional Map / Photo control. On the Moon and Mars, the orbiters appear as dots that move as time runs, and landing, rover and crash sites are marked. You can add your own marks on any body. Pressing any of these fires an event. The element uses two 2D canvases, with no WebGL and no three.js, so there is nothing else to install.
 
 ```html
 <!doctype html>
@@ -24,33 +26,35 @@ description: "Any planet, dwarf planet or moon the package has a picture of, fla
 </html>
 ```
 
-The first map is the Moon, live, with a ground track under every orbiter. The second is Mars held at one moment, with the area each orbiter can see drawn round it. The third is Jupiter as a line map, with the Map / Photo buttons and the key. In a bundled app, `import "@johnmorrisdotca/wakusei-planets/flat/define"` registers the tag; `@johnmorrisdotca/wakusei-planets/flat` is the pure side, with no DOM.
+The first map is the live Moon, with each orbiter's ground track. The second is Mars at a fixed time, with the area each orbiter can see outlined. The third is Jupiter as a line map, with the Map / Photo buttons and the key. In a bundled app, `import "@johnmorrisdotca/wakusei-planets/flat/define"` registers the element; `@johnmorrisdotca/wakusei-planets/flat` has the pure functions and needs no DOM.
 
 ## What it shows
 
-- **The map, in two looks.** The body's own surface picture, flat (equirectangular: longitude across, latitude down, the whole body, wrapping round its sides). It is the 1024-pixel picture from the package, and the 2048-pixel one once you zoom in far enough to need it (Europa has only the 1024). `texture-base` (and `texture-far-base`) say where your own copies are; without them the files are fetched from this version's folder on jsDelivr. No picture is new: the same files the 3D views use, with the same credits. A picture that cannot be fetched leaves the plain ground colour, the grid, the marks and the dots, and the element says so.
+- **The map, in two looks.** The map is the body's surface picture in equirectangular projection (longitude across, latitude down), wrapping at the sides. The package uses its 1024-pixel picture and switches to the 2048-pixel one when you zoom in far enough (Europa only has the 1024-pixel one). By default the files come from this version's folder on jsDelivr; `texture-base` and `texture-far-base` point to your own copies. These are the same files and credits as the 3D views use. If a picture cannot be downloaded, the map shows a plain ground colour with the grid, marks and dots, and the element says so.
   - `look="photo"` (the default) is the picture itself.
-  - `look="map"` is a line map drawn from that picture on your machine: its brightness is smoothed and cut into five dark tones of equal area (the darkest fifth of the body is the darkest tone, whatever its colour), with a pale line where one tone meets the next, a grid every 30 degrees (every 15 and then 10 as you zoom in) with its degrees written along the edges, and the named features marked where the package has them (the sea and ground tones follow the picture's own light and dark: on the Moon the maria, on Mars the dark regions, on Jupiter the bands). There is no outline data for a planet, so the contours are the picture's own albedo.
-  - The Map / Photo control is `controls="... look"` (it is not among the defaults, so a page that does not ask for it gets no new button) and `look` is a property too. `lookState` says how it stands: `loading`, `map`, `photo` or `failed`; `wakusei-flat-look` carries `{ look, state }`.
-- **Day and night.** For each point of the map the Sun's height is worked out from the body's own pole and spin (the same calculation as `subSolarPoint`). The night side is clearly darker, and a pale dashed line, with a dark edge, runs along the sunrise and sunset line: the circle where the Sun is on the horizon. The Sun's yellow dot, with a pale ring, is where it is overhead. A body with no air has a sharp edge between day and night (full night one degree below the horizon: the Moon); thick air spreads the light, so Mars's dusk is a gradient eight degrees wide, Venus and Titan ten, the Earth twelve. `shade="off"` turns the night, the line and the Sun's dot off.
-- **The orbiters.** Round the Moon and Mars, a dot for each spacecraft in orbit that has a path, at the place on the ground under it. A ring instead of a solid dot means its position is only approximate (see below). With `footprint`, the circle on the ground from which it is at least ten degrees above the horizon; with `track`, the ground track for one trip round, dashed behind and solid ahead, cut where it crosses the map's left and right edge (longitude 180°) or a pole so no line crosses the map.
-- **The places.** The landing, rover and crash sites, the planned landings and the named features of [the places data](places.md) as marks: a gold diamond for a crewed landing, white for a lander, green for a rover, a cross for a crash or an impact, a dashed ring for a planned landing, and a small dot for a named feature (the seas, craters and mountains: 768 on the Moon, 914 on Mars, and the names the package holds for Mercury, Venus, Ceres, Vesta, Pluto and Charon, Io, Europa, Ganymede, Callisto, Titan and the other moons of Saturn and Neptune). The Earth, Uranus, Neptune, Phobos, Deimos and Phoebe have no places in the package, and so have the picture, the night and your marks. The sites are on in the photo look; the map look adds the named features (`places` says which, and so does a press on a chip), which are marked only where there is room to write their name.
-- **The moons.** `moons` marks each moon of the body over the place on its ground that it is straight above, as a dot with its name beside it, named when pointed at, pressable (`wakusei-flat-pick` with `kind: "mark"`, `mark.group` `moons` and `mark.data` `{ moon, distanceKm }`), reached by the arrow keys and in the key. The Earth has one (the Moon), Mars two, Jupiter six, Saturn nineteen, Uranus five, Neptune four and Pluto three; a body with none (Mercury, Venus, any moon) has no chip. They are off until `moons` or the **Moons** chip asks; `moons` alone or `moons="all"` is every moon, `moons="io,europa"` some, `moons="off"` none. With `track` (or by choosing a moon) the path each moon draws over the ground is drawn: dashed behind it and solid ahead, half a turn of the planet either way (the planet turns under a moon, so Io draws a long line round Jupiter's equator, while Charon stays over one place on Pluto). A place's name is painted after those moving dots, so a dot cannot cover it.
-- **Marks of your own.** Anything a page wants on the ground (favourites, the places of moons or orbiters, landers) is a mark: see "Marks of your own" below.
-- **The key.** Under the map, never over it, a row names every mark drawn now, each beside a small picture of it, in English or Japanese: the Sun overhead, the sunrise and sunset line, the night side, My place, an orbiter (and a faint one), the one you chose, the footprint and the ground track while they are on, each kind of place on the map, each group of your marks, and the picture's whole credit. What is not drawn is not in it. It is open on a map 600 px wide or more and shut on a narrower one (a phone) until the **Key** button is pressed; `keyOpen` sets it from code. `controls` without `key` leaves it out.
-- **The credit.** One small line at the map's bottom edge, in both looks, since the line map is drawn from the picture: `Mars: NASA / USGS (public domain)` on a wide map, `Mars: NASA / USGS` on a narrow one, and a tap or a press opens the whole credit (author, licence and, for a CC BY 4.0 picture, what was changed). The key carries the whole credit too.
+  - `look="map"` is a line map made from that picture in your browser. The brightness is smoothed and divided into five dark tones of equal area (the darkest fifth of the body gets the darkest tone, whatever its colour), with a pale line between tones, a grid every 30 degrees (every 15 and then 10 as you zoom in) labelled along the edges, and the named features where the package has them. The tones follow the light and dark of the picture: the maria on the Moon, the dark regions on Mars, the bands on Jupiter. The package has no outline data for planets, so the contours are those of the picture's own albedo (reflectivity).
+  - The Map / Photo control is off by default, so a page that does not ask for it gets no new button. Turn it on with `controls="... look"`. There is also a `look` property. `lookState` is `loading`, `map`, `photo` or `failed`, and `wakusei-flat-look` carries `{ look, state }`.
+- **Day and night.** The Sun's altitude at each point is computed from the body's pole and spin (the same calculation as `subSolarPoint`). The night side is clearly darker, and a pale dashed line with a dark edge marks the terminator, where the Sun is on the horizon. A yellow dot with a pale ring marks the point where the Sun is overhead. Without an atmosphere the edge between day and night is sharp (on the Moon it is fully dark one degree below the horizon). A thick atmosphere spreads the light, so the dusk band is eight degrees wide on Mars, ten on Venus and Titan and twelve on the Earth. `shade="off"` removes the night shading, the line and the Sun's dot.
+- **The orbiters.** On the Moon and Mars, each spacecraft with a known orbit is a dot over the point of the surface below it. A ring instead of a solid dot means that its position is only approximate (see below). `footprint` draws the area from which the craft is at least ten degrees above the horizon. `track` draws its ground track for one orbit, dashed behind it and solid ahead, broken at the map's left and right edges (longitude 180°) and at the poles so that no line runs across the map.
+- **The places.** The landing, rover and crash sites, planned landings and named features from [the places data](places.md) are shown as marks: a gold diamond for a crewed landing, white for a lander, green for a rover, a cross for a crash or impact, a dashed ring for a planned landing and a small dot for a named feature (seas, craters and mountains). There are 768 features on the Moon and 914 on Mars, and the package also has names for Mercury, Venus, Ceres, Vesta, Pluto, Charon, Io, Europa, Ganymede, Callisto, Titan and other moons of Saturn and Neptune. The Earth, Uranus, Neptune, Phobos, Deimos and Phoebe have no places, so their maps show only the picture, the night and your marks. The photo look shows the sites; the map look also shows the named features, where there is room for their names. `places` chooses the kinds, and so do the chips.
+- **The moons.** `moons` marks each moon of the body at the point directly below it, as a dot with its name. You can point at it, press it (`wakusei-flat-pick` with `kind: "mark"`, `mark.group` `moons` and `mark.data` `{ moon, distanceKm }`), reach it with the arrow keys and find it in the key. The Earth has one, Mars two, Jupiter six, Saturn nineteen, Uranus five, Neptune four and Pluto three; a body with no moons (Mercury, Venus or any moon) has no chip. Moons are hidden until you set `moons` or press the **Moons** chip. `moons` or `moons="all"` shows them all, `moons="io,europa"` shows some and `moons="off"` none. With `track`, or when a moon is chosen, its track over the surface is drawn, dashed behind and solid ahead, for half a turn of the planet each way. (The planet rotates beneath its moons, so Io draws a long line along Jupiter's equator, while Charon stays over one spot on Pluto.) Place names are drawn after the moon dots, so a dot never covers a name.
+- **Your own marks.** Anything you want on the surface (favourites, positions of moons or orbiters, landers) is a mark: see "Marks of your own" below.
+- **The key.** A row below the map, never over it, lists every kind of mark currently drawn, each with a small picture, in English or Japanese: the Sun overhead, the sunrise and sunset line, the night side, My place, an orbiter (and a faint one), the chosen one, the footprint and ground track when on, each kind of place, each of your groups of marks, and the picture's full credit. It lists nothing that is not on the map. It is open on maps at least 600 px wide and closed on narrower ones (such as phones) until you press the **Key** button. Set `keyOpen` to control it from code, or leave `key` out of `controls` to remove it.
+- **The credit.** A small line at the bottom of the map, in both looks (the line map is made from the picture): `Mars: NASA / USGS (public domain)` on a wide map and `Mars: NASA / USGS` on a narrow one. Tap or click it to see the full credit (author, licence and, for a CC BY 4.0 picture, what was changed). The key shows the full credit too.
 
-## What is there and what is missing
+## What is and is not included
 
-Round the Moon the map draws **LRO, Chandrayaan-2, Danuri, ARTEMIS P1 and ARTEMIS P2**. **CAPSTONE** is in the package but has no ellipse to draw (its halo orbit is not one, and its mission ended in July 2026), so it is not drawn. Round Mars it draws **MRO, Mars Odyssey, MAVEN, Mars Express, ExoMars TGO and Hope**. **Tianwen-1** has no public orbit track, so it is not drawn either. The `orbiters` property lists only the craft that can be drawn; the page that holds the map can name the others from the package's data (the demo does, under its row of orbiters).
+On the Moon the map draws **LRO, Chandrayaan-2, Danuri, ARTEMIS P1 and ARTEMIS P2**. **CAPSTONE** is in the package but is not drawn: its halo orbit cannot be described by an ellipse, and its mission ended in July 2026. On Mars the map draws **MRO, Mars Odyssey, MAVEN, Mars Express, ExoMars TGO and Hope**. **Tianwen-1** has no public orbit data and is not drawn. The `orbiters` property lists only the craft that can be drawn. A page can name the others from the package's data, as the demo does below its row of orbiters.
 
-Only the Moon and Mars have orbiters in the package, so on any other body the footprint and ground-track buttons and the orbiter chip are left out. Not in the package, and so not on the map: any other orbiter, such as Queqiao-2 and the other Chinese lunar orbiters, Kaguya and the lunar orbiters that have ended, Mars's retired orbiters (Mars Global Surveyor, Mangalyaan and the rest), and any craft launched after the data were fetched (12 November 2026). The orbit data are mean elements fitted to JPL Horizons. Each carries the window it was fitted for and an error measured against Horizons, and a craft whose place may be more than 2 per cent of the body's radius out is drawn as a ring, not a solid dot, with "position approximate" on its card: on 17 November 2026 that is all five lunar orbiters (the week they were fitted over has passed, and the worst error measured after it is 200 to 240 km, against a limit of 35 km on the Moon) and TGO and MAVEN at Mars. MAVEN's mission ended in December 2025, so what is drawn is only the mean orbit it was last on. [The orbiters guide](orbiters.md) has the numbers.
+Only the Moon and Mars have orbiters, so other bodies have no footprint button, ground-track button or orbiter chip. Not included are other orbiters such as Queqiao-2 and the other Chinese lunar orbiters, Kaguya and other lunar orbiters whose missions have ended, retired Mars orbiters (Mars Global Surveyor, Mangalyaan and others), and craft launched after the data was downloaded (12 November 2026).
 
-The places are the package's own for each body: 22 landings, 6 crewed landings, 15 rovers, 49 crash and impact sites and 8 planned landings on the Moon, and 12 landings, 7 rovers, 6 crashes and a planned landing on Mars, with the English and Japanese names the package holds for each. The other bodies have no sites of their own to mark yet; [the flat solar system](flat-system.md) is the map of the planets themselves.
+The orbit data is mean elements fitted to JPL Horizons. Each entry records the period it was fitted over and its error measured against Horizons. A craft whose position may be wrong by more than 2 per cent of the body's radius is drawn as a ring, with "position approximate" on its card. On 17 November 2026 that is all five lunar orbiters (the fitting week has passed, and the worst error measured since is 200 to 240 km, against a limit of 35 km on the Moon), and TGO and MAVEN at Mars. MAVEN's mission ended in December 2025, so only its last mean orbit is drawn. See [the orbiters guide](orbiters.md) for the figures.
+
+The places come from the package's data for each body: on the Moon, 22 landings, 6 crewed landings, 15 rovers, 49 crash and impact sites and 8 planned landings; on Mars, 12 landings, 7 rovers, 6 crashes and a planned landing, each with its English and Japanese names. Other bodies have no sites to mark yet. For a map of the planets themselves, see [the flat solar system](flat-system.md).
 
 ## The bodies
 
-`body` takes any of these (`moon` is the default), and the same names the `FLAT_BODIES` list of the pure side gives:
+`body` takes any of these (`moon` is the default), the same names as the `FLAT_BODIES` list in the pure functions:
 
 | | |
 |---|---|
@@ -58,39 +62,47 @@ The places are the package's own for each body: 22 landings, 6 crewed landings, 
 | Moons | `moon`; `phobos`, `deimos`; `io`, `europa`, `ganymede`, `callisto`; `mimas`, `enceladus`, `tethys`, `dione`, `rhea`, `titan`, `iapetus`, `phoebe`; `triton`; `charon` |
 | Minor body | `vesta` |
 
-Every one has its picture in the package (so a photo look), its credit, a pole and a spin to place the Sun by, and its own twilight. The gas and ice giants are drawn from their cloud tops, which turn with the planet's own spin (the one `subSolarPoint` uses), so the line and the night are where the Sun is over the clouds. Six of the pictures are CC BY 4.0 (Mercury, Venus, Jupiter, Saturn, Uranus and Neptune) and the rest are public domain; the credit is on the map either way, and the line map carries it as well. The Sun itself is not drawn: it has no ground to be night on.
+Each of these has a surface picture (so it has a photo look), a credit, a pole and rotation for placing the Sun, and its own twilight. The gas and ice giants show their cloud tops, which turn at the planet's rotation rate (the one `subSolarPoint` uses), so the terminator and the night are correct for the clouds. Six pictures are CC BY 4.0 (Mercury, Venus, Jupiter, Saturn, Uranus and Neptune) and the rest are public domain; both looks show the credit. The Sun itself has no flat map, since it has no surface with a night side.
 
 ## The attributes
 
 | Attribute | What it does |
 |---|---|
 | `body` | the body (see above); `moon` by default |
-| `look` | `photo` (the default: the picture) or `map` (the line map). Not the default of chikyu-earth's `<chikyu-flat>`, which starts on its drawn map because its picture is new; here the picture is what the element has always drawn |
+| `look` | `photo` (the default, the picture) or `map` (the line map). chikyu-earth's `<chikyu-flat>` starts with its drawn map instead, because its photo view is new; here the picture is what the element has always drawn |
 | `center` | the longitude in the middle, in degrees (0 by default); the map wraps round the body |
-| `home-lon`, `home-lat` | the reader's place, which is a chosen site here: a marker, and the "My place" button, which appear only when both are given |
+| `home-lon`, `home-lat` | the reader's location, treated as a chosen site: a marker and a "My place" button, which appear only when both are set |
 | `time` | `now`, an ISO date or milliseconds since 1970; live when left out |
-| `speed` | 1 is real time, 0 holds, 86400 is a day a second, negative runs backwards |
-| `paused` | holds the clock and keeps the speed; nothing is drawn while it is held |
-| `moons` | the moons of the body over their places: `all` (or no value), some ids with commas, or `off` (the default) |
-| `footprint`, `track` | the coverage circle and the ground track; of the chosen orbiter, or of every orbiter when none is chosen. `track` also draws the moons' tracks |
-| `footprint-elevation` | the degrees above the horizon the circle is drawn for (10) |
+| `speed` | 1 is real time, 0 is paused, 86400 is a day per second and negative values run backwards |
+| `paused` | stops the clock but keeps the speed; nothing is drawn while paused |
+| `moons` | which of the body's moons to mark: `all` (or no value), a comma-separated list of ids, or `off` (the default) |
+| `footprint`, `track` | the coverage circle and ground track of the chosen orbiter, or of every orbiter when none is chosen. `track` also draws the moons' tracks |
+| `footprint-elevation` | the elevation above the horizon, in degrees, that defines the circle (10) |
 | `selected` | the chosen orbiter's id (`lro`) or a place's (`moon/apollo-11-lunar-module`) |
 | `orbiters` | `all` (the default), `off`, or some ids with commas |
-| `places` | the kinds of place marked: `landing` (crewed, landing and rover sites; the default in the photo look), `crash`, `planned`, `feature`, several of them, `all` or `off`. With none given the map look marks the sites and the named features |
-| `names` | `off` for no names beside the marks, or the most names to show |
-| `site-flags` | the landing sites carry their country's flag, beside the name and in the tip (see below) |
-| `shade`, `dot-size`, `controls`, `lang` | the night, the sunrise line and the Sun's dot (`off`), the dots' size, the buttons shown (`none`, or any of `centre zoom footprint track chips key look`; all but `look` by default), and `en` or `ja` (the page's language by default) |
+| `places` | the kinds of place to mark: `landing` (crewed, landing and rover sites; the default in the photo look), `crash`, `planned`, `feature`, several of these, `all` or `off`. With no value, the map look marks the sites and named features |
+| `names` | `off` for no names beside marks, or the maximum number of names to show |
+| `site-flags` | shows the country's flag beside each landing site's name and in its tooltip (see below) |
+| `shade`, `dot-size`, `controls`, `lang` | `shade="off"` removes the night, sunrise line and Sun dot; the dot size; the buttons shown (`none`, or any of `centre zoom footprint track chips key look`, all but `look` by default); and `en` or `ja` (the page's language by default) |
 | `texture-base`, `texture-far-base` | where the body's pictures are |
 
-The element also has `look`, `lookState`, `keyOpen`, `center`, `zoom`, `time`, `speed`, `paused`, `selected`, `language`, `orbiters`, `places`, `layers`, `marks` and `groups` properties, a `stats` property (draws, map draws, orbiters and marks drawn, which look, how long a draw takes, the canvases' size), `setMarks(group, marks, label)` and `clearMarks(group)`, `placeOf(id)` (where an orbiter or a mark is on the screen) and `pick(id)`.
+The element also has the properties `look`, `lookState`, `keyOpen`, `center`, `zoom`, `time`, `speed`, `paused`, `selected`, `language`, `orbiters`, `places`, `layers`, `marks` and `groups`; `stats` (draws, map draws, orbiters and marks drawn, the look, draw time and canvas sizes); and the methods `setMarks(group, marks, label)`, `clearMarks(group)`, `placeOf(id)` (the screen position of an orbiter or mark) and `pick(id)`.
 
 ### Style
 
-`--wakusei-flat-sea` and `--wakusei-flat-land` (the darkest and lightest tone of the map look, `#rrggbb`) and `--wakusei-flat-line` (the line between tones) are read when the line map is made; `--wakusei-flat-key-inset` (0) keeps that much room at the left of the key, for a card that lies over the map's left side; `--wakusei-flat-aspect` (2 / 1), `--wakusei-flat-aspect-narrow` (4 / 3, under 600 px wide) and `--wakusei-flat-radius` set the shape of the map and its corners. Give the element a height and the map fills it.
+The CSS properties `--wakusei-flat-sea` and `--wakusei-flat-land` (the darkest and lightest tones of the line map, `#rrggbb`) and `--wakusei-flat-line` (the lines between tones) are read when the line map is made. `--wakusei-flat-key-inset` (0 by default) leaves that much space at the left of the key, for a card that covers the left side of the map. `--wakusei-flat-aspect` (2 / 1), `--wakusei-flat-aspect-narrow` (4 / 3, below 600 px wide) and `--wakusei-flat-radius` set the map's shape and corner radius. If you give the element a height, the map fills it.
 
-## The same as the Earth's flat map
+## Shared behaviour with the Earth's flat map
 
-[chikyu-earth](https://github.com/johnmorrisdotca/chikyu-earth) has `<chikyu-flat>`, the satellites round the Earth on a flat map. This element uses the same attribute names with the same meanings (`look`, `center`, `home-lon`, `home-lat`, `time`, `speed`, `paused`, `footprint`, `track`, `selected`, `shade`, `dot-size`, `controls` with its `key` and `look` words, `lang`), the same events with `wakusei-` where chikyu's have `chikyu-` (`wakusei-flat-pick`, `wakusei-flat-view`, `wakusei-flat-filter`, `wakusei-flat-look` and the space view's `wakusei-timechange`), the same buttons, chips, Map / Photo pair, key and one-line credit, the same look for dots, rings and tips, and the same equirectangular geometry (`projectFlat`, `unprojectFlat`, `zoomAbout`, `clampView`). A page that offers the Earth, the Moon and Mars behind one control can set the same attributes on whichever element is showing, and listen for the same events:
+[chikyu-earth](https://github.com/johnmorrisdotca/chikyu-earth) has `<chikyu-flat>`, a flat map of the Earth's satellites. `<wakusei-flat>` has the same:
+
+- attribute names and meanings (`look`, `center`, `home-lon`, `home-lat`, `time`, `speed`, `paused`, `footprint`, `track`, `selected`, `shade`, `dot-size`, `controls` with its `key` and `look` words, `lang`);
+- events, named `wakusei-` instead of `chikyu-` (`wakusei-flat-pick`, `wakusei-flat-view`, `wakusei-flat-filter`, `wakusei-flat-look`, and the space view's `wakusei-timechange`);
+- buttons, chips, Map / Photo switch, key and one-line credit;
+- styling of dots, rings and tooltips;
+- equirectangular geometry (`projectFlat`, `unprojectFlat`, `zoomAbout`, `clampView`).
+
+A page that switches between the Earth, the Moon and Mars with one control can set the same attributes on whichever element is shown, and listen for the same events:
 
 ```ts no-run
 const maps = { earth: document.querySelector("chikyu-flat")!, moon: document.querySelector("wakusei-flat")! };
@@ -101,19 +113,25 @@ for (const map of Object.values(maps)) {
 }
 ```
 
-What differs is what there is to pick: a satellite's `id` is its catalogue number there and an orbiter's, place's or mark's name here, and `detail.kind` (`orbiter`, `place` or `mark`) tells which it is; and the default look, which is `map` there and `photo` here.
+The differences are in what you can pick. A satellite's `id` there is its catalogue number, while here it is the name of the orbiter, place or mark, and `detail.kind` (`orbiter`, `place` or `mark`) says which. The default look is `map` there and `photo` here.
 
 ## The events
 
-- `wakusei-flat-pick`: one event for everything that can be pressed: an orbiter, a place of the tables (a landing, a rover, a crash, a crater, a mountain), a landing site or a mark of your own. `detail` is `{ kind, id, name, body, lat, lon, altitudeKm, status, placeKind, place, site, mark, via }`: `kind` is `orbiter`, `place` or `mark` (for a mark, `mark` is its record with your `data`); for a place, `place` is its record from the places data (names in both languages, kind, mission, operator, country, date, a feature's type and size) and `site` is its landing site from [`/landing-sites`](landing-sites.md) (the names, the day, the agency, the country with its flag code, the source of the coordinates) when it is one (the lander, and the rover or descent stage on the same spot); both are left out otherwise. `via` is `hover`, `tap` or `key`. A tap on nothing sends `id: null` and clears the choice. The element names what is under the pointer itself (a tip and a ring); the card is the page's: build it from the event, as the demo does.
+- `wakusei-flat-pick`: fired for anything that can be pressed: an orbiter, a place from the data (a landing, rover, crash, crater or mountain), a landing site or your own mark. `detail` is `{ kind, id, name, body, lat, lon, altitudeKm, status, placeKind, place, site, mark, via }`:
+  - `kind` is `orbiter`, `place` or `mark`. For a mark, `mark` is its record, including your `data`.
+  - For a place, `place` is its record from the places data (names in both languages, kind, mission, operator, country, date, and for a feature its type and size).
+  - `site` is the landing site from [`/landing-sites`](landing-sites.md) if the place is one: names, date, agency, country and flag code, and source of the coordinates. A rover or descent stage on the same spot counts. Both fields are omitted otherwise.
+  - `via` is `hover`, `tap` or `key`.
+
+  Tapping empty space sends `id: null` and clears the selection. The element shows a tooltip and a ring for what is under the pointer; the info card is up to your page, built from the event as the demo does.
 - `wakusei-flat-filter`: a chip changed what is shown: `{ orbiters, layers }`.
-- `wakusei-flat-look`: the look or how it stands changed: `{ look, state }`.
+- `wakusei-flat-look`: the look or its state changed: `{ look, state }`.
 - `wakusei-flat-view`: the reader panned or zoomed: `{ center, zoom }`.
 - `wakusei-timechange`: `{ time, running, paused }`, at most four times a second while time runs.
 
 ## Marks of your own
 
-A mark is a point on the ground with a name. Give the element a group of them and it draws them over the picture, names each when it is pointed at, pressed or reached by the keyboard (Tab to the map, then the arrow keys), reads it aloud, lists the group in the key under its label, and sends `wakusei-flat-pick` with `kind: "mark"`. It is the way in for anything a page wants on the map: the sub-points of moons, favourite places, orbiters, landers. A page that moves a mark calls `setMarks` again; the map draws at the next frame, and nothing is drawn while nothing changes.
+A mark is a named point on the surface. Give the element a group of marks and it draws them on the map, names each when you point at, press or focus it (Tab to the map, then use the arrow keys), announces it to screen readers, lists the group in the key under its label and fires `wakusei-flat-pick` with `kind: "mark"`. Use marks for anything you want on the map: the points below moons, favourite places, orbiters or landers. To move a mark, call `setMarks` again. The map redraws on the next frame, and draws nothing while nothing changes.
 
 ```ts no-run
 import "@johnmorrisdotca/wakusei-planets/flat/define";
@@ -130,11 +148,11 @@ map.addEventListener("wakusei-flat-pick", (event) => {
 });
 ```
 
-A mark is `{ id, lat, lon, name, group?, shape?, colour?, size?, labelled?, data? }`: `id` is unique across the element (a later mark with the same id replaces the earlier), `name` is a text or `{ en, ja }`, `shape` is `dot` (the default), `ring`, `diamond`, `square`, `cross` or `star`, `colour` is any CSS colour and `size` the radius in pixels (2 to 12, 4 by default). `labelled` writes the name beside the mark where there is room. A bad mark (no id, no name, a place that is not a number) is dropped; a longitude is wrapped and a latitude held to the poles. `map.marks` lists them, `map.groups` the groups, `clearMarks("favourites")` takes one group away and `clearMarks()` all of them. `readMarks` and `markName` of the pure side do the checking.
+A mark is `{ id, lat, lon, name, group?, shape?, colour?, size?, labelled?, data? }`. `id` is unique within the element (a later mark with the same id replaces the earlier one), `name` is a string or `{ en, ja }`, `shape` is `dot` (default), `ring`, `diamond`, `square`, `cross` or `star`, `colour` is any CSS colour and `size` is the radius in pixels (2 to 12, default 4). `labelled` shows the name beside the mark where there is room. An invalid mark (no id, no name, or a position that is not a number) is dropped; longitude wraps and latitude is clamped to the poles. `map.marks` lists the marks and `map.groups` the groups. `clearMarks("favourites")` removes one group and `clearMarks()` all of them. `readMarks` and `markName` in the pure functions do the validation.
 
 ## Landing sites and their flags
 
-The landing sites of `/landing-sites` (28 on the Moon, 11 on Mars) are named by their own names (Apollo 11, not "Apollo 11 lunar module"), once, on the lander. With `site-flags` each carries its country's flag: a `<hata-flag>` element beside the name on the map and in front of the tip, the same way the 3D views do it with their `site-flags`. The flag comes from `@johnmorrisdotca/hata`, which your page imports (`import "@johnmorrisdotca/hata/element/define"`); this package does not depend on it, and where the element is not defined nothing is drawn and the name stands alone. A rover or a descent stage on a landing's spot is that landing: pressing it sends the same `site`.
+The 28 Moon and 11 Mars landing sites in `/landing-sites` are labelled once, on the lander, with their mission names (Apollo 11, not "Apollo 11 lunar module"). With `site-flags`, each has its country's flag, as a `<hata-flag>` element beside the name on the map and before the tooltip, as in the 3D views. The flag comes from `@johnmorrisdotca/hata`, which your page imports (`import "@johnmorrisdotca/hata/element/define"`). This package does not depend on it, and if the element is not defined, only the name is shown. A rover or descent stage on a landing spot counts as that landing, and pressing it sends the same `site`.
 
 ```ts no-run
 import "@johnmorrisdotca/hata/element/define";
@@ -150,27 +168,27 @@ map.addEventListener("wakusei-flat-pick", (event) => {
 
 ## Time
 
-The demo starts at now and advances ten simulated minutes per second, fast enough to see a lunar orbiter move. Pause keeps the date and speed in the link. A date without a speed, `speed=0`, or a reduced-motion preference starts held.
+The demo starts at the present and advances ten simulated minutes per second, fast enough to see a lunar orbiter move. Pausing keeps the date and speed in the link. A date without a speed, `speed=0` or a reduced-motion preference starts paused.
 
-The map keeps the same clock as [the space view](space-view.md): it advances by the time that really passed between two looks, at the speed it runs at, never by a frame's step, so a day a second is a day a second on any machine. The orbiters are worked out for the exact moment of every draw, so a dot is never behind or off its orbit at any speed. At a fast clock a dot would jump a long way between two frames, so it is drawn with a short streak behind it. A running clock draws as often as an orbiter moves half a pixel (up to once a frame, and at least once a second); a held clock, a paused one, a map scrolled out of sight and a hidden tab draw nothing at all, and the element has no timer then.
+The map uses the same kind of clock as [the space view](space-view.md): it advances by the real time elapsed between updates, at the set speed, not by a fixed step per frame, so a day per second is the same on any machine. Orbiter positions are computed for the exact time of each draw, so a dot is always on its orbit. At high speeds a dot jumps a long way between frames, so it is drawn with a short streak. While time runs, the map redraws as often as an orbiter moves half a pixel (at most once a frame and at least once a second). While paused, scrolled out of view or in a hidden tab, it draws nothing and runs no timer.
 
-## Touch, keyboard and words
+## Touch, keyboard and language
 
-A drag pans, two fingers pinch, the plus and minus buttons zoom (and so do the `+` and `-` keys), and Control or Command with the wheel zooms; a plain wheel scrolls the page. The map is one control for the keyboard: Tab to it, the arrow keys, Page Up and Page Down, Home and End go from one orbiter or mark to the next from left to right, Enter chooses, Escape lets go. Each step is spoken in a live region ("Lunar Reconnaissance Orbiter, orbiting the Moon, 113 km up"). The words are English and Japanese (`lang`): the body, the orbiters and the sites are named from the package's own tables in the language asked for.
+Drag to pan, pinch with two fingers, use the plus and minus buttons (or the `+` and `-` keys) or Control or Command with the wheel to zoom. The wheel alone scrolls the page. The keyboard treats the map as a single control: Tab to it, then the arrow keys, Page Up, Page Down, Home and End move between orbiters and marks from left to right, Enter selects and Escape clears the selection. Each step is announced through a live region ("Lunar Reconnaissance Orbiter, orbiting the Moon, 113 km up"). The text is in English or Japanese (`lang`), with body, orbiter and site names from the package's own tables.
 
-## Any body, in a projection
+## Other projections
 
-`<wakusei-flat>` draws its maps in the equirectangular projection. The pure `/flat` API also projects the painted map of a body five ways. The demo's flat page uses it for every mapped planet, dwarf planet, moon and asteroid, including all five of Uranus's large moons. Choose the body, the projection, the centre and the grid. The Sun's ring shows where it is overhead at the selected time. The selected map keeps its [surface picture credit](surface-maps.md), and the map stays still if you prefer reduced motion.
+`<wakusei-flat>` draws in the equirectangular projection. The pure functions in `/flat` can also redraw a body's surface map in four other projections, five in all. The demo's flat page offers them for every mapped planet, dwarf planet, moon and asteroid, including the five large moons of Uranus. You choose the body, projection, centre and grid, and the Sun's ring shows where it is overhead at the chosen time. The map keeps its [surface picture credit](surface-maps.md), and it does not move if you prefer reduced motion.
 
-| Projection | What it keeps | The shape |
+| Projection | What it preserves | Shape |
 |---|---|---|
-| `equirectangular` | the picture as drawn | a rectangle twice as wide as tall |
-| `mercator` | angles (a small shape keeps its shape); stops at 85.05 degrees north and south, where the poles would be at infinity | a square |
-| `sinusoidal` | areas; every parallel its true length | a leaf |
-| `mollweide` | areas | an ellipse twice as wide as tall |
-| `azimuthal` | distances from the middle (an azimuthal equidistant map; the middle can be any point, a pole among them) | a disc; the point opposite the middle is its rim |
+| `equirectangular` | the picture as it is | a rectangle twice as wide as it is high |
+| `mercator` | angles, so small shapes keep their form; cut off at 85.05 degrees north and south, because the poles would be at infinity | a square |
+| `sinusoidal` | areas, and the true length of every parallel | a leaf shape |
+| `mollweide` | areas | an ellipse twice as wide as it is high |
+| `azimuthal` | distances from the centre (azimuthal equidistant; the centre can be any point, including a pole) | a disc whose rim is the point opposite the centre |
 
-`projectMap(projection, lon, lat, centre)` and `unprojectMap(projection, x, y, centre)` go each way, in radii from the middle of the map (x east, y north); `unprojectMap` answers `null` outside the leaf, the ellipse or the disc. `graticule(projection, step, centre)` gives the lines of longitude and latitude as pieces of line to draw, cut where they would cross the map (the rim of the disc), and never at a pole on Mercator; `mapOutline` is the edge; `fitMap` and `mapPixels` put the map in a box; `mapSun` is the sub-solar point on the map; and `resampleMap(picture, projection, width, height, { centre, zoom })` turns a body's painted map (its pixels, from `ImageData` or any array of RGBA bytes) into the same body in the projection, smooth between pixels, wrapping at the seam and holding at the poles, with transparent pixels outside the map's shape. None of it needs a page, a canvas or a dependency.
+`projectMap(projection, lon, lat, centre)` and `unprojectMap(projection, x, y, centre)` convert in each direction, in units of radii from the middle of the map (x east, y north). `unprojectMap` returns `null` outside the leaf, ellipse or disc. `graticule(projection, step, centre)` returns the grid lines as line segments, broken where they would cross the map (at the rim of the disc) and stopping short of the poles on Mercator. `mapOutline` returns the edge, `fitMap` and `mapPixels` fit the map in a box, and `mapSun` returns the sub-solar point on the map. `resampleMap(picture, projection, width, height, { centre, zoom })` redraws a body's surface map (its pixels, from `ImageData` or any array of RGBA bytes) in the projection, interpolating between pixels, wrapping at the seam, clamping at the poles and leaving pixels outside the map's shape transparent. None of this needs a page, a canvas or a dependency.
 
 ```js
 import { PROJECTIONS, graticule, projectMap, resampleMap, unprojectMap } from "@johnmorrisdotca/wakusei-planets/flat";
@@ -201,7 +219,7 @@ azimuthal: -2.07, 0.97; back at 18.65, -133.80
 800 pixels, the corner is empty
 ```
 
-`<wakusei-flat>` itself still draws the plain map only: its pans, picks and ground tracks all read the plain map, so giving the element a `projection` attribute is a larger change and is not part of this.
+The `<wakusei-flat>` element itself only draws the equirectangular map. Its panning, picking and ground tracks all assume it, so a `projection` attribute would be a larger change and is not included.
 
 ## Without a browser
 
@@ -227,7 +245,7 @@ LRO is 113 km up, MRO 244 km
 Tianwen-1 has a path to draw: false
 ```
 
-The Sun and the line between day and night work for every body of the map, and so does the line map's drawing, which is plain arithmetic on a picture's pixels:
+Day and night work for every body on the map, and so does the line map, which is plain arithmetic on the pixels of a picture:
 
 ```js
 import { MAP_LAND, MAP_SEA, flatSun, flatSunRate, sunriseLine, toneMap, toneRamp } from "@johnmorrisdotca/wakusei-planets/flat";
@@ -255,4 +273,4 @@ titan: the Sun is over -8.3, 112.9, crossing 0.94 degrees an hour; the line has 
 4 pixels, opaque: true; the ramp has 5 tones
 ```
 
-The pure side also has `flatBody` (a body's radius, twilight and orbiters), `shadeNight` (the night's shading for a grid of pixels), `circleOutline` (a coverage circle as a line on a flat map), `flatTrack` and `trackPieces` (a ground track cut for a flat map), the looks (`readLook`, `toneMap`, `toneRamp`, `bandEdges`, `pictureWidth`, `creditWho`, `creditLicence`), the marks (`readMarks`, `markName`), and the words (`FLAT_WORDS`, `say`, `coordinateText`, `gridText`).
+The pure functions also include `flatBody` (a body's radius, twilight and orbiters), `shadeNight` (night shading for a grid of pixels), `circleOutline` (a coverage circle as a line on a flat map), `flatTrack` and `trackPieces` (a ground track split for a flat map), the looks (`readLook`, `toneMap`, `toneRamp`, `bandEdges`, `pictureWidth`, `creditWho`, `creditLicence`), the marks (`readMarks`, `markName`) and the text (`FLAT_WORDS`, `say`, `coordinateText`, `gridText`).
