@@ -2,10 +2,10 @@
 title: A cutaway of the interior
 section: how-to
 order: 20
-description: Open a body to its layers. The cutaway is off until you ask, draws only figures from a named model, and says when a figure is about.
+description: Open up a body to see its layers. The cutaway is off by default, uses only figures from named sources, and marks approximate ones as "about".
 ---
 
-Cutaways are off until requested. Leave off the attribute or set `cutaway="off"` for a whole body. The legend gives the layer names, their composition, and depth from the surface in kilometres to three significant figures.
+Cutaways are off by default. To show the whole body, omit the attribute or set `cutaway="off"`. The legend gives each layer's name, composition, and depth below the surface in kilometres to three significant figures.
 
 The examples assume you have imported `@johnmorrisdotca/wakusei-planets/element`. For a shaded Earth, also import `@johnmorrisdotca/wakusei-planets/earth` and install `three`. See [Looks and bodies](looks-and-bodies.md).
 
@@ -76,7 +76,7 @@ Layer proportions follow the sources below. “About” marks an approximate bou
 | Uranus | Classic, 2D, ½, ¼ | [Nettelmann et al. (2013), model U2][ice-giant-model] | No |
 | Neptune | Classic, 2D, ½, ¼ | [Nettelmann et al. (2013), model N2b][ice-giant-model] | No |
 
-Bodies below stay whole because the package has no adopted source with their layer boundaries. When a cut is requested, the legend reports this. The NASA fact sheets consulted for Io, Europa, Ganymede and Titan give no layer boundary figures.
+The bodies below are always shown whole because the package has not adopted a source for their layer boundaries. If you request a cut, the legend says so. The NASA fact sheets consulted for Io, Europa, Ganymede and Titan give no figures for layer boundaries.
 
 | Body | Views | Layer source | Schematic proportions |
 |---|---|---|---|
@@ -115,7 +115,7 @@ Set `look="line"` for the concentric cross-section. The embed controls on the St
 
 ## The Earth
 
-The volumetric mean radius is 6371 km and the core's outside is 3485 km (NASA Earth Fact Sheet, read 2026-11-13). The inner core is about 1221 km in radius, iron and nickel, solid. The outer core is iron and nickel, fluid. The crust is rock, about 30 km deep on land. The mantle is the rock between the core and that crust, so its outside is the mean radius minus about 30 km. The page also says the ocean crust is about 5 km; this cutaway draws the land figure as the one crust.
+The volumetric mean radius is 6371 km and the core's radius is 3485 km (NASA Earth Fact Sheet, read 2026-11-13). The inner core has a radius of about 1221 km and is solid iron and nickel. The outer core is liquid iron and nickel. The crust is rock, about 30 km thick under land. The mantle is the rock between the core and the crust, so its outer radius is the mean radius minus about 30 km. The fact sheet also says the oceanic crust is about 5 km thick; this cutaway draws a single crust using the land figure.
 
 | Layer | Depth from the surface | Made of |
 |---|---|---|
@@ -126,7 +126,7 @@ The volumetric mean radius is 6371 km and the core's outside is 3485 km (NASA Ea
 
 ## Mars
 
-The volumetric mean radius is 3389.5 km and the core's radius is 1830 km (NASA Mars Fact Sheet, read 2026-11-13). The page does not say what either part is made of, and it does not split the outside of the core, so the legend says "not stated" and draws two layers.
+The volumetric mean radius is 3389.5 km and the core's radius is 1830 km (NASA Mars Fact Sheet, read 2026-11-13). The fact sheet does not say what either part is made of and does not subdivide the region outside the core, so the cutaway draws two layers and the legend says "not stated".
 
 | Layer | Depth from the surface | Made of |
 |---|---|---|
@@ -135,7 +135,7 @@ The volumetric mean radius is 3389.5 km and the core's radius is 1830 km (NASA M
 
 ## The Moon
 
-The volumetric mean radius is 1737.4 km (NASA Moon Fact Sheet). The layers are NASA Science's Moon facts, read 2026-11-26: a solid iron-rich inner core 240 km in radius, a liquid iron shell 90 km thick (drawn at 330 km), and a near-side crust about 40 km thick. The far side is up to about 60 km, and that is not the crust drawn. The page names a partly molten layer and gives it no thickness, so it is not its own shell. The mantle is what the page says is most likely olivine and pyroxene.
+The volumetric mean radius is 1737.4 km (NASA Moon Fact Sheet). The layers come from NASA Science's Moon facts, read 2026-11-26: a solid, iron-rich inner core 240 km in radius, a liquid iron shell 90 km thick (ending at a radius of 330 km), and a crust about 40 km thick on the near side. The crust is up to about 60 km thick on the far side, but that figure is not the one drawn. The page mentions a partly molten layer without giving its thickness, so it is not drawn as a separate shell. The mantle is what the page calls most likely olivine and pyroxene.
 
 | Layer | Depth from the surface | Made of |
 |---|---|---|
@@ -165,7 +165,7 @@ NASA gives the volumetric mean radius as 695,700 km and a core about 138,000 km 
 
 ## Jupiter
 
-Militzer and others, 2022, "Juno Spacecraft Measurements of Jupiter's Gravity Imply a Dilute Core" (Planet. Sci. J., doi 10.3847/PSJ/ac7ec8), model A, read 2026-11-26. An ensemble of that model puts the inner edge of the transition at 0.41 of the radius, give or take 0.03, and the outer edge at 0.63, give or take 0.01. The same model places metallic hydrogen from 0.63 to 0.72 and helium rain from 0.72 to 0.83. The radius is the fact sheet's 69,911 km. These are one model's boundaries, not a wall someone has seen.
+Militzer and others, 2022, "Juno Spacecraft Measurements of Jupiter's Gravity Imply a Dilute Core" (Planet. Sci. J., doi 10.3847/PSJ/ac7ec8), model A, read 2026-11-26. An ensemble of that model puts the inner edge of the transition at 0.41 of the radius, give or take 0.03, and the outer edge at 0.63, give or take 0.01. The same model places metallic hydrogen from 0.63 to 0.72 and helium rain from 0.72 to 0.83. The radius is the fact sheet's 69,911 km. These are one model's boundaries, not observed surfaces.
 
 | Layer | Depth from the surface | Made of |
 |---|---|---|
@@ -195,7 +195,7 @@ This view shows Margot et al.’s two-layer model based on the moment of inertia
 
 ## Uranus and Neptune
 
-In Nettelmann et al.’s U2 and N2b models, a rock core sits inside two envelopes. The models use water to represent heavy material. The change in density in Figure 4 puts each core at about 0.15 of the model radius. Table 2 gives the envelope boundary and mean radius for each. The models share the same choice of modified shape and rotation data. [Nettelmann et al. (2013), Table 2 and Figure 4][ice-giant-model].
+In Nettelmann et al.'s U2 and N2b models, a rock core sits inside two envelopes, and water stands in for the heavy material. The change in density in Figure 4 puts each core at about 0.15 of the model radius. Table 2 gives the envelope boundary and mean radius for each. Both models use the same modified shape and rotation data. [Nettelmann et al. (2013), Table 2 and Figure 4][ice-giant-model].
 
 | Model | Mean radius | Core radius | Radius of the envelope boundary |
 |---|---:|---:|---:|
