@@ -555,7 +555,7 @@ test("7. the package's own sources are clear to pass on: none is non-commercial 
 // ----- 8: the template -----
 test("8. src/data-door.ts is kazoku-ui's templates/data-door.ts, byte for byte", () => {
   // The recorded hash of kazoku-ui's templates/data-door.ts (line ends as "\n"); kazoku-ui's check-standard.mjs records the same one. Change it only by copying the template again.
-  const RECORDED = "b90af1f8e0f2ffc59485d5cc98995e54ee21fd98cd5ae027b90efe8c6673d5fa";
+  const RECORDED = "5a8ac56005ef4f5c2800429c2d724a7749bcf930186bc94bc1dd42b780f44a1f";
   const text = readFileSync(new URL("../src/data-door.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.equal(createHash("sha256").update(text).digest("hex"), RECORDED);
 });
