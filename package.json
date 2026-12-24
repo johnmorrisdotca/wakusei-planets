@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/wakusei-planets",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Wakusei Planets 惑星 — The Sun, planets and moons for the web: as clean line art, realistic surface maps or painted views, with real sizes, axial tilt, rotation and moon positions for any date and time. SVG for the line drawings, three.js (optional) for the shaded looks.",
   "keywords": [
     "planets",
