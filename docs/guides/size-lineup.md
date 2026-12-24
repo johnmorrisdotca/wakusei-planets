@@ -84,7 +84,7 @@ The element is `<wakusei-lineup>`. Its entry point, `/lineup`, includes the star
 | `look` | the planets': `realistic` (default) or `painted` (the maps of the Earth and Jupiter are both public domain) |
 | `labels` | `off` hides the labels |
 | `controls` | `none` hides the zoom slider |
-| `size`, `lang` | pixels across (720), and `en` or `ja` |
+| `size`, `lang` | pixels across (720), and `en`, `ja` or `fr` |
 | `quality` | `full` or `low` (a static surface for a weak device; `low` is selected automatically on devices with 2 GB of memory or two cores) |
 | `live` | `always` (default), `hover` or `off`: when it takes the page's one WebGL context |
 

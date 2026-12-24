@@ -13,7 +13,7 @@ description: Write a body's name on its globe, like a title laid over it, either
 <wakusei-space time="2026-11-02T14:00Z" body-label="etched" body-label-repeat="both" lang="ja"></wakusei-space>
 ```
 
-When enabled, the label uses **Microma JP** in the `painted` look at half strength, written once along the equator and turning with the body. A name that would run off the limb slides around the pole just far enough to keep every letter on the near side. On a lumpy moon, the band sits on a shell that clears the shape's highest point, so no letter is hidden inside the surface.
+By default, the label uses **Microma JP** in the `painted` look at half strength, written once along the equator and turning with the body. A name that would run off the limb slides around the pole just far enough to keep every letter on the near side. On a lumpy moon, the band sits on a shell that clears the shape's highest point, so no letter is hidden inside the surface.
 
 ## Attributes
 

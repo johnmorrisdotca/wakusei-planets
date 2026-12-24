@@ -28,7 +28,7 @@ To decide where a new feature goes, ask whether someone would install just one o
 | The Sun and the Moon from a place: sunrise, moonrise, phases (`/suncalc`) | wakusei-planets |
 | Time scales, calendars and sidereal time (`/time`) | wakusei-planets |
 | The Earth as one planet among the others, in the same looks | wakusei-planets |
-| The solar system as a scene you fly through | moving here from chikyu-earth's space view |
+| The solar system as a scene you fly through | chikyu-earth's space view is moving here |
 
 ## Using wakusei-planets alone
 

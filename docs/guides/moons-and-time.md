@@ -37,7 +37,7 @@ A page with a date box needs to know the date the clock has reached. `<wakusei-b
 - While the clock runs (`rate` or `speed` not 0), the event fires at most four times a second however fast the picture redraws (once a second at real time), and only while the tab is visible (the picture itself need not be on screen, since the date box is often below it).
 - When the clock stops, it fires once with `running: false`, so a page can save the stop date in its URL.
 - It does not fire when the page sets `time` itself, and `wakusei-body`'s `time` property returns the time currently shown.
-- The speed holds on slow machines. Time follows the page's clock, not the number of frames: at `86400`, a day passes every real second whether the machine draws 60 frames a second or 5, `<wakusei-space>`'s `time` returns the current moment, and a late frame shows the time it is drawn at. A slow machine fires the event later and the date moves in bigger steps, but never runs slow. Long gaps are not capped: after a hidden tab or a sleeping laptop, the date is where the speed would have taken it.
+- The speed holds on slow machines. Time follows the page's clock, not the number of frames: at `86400`, a day passes every real second whether the machine draws 60 frames a second or 5, `<wakusei-space>`'s `time` returns the current moment, and a late frame shows the time it is drawn at. On a slow machine the event fires later and the date moves in bigger steps, but the clock never runs slow. Long gaps are not capped: after a hidden tab or a sleeping laptop, the date is where the speed would have taken it.
 
 ```ts no-run
 import "@johnmorrisdotca/wakusei-planets/element";

@@ -56,7 +56,7 @@ The time must be between 1750-01-01 and 2250-01-01 UTC (`SKY_RANGE`), the years 
 
 ## Use with a star chart
 
-A page that draws a star chart can pass this list to the chart as plain data; the chart keeps its own input type.
+You can pass this list to a star chart as plain data, converting it to whatever input type the chart expects.
 
 ## Plan an observation
 

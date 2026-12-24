@@ -102,7 +102,7 @@ The large legacy differences come from suncalc 1.x's own errors: this package's 
 
 ## suncalc3 features not in this package
 
-suncalc3 (a fork of suncalc 1.x) adds functions that neither suncalc nor this package has. They are not implemented; whether to add them is up to the maintainer.
+suncalc3 (a fork of suncalc 1.x) adds functions that neither suncalc nor this package has. They are not implemented; they may or may not be added later.
 
 | suncalc3 | What it does | Here today |
 |---|---|---|

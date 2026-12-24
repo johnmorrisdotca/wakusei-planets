@@ -19,7 +19,7 @@ The browser has no WebGL. The element sets `data-state="unavailable"` and keeps 
 
 ## It does not move
 
-This is by design: a picture is redrawn only when something changes. A portrait without `turn` rotates at 12 degrees a second, and a dated picture adds that rotation to its orientation. `turn="0"` keeps it still. With reduced motion turned on, rotation slows to a quarter speed.
+A picture is redrawn only when something changes. A portrait without `turn` rotates at 12 degrees a second, and a dated picture adds that rotation to its orientation. `turn="0"` keeps it still. With reduced motion turned on, rotation slows to a quarter speed.
 
 ## Two shaded bodies, one is a picture
 

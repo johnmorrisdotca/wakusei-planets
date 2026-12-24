@@ -9,7 +9,7 @@ description: Combine solar system bodies and stars in one picture, compare their
 
 ![The Jupiter and the Galileans preset in the portrait builder.](../images/portrait-galileans.png)
 
-A new demo starts at the current time and advances 15 simulated minutes per second, enough to watch Jupiter rotate at about nine degrees per second. Pause keeps the displayed date in the link. A link with a scene date, or a reduced-motion setting, starts paused, and the clock at the top has a Play button.
+A newly opened demo starts at the current time and advances 15 simulated minutes per second, enough to watch Jupiter rotate at about nine degrees per second. Pause keeps the displayed date in the link. A link with a scene date, or a reduced-motion setting, starts paused, and the clock at the top has a Play button.
 
 ## Choosing and arranging
 
@@ -20,7 +20,7 @@ On the **Bodies** tab, choose **Stars**. Enter a temperature in kelvin and a rad
 The **Arrange** tab has two modes.
 
 - **Auto-fit** places and sizes the bodies for you so they all fit. Layouts are a row, an arc (a gentle curve, like a group photo), a grid or **true orbit distance** (moons and planets at their real distances, with orbits drawn; with a date, at their positions then, seen from above). Sizes are **true scale** (correct relative to each other, so small bodies may be dots) or **readable** (compressed so the smallest remain visible). With moons set to **round their planet**, each planet's moons sit in a line beside it, nearest first, with their orbit rings. Dragging a body changes its place in the order.
-- **Manual** keeps each body where you put it, at the size you set. Drag a body to move it; it snaps to the centres and edges of others, with a guide line (hold Alt to disable snapping). Drag empty space to pan; Centre and Fit all bring the bodies back. The mouse wheel pans vertically, Shift+wheel horizontally, and Ctrl, Command or Alt with the wheel zooms around the pointer, as in every package in the family. `[` and `]` resize the selected body, and on a touch screen you can pinch a body to resize it.
+- **Manual** keeps each body where you put it, at the size you set. Drag a body to move it; it snaps to the centres and edges of others, with a guide line (hold Alt to disable snapping). Drag empty space to pan; Centre and Fit all bring the bodies back. The mouse wheel pans vertically, and Shift+wheel horizontally. Ctrl, Command or Alt with the wheel zooms around the pointer, as in every package in the family. `[` and `]` resize the selected body, and on a touch screen you can pinch a body to resize it.
 
 Switching to Manual keeps the positions Auto-fit chose. Switching back to Auto-fit restores the layout.
 

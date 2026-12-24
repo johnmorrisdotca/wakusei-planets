@@ -10,7 +10,7 @@ description: Draw any star from a few numbers (temperature, radius, class, rotat
 | Number | What it sets |
 |---|---|
 | `temperatureK` | the colour (a black body at that temperature: red for 3,600 K, white-yellow for the Sun, blue-white for Vega), and how much the edge darkens |
-| `radiusSun` | the size beside the Sun, and the rings drawn round the star in the line look (the Sun, the Earth's orbit, Jupiter's orbit). Betelgeuse is about 1,057 times the Sun's **radius** (the [size line-up](size-lineup.md)'s measured angle at a distance of 222 pc; Joyce et al. 2020's 764 comes from stellar models and is not used); its mass, 11 to 20 Suns, is another number |
+| `radiusSun` | the size beside the Sun, and the rings drawn round the star in the line look (the Sun, the Earth's orbit, Jupiter's orbit). Betelgeuse is about 1,057 times the Sun's **radius** (the [size line-up](size-lineup.md)'s measured angle at a distance of 222 pc; Joyce et al. 2020's 764 comes from stellar models and is not used); its mass, 11 to 20 Suns, is a different quantity |
 | `luminosityClass` | the grain of the surface: `Ia`, `Iab`, `Ib` a few giant cells, `III` coarse, `V` fine, `D` (a white dwarf) smooth |
 | `rotationDays` | how it turns on the page: faster stars turn faster, sped up and labelled (the Sun is shown 73,000 times faster than real). Left out, a slow turn is drawn and the picture says so |
 | `activity` | spots, and prominences and flares on the edge. Left out it follows the temperature and the class: none on hot stars, many on cool dwarfs and red dwarfs |

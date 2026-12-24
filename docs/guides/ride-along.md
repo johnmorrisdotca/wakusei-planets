@@ -67,4 +67,4 @@ Calling `ride` again glides from the old camera to the new one in just over a se
 
 ## When it redraws
 
-The view redraws only when something changes, at most 30 times a second. During a ride the picture changes constantly, so the redraw rate follows how fast the picture moves by a pixel (ground speed under the camera divided by height, times the focal length in pixels, times the clock speed), from 1 to 30 times a second. Nothing is drawn while paused or out of view. With reduced motion there is one update a second and no glide. `pnpm test:freeze` and `e2e/space.demo.ts` test each of these.
+The view redraws only when something changes, at most 30 times a second. During a ride the picture changes constantly, so the redraw rate follows how many pixels a second the picture moves (ground speed under the camera divided by height, times the focal length in pixels, times the clock speed), from 1 to 30 times a second. Nothing is drawn while paused or out of view. With reduced motion there is one update a second and no glide. `pnpm test:freeze` and `e2e/space.demo.ts` test each of these.

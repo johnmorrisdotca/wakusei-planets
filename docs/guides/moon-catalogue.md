@@ -37,7 +37,7 @@ console.log(catalogueMoonsOf("jupiter", "carme").length, "moons in Jupiter's Car
 
 `moonCounts()` gives these numbers, and `MOON_CATALOGUE_FETCHED` the day they were read. Ceres and Sedna have no known moon.
 
-A moon is "placed" when it has a mean orbit. Eight are not. S/2009 S 1, a moonlet in Saturn's rings, is listed by JPL with no orbit. So are the seven moons of the dwarf planets other than Pluto, in JPL's Small-Body Satellites service. Four of those seven (Vanth, Hiʻiaka, Namaka and Dysnomia) are among the package's own moons, and the main entry point places them using the papers named in [NOTICE.md](../../NOTICE.md). One more moon, Daphnis, has an orbit but no Horizons position near 2026 to check it against, so it is `unmeasured`.
+A moon is "placed" when it has a mean orbit. Eight are not. S/2009 S 1, a moonlet in Saturn's rings, is listed by JPL with no orbit. JPL's Small-Body Satellites service also gives no orbit for the seven moons of the dwarf planets other than Pluto. Four of those seven (Vanth, Hiʻiaka, Namaka and Dysnomia) are among the package's own moons, and the main entry point places them using the papers named in [NOTICE.md](../../NOTICE.md). One more moon, Daphnis, has an orbit but no Horizons position near 2026 to check it against, so it is `unmeasured`.
 
 ## Fields
 
@@ -82,7 +82,7 @@ Distances are semi-major axes, and angles are inclinations to the ecliptic. The 
 
 ## By family
 
-`moonFamilies(host)` lists a planet's moons by family, the nearest family first and the moons in each by distance from the planet. A family is a regrouping of `group` by planet, used only for sorting lists, and every moon of a planet is in exactly one.
+`moonFamilies(host)` lists a planet's moons by family, the nearest family first and the moons in each by distance from the planet. Families regroup the `group` values planet by planet, used only for sorting lists, and every moon of a planet is in exactly one.
 
 | Planet | Families and their number of moons |
 |---|---|
@@ -185,7 +185,7 @@ The planet and space elements take the same `moonFilter` object and attributes. 
 | Attribute | JavaScript field | Values |
 |---|---|---|
 | `moon-status` | `status` | `named` has an IAU name, `numbered` has a number and no name, `provisional` has neither |
-| `moon-size-class` | `size` | `major` is a full rendering, `measured` is a smaller moon with a measured radius, `estimated` is a smaller moon with a radius estimated from its brightness |
+| `moon-size-class` | `size` | `major` means the moon is drawn in full, `measured` is a smaller moon with a measured radius, `estimated` is a smaller moon with a radius estimated from its brightness |
 | `moon-group` | `group` | One of `MOON_GROUPS`, such as `himalia` or `norse` |
 | `moon-direction` | `direction` | `prograde` or `retrograde` |
 | `moon-discovered` | `discovered` | One year or an inclusive range such as `2000..2026`. Either endpoint can be left open. In JavaScript use `{ from: 2000, to: 2026 }`. |

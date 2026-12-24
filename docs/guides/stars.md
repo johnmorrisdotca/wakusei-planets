@@ -5,7 +5,7 @@ order: 15
 description: 5,080 stars to magnitude 6.0 with names, positions, proper motion, distance and colour, about 100 kB gzipped and no dependencies.
 ---
 
-`/stars` is the sky behind the planets: all 5,080 stars visible to the naked eye from a dark site, from the Yale Bright Star Catalogue. Each has its catalogue number, name (if it has one), position, proper motion, brightness, colour and distance. It runs anywhere and imports only the clock. The table (about 100 kB gzipped) loads the first time you ask for a star, and nothing else in the package imports it.
+`/stars` is the sky behind the planets: all 5,080 stars visible to the naked eye from a dark site, from the Yale Bright Star Catalogue. Each has its catalogue number, name (if it has one), position, proper motion, brightness, colour and distance. It runs anywhere, and its only import is the package's time module. The table (about 100 kB gzipped) loads the first time you ask for a star, and nothing else in the package imports it.
 
 ```ts
 import { starByName, starColour, starDistanceLightYears, starPosition, stars } from "@johnmorrisdotca/wakusei-planets/stars";

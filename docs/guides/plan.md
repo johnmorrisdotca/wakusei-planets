@@ -42,7 +42,7 @@ The first plan is the solar system seen from above the ecliptic's north pole, wi
 | `time` | an ISO date or milliseconds since 1970 (a bare number is always milliseconds: `2026` is two seconds into 1970, not a year). If omitted or `now`, the plan uses the time it is first drawn and does not advance: set `time` again to move it |
 | `spacing` | `squeezed` (the default) or `true` |
 | `names` | `off` hides every name but the marked body's |
-| `lang` | `en` or `ja`; the page's `lang` when left out |
+| `lang` | `en`, `ja` or `fr`; the page's `lang` when left out |
 | `size` | pixels across, 240 by default (`--wakusei-size` does the same) |
 | `theme` | `light` or `dark`; the page's colour scheme when left out |
 
@@ -73,7 +73,7 @@ The position of each planet on a plan with its edge at 50 au, as a fraction of t
 
 ## Redrawing only on changes
 
-The element has no timer or animation. It draws once when it first has a size and is in view, and again when `system`, `mark`, `time`, `spacing`, `names`, `lang`, `size` or `theme` changes, or the page's `lang` changes if the element has none of its own. Setting an attribute to its current value does nothing, and several changes made at once cause one redraw. While the element is out of view (scrolled away or in a closed tab), it does not draw; the latest state is drawn when it becomes visible. A page that animates time can set `time` as often as it likes: each update costs one small SVG (about 15 kB of text) plus about a millisecond to position the bodies. Orbit lines are recalculated once per year of plan time in the solar system and once per week for moons (a difference of under a pixel) and then cached, so stepping the clock day by day does not recompute them.
+The element has no timer or animation. It draws once when it first has a size and is in view, and again when `system`, `mark`, `time`, `spacing`, `names`, `lang`, `size` or `theme` changes, or the page's `lang` changes if the element has none of its own. Setting an attribute to its current value does nothing, and several changes made at once cause one redraw. While the element is out of view (scrolled away or in a background tab), it does not draw; the latest state is drawn when it becomes visible. A page that animates time can set `time` as often as it likes: each update costs one small SVG (about 15 kB of text) plus about a millisecond to position the bodies. Orbit lines are recalculated once per year of plan time in the solar system and once per week for moons (a difference of under a pixel) and then cached, so stepping the clock day by day does not recompute them.
 
 ## Clicking a dot
 

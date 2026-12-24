@@ -40,7 +40,7 @@ Set your own range with `zoom-min` and `zoom-max` on the tag. `zoom-min` is capp
 
 `controls="none"` turns off the built-in gestures. A body with `live="off"` (a thumbnail or still image) starts without them; `controls` with no value turns them on.
 
-To add buttons, add the control bar, which takes over while present. Apply its events with `setView` as before. It reads the element's zoom range, so you only set that once, on the tag:
+To add buttons, add the control bar, which takes over while present. Pass its events to `setView`. It reads the element's zoom range, so you only set that once, on the tag:
 
 ```html
 <wakusei-body id="planet" body="saturn" look="line" tabindex="0"></wakusei-body>

@@ -6,7 +6,7 @@ description: "Find which longitude and latitude of the centred body are under th
 ---
 
 `<wakusei-space>` and `<wakusei-body>` rotate the centred body with a yaw and a tilt. Those two numbers do not tell you which part of the surface you are seeing, because a camera fixed relative to the stars sees the
-body turn beneath it. `subCameraPoint()` gives it as a longitude (east) and latitude (north) in the body's own fixed frame, and `faceTo({ lon, lat })` does the reverse.
+body turn beneath it. `subCameraPoint()` returns that point as a longitude (east) and latitude (north) in the body's own fixed frame, and `faceTo({ lon, lat })` does the reverse.
 
 ```ts no-run
 import type { WakuseiSpace } from "@johnmorrisdotca/wakusei-planets/space/element";
@@ -30,7 +30,7 @@ The pure functions `subCameraPoint(body, view, centre, anchor, time)` and `faceV
 ## How it is calculated
 
 The view aims the camera along the Earth-fixed direction of the `center` minus the yaw and tilt, as oriented against the stars when the camera was last pointed (the anchor). That direction is then converted into
-the body's frame, using its pole and prime meridian at the time shown, which account for its rotation and, for the Moon, how its prime meridian is set from the line to the Earth. So the Moon seen from the Earth's side
+the body's frame, using its pole and prime meridian at the time shown, which account for its rotation and, for the Moon, the fact that its prime meridian is defined by the line to the Earth. So the Moon seen from the Earth's side
 has its sub-Earth point at longitude 0, while Mars turns 14.6 degrees an hour under a camera fixed to the stars.
 
 ## Keeping a card picture in step with the view

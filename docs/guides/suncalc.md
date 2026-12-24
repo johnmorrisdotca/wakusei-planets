@@ -119,4 +119,4 @@ The Sun's altitude excludes refraction and the Moon's includes it; the bright-li
 
 ## Not yet available
 
-suncalc3 adds functions and options that this package does not have, including the time the Sun reaches a chosen azimuth, solar time and the dates of the next phases (MODULES-537; suncalc-ts adds none). Eclipses, planet rise and set and equinoxes are planned on the same engine and are not yet in `/suncalc`.
+suncalc3 adds functions and options that this package does not have, including the time the Sun reaches a chosen azimuth, solar time and the dates of the next phases (suncalc-ts adds none). Eclipses, planet rise and set and equinoxes are planned on the same engine and are not yet in `/suncalc`; [`/sky`](sky-events.md) already has them.

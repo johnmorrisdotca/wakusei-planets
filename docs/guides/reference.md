@@ -19,7 +19,7 @@ description: The element's attributes, the data, external data sources, the API,
 | `moon-orbits` | Set `"off"` to hide the planet view's moon paths. | on |
 | `moon-status`, `moon-size-class`, `moon-group`, `moon-direction`, `moon-discovered` | Filter the moons shown, as described in the [catalogue guide](moon-catalogue.md#filtering-the-catalogue). | all in the selected mode |
 | `rate` | Simulated seconds for each real second; `0` holds the clock and draws nothing. A dated picture sends `wakusei-timechange` (`{ time, running }`) while the clock runs and once when it holds. | `1` |
-| `turn` | A portrait turns this many degrees a second. | `0` |
+| `turn` | A portrait turns this many degrees a second. | `12` |
 | `tilt`, `pitch`, `phase`, `meridian` | A portrait's pose in degrees. | the body's own |
 | `scale-to` | Draw to scale with another body. | fills its box |
 | `live` | `always`, `hover` or `off`: when a shaded body takes the page's one WebGL context. | `always` |
@@ -29,7 +29,7 @@ The pure module needs no DOM: `BODIES`, `apparent(id, time)`, `system(planet, ti
 
 ## The data
 
-Sizes, flattening, poles and rotation come from the IAU and NASA. Positions for Mercury to Neptune use a truncated VSOP87B, Pluto uses a table fitted to Horizons, and the Moon uses a truncated version of the ELP2000-82B lunar theory. With their optional tables loaded, Jupiter's four large moons use L1.2 and eight of Saturn's moons, including Hyperion, use TASS1.7; the other moons are fitted to positions from JPL Horizons. Every body is tested against Horizons ([accuracy](accuracy.md)). The line and shaded looks use no pictures and fetch nothing at run time. See [NOTICE.md](../../NOTICE.md).
+Sizes, flattening, poles and rotation come from the IAU and NASA. Positions for Mercury to Neptune use a truncated VSOP87B, Pluto uses a table fitted to Horizons, and the Moon uses a truncated version of the ELP2000-82B lunar theory. With their optional tables loaded, Jupiter's four large moons use L1.2 and eight of Saturn's moons, including Hyperion, use TASS1.7; the other moons are fitted to positions from JPL Horizons. Every body is tested against Horizons ([accuracy](accuracy.md)). The `line` and `illustrated` looks use no pictures and fetch nothing at run time. See [NOTICE.md](../../NOTICE.md).
 
 The same data is available as files for other languages. Every release attaches CSV and Parquet tables of the bodies, their orbital elements, and the spacecraft and their events, each with a schema, the data licence and checksums, for use with pandas, polars, R or Rust ([data files](data-files.md)). [Serve it yourself](serve-it-yourself.md) describes a small Node server that returns a body's facts, its position on a date and the distance between two bodies. The project hosts no server; you run it.
 
@@ -57,7 +57,7 @@ The package does the drawing and you can supply data. `@johnmorrisdotca/wakusei-
 ```js
 import { createSourceBook, creditLine, smallBodyAt } from "@johnmorrisdotca/wakusei-planets/door";
 
-// A source of your own: here two small bodies held in memory (the second has a number that is not one, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
+// A source of your own: here two small bodies held in memory (the second contains NaN, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
 const mine = {
   kind: "records",
   info: {
