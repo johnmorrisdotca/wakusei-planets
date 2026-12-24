@@ -352,11 +352,13 @@ test("the page has every control in the page's own style, in both languages, and
   const problems: string[] = [];
   page.on("pageerror", (error) => problems.push(error.message));
   await open(page, "look:line~jupiter_0_0_0.3_0~io_0_0_0.1_0");
+  // the family's buttons are 36 px tall for a mouse and 44 px for a finger
+  const least = (await page.evaluate(() => matchMedia("(pointer: coarse)").matches)) ? 40 : 35.5;
   for (const tab of ["bodies", "arrange", "look", "share"]) {
     await page.locator(`#tab-${tab}`).click();
     await expect(page.locator(`#panel-${tab}`)).toBeVisible();
-    const small = await page.locator(`#panel-${tab} button:visible`).evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 40).map((el) => el.textContent));
-    expect(small, `${tab}: every button is a finger wide`).toEqual([]);
+    const small = await page.locator(`#panel-${tab} button:visible`).evaluateAll((els, limit) => els.filter((el) => el.getBoundingClientRect().height < limit).map((el) => el.textContent), least);
+    expect(small, `${tab}: every button is at least ${least} px tall`).toEqual([]);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await page.locator("kazoku-language-picker .opener").click();
