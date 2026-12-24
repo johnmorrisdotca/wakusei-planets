@@ -22,7 +22,7 @@ const fromEcliptic = (v: Vec3): Vec3 => {
  *
  * @param id - The moon's name.
  * @param ms - The instant, in milliseconds since 1970.
- * @returns The offset, in radii of the planet the moon goes round.
+ * @returns The offset, in radii of the planet the moon orbits.
  *
  * @example
  * ```ts

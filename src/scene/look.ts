@@ -165,7 +165,7 @@ export function atmosphereTint(atmosphere: Atmosphere | undefined): [number, num
 }
 
 /**
- * Teach the package how to draw a body in three.js. Each body's entry point (`@johnmorrisdotca/wakusei-planets/jupiter`) calls this once as it loads; call it yourself to add or replace a look.
+ * Registers how to draw a body in three.js. Each body's entry point (`@johnmorrisdotca/wakusei-planets/jupiter`) calls this once as it loads; call it yourself to add or replace a look.
  *
  * @param look - The body's name and its shader code, atmosphere and map.
  * @returns The look, as it was given.
@@ -200,7 +200,7 @@ export function registerLook(look: BodyLook): BodyLook {
 export const lookOf = (id: BodyId): BodyLook | undefined => looks.get(id);
 
 /**
- * Teach the package a star by name, so an element can be told `star="Betelgeuse"` and draw it from these numbers. The package holds no catalogue of stars: this is where a page puts the few it draws.
+ * Registers a star by name, so an element can be given `star="Betelgeuse"` and draw it from these numbers. The package holds no catalogue of stars: this is where a page registers the few it draws.
  * The name is matched without regard to case. Registering a name again replaces it.
  *
  * @param name - What the star is called in the `star` attribute.

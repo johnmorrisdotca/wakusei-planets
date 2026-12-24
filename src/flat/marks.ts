@@ -93,7 +93,7 @@ export interface HeldMark extends FlatMark {
 }
 
 /**
- * Check a list of marks and fill in what is left out: a mark with no finite place or no id or name is dropped, a longitude is wrapped to -180 up to 180, a latitude is held to the poles, a shape the map does not know is a dot, the size is held between 2 and 12 and a later mark with the same id replaces the earlier.
+ * Check a list of marks and fill in what is left out: a mark with no finite position or no id or name is dropped, a longitude is wrapped to -180 up to 180, a latitude is clamped at the poles, an unknown shape becomes a dot, the size is clamped to between 2 and 12, and a later mark with the same id replaces the earlier.
  *
  * @param group - The group a mark with none of its own belongs to.
  * @param marks - The page's marks.
@@ -123,7 +123,7 @@ export function readMarks(group: string, marks: readonly FlatMark[]): HeldMark[]
 }
 
 /**
- * A mark's name in a language: the text itself, or the language's own and else the English.
+ * A mark's name in a language: the text itself, or the name for that language, falling back to English.
  *
  * @param name - A mark's `name`.
  * @param lang - `en`, `ja` or `fr`.

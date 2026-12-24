@@ -173,7 +173,7 @@ export function journeyStop(id: BodyId): JourneyStop {
 }
 
 /**
- * Where a body is in the Sun's frame at an instant, in astronomical units. The Sun is the origin. A moon is its parent plus its offset.
+ * Where a body is in the Sun's frame at an instant, in astronomical units. The Sun is the origin. A moon's position is its parent's plus its offset.
  * @param id - The body's name.
  * @param ms - The instant, in milliseconds since 1970.
  * @returns The position as x, y, z in au.

@@ -38,7 +38,7 @@ export type FrameKind = "stars" | "body" | "pair";
 export const FRAMES: readonly FrameKind[] = ["stars", "body", "pair"];
 
 /**
- * A frame from what a page wrote (an attribute or a property): `body` and `pair` as written, anything else `stars`.
+ * A frame from what a page wrote (an attribute or a property): `body` and `pair` are accepted as written, and anything else is `stars`.
  *
  * @param value - What was written.
  * @returns The frame.
@@ -78,7 +78,7 @@ const unit = (v: Vec3): Vec3 => {
 };
 
 /**
- * Whether a body has a rotation the package knows: a moon that keeps one face to its planet, or a body whose prime meridian turns. A body without one cannot be turned with.
+ * Whether a body has a rotation the package knows: a moon that keeps one face to its planet, or a body whose prime meridian turns. The view cannot turn with a body that has none.
  *
  * @param id - A body's name.
  * @returns True when the body's ground turns in a way the package can work out.
@@ -117,7 +117,7 @@ export function bodyBasis(id: BodyId, ms: number): HoldBasis | null {
 }
 
 /**
- * The basis that turns with a pair: `a` towards the companion, `c` the axis (the part of `axis` square to `a`, so `axis` need not be), and `b` completing it. As the companion goes round the body in focus the basis
+ * The basis that turns with a pair: `a` towards the companion, `c` the axis (the part of `axis` perpendicular to `a`, so `axis` itself need not be perpendicular), and `b` completing it. As the companion orbits the body in focus the basis
  * turns about the axis by the same angle, and never jumps while `toward` is not along `axis`, which the axis of the pair's own orbit (`pairAxis`) never is.
  *
  * @param toward - The direction from the body in focus to the companion.
@@ -140,8 +140,8 @@ export function pairBasis(toward: Vec3, axis: Vec3): HoldBasis {
 }
 
 /**
- * The axis a pair turns about: the direction of the angular momentum of the companion's motion about the body in focus at a moment, from where `toward` puts the companion half an hour either side. It is the same axis
- * all the way round an orbit (a moon of Uranus, which goes round over the poles, gets its own), so a basis made with it turns about it and never jumps.
+ * The axis a pair turns about: the direction of the angular momentum of the companion's motion about the body in focus at a moment, calculated from where `toward` puts the companion half an hour either side. It is the same axis
+ * all the way around an orbit (a moon of Uranus, which orbits over the poles, gets its own), so a basis made with it turns about it and never jumps.
  *
  * @param toward - The direction from the body in focus to the companion at a moment.
  * @param ms - The moment the axis is taken at.
@@ -165,7 +165,7 @@ export function pairAxis(toward: (ms: number) => Vec3, ms: number): Vec3 {
 }
 
 /**
- * A direction carried from one basis to another: the vector that has in `to` the three numbers `aim` has in `from`.
+ * A direction carried from one basis to another: the vector whose three components in `to` equal those of `aim` in `from`.
  *
  * @param aim - The direction, from the body in focus to the camera.
  * @param from - The basis it was framed in.
@@ -188,7 +188,7 @@ export function carry(aim: Vec3, from: HoldBasis, to: HoldBasis): Vec3 {
 }
 
 /**
- * A direction pushed away from the line to a companion as far as it takes to keep the companion out of sight behind the body in focus, and no further: the camera on the far side of the body from the companion, looking at
+ * A camera direction moved just far enough that the body in focus does not hide a companion, and no further: a camera on the far side of the body from the companion, looking at
  * the body, has the companion directly behind it. Where `aim` is within `least` radians of the direction away from the companion it is moved to that distance, along the way from the companion's far side that it leans
  * to, so the change is continuous (the companion passing behind the body slides the camera to one side and never makes it jump).
  *
@@ -215,12 +215,12 @@ export function keepClear(aim: Vec3, toward: Vec3, least: number): Vec3 {
 }
 
 /**
- * Where a body is at a moment, in the scene's places for a scale (Earth radii from the Earth's centre) and its drawn radius. A moon is at its planet's place and offset by its orbit at the scale's distance.
+ * Where a body is at a moment, in the scene's coordinates for a scale (Earth radii from the Earth's centre) and its drawn radius. A moon is at its planet's position, offset by its orbit at the scale's distance.
  *
  * @param id - A body's name.
  * @param mode - The scale.
  * @param ms - The moment.
- * @returns The place.
+ * @returns The position.
  *
  * @example
  * ```ts
@@ -242,7 +242,7 @@ export function holdSite(id: BodyId, mode: ScaleMode, ms: number): { at: Vec3; r
 }
 
 /**
- * The unit direction from one body to another at a moment, in the scene's places for a scale.
+ * The unit direction from one body to another at a moment, in the scene's coordinates for a scale.
  *
  * @param from - The body in focus.
  * @param to - The companion.
@@ -262,8 +262,8 @@ export function directionBetween(from: BodyId, to: BodyId, mode: ScaleMode, ms: 
 }
 
 /**
- * The controls' yaw and tilt, in degrees, that make the stars' direction (`groundDirection`) at a moment the given direction, for a view whose centre is a longitude and latitude: the inverse of how the view turns yaw and tilt
- * into a direction. A frame that carries the direction uses it to take the stars' direction again from now, with the direction it has now.
+ * The controls' yaw and tilt, in degrees, that make the stars' direction (`groundDirection`) at a moment equal the given direction, for a view whose centre is a longitude and latitude: the inverse of how the view turns yaw and tilt
+ * into a direction. A frame that carries the direction along uses this to turn its current direction back into yaw and tilt at the present moment.
  *
  * @param aim - The direction, from the body in focus to the camera.
  * @param centre - The view's centre, east longitude and north latitude in degrees.

@@ -139,14 +139,14 @@ function wheelGrounds(state: DriveState, ground: (east: number, north: number) =
 
 /**
  * One step of driving: the speed follows the throttle (slowed uphill by the body's gravity, stopped by a slope over 25 degrees and by anything in `blocked`), the heading follows the steering (the four wheels steer, the
- * back ones the other way), the rover moves, and its height, pitch and roll follow the four places its wheels touch, the height on a spring and in free fall (at the body's gravity) when the ground drops away.
+ * back ones the other way), the rover moves, and its height, pitch and roll follow the four points where its wheels touch, the height on a spring and in free fall (at the body's gravity) when the ground drops away.
  *
  * @param state - The rover now.
  * @param input - The throttle and the steering.
  * @param dt - Seconds (at most 0.05 are used; call it more often for a longer time).
  * @param ground - The ground's height over the site's ground at a place.
  * @param blocked - True at a place the rover cannot go (a big rock, the lunar module).
- * @param rig - The vehicle's measures (its wheels' places and size); the lunar rover's by default, a model's from `rigOf`.
+ * @param rig - The vehicle's measurements (its wheels' positions and size); the lunar rover's by default, a model's from `rigOf`.
  * @param gravity - The body's surface gravity in m/s2 (the Moon's 1.62 by default; Mars's is `MARS_GRAVITY`, 3.71): what slows it uphill and what it falls at.
  * @returns The rover a moment later.
  *
@@ -301,9 +301,9 @@ export interface DriveView {
 export type DriveDrag = "head" | "orbit";
 
 /**
- * The eyes for a view of the rover. The chase view stands 6.5 m behind it and 2.8 m up (never under the ground), looking at it; the seat view is the commander's eyes in the left seat, looking along the rover's heading
+ * The eye position and direction for a view of the rover. The chase view stands 6.5 m behind it and 2.8 m up (never under the ground), looking at it; the seat view is the commander's eyes in the left seat, looking along the rover's heading
  * and tilting with it. `offset` is the driver's own turn of the view from a drag (degrees), added to the direction either looks in. In the chase view `drag` says what that turn does: with `head` the eyes stay where the rover
- * puts them with no drag and only the way they look turns, so the rover leaves the picture as the view turns away; with `orbit` (what a call without it does, as before) the eyes go round the rover as they look about.
+ * puts them with no drag and only the direction they look in turns, so the rover leaves the picture as the view turns away; with `orbit` (what a call without it does, as before) the eyes circle the rover as they look around.
  * The seat view turns in place either way.
  *
  * @param state - The rover.
@@ -311,7 +311,7 @@ export type DriveDrag = "head" | "orbit";
  * @param offset - The driver's turn of the view, degrees right and up.
  * @param ground - The ground's height over the site's ground at a place.
  * @param drag - What a drag does in the chase view: `head` or `orbit` (the default).
- * @param rig - The vehicle's measures (where its eyes are); the lunar rover's by default, a model's from `rigOf`.
+ * @param rig - The vehicle's measurements (where its eyes are); the lunar rover's by default, a model's from `rigOf`.
  * @returns The eyes.
  *
  * @example

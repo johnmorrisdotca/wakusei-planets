@@ -86,7 +86,7 @@ export function isLeapYear(year: number, calendar: Calendar = "auto"): boolean {
 }
 
 /**
- * The number of days in a month; October 1582 has 21 in the `auto` calendar, the ten days of the switch being left out.
+ * The number of days in a month; October 1582 has 21 in the `auto` calendar, because the ten days of the switch are omitted.
  * @param year - The astronomical year.
  * @param month - 1 to 12.
  * @param calendar - `gregorian`, `julian` or `auto`.

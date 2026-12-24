@@ -75,7 +75,7 @@ const num = (value: string | null, fallback: number): number => {
 };
 
 /**
- * The `<wakusei-surface>` custom element: standing on a body.
+ * The `<wakusei-surface>` custom element: a view from standing on a body.
  *
  * Attributes: `body` (`moon`; the site's own body is the one used), `site` (a name from `SURFACE_SITES`: `apollo-17`, `apollo-15`, `apollo-16`, `chang-e-3`, `chang-e-4`, `perseverance`, `curiosity`; all but `apollo-17` stand on a flat placeholder ground until a height model is added), `time` (an ISO date and time, or milliseconds since 1970; the site's own landing moment when left out; `now` for the real time),
  * `heading` (degrees clockwise from north to look toward), `pitch` (degrees up), `fov` (the view's height in degrees: zoom), `tiles` (the folder the height tiles are served from; the demo site's `tiles/` by default),

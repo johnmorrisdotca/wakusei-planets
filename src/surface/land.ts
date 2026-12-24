@@ -79,7 +79,7 @@ const note = (space: WakuseiSpace, type: string, site: SurfaceSite): void => {
 };
 
 /**
- * The site the person is standing at over this orbit view, or `null` while in orbit (and while still coming down).
+ * The site where the person is standing, for this orbit view, or `null` while in orbit (and while still coming down).
  *
  * @param space - The orbit view.
  * @returns The site's name, as in `SURFACE_SITES`; `null` while in orbit or still coming down.
@@ -97,7 +97,7 @@ export function landedAt(space: WakuseiSpace): string | null {
 }
 
 /**
- * The standing view put over the orbit view, while coming down or standing, or `null`: for a page that sets its attributes (the Sun's moment, where to look) or listens to it.
+ * The standing view laid over the orbit view, during the descent or while standing, or `null`: for a page that sets its attributes (the Sun's moment, where to look) or listens to it.
  *
  * @param space - The orbit view.
  * @returns The `<wakusei-surface>` element; `null` when no landing is under way or done.
@@ -114,9 +114,9 @@ export function surfaceOf(space: WakuseiSpace): HTMLElement | null {
 }
 
 /**
- * Come down to a site from the orbit view in one move: the camera goes to the site's body (the Moon or Mars) if it is not there, turns over the site and comes in to the closest zoom, the standing view is made and its ground
- * loaded meanwhile, and it fades in over the picture. `wakusei-landing` is sent when it starts and `wakusei-landed` (with the site) when the person is standing. Resolves the standing view; rejects when there is
- * no such site, the view cannot be drawn, the ground does not come in time, or `leave` is called first.
+ * Lands at a site from the orbit view in one move: the camera goes to the site's body (the Moon or Mars) if it is not there, turns to the site and zooms all the way in, the standing view is created and its ground
+ * loaded meanwhile, and it fades in over the picture. `wakusei-landing` is sent when it starts and `wakusei-landed` (with the site) when the person is standing. Resolves to the standing view; rejects when there is
+ * no such site, the view cannot be drawn, the ground does not load in time, or `leave` is called first.
  *
  * @param space - The orbit view, with the site's body (the Moon or Mars) in it.
  * @param siteId - A site's name from `SURFACE_SITES`: `apollo-17`, `apollo-15`, `apollo-16`, `chang-e-3`, `chang-e-4`, `perseverance` or `curiosity`.
@@ -243,7 +243,7 @@ export async function land(space: WakuseiSpace, siteId: string, options: LandOpt
 }
 
 /**
- * Go back up: the standing view fades out and the orbit view's camera rises to the whole body. Sends `wakusei-left`. Does nothing when nobody has landed; a landing that is still coming down is called off (its
+ * Goes back up: the standing view fades out and the orbit view's camera rises to the whole body. Sends `wakusei-left`. Does nothing when nobody has landed; a landing that is still descending is cancelled (its
  * `land` rejects).
  *
  * @param space - The orbit view.

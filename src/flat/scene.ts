@@ -32,7 +32,7 @@ export function flatSun(body: FlatBodyId, ms: number): GroundPoint {
 }
 
 /**
- * How fast the Sun moves across a body's ground, in degrees of longitude a second at a moment: about 0.0042 on the Earth and Mars, 0.00014 on the Moon, 0.00002 on Mercury. It sets how often a running clock needs to draw the night.
+ * How fast the Sun moves across a body's ground, in degrees of longitude a second at a moment: about 0.0042 on the Earth and Mars, 0.00014 on the Moon, 0.00002 on Mercury. It sets how often a running clock needs to redraw the night.
  *
  * @param body - Any body the flat map draws.
  * @param ms - Milliseconds since 1970 (UTC).
@@ -52,10 +52,10 @@ export function flatSunRate(body: FlatBodyId, ms: number): number {
 }
 
 /**
- * The sunrise and sunset line: the circle of the body's surface where the Sun is on the horizon, as longitude and latitude with the longitude carried on without a jump (so a flat map draws it again a world to the left and right). It is the circle 90 degrees from the point where the Sun is overhead.
+ * The sunrise and sunset line: the circle of the body's surface where the Sun is on the horizon, as longitude and latitude with continuous longitude (no jump at the date line), so a flat map can draw it again one world width to the left and right. It is the circle 90 degrees from the point where the Sun is overhead.
  *
  * @param sun - Where the Sun is overhead (`flatSun`).
- * @param steps - How many steps round it.
+ * @param steps - How many steps around it.
  * @returns The points; the last is a whole turn of longitude from the first.
  *
  * @example
@@ -93,7 +93,7 @@ export interface FlatOrbiter {
 }
 
 /**
- * Where an orbiter is over the ground at a moment, with its height and how sure its place is. `undefined` for a craft with no public path (Tianwen-1, CAPSTONE), which the map does not draw.
+ * Where an orbiter is over the ground at a moment, with its height and how certain its position is. `undefined` for a craft with no public path (Tianwen-1, CAPSTONE), which the map does not draw.
  *
  * @param id - The orbiter.
  * @param ms - Milliseconds since 1970 (UTC).
@@ -136,7 +136,7 @@ const smooth = (a: number, b: number, x: number): number => {
 
 /**
  * Shade the night side into a grid of pixels: for each cell of a `columns` by `rows` grid laid over the view (each cell `cell` pixels of the box on a side), the alpha of the night's colour, from how far the Sun is below the horizon there.
- * Full night is `twilightDeg` below the horizon and the shading is gone a quarter of that above it, so the Moon's edge is sharp and Mars's soft. The cell's longitude wraps round the body, so a map wider than the world is shaded the same at both copies.
+ * Full night is `twilightDeg` below the horizon and the shading fades out a quarter of that above it, so the Moon's edge is sharp and Mars's soft. The cell's longitude wraps around the body, so a map wider than the world is shaded the same at both copies.
  *
  * @param out - The grid, 4 bytes a cell (red, green, blue, alpha), filled in.
  * @param columns - Cells across.
@@ -182,13 +182,13 @@ export function shadeNight(out: Uint8ClampedArray, columns: number, rows: number
 }
 
 /**
- * The outline of the circle on a body's surface that a craft can see: every point `angleDeg` from the point under it, as longitude and latitude with the longitude carried on without a jump (so it can run past 180 and the map draws
- * the circle again a world to the left and right). The outline's last point is its first again; where the circle holds a pole, `pole` is `1` or `-1` and the last point is a whole turn of longitude from the first.
+ * The outline of the circle on a body's surface that a craft can see: every point `angleDeg` from the point under it, as longitude and latitude with continuous longitude (so it can run past 180, and the map draws
+ * the circle again one world width to the left and right). The outline's last point is its first again; where the circle contains a pole, `pole` is `1` or `-1` and the last point is a whole turn of longitude from the first.
  *
  * @param lat - Latitude of the centre.
  * @param lon - Longitude of the centre.
  * @param angleDeg - The circle's angular radius at the body's centre, in degrees (`coverageAngleRad` in degrees).
- * @param steps - How many steps round it (there are `steps + 1` points, the last being the first again).
+ * @param steps - How many steps around it (there are `steps + 1` points, the last being the first again).
  * @returns The points, and whether a pole is inside.
  *
  * @example
@@ -220,11 +220,11 @@ export function circleOutline(lat: number, lon: number, angleDeg: number, steps 
 }
 
 /**
- * An orbiter's ground track for one trip round: half behind it and half ahead, as points with their moments. The package's own `orbiterGroundTrack`, over one period centred on the moment.
+ * An orbiter's ground track for one orbit: half behind the orbiter and half ahead, as points with their moments. The package's own `orbiterGroundTrack`, over one period centred on the moment.
  *
  * @param id - The orbiter.
  * @param ms - Milliseconds since 1970 (UTC): the moment the orbiter is at the track's middle.
- * @param points - How many steps round the trip.
+ * @param points - How many steps in the orbit.
  * @returns The points with their longitude in -180 up to 180, or an empty list for a craft with no path.
  *
  * @example
@@ -243,7 +243,7 @@ export function flatTrack(id: OrbiterId, ms: number, points = 160): { lat: numbe
 }
 
 /**
- * A run of ground points cut into the straight pieces a flat map can draw: each step is split where it crosses the date line or runs over a pole, so no line crosses the whole map.
+ * Cuts a run of ground points into the straight pieces a flat map can draw: each step is split where it crosses the date line or runs over a pole, so no line crosses the whole map.
  *
  * @param points - Points in order, longitude in -180 up to 180.
  * @returns Pieces, each from one point to the next, longitudes within -180 and 180.
@@ -262,7 +262,7 @@ export function trackPieces(points: readonly GroundPoint[]): [GroundPoint, Groun
 }
 
 /**
- * The moons the package places round a body: their ids, in the package's order. Empty for a body with none (Mercury, Venus, the moons themselves).
+ * The moons the package places around a body: their ids, in the package's order. Empty for a body with none (Mercury, Venus, the moons themselves).
  *
  * @param body - Any body the flat map draws.
  * @returns The moons' ids.
@@ -311,7 +311,7 @@ function groundPoints(host: FlatBodyId, ms: number): FlatMoon[] {
 }
 
 /**
- * Where each moon of a body is overhead at a moment: the point on the body's ground with the moon straight above it, for a flat map of the moons' planet. The Earth has the Moon, Mars two, Jupiter six, Saturn nineteen, Uranus five, Neptune four, Pluto three; a body with none gives an empty list.
+ * Where each moon of a body is overhead at a moment: the point on the body's ground with the moon straight above it, for a flat map of the moons' planet. The Earth has the Moon, Mars two, Jupiter six, Saturn nineteen, Uranus five, Neptune four, Pluto three; a body with none returns an empty list.
  *
  * @param host - Any body the flat map draws.
  * @param ms - Milliseconds since 1970 (UTC).
@@ -330,7 +330,7 @@ export function flatMoons(host: FlatBodyId, ms: number): FlatMoon[] {
 }
 
 /**
- * The track of each moon over its planet's ground: where it is overhead from before the moment to after it, half a turn of the planet either way (at least one hour, at most two days), as points with their moments. The planet turns under the moon, so a close moon of a fast planet draws a long path round the map.
+ * The track of each moon over its planet's ground: where it is overhead from before the moment to after it, half a turn of the planet either way (at least one hour, at most two days), as points with their moments. The planet turns under the moon, so a close moon of a fast planet draws a long path around the map.
  *
  * @param host - Any body the flat map draws.
  * @param ms - Milliseconds since 1970 (UTC): the moment at the track's middle.

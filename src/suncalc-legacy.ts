@@ -108,10 +108,10 @@ export const times: Array<[number, string, string]> = [
 ];
 
 /**
- * Add a time to the ones `getTimes` gives: when the Sun reaches an altitude in degrees.
+ * Add a time to the ones `getTimes` returns: when the Sun reaches an altitude in degrees.
  *
  * @param angle - The altitude in degrees.
- * @param riseName - The name when the Sun goes up through it.
+ * @param riseName - The name when the Sun rises through it.
  * @param setName - The name when the Sun goes down through it.
  *
  * @example
@@ -127,7 +127,7 @@ export function addTime(angle: number, riseName: string, setName: string): void 
 }
 
 /**
- * The Sun's place in the sky, as suncalc 1 gave it: the altitude has no refraction in it.
+ * The Sun's position in the sky, as suncalc 1 returned it: the altitude does not include refraction.
  *
  * @param date - The moment.
  * @param lat - Degrees north.
@@ -149,7 +149,7 @@ export function getPosition(date: Date | number, lat: number, lng: number): Lega
 }
 
 /**
- * The Moon's place in the sky, as suncalc 1 gave it: the altitude includes refraction.
+ * The Moon's position in the sky, as suncalc 1 returned it: the altitude includes refraction.
  *
  * @param date - The moment.
  * @param lat - Degrees north.
@@ -172,7 +172,7 @@ export function getMoonPosition(date: Date | number, lat: number, lng: number): 
 }
 
 /**
- * The Moon's phase, as suncalc 1 gave it.
+ * The Moon's phase, as suncalc 1 returned it.
  *
  * @param date - The moment; now when left out.
  * @returns The lit fraction, the phase 0 to 1 and the bright limb's angle in radians (negative while waxing).
@@ -193,7 +193,7 @@ export function getMoonIllumination(date: Date | number = new Date()): LegacyMoo
 }
 
 /**
- * The Sun's times for the solar day nearest a moment, as suncalc 1 gave them: every time a `Date`, invalid when it does not happen.
+ * The Sun's times for the solar day nearest a moment, as suncalc 1 returned them: each is a `Date`, invalid if the event does not happen.
  *
  * @param date - Any moment of the day.
  * @param lat - Degrees north.
@@ -217,7 +217,7 @@ export function getTimes(date: Date | number, lat: number, lng: number, height =
 }
 
 /**
- * The Moon's rise and set over the 24 hours from midnight of the moment's day, in the machine's zone or, with `inUTC`, in UTC.
+ * The Moon's rise and set over the 24 hours from midnight of the moment's day, in the machine's time zone or, with `inUTC`, in UTC.
  *
  * @param date - Any moment of the day.
  * @param lat - Degrees north.

@@ -81,13 +81,13 @@ function radiusAt(radii: Float32Array, lon: number, lat: number, u: number, v: n
 }
 
 /**
- * The globe moved to the moon's shape: positions in units of `meanKm` (1 is the moon's mean radius), normals from the moved mesh with the seam and the poles joined. The caller disposes it.
- * The globe has the table's own steps of longitude and of latitude, or `grid`'s where one is given, with the table's radii carried to it by a smooth curve: a finer globe for a big picture, a coarser one for a small picture
- * and for the many moons of a page (a globe of 192 by 96 steps is 0.8 MB of arrays, which three.js keeps in the page after the card has it, and a page can hold a dozen).
+ * The globe deformed to the moon's shape: positions in units of `meanKm` (1 is the moon's mean radius), normals from the moved mesh with the seam and the poles joined. The caller disposes it.
+ * The globe has the table's own steps of longitude and of latitude, or `grid`'s where one is given, with the table's radii interpolated onto it by a smooth curve: a finer globe for a big picture, a coarser one for a small picture
+ * and for the many moons of a page (a globe of 192 by 96 steps is 0.8 MB of arrays, which three.js keeps in the page after uploading it to the graphics card, and a page can hold a dozen).
  *
  * @param three - The parts of three.js the bodies use.
  * @param table - The moon's table.
- * @param meanKm - The moon's mean radius in kilometres, which the picture takes as 1.
+ * @param meanKm - The moon's mean radius in kilometres, which is 1 in the picture.
  * @param grid - The steps of longitude and of latitude of the globe, if not the table's.
  * @returns The geometry.
  */

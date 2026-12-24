@@ -106,11 +106,11 @@ export function sightOf(input: SightInput, width: number, height: number, axis: 
 const angleOf = (dx: number, dy: number): number => (dx === 0 && dy === 0 ? 0 : ((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360);
 
 /**
- * Whether a point of the picture is inside it less a margin on every side: `nx` and `ny` are its place from the middle in halves of the picture's width and height (-1 the left or top edge, 1 the right or bottom),
+ * Whether a point of the picture is inside it, leaving a margin on every side: `nx` and `ny` are its position from the middle in halves of the picture's width and height (-1 the left or top edge, 1 the right or bottom),
  * and `margin` a fraction of the width for the left and right and of the height for the top and bottom. `turnTo` and a page's own "show" use the same test.
  *
- * @param nx - The place across, -1 to 1.
- * @param ny - The place down, -1 to 1.
+ * @param nx - The position across, -1 to 1.
+ * @param ny - The position down, -1 to 1.
  * @param margin - The fraction of each side kept clear, 0 to 0.5.
  * @returns True when the point is inside the picture less the margin.
  *
@@ -139,8 +139,8 @@ export function withinMargin(nx: number, ny: number, margin: number): boolean {
 export const SIGHT_STEP_PX = 8;
 
 /**
- * Whether the page should be told again: a body came into view or left it, went behind the camera or came out, changed edge, moved along its edge by `step` pixels or more since the page was last told, or the bodies
- * themselves changed. A body in view that moves about in it is not a change.
+ * Whether the page should be notified again: a body came into view or left it, went behind the camera or came out, changed edge, moved along its edge by `step` pixels or more since the page was last told, or the bodies
+ * themselves changed. A body that moves around while staying in view is not a change.
  *
  * @param before - The sights the page was last told, by body.
  * @param now - The sights now, by body.

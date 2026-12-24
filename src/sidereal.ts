@@ -47,7 +47,7 @@ export function greenwichMeanSiderealTime(when: When, dut1 = 0): number {
 }
 
 /**
- * The equation of the equinoxes in degrees: the nutation in longitude times the cosine of the obliquity, what apparent sidereal time has over mean (about 1 second of time at most).
+ * The equation of the equinoxes in degrees: the nutation in longitude times the cosine of the obliquity, the amount by which apparent sidereal time differs from mean sidereal time (about 1 second of time at most).
  * @param when - A `Date` or milliseconds since 1970 (UTC).
  * @returns Degrees, between about -0.0013 and 0.0013.
  *

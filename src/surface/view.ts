@@ -55,7 +55,7 @@ export interface Look {
 }
 
 /**
- * A look held within what makes sense: the azimuth round the compass, the pitch short of straight up and down, the field of view within `FOV_LIMITS`.
+ * Limits a look to a sensible range: the azimuth wrapped around the compass, the pitch stopping short of straight up and down, the field of view within `FOV_LIMITS`.
  *
  * @param look - Any look, however far out of range.
  * @returns A new look: the azimuth from 0 up to but not including 360, the pitch from -85 to 85 and the field of view within `FOV_LIMITS`.
@@ -94,7 +94,7 @@ export function forward(look: Look): Vec3 {
   return [Math.sin(az) * Math.cos(p), Math.sin(p), -Math.cos(az) * Math.cos(p)];
 }
 
-/** The camera's right, up and forward axes in the scene's frame for a look: what a flat thing that faces the viewer is drawn along. */
+/** The camera's right, up and forward axes in the scene's frame for a look: what a flat object that faces the viewer is drawn along. */
 export function cameraAxes(look: Look): { right: Vec3; up: Vec3; forward: Vec3 } {
   const f = forward(look);
   // right = forward x (0, 1, 0), up = right x forward
@@ -110,7 +110,7 @@ export function cameraAxes(look: Look): { right: Vec3; up: Vec3; forward: Vec3 }
  * The view and projection together, as a column-major 4 x 4 matrix (a float array of sixteen numbers) for a vertex shader: eyes at `eye` in the scene's frame, looking along `look`.
  *
  * @param eye - Where the eyes are, in the scene's frame (east, up, south), in metres.
- * @param look - Which way they look and how wide.
+ * @param look - The direction they look in and how wide the view is.
  * @param aspect - The picture's width over its height.
  * @param near - The nearest distance drawn, in metres.
  * @param far - The farthest distance drawn, in metres.
@@ -142,7 +142,7 @@ export function viewProjection(eye: Vec3, look: Look, aspect: number, near = 0.3
 }
 
 /**
- * A position moved over the ground by a walk: `ahead` metres along the look's heading (negative backs up) and `aside` to its right, in the site's plane (east, north).
+ * Moves a position over the ground by walking: `ahead` metres along the look's heading (negative backs up) and `aside` to its right, in the site's plane (east, north).
  *
  * @param position - Where the walker is, in metres east and north of the site.
  * @param azimuth - The heading, in degrees clockwise from north.

@@ -15,8 +15,8 @@ export { EARTH_PLACE_LOOKS, EARTH_PLACE_MARKS, readEarthPlaceLayers, shownEarthP
 
 /**
  * Read the text of the `earth-places` attribute (a JSON array) as the list the views draw: each place needs a longitude from -180 to 180 and a latitude from -90 to 90, one without an `id` is given its place in the list, a label is
- * cut to 80 letters, a kind that is not `here` is `favourite`, and a colour is kept only when it is a hex colour, `rgb()` or `hsl()` with numbers, or a colour's name. A `layer` is cut to 40 letters, a `size` is kept only when it is `small`, a `look` only
- * when it is `beam`, `pin` or `ring` and a `namePriority` only when it is `low`. At most 5,000 are kept. chikyu-earth's `readPlaces`, with those four fields kept.
+ * truncated to 80 letters, a kind that is not `here` is `favourite`, and a colour is kept only when it is a hex colour, `rgb()` or `hsl()` with numbers, or a colour's name. A `layer` is truncated to 40 letters, a `size` is kept only when it is `small`, a `look` only
+ * when it is `beam`, `pin` or `ring` and a `namePriority` only when it is `low`. At most 5,000 are kept. This is chikyu-earth's `readPlaces`, but it also keeps those four fields.
  *
  * @param value - The attribute's text, or null.
  * @returns The places to draw.
@@ -33,8 +33,8 @@ export function readEarthPlaces(value: string | null | undefined): EarthPlace[] 
 }
 
 /**
- * Where each place's marker and name go on a picture of a body, for a page or a server that draws places itself: chikyu-earth's `layoutPlaces` on the body as a view of it draws it (its axes, the camera and the projection to the screen).
- * A place on the far side is left out and one near the edge fades; with `sun`, each marker says how far into the night it is.
+ * Where each place's marker and name go on a picture of a body, for a page or a server that draws places itself: it applies chikyu-earth's `layoutPlaces` to the body as a view of it draws it (its axes, the camera and the projection to the screen).
+ * A place on the far side is left out and one near the edge fades; with `sun`, each marker includes how far into the night it is.
  *
  * @param places - The places, as `readEarthPlaces` makes them.
  * @param view - The body as drawn (`SurfaceView` from `/places`): the Earth's centre, radius, pole and prime meridian in the scene, the camera, and the projection to CSS pixels.
@@ -58,7 +58,7 @@ export function layEarthPlaces(places: readonly EarthPlace[], view: SurfaceView,
 
 /**
  * Read the text of the `body-places` attribute (a JSON array) as the list `<wakusei-space>` draws on bodies other than the Earth: each entry is an `earth-places` entry with the `body` it is on (lower case, not `earth`). They are grouped by body and each group is read by
- * `readEarthPlaces`, so the same limits hold (a longitude from -180 to 180, a latitude from -90 to 90, a label of 80 letters, `here` or `favourite`, a safe colour, 5,000 at most). An entry without a valid `body` is left out.
+ * `readEarthPlaces`, so the same limits apply (a longitude from -180 to 180, a latitude from -90 to 90, a label of 80 letters, `here` or `favourite`, a safe colour, 5,000 at most). An entry without a valid `body` is left out.
  *
  * @param value - The attribute's text, or null.
  * @returns The places to draw, the bodies in the order they first appear.

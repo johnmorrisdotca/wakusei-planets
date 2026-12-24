@@ -127,11 +127,11 @@ export const SYSTEM_WORDS: Readonly<Record<FlatLang, Readonly<Record<string, str
 };
 
 /**
- * The words with their `{name}` places filled in; a key a language does not have is said in English, and a key neither has comes back as it is.
+ * Returns a message with its `{name}` placeholders filled in. A key missing in the language falls back to English, and a key missing from both is returned unchanged.
  *
  * @param lang - `en`, `ja` or `fr`.
  * @param key - A key of `SYSTEM_WORDS`.
- * @param values - What goes in the `{...}` places.
+ * @param values - The values for the `{...}` placeholders.
  * @returns The sentence.
  *
  * @example

@@ -32,7 +32,7 @@ void main() {
 `;
 
 /**
- * The trail drawn on a body. `show` parents it to that body's oriented mesh. `hide` draws nothing and gives the picture's and the sphere's copies on the graphics card back, so a view with paint off
+ * The trail drawn on a body. `show` parents it to that body's oriented mesh. `hide` draws nothing and frees the copies of the picture and the sphere on the graphics card, so a view with paint off
  * holds none of it. `dispose` frees the geometry, the material and the texture for good.
  */
 export function createPaintOverlay(three: ThreeParts, data: Uint8Array) {

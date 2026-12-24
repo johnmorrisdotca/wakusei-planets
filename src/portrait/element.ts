@@ -62,8 +62,8 @@ const num = (value: string | null, fallback: number): number => {
  * Attributes: `scene` (the scene as the portrait builder writes it in its address), `look` (`line`, `realistic` or `painted`: replaces the scene's), `size` (pixels across), `lang` (`en`, `ja` or `fr`: the names),
  * `live` (`always`, `hover` or `off`: when it takes the page's one WebGL context), `texture-base` and `texture-far-base` (where the surface pictures are), and `tiles` (where the finer map tiles are, for a close zoom; `off` for none).
  *
- * It carries the shared view controls itself: a drag moves the picture, two fingers pinch, Ctrl, Command or Alt with the wheel zooms (the plain wheel scrolls the page at Fit), and the arrow keys, + and - and 0 work once it is focused.
- * `controls="none"` turns them off (the portrait builder does, for it edits the scene by dragging its bodies); `zoom-min` and `zoom-max` set the range (0.1 to 8 for a shaded scene, and further for a body with finer map tiles; a line scene goes to 50: see the close zoom guide); a `<kazoku-view-controls for="...">` takes over and reads it.
+ * It has the shared view controls built in: a drag moves the picture, two fingers pinch, Ctrl, Command or Alt with the wheel zooms (the plain wheel scrolls the page at Fit), and the arrow keys, + and - and 0 work once it is focused.
+ * `controls="none"` turns them off (the portrait builder does, because it edits the scene by dragging its bodies); `zoom-min` and `zoom-max` set the range (0.1 to 8 for a shaded scene, and further for a body with finer map tiles; a line scene goes to 50: see the close zoom guide); a `<kazoku-view-controls for="...">` takes over and reads the range.
  *
  * @example
  * ```ts no-run

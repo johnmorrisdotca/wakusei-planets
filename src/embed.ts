@@ -93,7 +93,7 @@ const SITE = "https://johnmorrisdotca.github.io/wakusei-planets/";
 const CDN = `https://cdn.jsdelivr.net/npm/@johnmorrisdotca/wakusei-planets@${VERSION}`;
 const PACKAGE = "@johnmorrisdotca/wakusei-planets";
 
-/** The entry point that holds a body's shaded and painted look: the body's own, `dwarfs` for the dwarf planets besides Pluto, `minor` for Vesta, Pallas, Chiron, Pholus and Halley, `moons-<planet>` for a moon and `moons-dwarf` for a moon of a dwarf planet. */
+/** The entry point that holds a body's shaded and painted look: the body's own, `dwarfs` for the dwarf planets besides Pluto, `minor` for the bodies in `MINOR_IDS`, `moons-<planet>` for a moon and `moons-dwarf` for a moon of a dwarf planet. */
 export function entryOf(id: BodyId): string {
   const parent = BODIES[id].parent;
   if (parent === undefined) return (DWARF_IDS as readonly string[]).includes(id) ? "dwarfs" : (MINOR_IDS as readonly string[]).includes(id) ? "minor" : id;
@@ -154,7 +154,7 @@ interface Spec {
 const snippet = (kind: EmbedKind, spec: Spec, cdn: string): string => embedSnippet(kind, { ...spec, package: PACKAGE, cdn });
 
 /**
- * The text that puts a body in a page, for one way of making the page. Each way is built, parsed or run by the package's tests: the plain HTML one with a script tag from jsDelivr, an ES module, a React component,
+ * Returns the code that puts a body in a page, for one way of building the page. Each way is built, parsed or run by the package's tests: the plain HTML one with a script tag from jsDelivr, an ES module, a React component,
  * a Vue single-file component, an Angular standalone component, a Svelte component, and an iframe of the demo's `embed.html`.
  *
  * @param options - The body, its look, the date, the moons, the turn and the size.
@@ -215,7 +215,7 @@ export interface PortraitEmbed {
 }
 
 /**
- * The text that puts a portrait scene in a page, for each way a page is made, as `embedCode` does for a single body. The bodies' own entry points are loaded only for the bodies in the scene
+ * Returns the code that puts a portrait scene in a page, for any way of building the page, as `embedCode` does for a single body. The bodies' own entry points are loaded only for the bodies in the scene
  * (all of them when there are more than six kinds), and none for the line look.
  *
  * @param options - The scene and the width.
@@ -295,7 +295,7 @@ function lineupAttributes(o: LineupEmbed): [string, string][] {
 }
 
 /**
- * The text that puts the size line-up in a page, for each way a page is made, as `embedCode` does for a single body: a script tag, an ES module, React, Vue, Angular, Svelte or an iframe of the demo's `embed.html`.
+ * Returns the code that puts the size line-up in a page, for any way of building the page, as `embedCode` does for a single body: a script tag, an ES module, React, Vue, Angular, Svelte or an iframe of the demo's `embed.html`.
  * Every way is built, parsed or run by the package's tests.
  *
  * @param options - The stars, the planets, the layout, where the camera starts and the width.
@@ -324,7 +324,7 @@ export function lineupCode(options: LineupEmbed, kind: EmbedKind = "html", setti
 }
 
 /**
- * The credits that travel with a picture of the size line-up: the radii are from refereed papers, the stars are drawn from numbers and not photographs, and the planets' sizes are the IAU's and NASA's.
+ * The credits that accompany a picture of the size line-up: the radii are from refereed papers, the stars are drawn from numbers and not photographs, and the planets' sizes are the IAU's and NASA's.
  * A painted Earth and Jupiter add `picturesCredit` for those two, in `options.lang` (`en` when left out).
  *
  * @param options - The choices, so the planets and their pictures are named only when they are used.
@@ -352,7 +352,7 @@ export function lineupCredit(options: LineupEmbed): string {
 }
 
 /**
- * The credits that travel with a picture of a body: the line and illustrated looks are drawn from numbers, and `realistic` and `painted` use the surface map of that body (`picturesCredit`). `lang` is `en`, `ja` or `fr` (`en` when left out).
+ * The credits that accompany a picture of a body: the line and illustrated looks are drawn from numbers, and `realistic` and `painted` use the surface map of that body (`picturesCredit`). `lang` is `en`, `ja` or `fr` (`en` when left out).
  *
  * @param options - The choices, so only what is used is named.
  * @returns A short line of credit to put near the picture.

@@ -155,10 +155,10 @@ const round = (v: number, places = 4): number => Math.round(v * 10 ** places) / 
 
 // --- sizes ---------------------------------------------------------------------------------------------------------------------------------------------
 
-/** How far the picture of a body reaches past its disc, in its radii: Saturn's rings, the Sun's glow. */
+/** How far the picture of a body reaches past its disc, in body radii: Saturn's rings, the Sun's glow. */
 export const reachOf = (id: BodyId): number => (id === "sun" ? 1.7 : Math.max(1, ringReach(BODIES[id]) * 1.04));
 
-/** Raw sizes for the bodies, in any unit, in proportion: true to scale, or squeezed (a root of the radius) with the smallest lifted to a tenth of the largest so every body can be seen. */
+/** Raw sizes for the bodies, in any unit, in proportion: true to scale, or squeezed (a root of the radius) with the smallest raised to a tenth of the largest so every body can be seen. */
 export function sizesFor(ids: readonly BodyId[], mode: ScaleMode): number[] {
   return scaleRadii(ids.map((id) => BODIES[id].radiusKm), mode);
 }
@@ -388,7 +388,7 @@ function orbitLayout(p: Portrait): { placed: Placed[]; reachPoints: Spot[] } {
   return { placed: raw, reachPoints };
 }
 
-/** The camera that holds every body with a margin: its centre and half-height. */
+/** The camera that fits every body with a margin: its centre and half-height. */
 export function fitCamera(placed: readonly Pick<Placed, "x" | "y" | "reach">[], aspect: number, margin = 1.1, labels = false): { x: number; y: number; h: number } {
   if (placed.length === 0) return { x: 0, y: 0, h: 1 };
   let x0 = Infinity;
@@ -407,7 +407,7 @@ export function fitCamera(placed: readonly Pick<Placed, "x" | "y" | "reach">[], 
 }
 
 /**
- * Where every body is and how big, and the camera that holds them. A manual scene gives what it stores. An automatic one works it out (a row, an arc or a grid, a planet's moons round it in orbit
+ * Where every body is and how big, and the camera that fits them. A manual scene returns what it stores. An automatic one calculates the layout (a row, an arc or a grid, with a planet's moons around it in orbit
  * order) and fits the camera, so its units are the camera's half-height.
  *
  * @param scene - The scene.
@@ -452,7 +452,7 @@ export function resolve(scene: Portrait): Resolved {
 
 const copy = (p: Portrait): Portrait => ({ ...p, items: p.items.map((i) => ({ ...i })), light: { ...p.light }, camera: { ...p.camera } });
 
-/** A manual layout with every body where the automatic one has it now. */
+/** A manual layout with every body where the automatic one puts it now. */
 export function freeze(p: Portrait): Portrait {
   if (p.layout === "manual") return p;
   const { placed, camera } = resolve(p);
@@ -463,7 +463,7 @@ export function freeze(p: Portrait): Portrait {
   return out;
 }
 
-/** The automatic layout again. */
+/** Returns to the automatic layout. */
 export function auto(p: Portrait): Portrait {
   return { ...copy(p), layout: "auto" };
 }
@@ -500,7 +500,7 @@ export function addBody(scene: Portrait, body: BodyId): Portrait {
 }
 
 /**
- * Add a star drawn from its numbers. It occupies its own place in the scene, so the Sun and multiple stars can be compared.
+ * Add a star drawn from its numbers. It has its own position in the scene, so the Sun and multiple stars can be compared.
  * @param scene - The scene to add to.
  * @param numbers - Temperature in kelvin, radius in solar radii, and optional star parameters.
  * @returns A new scene, or the same one when the scene is full or the numbers are invalid.
@@ -546,7 +546,7 @@ export function removeBody(p: Portrait, body: BodyId): Portrait {
   return out;
 }
 
-/** Remove one scene item by its order in the scene. */
+/** Remove one scene item by its index in the scene. */
 export function removeItem(p: Portrait, index: number): Portrait {
   if (index < 0 || index >= p.items.length) return p;
   const out = copy(p);
@@ -575,7 +575,7 @@ export function addMoons(p: Portrait, planet: BodyId): Portrait {
   return copyOut;
 }
 
-/** Move one body to a new place in the list: the front is the end. */
+/** Move one body to a new position in the list: the end of the list is the front. */
 export function moveInOrder(p: Portrait, from: number, to: number): Portrait {
   const target = clamp(to, 0, p.items.length - 1);
   if (from === target || from < 0 || from >= p.items.length) return p;
@@ -698,7 +698,7 @@ export interface History {
   redo(): Portrait;
 }
 
-/** The states a scene has been through, to step back and forward over. A state is never changed, so each is kept as it is. */
+/** The states a scene has been through, to step back and forward through. A state is never changed, so each is kept as it is. */
 export function createHistory(initial: Portrait, limit = 100): History {
   const past: Portrait[] = [];
   let future: Portrait[] = [];
@@ -761,7 +761,7 @@ const optional = (value: string | undefined): number | undefined => {
 };
 
 /**
- * The scene as one short piece of text safe in an address. Fields are joined by `~`. Each planet or moon keeps its `body_x_y_r_spin_tilt_pitch_turn` record. A star's `star:` record has the pose followed by `!` and its encoded numbers.
+ * The scene as a short string that is safe in a URL. Fields are joined by `~`. Each planet or moon keeps its `body_x_y_r_spin_tilt_pitch_turn` record. A star's `star:` record has the pose followed by `!` and its encoded numbers.
  *
  * @param scene - The scene.
  * @returns The text.
@@ -816,7 +816,7 @@ function posedItem(body: BodyId, pose: string, star?: StarNumbers): Item {
 }
 
 /**
- * The scene from its text. Anything it does not understand is left at its default and a body it does not know is dropped, so any text gives a scene.
+ * The scene from its text. Anything it does not understand is left at its default and a body it does not know is dropped, so any text returns a scene.
  *
  * @param text - Text from `encodeScene`, or anything.
  * @returns The scene.

@@ -34,7 +34,7 @@ export interface MoonPolarRelief {
   dispose(): void;
 }
 
-/** Hold one polar height plane per close view. The old painted map draws while it is in flight. */
+/** Keeps one polar height plane per close view. The old painted map is drawn while the plane is loading. */
 export function moonPolarRelief(
   T: Pick<typeof THREE, "TextureLoader" | "NoColorSpace" | "LinearFilter">,
   uniforms: Record<string, THREE.IUniform>,

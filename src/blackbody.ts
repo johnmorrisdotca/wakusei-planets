@@ -1,6 +1,6 @@
 // The colour of a black body, as red, green and blue from 0 to 255 (Tanner Helland's fit of the black-body locus, good to a few percent from 1,000 to 40,000 K). Shared by the star drawings and the star catalogue.
 
-/** Red, green and blue, 0 to 255, of a black body at `kelvin` (held between 1,000 and 40,000). */
+/** Red, green and blue, 0 to 255, of a black body at `kelvin` (limited to 1,000 to 40,000). */
 export function blackBodyRgb(kelvin: number): [number, number, number] {
   const t = Math.min(40_000, Math.max(1_000, kelvin)) / 100;
   const red = t <= 66 ? 255 : 329.698727446 * (t - 60) ** -0.1332047592;

@@ -91,7 +91,7 @@ export interface LineupText {
 }
 
 /**
- * The words for a body: its name, radius in Suns with the error, radius in kilometres, the source and (for a star) how the radius was got and what the literature disagrees about.
+ * The words for a body: its name, radius in Suns with the error, radius in kilometres, the source and (for a star) how the radius was obtained and where the literature disagrees.
  *
  * @param body - A body from `lineupBodies`.
  * @param lang - `en`, `ja` or `fr`.
@@ -150,7 +150,7 @@ export interface LineupLabel {
 }
 
 /**
- * The labels and rings for a picture: the biggest bodies first, each with as much as fits, a label dropped when it would cover one already placed, and a ring round a body too small to see. A body outside the picture has none.
+ * The labels and rings for a picture: the biggest bodies first, each with as much text as fits, a label dropped when it would cover one already placed, and a ring round a body too small to see. A body outside the picture has none.
  *
  * @param dots - The bodies on the picture (`lineupProject`).
  * @param width - The picture's width in pixels.

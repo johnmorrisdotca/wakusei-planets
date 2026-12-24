@@ -41,7 +41,7 @@ interface Frame {
 
 const screen = (frame: Frame, p: Vec3): [number, number] => [frame.cx + p[0] * frame.r, frame.cy - p[1] * frame.r];
 
-/** The pose a sheet draws: the body's own tilt, looked at a little from above, full face. */
+/** The pose a sheet draws: the body's own tilt, seen slightly from above, full face. */
 export function sheetPose(id: BodyId): Pose {
   return portrait(id, { pitch: PITCH[id] ?? 18, tilt: TILT[id], phase: 0, spin: SPIN[id] });
 }
@@ -225,11 +225,11 @@ function rays(frame: Frame, line: number): string {
 }
 
 /**
- * A body as a colouring picture: thick black outlines on white (the outline 1.2 mm, every line inside 1 mm), its big features, its rings, and the Sun's rays. The picture is drawn at its centre `(cx, cy)` with `r`
+ * A body as a colouring picture: thick black outlines on white (the outline 1.2 mm, every line inside 1 mm), its main features, its rings, and the Sun's rays. The picture is drawn at its centre `(cx, cy)` with `r`
  * millimetres for the body's radius. `outline` is the outline's thickness; the lines inside are 1 mm or, for a thinner outline, a little less.
  * @param id - The body's name.
- * @param cx - The centre's place, in millimetres.
- * @param cy - The centre's place, in millimetres.
+ * @param cx - The centre's x position, in millimetres.
+ * @param cy - The centre's y position, in millimetres.
  * @param r - The body's radius, in millimetres.
  * @param outline - The outline's thickness in millimetres. Default 3.
  * @returns The SVG markup of the body, to put inside an `<svg>` measured in millimetres.

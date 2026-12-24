@@ -210,10 +210,10 @@ export function placesNear(places: readonly Place[], lat: number, lon: number, w
 const RAD = Math.PI / 180;
 
 /**
- * A body's places, loaded when asked for: the table of `/places/<body>` arrives as a chunk of its own the first time, so a page that never asks for one does not carry it.
+ * A body's places, loaded when asked for: the table of `/places/<body>` is loaded as a separate chunk the first time, so a page that never asks for one does not download it.
  *
  * @param body - One of `PLACE_BODIES`: `moon`, `mars`, `venus`, `titan`, `pluto`, `67p` and the rest.
- * @returns The list: the sites first, by date, then the named features by size. An unknown body is a rejected `RangeError`.
+ * @returns The list: the sites first, by date, then the named features by size. An unknown body rejects with a `RangeError`.
  *
  * @example
  * ```ts
@@ -258,12 +258,12 @@ export async function loadPlaces(body: PlaceBody): Promise<readonly Place[]> {
     case "67p": return (await import("./places/67p.ts")).PLACES_67P;
     case "jupiter": return (await import("./places/jupiter.ts")).PLACES_JUPITER;
     case "saturn": return (await import("./places/saturn.ts")).PLACES_SATURN;
-    default: throw new RangeError(`places are held for ${PLACE_BODIES.join(", ")}, not "${String(body)}"`);
+    default: throw new RangeError(`places are available for ${PLACE_BODIES.join(", ")}, not "${String(body)}"`);
   }
 }
 
 /**
- * The places of a body by kind, from its list (loaded on the first call): `listPlaces("moon", "crewed", "landing")`. With no kind it is every place.
+ * The places of a body by kind, from its list (loaded on the first call): `listPlaces("moon", "crewed", "landing")`. With no kind, it returns every place.
  *
  * @param body - One of `PLACE_BODIES`.
  * @param kinds - The kinds wanted; none for all.
@@ -311,9 +311,9 @@ export function nearestPlace(places: readonly Place[], lat: number, lon: number,
 }
 
 /**
- * The distance over the surface between two points, and the shape bound on it.
+ * The distance over the surface between two points, and the shape bound on that distance.
  *
- * `km` is the great circle. On a body in `BODIES` the sphere is the equatorial radius (1737.4 km for the Moon, 3396.19 km for Mars; flattening is not allowed for, which is 0.6 per cent on Mars and nothing on the Moon). On Ryugu, Dimorphos, Tempel 1 and 67P the sphere is the volume-equivalent mean radius.
+ * `km` is the great circle. On a body in `BODIES` the sphere is the equatorial radius (1737.4 km for the Moon, 3396.19 km for Mars; flattening is ignored, which makes 0.6 per cent of difference on Mars and none on the Moon). On Ryugu, Dimorphos, Tempel 1 and 67P the sphere is the volume-equivalent mean radius.
  *
  * `accuracyKm` is the shape bound: the same angle times half the spread of the published semi-axes. It is `null` when no shape bound is stated, which is a sphere in `BODIES`, and 67P (the source gives no extents; the 0.05 km uncertainty of its mean radius is a note, not this bound).
  *
@@ -331,7 +331,7 @@ export function nearestPlace(places: readonly Place[], lat: number, lon: number,
  * ```
  */
 export function placeDistance(body: PlaceBody, a: Place | { lat: number; lon: number }, b: Place | { lat: number; lon: number }): { km: number; accuracyKm: number | null } {
-  if (!PLACE_BODIES.includes(body)) throw new RangeError(`places are held for ${PLACE_BODIES.join(", ")}, not "${String(body)}"`);
+  if (!PLACE_BODIES.includes(body)) throw new RangeError(`places are available for ${PLACE_BODIES.join(", ")}, not "${String(body)}"`);
   const radians = angleBetween(a.lat, a.lon, b.lat, b.lon) * RAD;
   const facts = (BODIES as Readonly<Record<string, { radiusKm: number } | undefined>>)[body];
   if (facts !== undefined) return { km: radians * facts.radiusKm, accuracyKm: null };
@@ -415,8 +415,8 @@ export function subSolarPoint(id: BodyId, when: When): { lat: number; lon: numbe
 }
 
 /**
- * The terminator at a moment: points round the great circle 90 degrees from the sub-solar point, in degrees, for a line on a map or a globe. The first point is at the pole-most place of the circle
- * and they go east from there.
+ * The terminator at a moment: points around the great circle 90 degrees from the sub-solar point, in degrees, for a line on a map or a globe. The first point is the one on the circle nearest a pole,
+ * and the rest go east from there.
  *
  * @param id - The body.
  * @param when - A `Date` or milliseconds since 1970 (UTC).

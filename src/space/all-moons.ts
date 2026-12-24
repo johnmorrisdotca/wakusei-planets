@@ -122,10 +122,10 @@ const rgb = (hex: string): Vec3 => {
 };
 
 /**
- * Where the view draws a moon of the catalogue: its place from the planet in the planet's radii, turned into the scene's axes and drawn nearer in a compressed view (the same mapping as the drawn moons).
+ * Where the view draws a moon of the catalogue: its position relative to the planet in planet radii, turned into the scene's axes and drawn nearer in a compressed view (the same mapping as the drawn moons).
  *
  * @param mode - The scale of the view.
- * @param dot - The moon's host and its place in kilometres.
+ * @param dot - The moon's host and its position in kilometres.
  * @returns The offset from the planet's centre, in the planet's radii, in the scene's axes.
  */
 export function moonDotOffset(mode: ScaleMode, dot: MoonDot): Vec3 {
@@ -136,7 +136,7 @@ export function moonDotOffset(mode: ScaleMode, dot: MoonDot): Vec3 {
   return [v[0] * k, v[1] * k, v[2] * k];
 }
 
-/** The dots and the orbits, each a draw that is hidden until it has something to show. */
+/** The dots and the orbits, each a draw call that is hidden until it has something to show. */
 export function createMoonLayer(T: DotsThree, parent: THREE.Object3D): MoonLayer {
   // the dots: one `Points` for every host
   const positions = new Float32Array(MAX_MOON_DOTS * 3);

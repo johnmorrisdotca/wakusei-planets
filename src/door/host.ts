@@ -27,9 +27,9 @@ export interface DoorHost {
  * Makes the door of one element.
  *
  * @param target - The element: it gets `wakusei-creditschange`.
- * @param frame - What the last drawn frame held.
+ * @param frame - What the last drawn frame contained.
  * @param options - The kinds of source the element draws, and the budget.
- * @param redraw - Asked for when a source was added, removed or switched, or a tile arrived.
+ * @param redraw - Called to request a redraw when a source is added, removed or switched, or a tile arrives.
  * @returns The host.
  */
 export function createDoorHost(target: EventTarget, frame: DoorFrame, options: SourceBookOptions, redraw: () => void): DoorHost {

@@ -12,7 +12,7 @@ let elements = 0;
 let releaseTimer: ReturnType<typeof setTimeout> | undefined;
 
 /**
- * Where three.js comes from, if a page wants to hand it over itself (before the first element connects). A page that hands over a module that re-exports only the parts the bodies use
+ * Sets where three.js comes from, for a page that wants to supply it itself (before the first element connects). A page that supplies a module that re-exports only the parts the bodies use
  * ships a few hundred kilobytes of three.js instead of all of it, and a page with no bundler gives the address of a module (an import map is the other way).
  *
  * @param load - Returns the three.js module, as a promise.
@@ -60,5 +60,5 @@ export function takeRenderer(onContext: (state: ContextState) => void): { render
   };
 }
 
-/** The renderer now, if one is made: for tests and for a page that wants its numbers. */
+/** The current renderer, if one has been made: for tests and for a page that wants to read its statistics. */
 export const currentRenderer = (): SharedRenderer<ThreeParts> | undefined => shared;

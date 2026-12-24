@@ -33,7 +33,7 @@ export interface KidsOptions {
 }
 
 /**
- * The layout of a sheet, to give kazoku-ui's `printCss`: its paper, its turn (the lineup lies on its side), large type for children and the language (kazoku-ui's own print words are English and Japanese, so a French sheet's layout is the English one and `kidsSheet` brings the French words).
+ * The layout of a sheet, to pass to kazoku-ui's `printCss`: the paper, the orientation (the lineup is landscape), large type for children and the language (kazoku-ui's own print words are English and Japanese, so a French sheet's layout is the English one and `kidsSheet` supplies the French words).
  * @param id - A body with a sheet, or `lineup`.
  * @param options - The paper and the language.
  * @returns The layout.

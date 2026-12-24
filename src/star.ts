@@ -339,7 +339,7 @@ export interface StarLookOptions {
  * ```
  */
 export function starBrightness(periodDays: number, amplitude: number, seconds: number): number {
-  if (!(periodDays > 0) || amplitude < 0 || amplitude > 1 || !Number.isFinite(seconds)) throw new RangeError("starBrightness wants a period above 0, a swing from 0 to 1, and a finite time");
+  if (!(periodDays > 0) || amplitude < 0 || amplitude > 1 || !Number.isFinite(seconds)) throw new RangeError("starBrightness needs a period above 0, an amplitude from 0 to 1, and a finite time");
   return 1 + amplitude * Math.sin((seconds / (periodDays * 86_400)) * Math.PI * 2);
 }
 
@@ -365,7 +365,7 @@ export function validateStarNumbers(numbers: StarNumbers): LuminosityClass {
   optional("inclinationDeg", numbers.inclinationDeg, 0, 90);
   optional("corona", numbers.corona, 0, 1);
   optional("activity", numbers.activity, 0, 1);
-  if ((numbers.variablePeriodDays === undefined) !== (numbers.variableAmplitude === undefined)) throw new RangeError("variablePeriodDays and variableAmplitude are given together, or neither");
+  if ((numbers.variablePeriodDays === undefined) !== (numbers.variableAmplitude === undefined)) throw new RangeError("give variablePeriodDays and variableAmplitude together, or neither");
   optional("variablePeriodDays", numbers.variablePeriodDays, 1e-4, 1e6);
   optional("variableAmplitude", numbers.variableAmplitude, 0, 1);
   return cls ?? spectralClass ?? "V";
@@ -375,7 +375,7 @@ export function validateStarNumbers(numbers: StarNumbers): LuminosityClass {
  * Everything the package draws a star with, from the numbers alone: the same numbers always give the same star. Throws a `RangeError` that names the number when one is out of range.
  *
  * The colour is the black body of `temperatureK`. The surface is grained by the luminosity class (and faint on hot stars, smooth on a white dwarf), spotted by `activity` (none on hot stars by default, many on
- * cool dwarfs), darker toward the edge by the temperature, flattened by `oblateness` with hotter poles, and ringed with a soft corona. The cells and the spots are invented; `parts` says which parts are not.
+ * cool dwarfs), darker toward the edge by the temperature, flattened by `oblateness` with hotter poles, and surrounded by a soft corona. The cells and the spots are invented; `parts` says which parts are not.
  *
  * @param numbers - The star's numbers.
  * @param options - `quality: "low"` for a cheaper drawing for weak devices (no boiling granulation, no prominences or flares); the default is `full`.

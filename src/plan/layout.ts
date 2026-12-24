@@ -199,13 +199,13 @@ const SUN_BUCKET = 365.25 * DAY;
 const MOON_BUCKET = 7 * DAY;
 
 /**
- * Where a distance goes on the plan, 0 at the middle and 1 at the edge. Squeezed is `ln(1 + d / inner) / ln(1 + extent / inner)`, which spreads the inner bodies a good deal and the outer ones a little; true is `d / extent`.
+ * Where a distance goes on the plan, 0 at the middle and 1 at the edge. `squeezed` spacing is `ln(1 + d / inner) / ln(1 + extent / inner)`, which spreads out the inner bodies considerably and the outer ones a little; `true` spacing is `d / extent`.
  *
  * @param distance - The distance from the middle, in the plan's unit.
  * @param extent - The distance at the edge.
  * @param spacing - `squeezed` or `true`.
  * @param inner - The distance squeezed spacing treats as near the middle.
- * @returns The place on the radius: 0 to 1 within the edge, more beyond it.
+ * @returns The position along the radius: 0 to 1 within the edge, more beyond it.
  *
  * @example
  * ```ts
@@ -220,7 +220,7 @@ export function planRadius(distance: number, extent: number, spacing: PlanSpacin
 }
 
 /**
- * The reach of the solar-system plan that holds a farthest body: the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that is at least `farthest` (2,000 beyond that).
+ * The reach of a solar-system plan that contains its farthest body: the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that is at least `farthest` (2,000 beyond that).
  *
  * @param farthest - The distance of the farthest dot, in au.
  * @returns The distance at the edge, in au.
@@ -324,10 +324,10 @@ const place = (id: string, kind: PlanKind, point: readonly [number, number], ext
 
 /**
  * The plan for a moment: the solar system seen from above the ecliptic's north pole (x toward the March equinox, planets going anticlockwise), or one planet's moons seen from above its north pole. Every position is the package's own (VSOP87B,
- * the fitted tables, the moon theories) for `time`, with no allowance for light's travel. The orbit lines are cut once a year in the solar system and once a week for moons, which is finer than a pixel; the dots are exact.
+ * the fitted tables, the moon theories) for `time`, with no light-time correction. The orbit lines are recalculated once a year in the solar system and once a week for moons, which is finer than a pixel; the dots are exact.
  *
- * The solar-system plan holds the eight planets and Pluto, and the body marked if it is a dwarf planet or a minor body (and any `extras`), and stands at the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that holds them all.
- * A moon system holds every moon of the planet and stands a little past the furthest of them. A moon system is seen from above the planet's IAU north pole, so a planet that spins backward about it (Uranus) has its moons go clockwise.
+ * The solar-system plan includes the eight planets and Pluto, and the body marked if it is a dwarf planet or a minor body (and any `extras`), and its edge is at the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that contains them all.
+ * A moon system includes every moon of the planet and reaches a little past the furthest of them. A moon system is seen from above the planet's IAU north pole, so a planet that spins backward about it (Uranus) has moons that go clockwise.
  * Pluto comes from its fitted table. The other dwarf planets and the minor bodies come from the osculating elements of one epoch, unless you have imported `@johnmorrisdotca/wakusei-planets/tables` (or `/tables/ceres`, `/tables/dwarfs`, `/tables/minor`), which fit them to Horizons; `<wakusei-plan>` imports the one it needs when such a body is marked.
  * `mark` is read in lower case. A `system` that is not in `PLAN_SYSTEMS` throws a `RangeError` that lists them.
  *

@@ -14,8 +14,8 @@ export type PointsThree = Pick<typeof THREE, "BufferAttribute" | "Group" | "Inst
 export const POINT_SCALE = { sunCompressed: 70, spread: 0.45 } as const;
 
 /**
- * Where the space view draws a small body: its place on the date (`smallBodyAt`, ecliptic of J2000) turned into the view's axes (equatorial, y north) and placed round the Sun by the same mapping as the planets (`placeAround`). The
- * point's shader does the same sum on the graphics card; this is the one a test or a page can check it against.
+ * Where the space view draws a small body: its position on the date (`smallBodyAt`, ecliptic of J2000), converted to the view's axes (equatorial, y north) and placed around the Sun with the same mapping as the planets (`placeAround`). The
+ * point's shader does the same calculation on the graphics card; a test or a page can check it against this function.
  *
  * @param mode - The scale of the view.
  * @param sun - Where the Sun is drawn, in Earth radii.

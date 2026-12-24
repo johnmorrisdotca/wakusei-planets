@@ -35,7 +35,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 const whole = (value: unknown, min: number): value is number => typeof value === "number" && Number.isInteger(value) && value >= min;
 
 /**
- * Read a tile set's `manifest.json`. A manifest that is not the shape this reads, or whose tile size is not the one the loader cuts windows for, is `undefined`: the bodies are then drawn from their own pictures.
+ * Read a tile set's `manifest.json`. A manifest that does not have the expected shape, or whose tile size is not the one the loader cuts windows for, gives `undefined`: the bodies are then drawn from their own pictures.
  *
  * @param value - The parsed JSON.
  * @returns The manifest, or `undefined`.
@@ -88,8 +88,8 @@ const wrapPi = (a: number): number => a - TAU * Math.floor((a + Math.PI) / TAU);
 const SAMPLES = 17;
 
 /**
- * The longitudes and latitudes of the body's surface that the camera's box shows: the front of the globe is sampled on a grid and round the limb, each point turned into the body's own frame,
- * and the two poles are looked for separately (a pole in view means every longitude is). The region is a little too large rather than too small.
+ * The longitudes and latitudes of the body's surface that the camera's box shows: the front of the globe is sampled on a grid and around the limb, each point turned into the body's own frame,
+ * and the two poles are checked separately (if a pole is in view, so is every longitude). The region is a little too large rather than too small.
  *
  * @param box - The camera's box.
  * @param axes - The body's axes in the view.
@@ -229,7 +229,7 @@ export function windowOf(level: TileLevel, region: Region): TileWindow | undefin
 }
 
 /**
- * The window the view needs: the lowest level whose texels are no wider than a device pixel (a quarter wider, `TEXEL_SLACK`), or the finest there is, brought down to the finest level whose
+ * The window the view needs: the lowest level whose texels are no wider than a device pixel (a quarter wider, `TEXEL_SLACK`), or the finest there is, lowered to the finest level whose
  * window fits. `undefined` when the body's own 2048 pixel map is sharp enough, or no level has a window that fits.
  *
  * @param region - The part of the surface in view.
@@ -254,7 +254,7 @@ export function windowRect(window: TileWindow): { u0: number; du: number; vTop: 
   return { u0: window.col0 / window.columns, du: window.cols / window.columns, vTop: 1 - window.row0 / window.rowsTotal, dv: window.rows / window.rowsTotal };
 }
 
-/** The tiles of a window, with where each goes in the window's picture (`x`, `y` in pixels from its top left). */
+/** The tiles of a window, with the position of each in the window's picture (`x`, `y` in pixels from its top left). */
 export function windowTiles(window: TileWindow): { level: number; col: number; row: number; x: number; y: number }[] {
   const out: { level: number; col: number; row: number; x: number; y: number }[] = [];
   for (let j = 0; j < window.rows; j += 1) {
@@ -358,8 +358,8 @@ const CAP = 33;
 const RING = 64;
 
 /**
- * The part of a body's surface a camera sees: rays through a grid of the view are met with the body (turned into its own frame, where the surface is the unit sphere), and so are points of the cap that faces the eye (they
- * find a small patch at a deep zoom, and the whole near side when the body is small in the view), with its edge, and the poles are looked for separately. The region is a little too large rather than too small. The same maths
+ * The part of a body's surface a camera sees: rays through a grid over the view are intersected with the body (turned into its own frame, where the surface is the unit sphere), and so are points of the cap that faces the eye (they
+ * find a small patch at a deep zoom, and the whole near side when the body is small in the view), with its edge, and the poles are checked separately. The region is a little too large rather than too small. The same maths
  * works for an orthographic camera and a perspective one, and for a body off to one side of the view.
  *
  * @param sight - The camera.

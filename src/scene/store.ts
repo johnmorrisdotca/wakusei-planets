@@ -23,7 +23,7 @@ export const { looks, waiting, delegates } = store;
 /** Stars registered by name. A copy of the package from before stars had no table, so one is added to it. */
 export const stars = (store.stars ??= new Map<string, StarLook>());
 
-/** Call `wake` whenever a look is registered; returns a function that stops it. */
+/** Calls `wake` whenever a look is registered; returns a function that stops it. */
 export function onRegister(wake: () => void): () => void {
   waiting.add(wake);
   return () => waiting.delete(wake);

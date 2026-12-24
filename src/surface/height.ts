@@ -111,7 +111,7 @@ export function tileAddress(base: string, manifest: Pick<TerrainManifest, "body"
  * Credits joined into one line, each name once: a credit is a list of names, and the heights and the ground picture of a site often name the same one.
  *
  * @param credits - The credits, each a list of names split by commas (a comma inside brackets stays in its name); `undefined` is skipped.
- * @returns The names in the order first met, split by commas.
+ * @returns The names in the order first seen, split by commas.
  */
 export function joinCredits(...credits: readonly (string | undefined)[]): string {
   const names = credits.flatMap((credit) => (credit ?? "").split(/,\s*(?![^(]*\))/).map((name) => name.trim()));
@@ -119,9 +119,9 @@ export function joinCredits(...credits: readonly (string | undefined)[]): string
 }
 
 /**
- * An empty level, ready to be filled tile by tile: every height the lowest the encoding holds until a tile says otherwise.
+ * An empty level, ready to be filled tile by tile: every height is the lowest the encoding can hold until a tile sets it.
  *
- * @param info - The level as the manifest says it.
+ * @param info - The level as the manifest describes it.
  * @param tile - Samples across a tile.
  * @returns The level with its bytes all zero.
  *
@@ -253,13 +253,13 @@ export function groundAt(levels: readonly HeightLevel[], height: TerrainManifest
 export const drop = (distance: number, radius: number): number => (distance * distance) / (2 * radius);
 
 /**
- * Fill the tiles of a level that have not arrived yet from a coarser level, so the ground is whole at once and gets finer as the real tiles come: heights are resampled (bilinear) from the coarser
+ * Fill the tiles of a level that have not arrived yet from a coarser level, so the ground is complete at once and gets more detailed as the real tiles arrive: heights are resampled (bilinear) from the coarser
  * level's samples and written in this level's own encoding; a picture is resampled from its grey. The tiles named by `skip` (those that have arrived) are left alone.
  *
  * @param level - The finer level, filled in place.
  * @param coarse - A coarser level, centred on the same site and holding every point of `level`.
  * @param tile - Samples across a tile.
- * @param skip - True for a tile that is already real: its column and row.
+ * @param skip - True for a tile that has already arrived, given its column and row.
  * @param encoding - For heights, the encodings (the manifest's height or a level's own) of the coarse level and of this one; for a picture, `"grey"`.
  *
  * @example

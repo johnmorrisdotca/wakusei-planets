@@ -144,7 +144,7 @@ export interface SpaceFrame {
 }
 
 /**
- * An ecliptic J2000 vector in the scene's axes (equatorial J2000, y north): what `frameAt` does to every heliocentric place, for a place of your own (the Roadster's, from `/roadster`).
+ * An ecliptic J2000 vector in the scene's axes (equatorial J2000, y north): the conversion `frameAt` applies to every heliocentric position, for a position of your own (the Roadster's, from `/roadster`).
  *
  * @param v - A vector in ecliptic J2000 axes.
  * @returns The same vector in the scene's axes.
@@ -168,10 +168,10 @@ const scene = (v: Vec3): Vec3 => {
 };
 
 /**
- * The state of the sky at `ms`: the Sun, the Moon and eight planets as seen from the Earth's centre, worked out by this package's own models in a fraction of a millisecond.
+ * The state of the sky at `ms`: the Sun, the Moon, the other planets, Pluto, the dwarf planets and the minor bodies as seen from the Earth's centre, calculated by this package's own models in a fraction of a millisecond.
  *
  * @param ms - A moment, in milliseconds since the Unix epoch.
- * @returns The Sun, the Moon and the planets in astronomical units from the Earth's centre.
+ * @returns The Sun, the Moon, the planets, the dwarf planets and the minor bodies, in astronomical units from the Earth's centre.
  *
  * @example
  * ```ts
@@ -232,11 +232,11 @@ export function blend(a: SpaceFrame, b: SpaceFrame, t: number): SpaceFrame {
 }
 
 /**
- * Answers for any moment from two real ones: `at(ms)` works out a frame only when `ms` leaves the span the last two answers cover, and then looks `stepMs` ahead, so playing
+ * Gives a frame for any moment from two calculated ones: `at(ms)` calculates a frame only when `ms` leaves the span that the last two cover, and then looks `stepMs` ahead, so playing
  * time at a steady rate costs one pair of lookups every `stepMs` and every draw in between is arithmetic.
  *
- * @param initialStepMs - How far ahead the second answer looks, in milliseconds.
- * @returns A track: `at(ms)` for a frame, `lookups` for how many frames were worked out, `ends()` for the two answers it is between (undefined before the first `at`), `reset()` and `setStep(ms)`.
+ * @param initialStepMs - How far ahead the second frame is, in milliseconds.
+ * @returns A track: `at(ms)` for a frame, `lookups` for how many frames were calculated, `ends()` for the two frames it is between (undefined before the first `at`), `reset()` and `setStep(ms)`.
  *
  * @example
  * ```ts
@@ -290,18 +290,18 @@ const PERIOD_DAYS: Record<SpacePlanet | SpaceDwarf | SpaceMinor | "earth", numbe
   ...(Object.fromEntries(SPACE_MINORS.map((id) => [id, 360 / MINOR_ELEMENTS[id].n])) as Record<SpaceMinor, number>),
 };
 
-/** How long one trip round the Sun takes, in milliseconds, for a planet, a dwarf planet, a minor body or the Earth. A moon and the Sun are not here. */
+/** How long one orbit of the Sun takes, in milliseconds, for a planet, a dwarf planet, a minor body or the Earth. A moon and the Sun are not here. */
 export function orbitSpanMs(id: string): number | null {
   if (!Object.hasOwn(PERIOD_DAYS, id)) return null;
   return PERIOD_DAYS[id as keyof typeof PERIOD_DAYS] * DAY_MS;
 }
 
 /**
- * The path a planet or the Earth takes round the Sun, as `count + 1` points round one trip from where the planet is at `ms`, from the Sun, in astronomical units and the scene's axes.
+ * The path a planet or the Earth takes around the Sun, as `count + 1` points covering one orbit from where the planet is at `ms`, from the Sun, in astronomical units and the scene's axes.
  *
  * @param id - The planet, the dwarf planet, the minor body or `earth`.
  * @param ms - The moment the path starts at, in milliseconds since the Unix epoch.
- * @param count - How many segments to cut the trip into.
+ * @param count - How many segments to cut the orbit into.
  * @returns `count + 1` points; the last is near the first.
  *
  * @example
@@ -336,8 +336,8 @@ export function planetOrbit(id: SpacePlanet | SpaceDwarf | SpaceMinor | "earth",
 const MOON_MONTH_DAYS = 27.321661;
 
 /**
- * The path the Moon takes round the Earth, as `count + 1` points round one sidereal month from where the Moon is at `ms`, from the Earth's centre, in astronomical units and the scene's axes. The first
- * point is the Moon's own place at `ms` and the last is the first again, so the line is closed and passes through the Moon.
+ * The path the Moon takes around the Earth, as `count + 1` points covering one sidereal month from where the Moon is at `ms`, from the Earth's centre, in astronomical units and the scene's axes. The first
+ * point is the Moon's own position at `ms` and the last is the first again, so the line is closed and passes through the Moon.
  *
  * @param ms - The moment the path starts at, in milliseconds since the Unix epoch.
  * @param count - How many segments to cut the month into.

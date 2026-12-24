@@ -66,7 +66,7 @@ function facts(id: SpacecraftId): (typeof SPACECRAFT)[SpacecraftId] {
 }
 
 /**
- * Load the fitted paths of some spacecraft (or all of them), each a table of its own that nothing else imports: about 6 kB gzipped for the Voyagers, the Pioneers, New Horizons and JWST, and more for the craft that orbited a planet or fly past many.
+ * Load the fitted paths of some spacecraft (or all of them), each in a separate table that nothing else imports: about 6 kB gzipped for the Voyagers, the Pioneers, New Horizons and JWST, and more for the craft that orbited a planet or fly past many.
  * Call it once before the other functions; it is safe to call again.
  *
  * @param ids - The craft to load; none means all nineteen.
@@ -103,7 +103,7 @@ function onPath(id: SpacecraftId, when: When): { tt: number; table: NonNullable<
 
 /**
  * Where a craft is at a moment: x, y, z in kilometres from the Sun, in the J2000 ecliptic frame (the same axes as `heliocentric`, which is in astronomical units).
- * The path comes from Horizons, which is the craft's tracked path to now and its planned path after, so a moment in the future is a prediction. A moment outside the record (before about an hour after launch, or past its end) throws a RangeError.
+ * The path comes from Horizons, which is the craft's tracked path up to now and its planned path after that, so a moment in the future is a prediction. A moment outside the record (before about an hour after launch, or past its end) throws a RangeError.
  *
  * @param id - The craft.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -183,7 +183,7 @@ export function spacecraftSunDistance(id: SpacecraftId, when: When): number {
 }
 
 /**
- * A craft's distance from the Earth's centre at a moment, in kilometres: the craft's path from Horizons and the Earth from VSOP87B (a few thousand kilometres at most), both for the same instant, with no allowance for the light's travel.
+ * A craft's distance from the Earth's centre at a moment, in kilometres: the craft's path from Horizons and the Earth from VSOP87B (a few thousand kilometres at most), both for the same instant, with no light-time correction.
  *
  * @param id - The craft.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -282,7 +282,7 @@ export interface SpacecraftStats {
   when: number;
   /** Distance from the Sun's centre. */
   sun: SpacecraftDistance;
-  /** Distance from the Earth's centre (no allowance for the light's travel). */
+  /** Distance from the Earth's centre (no light-time correction). */
   earth: SpacecraftDistance;
   /** Speed in kilometres a second relative to the Sun and to the Earth. */
   speed: { sun: number; earth: number };
@@ -291,7 +291,7 @@ export interface SpacecraftStats {
 }
 
 /**
- * A craft's numbers at a moment, like the Roadster's: its distance from the Sun and the Earth in kilometres and astronomical units with the light time, its speed relative to each, and the days since launch. The Earth is the
+ * A craft's figures at a moment, like the Roadster's: its distance from the Sun and the Earth in kilometres and astronomical units with the light time, its speed relative to each, and the days since launch. The Earth is the
  * package's own (`heliocentric`). A moment outside the record of the craft throws a `RangeError`.
  *
  * @param id - The craft (its path must be loaded).
@@ -333,7 +333,7 @@ const fold = (text: string): string => text.normalize("NFKC").toLowerCase().repl
  * Finds craft by name, alias or tag in English, Japanese or French. A tag selector matches any supplied ID.
  * Exact names come first, followed by partial names and tag matches. An empty string matches nothing.
  *
- * @param text - What was typed.
+ * @param text - The text the user typed.
  * @param options - `tag`: one tag ID or a list, matching any.
  * @returns The matching ids, in catalogue order within each match group.
  *

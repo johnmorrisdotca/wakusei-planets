@@ -308,8 +308,8 @@ function utcOfJulianDate(jd: number): number {
 
 /**
  * Where a comet is at a moment: x, y, z in astronomical units from the Sun, in the J2000 ecliptic frame (the axes of `heliocentric`), from two-body motion on the comet's elements. Closed, parabolic and open orbits all work.
- * A date far from the comet's epoch is accepted and answered, but the real comet is not where two-body motion puts it, see `COMET_ACCURACY` and `cometTrust`. A comet that is not in the set throws a `RangeError`, a `when`
- * that is not a date or a finite number a `TypeError` or `RangeError`.
+ * A date far from the comet's epoch is accepted and returns a position, but the real comet is not where two-body motion puts it, see `COMET_ACCURACY` and `cometTrust`. A comet that is not in the set throws a `RangeError`, and a `when`
+ * that is not a date or a finite number throws a `TypeError` or `RangeError`.
  *
  * @param comet - A comet of the set, one from `cometFromElements`, or the id, designation or name of one in the set.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -329,7 +329,7 @@ export function cometPosition(comet: CometRecord | string, when: When): Vec3 {
   const days = (toTerrestrialTime(ms) / DAY_MS + UNIX_EPOCH_JD) - record.tp;
   const [x, y] = inPlane(record.e, record.q, days);
   const out = rotate(x, y, record);
-  if (!Number.isFinite(out[0]) || !Number.isFinite(out[1]) || !Number.isFinite(out[2])) throw new RangeError(`${record.designation} has no position at ${new Date(ms).toISOString()} on two-body motion: too far from its perihelion`);
+  if (!Number.isFinite(out[0]) || !Number.isFinite(out[1]) || !Number.isFinite(out[2])) throw new RangeError(`${record.designation} has no position at ${new Date(ms).toISOString()} with two-body motion: too far from its perihelion`);
   return out;
 }
 
@@ -408,10 +408,10 @@ export function cometOrbit(comet: CometRecord | string, points = 180, maxAu = 40
 }
 
 /**
- * The last and the next time a comet is at perihelion, relative to a moment, in milliseconds since 1970 (UTC). For a periodic comet of the set between the two dates JPL gives (`CometRecord.perihelion`: the last, observed or predicted
- * from JPL's solution, and the next, JPL's prediction by integrating that orbit) they are those, `basis` is `"jpl"`, and `lastObserved` is what JPL's orbit solution records (an observation of the solution within 150 days of the last passage), not whether the comet was seen. Outside that span the passages are repeated from the
- * nearest JPL date with the osculating period and `basis` is `"estimated"` (good to months for a short orbit and to a year or more for a long one). A comet of the set on a parabola or an open orbit, or on an ellipse with a period over 10,000 years (Hyakutake's is about 70,000), has one perihelion, JPL's, which is the last when
- * it is behind and the next when it is ahead (the other is `null`: a repetition 70,000 years on would be a date in the year 99940). A comet from `cometFromElements` has the date it was given (`"elements"`) or the repetition of it (`"estimated"`).
+ * The last and the next time a comet is at perihelion, relative to a moment, in milliseconds since 1970 (UTC). For a periodic comet of the set, at a moment between the two dates JPL gives (`CometRecord.perihelion`: the last, observed or predicted
+ * from JPL's solution, and the next, JPL's prediction by integrating that orbit), those are the dates returned, `basis` is `"jpl"`, and `lastObserved` is what JPL's orbit solution records (an observation of the solution within 150 days of the last passage), not whether the comet was seen. Outside that span the passages are repeated from the
+ * nearest JPL date with the osculating period and `basis` is `"estimated"` (good to months for a short orbit and to a year or more for a long one). A comet of the set on a parabola or an open orbit, or on an ellipse with a period over 10,000 years (Hyakutake's is about 70,000), has one perihelion, JPL's, which is `last` if
+ * it is in the past and `next` if it is in the future (the other is `null`: a repetition 70,000 years on would be a date in the year 99940). A comet from `cometFromElements` has the date it was given (`"elements"`) or the repetition of it (`"estimated"`).
  *
  * @param comet - A comet of the set, one from `cometFromElements`, or the id, designation or name of one in the set.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -447,7 +447,7 @@ export function cometPerihelia(comet: CometRecord | string, when: When): { last:
 }
 
 /**
- * How far a moment is from the comet's epoch, and whether it is inside the year around it that the position was measured against Horizons for (`COMET_ACCURACY.trustedDays`).
+ * How far a moment is from the comet's epoch, and whether it is within the year around the epoch for which the position was checked against Horizons (`COMET_ACCURACY.trustedDays`).
  *
  * @param comet - A comet of the set, one from `cometFromElements`, or the id, designation or name of one in the set.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -507,7 +507,7 @@ export interface CometElementsInput {
 }
 
 /**
- * A comet made from elements a page supplies, to use with every function here, so a newly found comet needs no release. The comet is checked (a bad number throws a `TypeError` or a `RangeError` that names it) and the
+ * Makes a comet from elements a page supplies, for use with every function here, so a newly discovered comet does not need a new release. The comet is checked (a bad number throws a `TypeError` or a `RangeError` that names it) and the
  * angles are folded into 0 to 360. Fields the elements do not give are `null` or empty.
  *
  * @param input - The elements.

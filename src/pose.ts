@@ -29,7 +29,7 @@ export interface PortraitOptions {
 /**
  * The tilt a drawing shows for a body: its obliquity, turned past 120 degrees to the other side (Venus is nearly upside down, so it is drawn nearly upright).
  * @param facts - A body's facts.
- * @returns The tilt in degrees to lean the drawing by.
+ * @returns The angle in degrees to tilt the drawing by.
  *
  * @example
  * ```ts
@@ -41,7 +41,7 @@ export interface PortraitOptions {
 export const drawnTilt = (facts: BodyFacts): number => (facts.tiltDeg > 120 ? facts.tiltDeg - 180 : facts.tiltDeg);
 
 /**
- * A pose from a tilt, a pitch, a phase and a spin: the body as a portrait, with the Sun a little above the left. The same arguments always give the same pose.
+ * A pose from a tilt, a pitch, a phase and a spin: the body as a portrait, with the Sun to the left and a little above. The same arguments always give the same pose.
  * @param id - The body's name.
  * @param options - The pose's tilt, pitch, phase and spin.
  * @returns The pose, as unit vectors in the viewer's frame.

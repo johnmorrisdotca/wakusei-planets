@@ -15,8 +15,8 @@ export interface Pose {
 /**
  * The slow-fast-slow curve of the move: 0 at 0, 1 at 1, and flat at both ends so that it starts and stops without a jolt.
  *
- * @param t - How far through the move, 0 to 1 (outside is held).
- * @returns The share of the way gone, 0 to 1.
+ * @param t - How far through the move, 0 to 1 (values outside are clamped).
+ * @returns The share of the way covered, 0 to 1.
  */
 export function easeInOut(t: number): number {
   const x = Math.max(0, Math.min(1, t));
@@ -26,7 +26,7 @@ export function easeInOut(t: number): number {
 const turnBetween = (a: number, b: number): number => ((((b - a) % 360) + 540) % 360) - 180;
 
 /**
- * The pose a share `k` of the way from one pose to another: the eye on the straight line between them with its height above the ground blended (so it never goes under a hill between the two places), the azimuth the short way round, and the pitch and the field of view blended. At 0 it is `from` and at 1 it is `to`, exactly.
+ * The pose a share `k` of the way from one pose to another: the eye on the straight line between them with its height above the ground blended (so it never goes under a hill between the two places), the azimuth the shorter way around, and the pitch and the field of view blended. At 0 it is `from` and at 1 it is `to`, exactly.
  *
  * @param from - Where the move starts.
  * @param to - Where it ends.

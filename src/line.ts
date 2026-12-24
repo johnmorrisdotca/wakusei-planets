@@ -235,7 +235,7 @@ function cachedOrbit(id: MoonId, time: number): Float32Array {
   return path;
 }
 
-/** The body's outline, features, rings and dark side as SVG, centred in `frame`. `facts` and `clip` stand in for the table's entry and the clip path's name when a star that is not in the table is drawn. */
+/** The body's outline, features, rings and dark side as SVG, centred in `frame`. `facts` and `clip` replace the table's entry and the clip path's name when a star that is not in the table is drawn. */
 export function bodyGroup(id: BodyId, pose: Pose, frame: Frame, o: Required<Pick<LineOptions, "stroke" | "paper">>, hair: number, ringScale: number, facts: BodyFacts = BODIES[id], clipId = `wk-${id}-clip`): string {
   const sil = silhouette(pose, facts.flattening, axesOf(facts));
   const disc = `<ellipse cx="${n(frame.cx)}" cy="${n(frame.cy)}" rx="${n(frame.r * sil.a)}" ry="${n(frame.r * sil.b)}" transform="rotate(${n(sil.angle)} ${n(frame.cx)} ${n(frame.cy)})"`;
@@ -260,8 +260,8 @@ function poseFor(id: BodyId, options: LineOptions): Pose {
 }
 
 /**
- * A body as a line drawing, as an SVG string: the outline (squeezed by its flattening and leaning at its axial tilt), bands and features, rings with their gaps, and the dark side
- * dashed off. Give it a `time` to draw the body as the Earth sees it then; leave it out for a portrait. `moons: true` draws a planet with its moons on their orbits.
+ * A body as a line drawing, as an SVG string: the outline (squeezed by its flattening and tilted by its axial tilt), bands and features, rings with their gaps, and the dark side marked off with a
+ * dashed line. Give it a `time` to draw the body as the Earth sees it then; leave it out for a portrait. `moons: true` draws a planet with its moons on their orbits.
  *
  * @param id - The body's name: `sun`, a planet or a moon.
  * @param options - The size, the pose (`tilt`, `pitch`, `phase`, `spin` or a `time`), `moons`, `fill`, the language and the colours.

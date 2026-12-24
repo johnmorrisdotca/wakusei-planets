@@ -182,7 +182,7 @@ const sunFacts = (lang: Lang): string[] => [
 ];
 
 /**
- * The three facts on a body's sheet, in plain words, worked out from the package's numbers: its width and how it compares with Earth, how long it takes to spin and to go round, and for a moon the face it shows.
+ * The three facts on a body's sheet, in plain words, worked out from the package's numbers: its width and how it compares with Earth, how long it takes to rotate and to orbit, and for a moon the face it shows.
  * @param id - A body with a sheet.
  * @param lang - `en`, `ja` or `fr`.
  * @returns Three short sentences.

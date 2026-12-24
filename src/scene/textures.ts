@@ -92,5 +92,5 @@ export function loadImage(three: Pick<typeof THREE, "TextureLoader">, url: strin
   });
 }
 
-/** False on a device that says it has 2 GB of memory or less: it keeps to the package's own pictures. */
+/** False on a device that reports 2 GB of memory or less: it keeps to the package's own pictures. */
 export const tilesAllowed = (): boolean => ((typeof navigator === "undefined" ? undefined : (navigator as Navigator & { deviceMemory?: number }).deviceMemory) ?? 8) > 2;

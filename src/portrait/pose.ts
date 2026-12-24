@@ -5,7 +5,7 @@ import { portrait } from "../pose.ts";
 import { turn, type Vec3 } from "../vec.ts";
 import { lightVector, type Item } from "./model.ts";
 
-/** The pitch a body is drawn at when none is chosen: a little over the pole, more for a body with rings. */
+/** The pitch a body is drawn at when none is chosen: tipped to show a little of the pole, more for a body with rings. */
 export const defaultPitch = (id: BodyId): number => (BODIES[id].rings !== undefined ? 22 : 12);
 
 /**

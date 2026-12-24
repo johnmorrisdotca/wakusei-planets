@@ -45,7 +45,7 @@ const quad = (part: Part, a: V3, b: V3, c: V3, d: V3): void => {
   tri(part, a, c, d);
 };
 
-/** A box with its centre, its three sizes, a turn about the up axis (radians) and a tilt about its own x axis. */
+/** A box with its centre, its three dimensions, a turn about the up axis (radians) and a tilt about its own x axis. */
 export function box(centre: V3, size: V3, turn = 0, tone = 1, tilt = 0, colour?: V3): Part {
   const part = make(tone, colour);
   const [hx, hy, hz] = [size[0] / 2, size[1] / 2, size[2] / 2];
@@ -126,7 +126,7 @@ export function dish(centre: V3, facing: V3, radius: number, depth: number, side
   return part;
 }
 
-/** Turn and move a part about the up axis (radians, clockwise from north as heading is) and put it at a place: `x, z` of the part's own frame are right and forward. */
+/** Turn and move a part about the up axis (radians, clockwise from north as heading is) and put it at a position: `x, z` of the part's own frame are right and forward. */
 export function placePart(part: Part, east: number, base: number, north: number, turn: number): Part {
   const [c, s] = [Math.cos(turn), Math.sin(turn)];
   const out: Part = { ...part, position: [], normal: [] };
@@ -145,7 +145,7 @@ const DARK: V3 = [0.32, 0.33, 0.36];
 
 /**
  * The lunar module's descent stage in its own frame (x right, z forward, the middle of its footprint on the ground at the origin): an octagonal body in a flat gold, a dark deck, the engine's bell under it, four splayed
- * legs each with two braces and a footpad, and the ladder down the forward leg to a porch. Sizes from the published ones (about 4.2 m across the body, the deck 3.2 m up, 4.7 m from the middle to a footpad).
+ * legs each with two braces and a footpad, and the ladder down the forward leg to a porch. Sizes are from published figures (about 4.2 m across the body, the deck 3.2 m up, 4.7 m from the middle to a footpad).
  *
  * @returns The parts.
  *
@@ -203,7 +203,7 @@ export function landerParts(): Part[] {
 
 /**
  * The lunar rover in its own frame (x right, z forward, the middle of its wheelbase on the ground at the origin): a frame and floor, four wheels (parts 0 to 3: front left, front right, rear left, rear right) with a
- * fender over each, two seats, the console with its handle, the dish on its mast, the television camera on its own mast, a whip antenna and the boxes at both ends. Sizes from the published ones (about 3.05 m long, 2.13 m
+ * fender over each, two seats, the console with its handle, the dish on its mast, the television camera on its own mast, a whip antenna and the boxes at both ends. Sizes are from published figures (about 3.05 m long, 2.13 m
  * wide, wheels 0.81 m across, the wheelbase 2.29 m).
  *
  * @returns The parts.

@@ -417,7 +417,7 @@ export function findLandingSites(text = "", options: { body?: LandingSite["body"
 }
 
 /**
- * The code a flag element (`<hata-flag code="...">`, from `@johnmorrisdotca/hata`) takes for a country as the place tables and the landing sites write it: the two letters of ISO 3166-1 in capitals, `SU` for the Soviet Union, and GCAT's `J` for Japan
+ * The code that a flag element (`<hata-flag code="...">`, from `@johnmorrisdotca/hata`) accepts, for a country as the place tables and the landing sites write it: the two letters of ISO 3166-1 in capitals, `SU` for the Soviet Union, and GCAT's `J` for Japan
  * (`JP`). A country with no flag to show (an agency of several countries) or with no code gives `undefined`.
  *
  * @param country - A site's `country`, or a place's.

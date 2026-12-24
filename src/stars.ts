@@ -77,7 +77,7 @@ function load(): void {
 }
 
 /**
- * The stars to a magnitude, brightest first. The catalogue stops at magnitude 6.0, so the default is all 5,080.
+ * The stars down to a given magnitude, brightest first. The catalogue stops at magnitude 6.0, so the default is all 5,080.
  *
  * @param options - `magnitude`: the faintest to include (a star of exactly that magnitude is in). Brighter limits give shorter lists: 1.5 is 15 stars, 4 is 518, 5 is 1,630.
  * @returns A fresh array of the shared, frozen stars.
@@ -136,7 +136,7 @@ const JULIAN_YEAR_MS = 365.25 * 86_400_000;
 
 /**
  * Where a star is at a moment: its J2000 position carried forward (or back) by its proper motion in a straight line. The frame stays J2000, so precession to the date is not applied: use
- * the result with J2000 coordinates, or convert it to the date with `/coordinates`. A straight line is good to a fraction of an arc-second for centuries for nearly every star here; it is
+ * the result with J2000 coordinates, or convert it to the date with `/coordinates`. A straight line is accurate to a fraction of an arc-second for centuries for nearly every star here; it is
  * not good for the few with large motion over millennia.
  *
  * @param star - A star.
@@ -178,7 +178,7 @@ export function starDistanceLightYears(star: Star): number | undefined {
 }
 
 /**
- * The surface temperature a colour index implies, in kelvin, by Ballesteros's relation between B-V and a black body. It is an estimate to a few hundred kelvin for most stars, and it runs cool for the hottest (about 16,600 K at -0.3).
+ * The surface temperature a colour index implies, in kelvin, by Ballesteros's relation between B-V and a black body. It is an estimate to a few hundred kelvin for most stars, and it reads low for the hottest (about 16,600 K at -0.3).
  *
  * @param colourIndex - B-V in magnitudes.
  * @returns Kelvin.

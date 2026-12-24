@@ -57,7 +57,7 @@ export type BodyMapSource = TileSource<BodyMapPlace, number, ImageTile> & {
 };
 
 /**
- * The levels a source has when it does not say: levels 1 to 3, which the ordinary cut makes. A manifest can name a finer level, and the view then uses that.
+ * The levels a source has when it does not specify any: levels 1 to 3, which the ordinary cut makes. A manifest can name a finer level, and the view then uses that.
  *
  * @example
  * ```ts
@@ -92,8 +92,8 @@ export function tileKeyParts(key: string): { level: number; col: number; row: nu
 }
 
 /**
- * The keys of the tiles that cover a place at a detail, on the package's pyramid: the level is the lowest whose width is at least `detail` pixels round (or the finest there is), and the tiles are every one the place touches.
- * Pure. A source of your own can build its `need` on it.
+ * The keys of the tiles that cover an area at a given detail, on the package's pyramid: the level is the lowest whose width is at least `detail` pixels around (or the finest there is), and the tiles are all those the area touches.
+ * A pure function: a source of your own can build its `need` on it.
  *
  * @param place - The part of the map, in degrees.
  * @param detail - The pixels across the whole circumference wanted.
@@ -157,7 +157,7 @@ function readManifest(base: string, get: NonNullable<TilesSourceOptions["fetch"]
 }
 
 /**
- * Forget what was read of the tile folders (for a test that serves different ones).
+ * Clears what has been read from the tile folders (for a test that serves different ones).
  *
  * @example
  * ```ts no-run
@@ -197,7 +197,7 @@ export function tilesSource(base: string, options: TilesSourceOptions = {}): Bod
     info: OWN_BY_ID.get("wakusei-tiles")!,
     need(place, detail) {
       const body = place.body;
-      if (typeof body !== "string" || body === "") throw new RangeError("a folder of tiles is asked for a place with its body");
+      if (typeof body !== "string" || body === "") throw new RangeError("a place requested from a folder of tiles must include its body");
       return mapKeys(place, detail, DEFAULT_LEVELS, `${body}/`);
     },
     async levels(body) {
@@ -218,7 +218,7 @@ export function tilesSource(base: string, options: TilesSourceOptions = {}): Bod
 }
 
 /**
- * What a decoded picture holds in memory, with its mipmaps (4/3 of its bytes): the `bytes` of a map source.
+ * The memory a decoded picture uses, with its mipmaps (4/3 of its bytes): the `bytes` of a map source.
  *
  * @param tile - The tile.
  * @returns Bytes.

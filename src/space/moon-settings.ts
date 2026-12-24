@@ -46,7 +46,7 @@ export const catalogueMoonIdOf = (key: string): string | undefined => (key.start
 /** The catalogue module's parts the source is made from. */
 type CatalogueModule = Pick<typeof import("../moon-catalogue.ts"), "MOON_CATALOGUE" | "catalogueMoonPosition" | "catalogueMoonOrbit" | "moonOrbitColor">;
 
-/** The catalogue as the layer's source: the moons with an orbit that go round a planet the view places. */
+/** The catalogue as the layer's source: the moons with an orbit that orbit a planet the view places. */
 export function moonSourceOf(catalogue: CatalogueModule, selected: readonly CatalogueMoon[] = catalogue.MOON_CATALOGUE, highlight = false): MoonSource {
   const moons = selected.filter((m) => m.orbit !== null && (MOON_HOSTS as readonly string[]).includes(m.host));
   const byId = new Map(moons.map((m) => [m.id, m]));

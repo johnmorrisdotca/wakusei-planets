@@ -19,11 +19,11 @@ const FADE_FROM = (75 * Math.PI) / 180;
 const FADE_TO = (88 * Math.PI) / 180;
 
 /**
- * How the body at `centre` with `radius` is squeezed to look round to a perspective camera at `eye` looking along `forward` (a unit vector), in the scene's axes. A body in the middle of the picture, one the camera is in
+ * How the body at `centre` with `radius` is squeezed to look round through a perspective camera at `eye` looking along `forward` (a unit vector), in the scene's axes. A body in the middle of the picture, one the camera is in
  * or at, and one behind it are not squeezed.
  *
- * @param eye - The camera's place.
- * @param forward - The way the camera looks, a unit vector.
+ * @param eye - The camera's position.
+ * @param forward - The direction the camera looks in, a unit vector.
  * @param centre - The body's centre.
  * @param radius - The body's radius.
  * @returns The squeeze.
@@ -50,13 +50,13 @@ export function roundShape(eye: Vec3, forward: Vec3, centre: Vec3, radius: numbe
 }
 
 /**
- * How much wider across a body is drawn off the middle of the picture than on it: a perspective camera draws the same body `1 / cos(theta)` as wide at `theta` off the line of sight (the picture's plane is that much
+ * How much wider a body is drawn away from the middle of the picture than at the middle: a perspective camera draws the same body `1 / cos(theta)` as wide at `theta` off the line of sight (the picture's plane is that much
  * farther from the camera there). With the body drawn round, this is the factor on its radius on the screen; the on-axis radius is `(height / 2) * r / sqrt(d^2 - r^2) / tan(fov / 2)` pixels.
  *
- * @param eye - The camera's place.
- * @param forward - The way the camera looks, a unit vector.
+ * @param eye - The camera's position.
+ * @param forward - The direction the camera looks in, a unit vector.
  * @param centre - The body's centre.
- * @returns 1 in the middle of the picture, more out from it; 1 for a body behind the camera.
+ * @returns 1 in the middle of the picture, more away from it; 1 for a body behind the camera.
  */
 export function edgeStretch(eye: Vec3, forward: Vec3, centre: Vec3): number {
   const to: Vec3 = [centre[0] - eye[0], centre[1] - eye[1], centre[2] - eye[2]];
@@ -67,12 +67,12 @@ export function edgeStretch(eye: Vec3, forward: Vec3, centre: Vec3): number {
 }
 
 /**
- * The enclosing radius, in CSS pixels, of the disc the body is drawn as: the squashed sphere's outline about the projected centre.
- * A small body is the on-axis radius times `edgeStretch`. A large body off the middle of a wide view sticks out past that, and this is the radius that contains the drawn disc.
- * The camera inside the body, or a body that fills the forward view, is `1e5`.
+ * The enclosing radius, in CSS pixels, of the disc the body is drawn as: the squashed sphere's outline around the projected centre.
+ * A small body is the on-axis radius times `edgeStretch`. A large body off the middle of a wide view extends beyond that, and this is the radius that contains the drawn disc.
+ * The result is `1e5` when the camera is inside the body, or the body fills the forward view.
  *
- * @param eye - The camera's place.
- * @param forward - The way the camera looks, a unit vector.
+ * @param eye - The camera's position.
+ * @param forward - The direction the camera looks in, a unit vector.
  * @param centre - The body's centre.
  * @param radius - The body's radius, in the same units as `eye` and `centre`.
  * @param height - The picture's height in CSS pixels.
@@ -132,12 +132,12 @@ export function discPixels(eye: Vec3, forward: Vec3, centre: Vec3, radius: numbe
 }
 
 /**
- * Where a point of the body goes when the body is squeezed: the same shift the vertex shaders make. For a layer that is laid over the body (a name, a mark) and must stay on its drawn surface.
+ * Where a point of the body moves to when the body is squeezed: the same shift that the vertex shaders apply. For a layer that is laid over the body (a name, a mark) and must stay on its drawn surface.
  *
  * @param point - A point in the scene's axes.
  * @param centre - The body's centre.
  * @param round - The squeeze from `roundShape`.
- * @returns The point moved.
+ * @returns The moved point.
  */
 export function squashPoint(point: Vec3, centre: Vec3, round: Round): Vec3 {
   if (round.k >= 1) return point;

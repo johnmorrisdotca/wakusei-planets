@@ -8,7 +8,7 @@ import { keepAway, type SiteObject } from "./objects.ts";
 let keepObjects: readonly SiteObject[] = [];
 
 /**
- * Say which objects the made craters and rocks keep away from (the ones `objectsOf` gives for the site), or none. The shader holds the same list.
+ * Sets which objects the generated craters and rocks keep away from (the ones `objectsOf` gives for the site), or none. The shader holds the same list.
  *
  * @param objects - The objects.
  *
@@ -52,7 +52,7 @@ export function pcg2d(x: number, y: number): [number, number] {
   return [vx, vy];
 }
 
-/** A hash cut to a number from 0 up to but not including 1, exact in 24 bits. */
+/** A hash reduced to a number from 0 up to but not including 1, exact in 24 bits. */
 export const unit24 = (h: number): number => (h >>> 8) / 16777216;
 
 /**
@@ -118,7 +118,7 @@ export function craterIn(cx: number, cy: number, octave: number): Crater | undef
 }
 
 /**
- * A crater's height at a point: the bowl, the soft rim. Also the slope along x and y.
+ * A crater's height at a point (the bowl and the soft rim), with the slope along x and y.
  *
  * @param c - The crater.
  * @param px - Metres east of the site.
@@ -165,12 +165,12 @@ export function craterProfile(c: Crater, px: number, py: number): { h: number; g
 export const REACH = 4;
 
 /**
- * The made ground's height at a point, and its slope, from every crater of every octave not smaller than `fromDiameter` (a crater is faded in over a factor of two above it, so none
- * pops). The cell the point is in is looked at in each octave, and a neighbouring cell when the point is within a fifth of the edge between them: a crater is kept to the middle of its cell, so its rim and the strong part of its apron reach no further.
+ * The generated ground's height at a point, and its slope, from every crater of every octave not smaller than `fromDiameter` (a crater is faded in over a factor of two above it, so none
+ * pops). In each octave, the cell containing the point is checked, and a neighbouring cell too when the point is within a fifth of the edge between them: a crater is kept to the middle of its cell, so its rim and the strong part of its apron reach no further.
  *
  * @param x - Metres east of the site.
  * @param y - Metres north of the site.
- * @param fromDiameter - The smallest nominal diameter to count, in metres: a distance's worth of pixels (craters smaller than a few pixels only shimmer).
+ * @param fromDiameter - The smallest nominal diameter to count, in metres, chosen from the pixel size at that distance (craters smaller than a few pixels only shimmer).
  * @returns The height in metres and the slope along east and north.
  *
  * @example
@@ -239,7 +239,7 @@ const ROCK_DENSITY = 0.8;
 const ROCK_CELL = 6;
 
 /**
- * How much denser the rocks are at a point for fresh crater rims near it: 1 away from any, up to 5 on a young crater's rim.
+ * How much denser the rocks are at a point because of fresh crater rims near it: 1 away from any, up to 5 on a young crater's rim.
  *
  * @param x - Metres east of the site.
  * @param y - Metres north of the site.
@@ -271,12 +271,12 @@ export function rimBoost(x: number, y: number): number {
 }
 
 /**
- * The rocks round a point, within `radius` metres: seeded and fixed to the place. Many small, few large (about a third as many of each class up), denser by fresh rims; a rock too small for a few pixels at its
- * distance is left out, so nothing shimmers. They are made, not measured.
+ * The rocks around a point, within `radius` metres: seeded and fixed to the place. Many small, few large (each larger class has about a third as many), denser near fresh rims; a rock too small for a few pixels at its
+ * distance is left out, so nothing shimmers. They are generated, not measured.
  *
  * @param cx - Metres east of the site.
  * @param cy - Metres north of the site.
- * @param radius - How far round to look, in metres.
+ * @param radius - How far around to look, in metres.
  * @param pixel - The angle one pixel takes in radians (a rock smaller than three pixels at its distance is left out).
  * @returns The rocks, nearest first.
  *
@@ -322,8 +322,8 @@ export function rocksAround(cx: number, cy: number, radius: number, pixel: numbe
 }
 
 /**
- * The nearest place to a point where a person can stand without being in a made crater or on a made rim: the made ground there is level over two metres round. The landing point itself is
- * the first tried, so most of the time a person stands where the lunar module stood.
+ * The nearest place to a point where a person can stand without being in a generated crater or on a generated rim: the generated ground there is level for two metres around. The landing point itself is
+ * tried first, so most of the time a person stands where the lunar module stood.
  *
  * @param x - Metres east of the site.
  * @param y - Metres north of the site.

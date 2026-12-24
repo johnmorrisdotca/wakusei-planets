@@ -120,7 +120,7 @@ function placeOf(window: TileWindow): { lonMin: number; lonMax: number; latMin: 
   return { lonMin: lonMin + inset, lonMax: lonMin + (window.cols / window.columns) * 360 - inset, latMax: latMax - inset, latMin: latMax - (window.rows / window.rowsTotal) * 180 + inset };
 }
 
-/** Make the window of finer map for one body. */
+/** Makes the window of finer map for one body. */
 export function createDetail(T: Three, deps: DetailDeps): Detail {
   const clock = deps.now ?? (() => performance.now());
   const store = deps.book.store;

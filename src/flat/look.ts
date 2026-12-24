@@ -29,8 +29,8 @@ export const FLAT_LOOKS = ["map", "photo"] as const;
 export type FlatLook = (typeof FLAT_LOOKS)[number];
 
 /**
- * Read a `look` attribute. `map` and `photo` (any case) are themselves; anything else, and no attribute, is `photo`, the picture the element has always drawn.
- * (chikyu-earth's `<chikyu-flat>` starts on `map`: there the picture is new. Here it is the existing look, and a page that does not ask for the map changes in nothing.)
+ * Read a `look` attribute. `map` and `photo` (in any case) are read as written; anything else, or no attribute, gives `photo`, the picture the element has always drawn.
+ * (chikyu-earth's `<chikyu-flat>` starts on `map`, because there the picture is new. Here it is the existing look, and nothing changes for a page that does not ask for the map.)
  *
  * @param value - The attribute's text, or null.
  * @returns The look.
@@ -62,10 +62,10 @@ export function readLook(value: string | null | undefined): FlatLook {
 export const pictureWidths = (body: FlatBodyId): readonly number[] => (body === "europa" ? [1024] : [1024, 2048]);
 
 /**
- * The picture a view needs: the narrowest width that has a pixel for each one the world is across on the screen, or the widest the body has.
+ * The picture width a view needs: the narrowest one with at least one pixel for each screen pixel across the world, or else the widest the body has.
  *
  * @param body - The body.
- * @param pixelsAcross - How many device pixels 360 degrees of longitude is across.
+ * @param pixelsAcross - How many device pixels 360 degrees of longitude spans.
  * @returns The width in pixels.
  *
  * @example
@@ -113,7 +113,7 @@ const WHO: Readonly<Record<FlatBodyId, string>> = {
 };
 
 /**
- * Whose picture a body's map is, in a few words for one small line: `NASA / USGS` for Mars, `NASA / JPL` for Jupiter. The whole credit is `picturesCredit`.
+ * Who a body's map picture comes from, in a few words that fit one small line: `NASA / USGS` for Mars, `NASA / JPL` for Jupiter. The whole credit is `picturesCredit`.
  *
  * @param body - The body.
  * @returns The names.
@@ -294,10 +294,10 @@ export function bandEdges(brightness: ArrayLike<number>, bands: number): number[
 }
 
 /**
- * The line map of a picture: the picture's brightness, smoothed, cut into tones of equal area (`ramp`, darkest first), with a line in `line` along every place a tone meets the next. The same picture, so the map has the same shapes, and nothing new is fetched.
+ * The line map of a picture: the picture's brightness, smoothed, cut into tones of equal area (`ramp`, darkest first), with a line, coloured `line`, wherever one tone meets the next. The same picture, so the map has the same shapes, and nothing new is fetched.
  * Darkness is the picture's own, so on Mars the dark regions are the darkest tone and on the Moon the maria; on a gas giant the bands.
  *
- * @param pixels - The picture's pixels, 4 bytes each (red, green, blue, alpha), a row at a time, as `ImageData` has them.
+ * @param pixels - The picture's pixels, 4 bytes each (red, green, blue, alpha), row by row, as `ImageData` has them.
  * @param width - The picture's width.
  * @param height - The picture's height.
  * @param ramp - The tones, darkest first; five by default (`toneRamp(MAP_SEA, MAP_LAND)`).

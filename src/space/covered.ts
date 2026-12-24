@@ -33,7 +33,7 @@ export interface CoverEntry {
 export const COVER_MIN_PX = 6;
 
 /**
- * Which body, if any, covers each: the nearest body whose disc on the screen holds the body's place and which is nearer the camera than it is. A body is never covered by itself, nor by a disc
+ * Which body, if any, covers each: the nearest body whose disc on the screen contains the body's position and which is nearer the camera than it is. A body is never covered by itself, nor by a disc
  * narrower than `COVER_MIN_PX`.
  *
  * @param entries - The placed bodies.
@@ -61,14 +61,14 @@ export function coveredBy(entries: readonly CoverEntry[]): Map<string, string> {
 }
 
 /**
- * Which body, if any, hides a point of a label: the nearest body whose drawn disc holds the point on the screen and which is nearer the camera than the point is. For a name, a ring or a pin whose place is a point
+ * Which body, if any, hides a point of a label: the nearest body whose drawn disc contains the point on the screen and which is nearer the camera than the point is. For a name, a ring or a pin whose position is a point
  * (a belt's name at its anchor, the Oort cloud's note, a mark on a surface), not a body. A disc narrower than `COVER_MIN_PX` hides nothing, and `self` (the point's own body) never hides it. A disc test
  * for each of the few discs big enough to matter; nothing is read back from the picture.
  *
- * @param point - The point's place on the screen in CSS pixels and its distance from the camera (any unit, the same as the discs').
- * @param discs - The drawn discs: their places and radii on the screen (the radius `placeOf(id).r` gives, rounded at the edge of the picture) and their distances.
+ * @param point - The point's position on the screen in CSS pixels and its distance from the camera (any unit, the same as the discs').
+ * @param discs - The drawn discs: their positions and radii on the screen (the radius `placeOf(id).r` gives, rounded at the edge of the picture) and their distances.
  * @param self - The id of the body the point belongs to, if it belongs to one.
- * @returns The id of the covering body, or `null` when the point is in the open.
+ * @returns The id of the covering body, or `null` when the point is not covered.
  *
  * @example
  * ```ts
@@ -126,11 +126,11 @@ export interface CoverArrow {
 export const COVER_ARROW_GAP = 6;
 
 /**
- * The arrows for the bodies behind others: one for each covering body, placed on its edge on the side nearest the surest body behind it, pointing in. Bodies behind the same disc share the arrow,
- * the lead named and the others counted by the host.
+ * The arrows for the bodies behind others: one for each covering body, placed on its edge on the side nearest the best-ranked body behind it, pointing in. Bodies behind the same disc share the arrow, and the host names
+ * the lead body and counts the others.
  *
  * @param places - Where each body is on the screen, with `behind` set for a covered one (from `coveredBy`), or `null` for one off the screen.
- * @param rank - How sure a body's name is (lower is surer): the lead of a group.
+ * @param rank - How sure a body's name is (lower is surer), which picks the lead of a group.
  * @returns The arrows, in the order of their covering bodies' ids.
  *
  * @example

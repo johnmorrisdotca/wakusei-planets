@@ -19,7 +19,7 @@ export type TimeScale = "utc" | "ut1" | "tai" | "gps" | "tt" | "tdb";
 const GPS_MINUS_TAI_SECONDS = -19;
 
 /**
- * TDB minus TT in seconds: a term that follows the Earth round the Sun and is never more than 1.7 milliseconds (Meeus's two terms, 0.001657 sin g and 0.000014 sin 2g, good to about 30 microseconds).
+ * TDB minus TT in seconds: a term that follows the Earth's orbit around the Sun and is never more than 1.7 milliseconds (Meeus's two terms, 0.001657 sin g and 0.000014 sin 2g, good to about 30 microseconds).
  * @param when - A `Date` or milliseconds since 1970 (read as TT).
  * @returns Seconds.
  *
@@ -59,7 +59,7 @@ function fromUtc(utc: number, to: TimeScale, dut1: number): number {
 
 /**
  * A moment on one time scale as the same moment on another, in milliseconds since 1970 read on the target scale's own clock. UTC to TT is the leap seconds plus 32.184 s from 1972 and delta T before;
- * UT1 needs `dut1` (UT1 minus UTC, from the IERS) and is UTC when it is left out, which is within 0.9 s; the TDB term is under 2 ms.
+ * UT1 needs `dut1` (UT1 minus UTC, from the IERS) and is taken to equal UTC when `dut1` is left out, which is within 0.9 s; the TDB term is under 2 ms.
  * @param when - A `Date` or a number of milliseconds since 1970, on the `from` scale.
  * @param from - The scale it is on.
  * @param to - The scale wanted.

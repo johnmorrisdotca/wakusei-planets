@@ -40,7 +40,7 @@ const APOLLO_17_NAMES_FR: Readonly<Record<string, string>> = {
 const APOLLO_17: readonly SiteObject[] = APOLLO_17_OBJECTS.map((object) => ({ ...object, name: { ...object.name, fr: APOLLO_17_NAMES_FR[object.id] ?? object.name.en } }));
 
 /**
- * The things at a site, at their published places; none for a site that has none.
+ * The objects at a site, at their published positions; none for a site that has none.
  *
  * @param site - A site's name from `SURFACE_SITES`.
  * @returns The objects.
@@ -96,11 +96,11 @@ export type { Part } from "./shapes.ts";
 
 /**
  * The shape of one object as plain parts placed at its site: the lunar module's descent stage (an octagonal gold body on four splayed legs with braces and footpads, a ladder, a bell under it), the rover (a frame
- * on four wheels with fenders, two seats, a console, the dish and the camera on their masts), the flag, the ALSEP station and the transmitter. `base` is the height of the ground at the object's place in metres over
- * the site's ground; the shapes stand on it. All of it is this package's drawing from published sizes: it is no model of the real thing.
+ * on four wheels with fenders, two seats, a console, the dish and the camera on their masts), the flag, the ALSEP station and the transmitter. `base` is the height of the ground at the object's position in metres above
+ * the site's ground; the shapes stand on it. All of it is this package's drawing from published sizes: it is not a model of the real object.
  *
  * @param object - The object.
- * @param base - The ground's height at its place.
+ * @param base - The ground's height at its position.
  * @returns The parts, in the site's plane (x east, y up, z north).
  *
  * @example
@@ -192,7 +192,7 @@ function convexHull(points: readonly [number, number][]): [number, number][] {
 }
 
 /**
- * How much of the made ground (its craters and rocks) is kept at a point: 0 at an object's place, up to 1 where it is the ground's own again, so that no made crater cuts the lunar module's legs. The smallest over the objects.
+ * How much of the generated ground (its craters and rocks) is kept at a point: 0 at an object's position, up to 1 where the ground is unaffected, so that no generated crater cuts into the lunar module's legs. The smallest value over all the objects.
  *
  * @param x - Metres east of the site point.
  * @param y - Metres north of the site point.

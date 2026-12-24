@@ -31,7 +31,7 @@ export function vsopPosition(series: readonly [Variable, Variable, Variable], te
 }
 
 
-/** The Earth's heliocentric place (J2000 ecliptic, au) at a UTC instant: the VSOP87B series run in terrestrial time. */
+/** The Earth's heliocentric position (J2000 ecliptic, au) at a UTC instant: the VSOP87B series run in terrestrial time. */
 export function earthPosition(ms: number): Vec3 {
   return vsopPosition(VSOP_EARTH, toTerrestrialTime(ms));
 }
@@ -55,7 +55,7 @@ const LUNAR_PLANET_1 = [538101628.68898, 210664136.43355, 129597742.2758, 689050
 const LUNAR_DISTANCE_SCALE = 384747.9806448954 / 384747.9806743165;
 
 /**
- * The Moon's position from the Earth's centre (J2000 mean ecliptic and equinox, kilometres), from the lunar solution ELP2000-82B (Chapront-Touze and Chapront, IMCCE) cut to its 540 largest terms and run in terrestrial time: within a few arc-seconds of Horizons from 1800 to 2200.
+ * The Moon's position from the Earth's centre (J2000 mean ecliptic and equinox, kilometres), from the lunar solution ELP2000-82B (Chapront-Touze and Chapront, IMCCE) truncated to its 540 largest terms and run in terrestrial time: within a few arc-seconds of Horizons from 1800 to 2200.
  * @param ms - The instant, in milliseconds since 1970 (UTC).
  * @returns The position as x, y, z in kilometres.
  *

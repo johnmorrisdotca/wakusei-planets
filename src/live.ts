@@ -63,7 +63,7 @@ export function defaultTurn(id: BodyId): number {
   return (BODIES[id].rotationHours < 0 ? -1 : 1) * DEFAULT_TURN;
 }
 
-/** The degrees a second a body's own turn advances its prime meridian (a moon that keeps one face to its planet turns once a trip). */
+/** The degrees a second a body's own turn advances its prime meridian (a moon that keeps one face to its planet turns once per orbit). */
 export function turnRate(id: BodyId): number {
   const f = BODIES[id];
   return (f.synchronous === true && ORBITS[id] !== undefined ? Math.sign(f.prime.rate) * Math.abs(ORBITS[id].sid) : f.prime.rate) / 86400;
@@ -72,7 +72,7 @@ export function turnRate(id: BodyId): number {
 /** The pictured moon-planet's moons, or none. */
 const moonsOfPlanet = (id: BodyId): boolean => id in MOONS_OF;
 
-/** A live picture's maths: ask `at(request, now)` as often as you like; it works out the sky about once a second. */
+/** The calculations for a live picture: call `at(request, now)` as often as you like; it recalculates the sky about once a second. */
 export function createLive(): { at(request: LiveRequest, now: number): LiveFrame; readonly anchors: number } {
   let anchor: Anchor | undefined;
   let count = 0;

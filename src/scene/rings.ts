@@ -43,7 +43,7 @@ const ripple = (x: number): number => {
 };
 
 /**
- * The strip of a body's rings, made from its ring bands: where each band is it stops light and has its tone, with fine ringlets in it and soft edges.
+ * The strip of a body's rings, made from its ring bands: where each band lies it blocks light and has its own tone, with fine ringlets in it and soft edges.
  *
  * @param facts - A body that has rings.
  * @param width - The strip's width in pixels. Default 1024.

@@ -186,7 +186,7 @@ function setBasis(object: THREE.Object3D, x: Vec3, y: Vec3, z: Vec3, sx = 1, sy 
 }
 
 /**
- * The shared-renderer item for a body: what `renderer.view(host, item)` shows. `state()` is read when the scene is built and `apply` moves it afterwards.
+ * The shared-renderer item for a body: what `renderer.view(host, item)` shows. `state()` is read when the scene is built and `apply` updates it afterwards.
  *
  * @param T - The three.js module (the element passes the page's own).
  * @param options - The body, the look, the key and the callbacks.

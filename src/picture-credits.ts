@@ -213,8 +213,8 @@ const phrase = (row: PictureCredit, lang: "en" | "ja" | "fr"): string => {
 
 /**
  * The credit line for the surface pictures of the named bodies, in one language. A name is a body id in any case (`Jupiter`, `moon`). A body with no picture is left out.
- * Only the named bodies are credited: Uranus names NestaEric and CC BY 4.0, and the Moon and Mars, whose maps are public domain, name no CC BY 4.0 source.
- * An empty list, or a list of bodies with no pictures, is an empty string.
+ * Only the named bodies are credited: the Uranus line names NestaEric and CC BY 4.0, and the lines for the Moon and Mars, whose maps are public domain, name no CC BY 4.0 source.
+ * An empty list, or a list of bodies with no pictures, gives an empty string.
  *
  * @param bodies - The bodies a page is showing.
  * @param lang - `en`, `ja` or `fr`.

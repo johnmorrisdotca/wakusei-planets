@@ -35,7 +35,7 @@ export const ORBITER_IDS = Object.keys(ORBITER_FITS) as readonly OrbiterId[];
 export type OrbiterId = keyof typeof ORBITER_FITS;
 
 /**
- * The body an orbiter goes round.
+ * The body an orbiter orbits.
  *
  * @example
  * ```ts
@@ -124,7 +124,7 @@ function idOf(id: string): OrbiterId {
 }
 
 /**
- * The body an orbiter goes round.
+ * The body an orbiter orbits.
  *
  * @param id - The orbiter.
  * @returns `moon` or `mars`.
@@ -166,7 +166,7 @@ const tdbJdOf = (when: When): number => (msOf(when) / 1000 + TDB_MINUS_UTC_S) / 
 
 /**
  * Where an orbiter's path comes from at a moment: see `OrbiterStatus`. `tracked` ends with the fit's window (`fitUntil`); after it, up to `validUntil`, a path is `predicted`. A moment before the window or after
- * `validUntil` is `modelled` (the ellipse is extended, not measured there). `trackedUntil`, how far Horizons' own tracking data reached, is not used: where Horizons' track is itself an agency's prediction, "tracked" says the
+ * `validUntil` is `modelled` (the ellipse is extended, not measured there). `trackedUntil`, how far Horizons' own tracking data reached, is not used: where Horizons' track is itself an agency's prediction, "tracked" means the
  * ellipse follows that track.
  *
  * @param id - The orbiter.
@@ -191,8 +191,8 @@ export function orbiterStatus(id: OrbiterId, when: When): OrbiterStatus {
 }
 
 /**
- * Where an orbiter is at a moment, in kilometres from the centre of the body it goes round, ecliptic and equinox J2000. The mean ellipse is propagated with its drifting node and periapsis: good to the
- * `fitErrorKm` of its elements within the fit's window and the larger `predictedErrorKm` in the days after it, rougher beyond (`orbiterStatus`). `when` is UTC; the elements' TDB epoch is allowed for (69.184 s). Throws for a craft with no path.
+ * Where an orbiter is at a moment, in kilometres from the centre of the body it orbits, ecliptic and equinox J2000. The mean ellipse is propagated with its drifting node and periapsis: good to the
+ * `fitErrorKm` of its elements within the fit's window and the larger `predictedErrorKm` in the days after it, less accurate beyond that (`orbiterStatus`). `when` is UTC; the elements' TDB epoch is accounted for (69.184 s). Throws for a craft with no path.
  *
  * @param id - The orbiter.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -211,7 +211,7 @@ export function orbiterPosition(id: OrbiterId, when: When): Vec3 {
 }
 
 /**
- * How fast an orbiter moves at a moment, in kilometres a second relative to the body it goes round (from the ellipse).
+ * How fast an orbiter moves at a moment, in kilometres a second relative to the body it orbits (from the ellipse).
  *
  * @param id - The orbiter.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -230,7 +230,7 @@ export function orbiterSpeed(id: OrbiterId, when: When): number {
 }
 
 /**
- * The numbers a page shows for an orbiter at a moment: its height above the body's mean surface, its speed, its period and inclination, where its path comes from, and how far wrong it may be (`errorKm`: the worst error
+ * The numbers a page shows for an orbiter at a moment: its height above the body's mean surface, its speed, its period and inclination, where its path comes from, and how large its error may be (`errorKm`: the worst error
  * measured against Horizons for that status, `fitErrorKm.max` when `tracked`, `predictedErrorKm.max` when `predicted`; `null` when `modelled`).
  *
  * @param id - The orbiter.
@@ -271,13 +271,13 @@ const MEAN_RADIUS_KM: Record<OrbiterCentre, number> = { moon: 1737.4, mars: 3389
 export const ORBITER_DIM_SHARE = 0.02;
 
 /**
- * Whether a page should draw an orbiter dim at a moment: a `modelled` path always (outside the fit's days, or a mean orbit only), and a `predicted` one when its worst error measured against
+ * Whether a page should draw an orbiter dimmed at a moment: a `modelled` path always (outside the fit's days, or a mean orbit only), and a `predicted` one when its worst error measured against
  * Horizons in the days after the fit (`predictedErrorKm.max`) is more than `ORBITER_DIM_SHARE` of its body's mean radius. A `tracked` path is never dim; a craft with no path (`none`) is not drawn at all,
- * and answers `true`.
+ * and returns `true`.
  *
  * @param id - The orbiter.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
- * @returns `true` to draw it dim.
+ * @returns `true` to draw it dimmed.
  *
  * @example
  * ```ts
@@ -296,11 +296,11 @@ export function orbiterDim(id: OrbiterId, when: When): boolean {
 }
 
 /**
- * The orbit as points round one trip, in kilometres from the body's centre, ecliptic J2000, at the moment's node and periapsis: for an orbit line.
+ * The orbit as points around one revolution, in kilometres from the body's centre, ecliptic J2000, at the moment's node and periapsis: for an orbit line.
  *
  * @param id - The orbiter.
  * @param when - A `Date` or milliseconds since 1970 (UTC): the ellipse's orientation then.
- * @param points - How many points round the trip (the first is repeated at the end).
+ * @param points - How many points around the orbit (the first is repeated at the end).
  * @returns The points, or an empty list for a craft with no path.
  *
  * @example
@@ -388,8 +388,8 @@ function groundOf(id: OrbiterId, body: Vec3, jd: number): { lat: number; lon: nu
 }
 
 /**
- * The point on the body straight below an orbiter at a moment: planetocentric latitude and east longitude in degrees (-180 to 180), from the body's IAU pole and prime meridian (the Moon's without
- * its small wobbles, a degree or two).
+ * The point on the body directly below an orbiter at a moment: planetocentric latitude and east longitude in degrees (-180 to 180), from the body's IAU pole and prime meridian (for the Moon, without
+ * its small wobbles of a degree or two).
  *
  * @param id - The orbiter.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -409,7 +409,7 @@ export function orbiterGround(id: OrbiterId, when: When): { lat: number; lon: nu
 }
 
 /**
- * The ground track: the points under an orbiter from one moment to another, each with its moment, for a line on a map or a globe. The body turns beneath the orbit, so each trip crosses the
+ * The ground track: the points under an orbiter from one moment to another, each with its moment, for a line on a map or a globe. The body turns beneath the orbit, so each revolution crosses the
  * equator further west.
  *
  * @param id - The orbiter.
@@ -475,12 +475,12 @@ function elevationAt(id: OrbiterId, site: { lat: number; lon: number }, ms: numb
 
 /**
  * The next pass of an orbiter over a place on its body: the first time from `when` it is above `minElevationDeg` as seen from there, with the moment it is highest and the moment it sets. When it is
- * already up at `when`, that pass is the one given (its rise is earlier). Searched in steps of a hundred and twentieth of a trip up to `withinDays` ahead, then narrowed to a second.
+ * already up at `when`, that pass is returned (its rise is earlier). The search steps a hundred and twentieth of an orbit at a time, up to `withinDays` ahead, then narrows the times to a second.
  *
  * @param id - The orbiter.
  * @param place - Planetocentric latitude and east longitude on the body, in degrees (a place from `/places` fits).
  * @param when - Where to start looking: a `Date` or milliseconds since 1970 (UTC).
- * @param options - `minElevationDeg` (10 by default) and `withinDays` (30: a polar orbit round the slow-turning Moon comes back over a place about every two weeks).
+ * @param options - `minElevationDeg` (10 by default) and `withinDays` (30: a polar orbit around the slowly turning Moon comes back over a place about every two weeks).
  * @returns The pass, or `undefined` when there is none in that time or the craft has no path.
  *
  * @example
@@ -542,7 +542,7 @@ export function orbiterNextPass(id: OrbiterId, place: { lat: number; lon: number
 }
 
 /**
- * What is known about an orbiter: names, operator, launch, instruments, a line about it, and the state of its path.
+ * What is known about an orbiter: names, operator, launch, instruments, a one-line description, and the state of its path.
  *
  * @param id - The orbiter.
  * @returns The facts.
@@ -564,11 +564,11 @@ const OBLIQUITY = 23.4392911 * RAD;
 const toScene = (v: Vec3): Vec3 => [v[0], v[1] * Math.sin(OBLIQUITY) + v[2] * Math.cos(OBLIQUITY), -(v[1] * Math.cos(OBLIQUITY) - v[2] * Math.sin(OBLIQUITY))];
 
 /**
- * An orbiter as a point the space view can ride along with (`space.ride(orbiterRidePoint("lro"), { around: "moon" })`): where it is and which way it goes at a moment, in kilometres and kilometres a
- * second from the centre of the body it goes round, in the view's axes (equatorial J2000, y north). It answers `null` for a craft with no path.
+ * An orbiter as a point the space view can ride along with (`space.ride(orbiterRidePoint("lro"), { around: "moon" })`): where it is and which direction it is moving at a moment, in kilometres and kilometres a
+ * second from the centre of the body it orbits, in the view's axes (equatorial J2000, y north). It returns `null` for a craft with no path.
  *
  * @param id - The orbiter.
- * @returns The point: its `at` gives the place and velocity, or `null` for a craft with no path (`orbiterStatus` says `none`), which the view then does not ride.
+ * @returns The point: its `at` gives the position and velocity, or `null` for a craft with no path (`orbiterStatus` says `none`), in which case the view does not ride it.
  *
  * @example
  * ```ts

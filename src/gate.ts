@@ -25,12 +25,12 @@ export interface Gate {
 }
 
 /**
- * A rate gate for the draw: asks that come faster than `minMs` apart become one, and the last ask is never lost, so a burst of changes costs one draw.
+ * A rate gate for the draw: requests that come less than `minMs` apart are merged into one, and the last request is never lost, so a burst of changes costs one draw.
  *
  * @param minMs - The least time between two runs, in milliseconds.
  * @param fire - What to run.
  * @param timers - A clock and timers; the browser's by default (a test passes its own).
- * @returns The gate: `request()` to ask, `cancel()` to forget a waiting run, `setMinMs()` to change the pace.
+ * @returns The gate: `request()` to request a run, `cancel()` to drop a pending run, `setMinMs()` to change the pace.
  */
 export function createGate(minMs: number, fire: () => void, timers: Timers = browserTimers): Gate {
   let least = minMs;

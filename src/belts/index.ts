@@ -147,7 +147,7 @@ export function parseBeltRows(belt: BeltId, rows: string, epoch: number): BeltBo
 let loaded: Promise<readonly BeltBody[]> | undefined;
 
 /**
- * Fetches the bodies of every belt: a chunk of its own (about 70 kB gzipped), read once. A page that never calls this, and never draws the belts, does not carry it.
+ * Fetches the bodies of every belt: they are in a separate chunk (about 70 kB gzipped), loaded once. A page that never calls this and never draws the belts does not download it.
  *
  * @returns The bodies, belt by belt, the brightest first in each.
  *
@@ -233,7 +233,7 @@ export function beltCounts(bodies: readonly BeltBody[]): Record<BeltId, number> 
 }
 
 /**
- * How the bodies lie by distance from the Sun on a date: for each slice of distance, how many there are and how many to the cubic astronomical unit (the slice is a ring as thick as the bodies in it are spread above and
+ * How the bodies are distributed by distance from the Sun on a date: the number in each slice of distance, and the number per cubic astronomical unit (each slice is a ring as thick as its bodies are spread above and
  * below the ecliptic).
  *
  * @param bodies - The bodies.
@@ -278,14 +278,14 @@ export function beltDensity(bodies: readonly SmallBody[], jd: number, options: {
 const AU_KM = 149_597_870.7;
 
 /**
- * How far apart the bodies of a belt really are, as a typical distance between neighbours: the belt as a ring (from the tenth to the ninetieth percentile of its bodies' distances from the Sun, as thick as they are
- * spread above and below the ecliptic) shared among the bodies the database holds. Space is mostly empty: even the main belt's 1.4 million known bodies are millions of kilometres apart (the Moon is 384,000 km from the Earth), and the ones
+ * The typical distance between neighbouring bodies in a belt. The belt is treated as a ring (from the tenth to the ninetieth percentile of its bodies' distances from the Sun, as thick as they are
+ * spread above and below the ecliptic) divided among the bodies the database has. Space is mostly empty: even the main belt's 1.4 million known bodies are millions of kilometres apart (the Moon is 384,000 km from the Earth), and the ones
  * this package draws, a few hundred or thousand of them, are much further apart than that. The estimate is rough (a belt's edge is not sharp) and the real number of bodies is more than the known one, so the true spacing is less.
  *
  * @param belt - The belt.
  * @param bodies - The bodies of every belt (or at least of this one).
  * @param jd - The date, as a Julian date (TT).
- * @returns `known` (kilometres between neighbours if the belt held only the bodies the database knows of), `drawn` (the same for the bodies given), and the ring's `innerAu`, `outerAu` and `thicknessAu`.
+ * @returns `known` (kilometres between neighbours if the belt had only the bodies the database knows of), `drawn` (the same for the bodies given), and the ring's `innerAu`, `outerAu` and `thicknessAu`.
  *
  * @example
  * ```ts
@@ -315,8 +315,8 @@ export function beltSpacing(belt: BeltId, bodies: readonly BeltBody[], jd: numbe
 }
 
 /**
- * The sentence the space view shows while the camera is in a belt, in English, Japanese or French: what it is, how many bodies are known, how far apart they really are (in Moon distances, the Moon being 384,400 km from the Earth), and
- * that the dots drawn are only the brightest few and are made big enough to see.
+ * The sentence the space view shows while the camera is in a belt, in English, Japanese or French. It says what the belt is, how many bodies are known, how far apart they really are (in Moon distances, the Moon being 384,400 km from the Earth), and
+ * that the dots drawn are only the brightest few, enlarged so they can be seen.
  *
  * @param belt - The belt.
  * @param spacing - From `beltSpacing`.
@@ -352,10 +352,10 @@ const FLIGHT_AU_PER_DAY = 0.3;
 
 /**
  * A point that flies through a belt, for `<wakusei-space>`'s `ride`: a circle round the Sun in the belt's middle at 0.3 astronomical units a day of game time (about 500 kilometres a second, thirty times the speed of the bodies, which drift past), tilted
- * a few degrees to the ecliptic so that it passes through the belt's thickness, going the way the planets go. It returns the place and the velocity in kilometres and kilometres a second from the Sun's centre, in the space view's axes (equatorial J2000, y north).
+ * a few degrees to the ecliptic so that it passes through the belt's thickness, moving in the same direction as the planets. It returns the position and velocity in kilometres and kilometres a second from the Sun's centre, in the space view's axes (equatorial J2000, y north).
  *
  * @param belt - The belt.
- * @returns A `RidePoint`: `at(ms)` gives its place and velocity at a moment.
+ * @returns A `RidePoint`: `at(ms)` gives its position and velocity at a moment.
  *
  * @example
  * ```ts

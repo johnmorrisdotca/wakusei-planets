@@ -56,12 +56,12 @@ const weakDevice = (): boolean => {
  * The `<wakusei-lineup>` custom element: the size line-up of stars (and, with `planets`, the Earth and Jupiter) at true relative size.
  *
  * Attributes: `stars` (`all`, `bright` or `largest`, or ids from `LINEUP_STARS` separated by commas; `all` by default), `planets` (add the Earth and Jupiter), `layout` (`row` or `stack`), `zoom` (0 to 1, the framed size on a
- * logarithmic scale of radius) or `at` (the id of a body to frame: the Sun by default), `turn` (`off` stops the bodies turning by themselves; they do not under reduced motion unless it is `on`), `look` (`realistic` or `painted`: the
- * planets'), `labels` (`off` hides the words), `controls` (`none` hides the zoom slider), `size` (pixels across), `lang` (`en`, `ja` or `fr`), `quality` (`full` or `low`), `live` (`always`, `hover` or `off`: when it takes the page's one WebGL
+ * logarithmic scale of radius) or `at` (the id of a body to frame: the Sun by default), `turn` (`off` stops the bodies turning by themselves; under reduced motion they do not turn unless it is `on`), `look` (`realistic` or `painted`, for the
+ * planets), `labels` (`off` hides the words), `controls` (`none` hides the zoom slider), `size` (pixels across), `lang` (`en`, `ja` or `fr`), `quality` (`full` or `low`), `live` (`always`, `hover` or `off`: when it takes the page's one WebGL
  * context), `texture-base` and `texture-far-base`.
  *
- * A drag on a body turns it (a horizontal swipe on a touch screen); Ctrl, Command or Alt with the wheel zooms; with the element focused the arrow keys go to the next body, + and - zoom a little, Home and End go to the ends,
- * and a double click puts every body back.
+ * A drag on a body turns it (a horizontal swipe on a touch screen); Ctrl, Command or Alt with the wheel zooms; with the element focused the arrow keys move to the next body, + and - zoom a little, Home and End jump to the ends,
+ * and a double click resets every body.
  *
  * @example
  * ```ts no-run

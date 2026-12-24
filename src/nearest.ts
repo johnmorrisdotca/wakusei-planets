@@ -363,9 +363,9 @@ function lookup(target: BodyId, options: NearestOptions, defaultCount: number | 
 }
 
 /**
- * The bodies nearest to a body on a date, nearest first: by the angle between them in the sky of an observer, or by the distance between them in space. The Sun, the planets, the dwarf planets and the moons are searched; the target itself, and the body the sky is seen from, are not in the answer.
+ * The bodies nearest to a body on a date, nearest first: by the angle between them in the sky of an observer, or by the distance between them in space. The Sun, the planets, the dwarf planets and the moons are searched; the target itself, and the body the sky is seen from, are not included in the results.
  *
- * A sky angle is astrometric: the observer's place at the date, each body where it was when its light left (a second and a half for the Moon, hours for Neptune), with no aberration or light bending. It is the angle between two centres, found with an arc tangent so that it is as exact near 0 and 180 degrees as at 90. A distance is the straight line between the two centres at that instant, with no light time. Every result carries the accuracy to expect from the theories (the accuracy guide's limits, combined).
+ * A sky angle is astrometric: the observer's position at the date, each body where it was when its light left (a second and a half for the Moon, hours for Neptune), with no aberration or light bending. It is the angle between two centres, found with an arc tangent so that it is as accurate near 0 and 180 degrees as at 90. A distance is the straight line between the two centres at that instant, with no light-time correction. Every result carries the accuracy to expect from the theories (the accuracy guide's limits, combined).
  *
  * @param target - The body to look around.
  * @param options - `count` (default 5; all inside `within` when that is given), `within` (degrees for `by: "sky"`, kilometres for `by: "space"`), `kind`, `bodies` (search only these), `by`, `date` (default now) and `observer` (default the Earth's centre).
@@ -389,7 +389,7 @@ export function nearest(target: BodyId, options: NearestOptions = {}): SkyNeighb
 }
 
 /**
- * Every body inside a radius of a body on a date, nearest first: `nearest` with no limit on how many. The radius is degrees for `by: "sky"` and kilometres for `by: "space"`.
+ * Every body within a radius of a body on a date, nearest first: `nearest` with no limit on how many. The radius is degrees for `by: "sky"` and kilometres for `by: "space"`.
  *
  * @param target - The body to look around.
  * @param radius - How close, in degrees (the sky) or kilometres (space).
@@ -420,7 +420,7 @@ function periodDays(id: BodyId): number {
   return 365.25 * Math.pow(meanSunAu(id as Parameters<typeof heliocentric>[0]), 1.5);
 }
 
-/** How far apart to look: the fastest body of the pairs goes round forty times in this many steps, never more than two days. */
+/** How far apart to look: a fortieth of the period of the fastest body in the pairs, at least a minute and at most two days. */
 function stepMs(ids: readonly BodyId[], view: View): number {
   const fastest = Math.min(...ids.map(periodDays), periodDays(view.body));
   return Math.max(60_000, Math.min(2 * DAY_MS, (fastest * DAY_MS) / 40));
@@ -516,15 +516,15 @@ function span(options: ApproachOptions): { from: number; to: number; by: "sky" |
 }
 
 /**
- * When two bodies come closest in a span, and how close: the span is scanned in coarse steps (the fastest body goes round forty times in the step, at most two days), then the smallest minimum is narrowed to about a second of time by golden-section search. If the separation only falls or only rises through the span, the end that is smaller is returned and `atEdge` says so. With `by: "sky"` the separation is the angle in the sky of the observer and a minimum may be an occultation, the angle falling through 0; with `by: "space"` it is the distance between the centres.
+ * Finds when two bodies come closest within a span of time, and how close. The span is scanned in coarse steps (a fortieth of the fastest body's period, at least a minute and at most two days), then the smallest minimum is narrowed to about a second of time by golden-section search. If the separation only falls or only rises through the span, the end of the span with the smaller separation is returned and `atEdge` says so. With `by: "sky"` the separation is the angle in the sky of the observer and a minimum may be an occultation, with the angle passing through 0; with `by: "space"` it is the distance between the centres.
  *
- * The result carries `uncertaintyArcseconds` (or `uncertaintyKm`) for the separation, from the accuracy guide's limits, and `uncertaintySeconds` for the moment: that error over how fast the pair moves past each other.
+ * The result carries `uncertaintyArcseconds` (or `uncertaintyKm`) for the separation, from the accuracy guide's limits, and `uncertaintySeconds` for the time: that error divided by how fast the pair moves past each other.
  *
  * @param a - One body.
  * @param b - The other.
  * @param options - `from` and `to` (the span), `by` and `observer` as in `nearest`.
  * @returns The moment, the separation, and the accuracy to expect.
- * @throws RangeError for bodies, a span or an observer that is not valid, or two bodies that are the same, or one of them the observer.
+ * @throws RangeError if a body, the span or the observer is not valid, if the two bodies are the same, or if one of them is the observer.
  *
  * @example
  * ```ts
@@ -552,9 +552,9 @@ export function closestApproach(a: BodyId, b: BodyId, options: ApproachOptions):
 const DEFAULT_BODIES: readonly BodyId[] = ["sun", "mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"];
 
 /**
- * The close approaches of every pair of bodies in a span, soonest first: each pair's separation is scanned in coarse steps (the fastest body goes round forty times in the step, at most two days), and every minimum inside the span that is within `within` is narrowed to about a second of time. Each is the same as `closestApproach` would return for that pair and that minimum.
+ * The close approaches of every pair of bodies in a span, soonest first: each pair's separation is scanned in coarse steps (a fortieth of the fastest body's period, at least a minute and at most two days), and every minimum inside the span that is within `within` is narrowed to about a second of time. Each is the same as `closestApproach` would return for that pair and that minimum.
  *
- * @param options - `from` and `to`, `within` (degrees for the sky, default 5; kilometres for space, default all), `bodies` (default the Sun and Mercury to Neptune, less the body the sky is seen from), `by` and `observer`.
+ * @param options - `from` and `to`, `within` (degrees for the sky, default 5; kilometres for space, default all), `bodies` (default the Sun and Mercury to Neptune, minus the body the sky is seen from), `by` and `observer`.
  * @returns The approaches, soonest first, each with its moment, separation and the accuracy to expect.
  * @throws RangeError for a span, body or observer that is not valid.
  *
@@ -642,7 +642,7 @@ export interface DistanceRange {
 }
 
 /**
- * The distance between two bodies on a date: the straight line between their centres at that instant, in kilometres and astronomical units, with no light time. Any two of the Sun, the planets, the dwarf planets and the moons.
+ * The distance between two bodies on a date: the straight line between their centres at that instant, in kilometres and astronomical units, with no light-time correction. Any two of the Sun, the planets, the dwarf planets and the moons.
  *
  * @param a - One body.
  * @param b - The other.
@@ -668,7 +668,7 @@ export function distance(a: BodyId, b: BodyId, date?: When): Distance {
 }
 
 /**
- * The least and the greatest distance between two bodies over a span, each with its moment: the span is scanned in coarse steps (as `closestApproach` does) and each turning point is narrowed to about a second of time by golden-section search, the greatest on the negated distance. If the distance only falls or only rises through the span, the end that is the extreme is returned and `atEdge` says so.
+ * The least and the greatest distance between two bodies over a span, each with its moment: the span is scanned in coarse steps (as `closestApproach` does) and each turning point is narrowed to about a second of time by golden-section search, the greatest by searching the negated distance. If the distance only falls or only rises through the span, the end of the span with the extreme value is returned and `atEdge` says so.
  *
  * @param a - One body.
  * @param b - The other.

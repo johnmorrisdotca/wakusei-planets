@@ -58,7 +58,7 @@ const PLANET_TURN = 8;
 const turnOf = (star: StarLook): number => Math.min(10, Math.max(2, Math.abs(star.turn.degreesPerSecond) * 0.5)) * Math.sign(star.turn.degreesPerSecond || 1);
 
 /**
- * The item the shared renderer shows for a line-up: its `build` makes the scene, whose `apply` is handed each state.
+ * The item the shared renderer shows for a line-up: its `build` makes the scene, whose `apply` receives each state.
  */
 export function createLineupItem(options: LineupItemOptions): Item3D<ThreeParts> {
   return {

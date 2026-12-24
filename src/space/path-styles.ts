@@ -95,7 +95,7 @@ export interface PathHit {
 export const MAX_PATHS = 16;
 
 /**
- * How long one drawn trip takes, in milliseconds: a moon's trip round its planet, or a planet's, dwarf planet's or minor body's trip round the Sun. The Sun and any other name have none.
+ * How long one drawn orbit takes, in milliseconds: a moon's orbit of its planet, or a planet's, dwarf planet's or minor body's orbit of the Sun. The Sun and any other name have none.
  *
  * @param id - A body's name, already in the package's lower case (`mars`, `io`, `moon`).
  * @returns The span, or `null` when that body has no orbit to draw.
@@ -141,7 +141,7 @@ export const BUILT_IN_PATH_STYLES: Readonly<Record<string, PathStyle>> = {
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 
 /**
- * Take a look a page gave and make a whole one: what is missing or out of range is taken from `base`.
+ * Completes a look that a page provided: what is missing or out of range is taken from `base`.
  *
  * @param given - The page's look, any part of it.
  * @param base - The look to fall back on.
@@ -166,7 +166,7 @@ export function completeStyle(given: Partial<PathStyle> | null | undefined, base
 }
 
 /**
- * The table of looks in use: the built-in ones with the page's own laid over them. `null` takes a page's entry away.
+ * The table of looks in use: the built-in ones with the page's own laid over them. `null` removes a page's entry.
  *
  * @param overrides - The page's entries.
  * @returns The whole table.
@@ -194,7 +194,7 @@ export function capPaths<T>(list: readonly T[]): { kept: T[]; dropped: number } 
   return { kept: list.slice(dropped), dropped };
 }
 
-/** The look of one request: a name in the table, a partial look over `path`, or `path` itself. A name the table does not have is `path`. */
+/** The look of one request: a name in the table, a partial look over `path`, or `path` itself. A name the table does not have resolves to `path`. */
 export function styleOf(request: PathRequest, table: Readonly<Record<string, PathStyle>>): { name: string; style: PathStyle } {
   const given = request.style;
   const base = table.path ?? BUILT_IN_PATH_STYLES.path!;
@@ -212,7 +212,7 @@ export function readPathHit(value: string | null): number {
   return Number.isFinite(number) && number >= 0 ? Math.min(MAX_PATH_HIT, number) : DEFAULT_PATH_HIT;
 }
 
-/** The radius a pointer finds a path within. A touch is given twice the page's radius, and at least {@link TOUCH_HIT_MIN}. `0` is no test. */
+/** The radius a pointer finds a path within. A touch is given twice the page's radius, and at least {@link TOUCH_HIT_MIN}. `0` disables the test. */
 export function hitRadius(base: number, pointer: "mouse" | "touch" | "pen"): number {
   if (!(base > 0)) return 0;
   return pointer === "touch" ? Math.max(TOUCH_HIT_MIN, base * 2) : base;

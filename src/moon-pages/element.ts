@@ -243,18 +243,18 @@ tr:last-child > * { border-bottom: 0; }
  * The `<wakusei-moon-pages>` custom element: one giant planet's moons in four tabs, each one screen.
  *
  * - **Orbits**: every orbit of `/moon-catalogue` in SVG, seen from above the planet's pole, at an angle or from the side, every moon or the inner ones, coloured prograde and retrograde or by family, with the key and a dot
- *   where each moon is at `time` (an ISO date, `now`, or `MOON_PAGE_TIME` by default). `speed` is the clock's multiplier, 0 by default. Pointing at or pressing an orbit says whose it is.
+ *   where each moon is at `time` (an ISO date, `now`, or `MOON_PAGE_TIME` by default). `speed` is the clock's multiplier, 0 by default. Hovering over or clicking an orbit shows which moon it belongs to.
  * - **Map and portrait**: `<wakusei-plan>` from above the pole and a `<wakusei-portrait>` of the planet with the moons drawn in full.
  * - **Main moons**: a card with a painted picture for each moon drawn in full, its size (three axes for a shaped one), distance, period, discovery and how its shape is known.
- * - **Every moon**: the whole list in a table that sorts by any column, both ways; a size worked out from brightness is marked ≈, and — is a value no source gives.
+ * - **Every moon**: the whole list in a table that sorts by any column, in both directions; a size estimated from brightness is marked ≈, and — marks a value no source gives.
  *
  * Attributes: `planet` (`jupiter`, the default, `saturn`, `uranus` or `neptune`; a change draws the other planet), `lang` (`en`, `ja` or `fr`; the nearest `lang` up the page when left out, and it follows that one),
  * `tab`, `view` (`above`, `tilted` or `side`), `reach` (`all` or `inner`), `colour` (`direction` or `group`), `sort` (`name`, `family`, `size`, `distance`, `period`, `year`, `where`, `by` or `direction`) and `order`
  * (`up` or `down`), and `texture-base` and `texture-far-base`, handed to the bodies it draws. A slot named `planets` sits under the title, for a page's own row of links to the other planets.
  *
- * It never writes the page's address. A choice made in it is reflected on its attribute and sent as `wakusei-moon-pages-change` (bubbling, composed) with `detail` the whole `MoonPagesState`; a page that keeps its
- * address writes the detail there and sets the attributes back from it when it loads. Setting an attribute sends no event. The numbers are `moonPage(planet)`'s, worked out in a few milliseconds. The plan, the
- * portrait and the cards' bodies are fetched only when their tab is first opened. The hero above the tabs is always there: the planet cropped at the right and its main moons in an arc, each a painted sphere, and it loads those looks when the element connects. The orbit lines are drawn again when a choice, the language or width changes. While the orbit clock plays in sight, only the dots, their names and the time update. `data-state` is `ready` once it has drawn.
+ * It never writes the page's address. A choice made in it is reflected on its attribute and sent as `wakusei-moon-pages-change` (bubbling, composed) with `detail` the whole `MoonPagesState`; a page that stores its state in its
+ * address writes the detail there and sets the attributes back from it when it loads. Setting an attribute sends no event. The numbers come from `moonPage(planet)`, calculated in a few milliseconds. The plan, the
+ * portrait and the cards' bodies are fetched only when their tab is first opened. The hero above the tabs is always shown: the planet cropped at the right and its main moons in an arc, each a painted sphere, and it loads those looks when the element connects. The orbit lines are drawn again when a choice, the language or width changes. While the orbit clock is running and visible, only the dots, their names and the time update. `data-state` is `ready` once it has drawn.
  *
  * @example
  * ```ts no-run

@@ -151,7 +151,7 @@ function disc(dlon: number, lat: number, centreLat: number): { x: number; y: num
 }
 
 /**
- * Where a longitude and latitude fall on the map, in radii from its middle (x east, y north). Longitude is taken the short way round from the centre, so a place on the far side of the picture's seam lands at the right edge. Mercator holds a latitude beyond 85.05 degrees at 85.05, so a pole is a place on the top edge, never infinity.
+ * Where a longitude and latitude fall on the map, in radii from its middle (x east, y north). Longitude is measured the shorter way around from the centre, so a place on the far side of the picture's seam lands at the right edge. Mercator clamps a latitude beyond 85.05 degrees to 85.05, so a pole falls on the top or bottom edge, never at infinity.
  *
  * @param id - The projection.
  * @param lon - Degrees east.
@@ -173,7 +173,7 @@ export function projectMap(id: ProjectionId, lon: number, lat: number, centre: M
 }
 
 /**
- * The longitude and latitude at a point of the map: the opposite of `projectMap`.
+ * The longitude and latitude at a point of the map: the inverse of `projectMap`.
  *
  * @param id - The projection.
  * @param x - Radii east of the middle.
@@ -380,7 +380,7 @@ export interface MapFit {
  * @param id - The projection.
  * @param width - Box width in pixels.
  * @param height - Box height in pixels.
- * @param zoom - 1 or more; the map is held to its middle.
+ * @param zoom - 1 or more; the map stays centred.
  * @returns The scale and the middle.
  *
  * @example
@@ -414,7 +414,7 @@ export function fitMap(id: ProjectionId, width: number, height: number, zoom = 1
 export const mapPixels = (fit: MapFit, point: { x: number; y: number }): { x: number; y: number } => ({ x: fit.cx + point.x * fit.scale, y: fit.cy - point.y * fit.scale });
 
 /**
- * Where the Sun is overhead on a body, as a point of the map: the sub-solar point worked from the body's pole and spin and put through the projection. On a map that does not show that side of the body (the azimuthal disc shows all of it) the point is still found; the mark is on the picture whenever it can be.
+ * Where the Sun is overhead on a body, as a point of the map: the sub-solar point calculated from the body's pole and spin and then projected. On a map that does not show that side of the body (the azimuthal disc shows all of it) the point is still found; the mark is on the picture whenever it can be.
  *
  * @param id - The projection.
  * @param body - A body with a pole and spin (a planet, dwarf planet or moon; the Sun has none).
@@ -454,12 +454,12 @@ export interface MapPixels {
 }
 
 /**
- * Turn a body's painted map (an equirectangular picture, the whole body from -180 to 180 east and 90 to -90 north) into the same body in another projection: for every pixel of the answer the place on the body it shows is found with `unprojectMap` and the colour is read from the picture, smoothly between its pixels, wrapping across the seam and holding at the poles. Pixels outside the map's shape are transparent.
+ * Turn a body's painted map (an equirectangular picture, the whole body from -180 to 180 east and 90 to -90 north) into the same body in another projection: for every pixel of the result, the point on the body that it shows is found with `unprojectMap`, and the colour is sampled from the picture with interpolation, wrapping across the seam and clamping at the poles. Pixels outside the map's shape are transparent.
  *
  * @param source - The painted map.
  * @param id - The projection.
- * @param width - Answer width in pixels.
- * @param height - Answer height in pixels.
+ * @param width - Output width in pixels.
+ * @param height - Output height in pixels.
  * @param options - `centre` (the middle) and `zoom` (1 fits the whole map).
  * @returns RGBA bytes, `width` by `height`.
  *

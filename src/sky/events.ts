@@ -21,7 +21,7 @@ export function place(latitude: number, longitude: number, heightM = 0): Observe
 }
 
 
-/** The window of a day: the local calendar day when a UTC offset is given, otherwise the solar day from one solar midnight to the next that holds the moment. Milliseconds, the end not included. */
+/** The window of a day: the local calendar day when a UTC offset is given, otherwise the solar day from one solar midnight to the next that contains the moment. Milliseconds, the end not included. */
 export function dayWindow(ms: number, observer: Observer, utcOffset: number | undefined): [number, number] {
   if (utcOffset !== undefined) {
     if (!Number.isFinite(utcOffset)) throw new RangeError(`utcOffset must be a finite number of minutes east of UTC, got ${utcOffset}`);
@@ -50,7 +50,7 @@ export function nearestHourAngle(ms: number, observer: Observer, target: number)
   return t;
 }
 
-/** The zero crossings of `f` in [start, end), as [instant, true when f goes up], found by sampling every `step` milliseconds and bisecting each bracket to about a tenth of a second. */
+/** The zero crossings of `f` in [start, end), as [instant, true when f is rising], found by sampling every `step` milliseconds and bisecting each bracket to about a tenth of a second. */
 export function crossings(f: (ms: number) => number, start: number, end: number, step: number): Array<[number, boolean]> {
   const found: Array<[number, boolean]> = [];
   let t0 = start;
@@ -79,7 +79,7 @@ export function crossings(f: (ms: number) => number, start: number, end: number,
   return found;
 }
 
-/** The height of the horizon below level for an observer `height` metres up, in degrees (the dip, with the refraction along it). */
+/** How far the horizon lies below level for an observer `height` metres up, in degrees (the dip, with the refraction along it). */
 export const dip = (heightM: number): number => 0.0347 * Math.sqrt(Math.max(0, heightM));
 
 
@@ -96,7 +96,7 @@ export interface SunDay {
 }
 
 /**
- * The Sun's day at a place: `utcOffset` in minutes east of UTC picks the local calendar day holding `ms`, and `undefined` the solar day (one solar midnight to the next).
+ * The Sun's day at a place: `utcOffset` in minutes east of UTC picks the local calendar day containing `ms`, and `undefined` the solar day (one solar midnight to the next).
  * A row at the horizon (between -1 and 0 degrees) is lowered by the dip of the horizon for an observer `heightM` metres up.
  */
 export function sunDay(ms: number, observer: Observer, utcOffset: number | undefined, rows: ReadonlyArray<readonly [number, string, string]>): SunDay {

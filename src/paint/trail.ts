@@ -46,9 +46,9 @@ export const paintMinute = (ms: number): number => Math.round(ms / TICK) & 0xfff
 /**
  * Where a craft is on a body's surface. `eclipticKm` is from the body's centre, ecliptic J2000, the same axes `/orbiters` uses.
  *
- * @param body - The body the craft goes round.
- * @param eclipticKm - The place, in kilometres from the body's centre.
- * @param ms - The instant, so the body has turned under the craft.
+ * @param body - The body the craft orbits.
+ * @param eclipticKm - The position, in kilometres from the body's centre.
+ * @param ms - The instant, which sets how far the body has turned under the craft.
  * @returns Longitude, latitude and height.
  *
  * @example
@@ -210,7 +210,7 @@ export interface PaintTrail {
 }
 
 /**
- * The trail buffer. One for a view. `set` with another craft clears what was painted.
+ * The trail buffer, one per view. Calling `set` with another craft clears what was painted.
  *
  * @example
  * ```ts

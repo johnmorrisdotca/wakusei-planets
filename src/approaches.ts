@@ -286,7 +286,7 @@ export function approachDiameterKm(approach: Pick<Approach, "diameterKm" | "size
 /**
  * The approaches that pass a filter, oldest first: by date, distance, size, object or prediction.
  *
- * @param filter - What must hold.
+ * @param filter - The conditions an approach must meet.
  * @returns The approaches.
  *
  * @example
@@ -318,10 +318,10 @@ export function approachesWhere(filter: ApproachFilter): Approach[] {
 }
 
 /**
- * The closest approaches, nearest first, among those a filter lets through (all of them with no filter).
+ * The closest approaches, nearest first, among those that pass a filter (all of them with no filter).
  *
  * @param count - How many.
- * @param filter - What must hold; the default is everything in the table.
+ * @param filter - The conditions to meet; by default, everything in the table.
  * @returns At most `count` approaches, in order of distance.
  *
  * @example
@@ -342,8 +342,8 @@ export function nearestApproaches(count: number, filter: ApproachFilter = {}): A
  * The next approach of a named object after a moment (that moment excluded).
  *
  * @param object - A number, a designation or a name ("Apophis", 99942, "2024 YR4").
- * @param after - A `Date` or milliseconds since 1970 (UTC): the module reads no clock, so "now" is yours to give.
- * @returns The approach, or `undefined` when the table holds none after it.
+ * @param after - A `Date` or milliseconds since 1970 (UTC): the module does not read the clock, so you supply "now".
+ * @returns The approach, or `undefined` when the table has none after it.
  *
  * @example
  * ```ts

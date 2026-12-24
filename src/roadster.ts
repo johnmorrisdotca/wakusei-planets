@@ -376,7 +376,7 @@ export type RoadsterBody = "earth" | "mars";
 export interface RoadsterApproach {
   /** The moment, in milliseconds since 1970 (UTC). */
   date: number;
-  /** The distance between the car and the planet's centre, in kilometres, with no allowance for the light's travel. */
+  /** The distance between the car and the planet's centre, in kilometres, with no light-time correction. */
   distanceKm: number;
 }
 
@@ -388,8 +388,8 @@ function distanceTo(id: RoadsterBody, ms: number): number {
 }
 
 /**
- * Every closest approach of the car to the Earth or to Mars inside the span of the path, in date order: a least value of the distance between the centres that is under one astronomical unit (found by scanning every two days and then narrowing each minimum to about a second).
- * The car's launch, before the span, and the end of the span are not counted. The answer is the same every time, so it is worked out once and kept.
+ * Every closest approach of the car to the Earth or to Mars inside the span of the path, in date order: a minimum of the distance between the centres that is under one astronomical unit (found by scanning every two days and then narrowing each minimum to about a second).
+ * The car's launch, before the span, and the end of the span are not counted. The result never changes, so it is calculated once and cached.
  *
  * @param body - `"earth"` or `"mars"`.
  * @returns The approaches.
@@ -536,8 +536,8 @@ function neighbours(list: readonly RoadsterApproach[], ms: number): RoadsterNeig
 }
 
 /**
- * The car's numbers at a moment: its distance from the Sun, the Earth and Mars in kilometres, miles and astronomical units with the light time, its speed relative to each, the days since launch, the orbits of the Sun made, the period of its orbit now,
- * and the closest approaches to the Earth and Mars before and after the moment inside the span. The Earth and Mars come from the package's own positions (`heliocentric`), with no allowance for the light's travel.
+ * The car's figures at a moment: its distance from the Sun, the Earth and Mars in kilometres, miles and astronomical units with the light time, its speed relative to each, the days since launch, the orbits of the Sun made, the period of its orbit now,
+ * and the closest approaches to the Earth and Mars before and after the moment inside the span. The Earth and Mars come from the package's own positions (`heliocentric`), with no light-time correction.
  * A moment outside `ROADSTER.record` throws a `RangeError`.
  *
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -644,8 +644,8 @@ function sunExtremes(): RoadsterEvent[] {
 }
 
 /**
- * Every moment of the car's story the table can find, in date order, each with a name in English, Japanese and French: the launch, each closest approach to the Earth and to Mars, and each perihelion and aphelion passage inside the span.
- * A page can list them and jump to any one. The answer is the same every time, so it is worked out once and kept.
+ * Every moment of the car's story that can be found in the table, in date order, each with a name in English, Japanese and French: the launch, each closest approach to the Earth and to Mars, and each perihelion and aphelion passage inside the span.
+ * A page can list them and jump to any one. The result never changes, so it is calculated once and cached.
  *
  * @returns The events.
  *
@@ -715,7 +715,7 @@ export function roadsterSeries(from: When, to: When, stepMs: number): RoadsterSe
   if (!Number.isFinite(stepMs) || !(stepMs > 0)) throw new RangeError(`stepMs must be a positive number of milliseconds, got ${String(stepMs)}`);
   if (end < start) throw new RangeError("to must not be before from");
   const count = Math.floor((end - start) / stepMs) + 1;
-  if (count > MAX_SERIES) throw new RangeError(`${count} moments is more than the ${MAX_SERIES} a series holds: use a larger step`);
+  if (count > MAX_SERIES) throw new RangeError(`${count} moments is more than a series can hold (${MAX_SERIES}): use a larger step`);
   const series: RoadsterSeries = { times: [], sunKm: [], earthKm: [], marsKm: [], speed: [] };
   for (let i = 0; i < count; i += 1) {
     const ms = start + i * stepMs;

@@ -47,7 +47,7 @@ export interface SkySeasons {
 }
 
 /**
- * The equinoxes and solstices of a calendar year (UTC), found by astronomy-engine. The year is an integer; anything else throws a `RangeError` naming it. The times are good to about a minute against the USNO table
+ * The equinoxes and solstices of a calendar year (UTC), computed by astronomy-engine. The year is an integer; anything else throws a `RangeError` naming it. The times are accurate to about a minute against the USNO table
  * for 1900 to 2050 (the accuracy guide has the measured figures); the moments are UT, as a `Date` counts them.
  *
  * @param year - A calendar year, an integer (UTC).
@@ -134,7 +134,7 @@ export interface MoonPhaseEvent {
  *
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
- * @returns The phases in time order; empty when the interval holds none.
+ * @returns The phases in time order; empty when the interval contains none.
  * @experimental
  * @example
  * ```ts
@@ -156,7 +156,7 @@ export function moonPhases(from: When, to: When): MoonPhaseEvent[] {
 }
 
 /**
- * The next time the Moon is in `phase` at or after `from`, as a `Date`, or `null` when it does not happen within `within.days` (35 days when not given, which always holds one of each phase).
+ * The next time the Moon is in `phase` at or after `from`, as a `Date`, or `null` when it does not happen within `within.days` (35 days when not given, which always includes one of each phase).
  * Uses the same model and endpoint rules as `moonPhases`.
  *
  * @param from - Where to start looking, included.
@@ -258,8 +258,8 @@ export function moonLunation(when: When): number {
 }
 
 /**
- * The name of the Moon's look at `when`. English is one of the eight looks (`"new moon"`, `"waxing crescent"`, `"first quarter"`, `"waxing gibbous"`, `"full moon"`, `"waning gibbous"`, `"last quarter"`, `"waning crescent"`).
- * Japanese uses a name from the National Astronomical Observatory where available and a description for the other looks. French uses the eight usual names (`"nouvelle lune"`, `"premier croissant"`, `"premier quartier"`, `"gibbeuse croissante"`, `"pleine lune"`, `"gibbeuse décroissante"`, `"dernier quartier"`, `"dernier croissant"`). `"en"`, `"ja"` and `"fr"` are the only languages.
+ * The name of the Moon's phase at `when`. In English it is one of eight names (`"new moon"`, `"waxing crescent"`, `"first quarter"`, `"waxing gibbous"`, `"full moon"`, `"waning gibbous"`, `"last quarter"`, `"waning crescent"`).
+ * Japanese uses a name from the National Astronomical Observatory where available and a description for the other phases. French uses the eight usual names (`"nouvelle lune"`, `"premier croissant"`, `"premier quartier"`, `"gibbeuse croissante"`, `"pleine lune"`, `"gibbeuse décroissante"`, `"dernier quartier"`, `"dernier croissant"`). `"en"`, `"ja"` and `"fr"` are the only supported languages.
  *
  * @param when - The moment, a `Date` or milliseconds.
  * @param lang - `"en"`, `"ja"` or `"fr"`.
@@ -319,7 +319,7 @@ const LUNAR_ORIENTATION = [
 ] as const;
 
 /**
- * A north-up lunar pose and the readings for a Moon card. Provide an Earth observer for topocentric range, pose, phase and local alt-az; otherwise the view is from Earth's centre.
+ * A north-up lunar pose and the values for a Moon card. Provide an Earth observer for topocentric range, pose, phase and local alt-az; otherwise the view is from Earth's centre.
  * Uses astronomy-engine with IAU lunar pole and meridian terms in terrestrial time. Magnitude is outside the atmosphere, without eclipse darkening. Use `equatorialJ2000` with a constellation boundary lookup.
  * @param when - A UTC Date or milliseconds since 1970.
  * @param options - The observer for a topocentric view, if needed.
@@ -419,11 +419,11 @@ export interface SkyEclipse {
 }
 
 /**
- * Every solar and lunar eclipse whose greatest moment falls from `from` (included) to `to` (not included), in time order. A solar eclipse is listed if it is seen anywhere on Earth. An end before the start throws a `RangeError`.
+ * Every solar and lunar eclipse whose greatest moment falls from `from` (included) to `to` (not included), in time order. A solar eclipse is listed if it is visible anywhere on Earth. An end before the start throws a `RangeError`.
  *
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
- * @returns The eclipses in time order; empty when the interval holds none.
+ * @returns The eclipses in time order; empty when the interval contains none.
  * @experimental
  * @example
  * ```ts
@@ -522,7 +522,7 @@ export interface SkyHorizonOptions {
  * The Sun and the Moon rise when their upper limb touches a horizon lowered by 34 arc-minutes of refraction, the planets when their centre does; the height of the observer lowers it further.
  *
  * @param body - A body of this package: the Sun, the Moon or a planet (`"mars"`).
- * @param from - Where to start looking, included (an event within a quarter of a second before it counts as at it: the search settles to about 0.1 s).
+ * @param from - Where to start looking, included (an event within a quarter of a second before it counts as at it: the search converges to about 0.1 s).
  * @param options - The observer, and how far to look.
  * @returns The moment, or `null` when there is none inside the window.
  * @experimental
@@ -659,11 +659,11 @@ export interface LunarApsis {
 }
 
 /**
- * Every perigee and apogee of the Moon from `from` (included; the search settles to about 0.1 s, so one within a quarter of a second before it counts) to `to` (not included), in time order. An end before the start throws a `RangeError`.
+ * Every perigee and apogee of the Moon from `from` (included; the search converges to about 0.1 s, so one within a quarter of a second before it counts) to `to` (not included), in time order. An end before the start throws a `RangeError`.
  *
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
- * @returns The apsides in time order; empty when the interval holds none.
+ * @returns The apsides in time order; empty when the interval contains none.
  * @experimental
  * @example
  * ```ts
@@ -699,11 +699,11 @@ export interface LunarNode {
 }
 
 /**
- * Every time the Moon's centre crosses the ecliptic plane from `from` (included; the search settles to about 0.1 s, so one within a quarter of a second before it counts) to `to` (not included), in time order. An end before the start throws a `RangeError`.
+ * Every time the Moon's centre crosses the ecliptic plane from `from` (included; the search converges to about 0.1 s, so one within a quarter of a second before it counts) to `to` (not included), in time order. An end before the start throws a `RangeError`.
  *
  * @param from - The start of the interval, included.
  * @param to - The end of the interval, not included.
- * @returns The crossings in time order; empty when the interval holds none.
+ * @returns The crossings in time order; empty when the interval contains none.
  * @experimental
  * @example
  * ```ts
@@ -1031,9 +1031,9 @@ function calendarDay(timeZone: string, at: number): [number, number] {
 }
 
 /**
- * The rise, meridian crossing and set of a body over one calendar day of a time zone, for an observer. `date` is any moment of the day wanted (a `Date` or milliseconds); the day is the one in `timeZone` that holds it, from local midnight to the next, so a day
- * when the clocks change is 23 or 25 hours long. `timeZone` is required: a missing, empty or unknown name throws a `RangeError` naming it. The horizon is `nextRise`'s. An event is `null` when it does not happen inside the day (the Moon has no rise on one day in about 29), and
- * `horizon` tells a body that is up all day (`"above"`, the Sun at a pole in midsummer) or down all day (`"below"`) from one that crosses the horizon.
+ * The rise, meridian crossing and set of a body over one calendar day of a time zone, for an observer. `date` is any moment of the day wanted (a `Date` or milliseconds); the day is the one in `timeZone` that contains it, from local midnight to the next, so a day
+ * when the clocks change is 23 or 25 hours long. `timeZone` is required: a missing, empty or unknown name throws a `RangeError` naming it. The horizon is the same as for `nextRise`. An event is `null` when it does not happen inside the day (the Moon has no rise on one day in about 29), and
+ * `horizon` distinguishes a body that is up all day (`"above"`, the Sun at a pole in midsummer) or down all day (`"below"`) from one that crosses the horizon.
  *
  * @param body - A body of this package: the Sun, the Moon or a planet.
  * @param date - Any moment inside the day wanted.
@@ -1138,12 +1138,12 @@ function bestIn(transit: number | null, start: number, end: number, altitude: (w
 }
 
 /**
- * The best moment of one calendar day to look for a body: when it is highest while its centre is above the horizon and the Sun's centre is at least 6 degrees below it (the end of civil twilight). That is the body's transit when the transit falls in such a stretch, and otherwise the end of the stretch nearer the transit. `null` when the body is never up in a dark sky that day, which includes a midnight sun. The Sun throws a `RangeError`: this is for a body you look for against a dark sky.
+ * The best moment of one calendar day to look for a body: when it is highest while its centre is above the horizon and the Sun's centre is at least 6 degrees below it (the end of civil twilight). That is the body's transit when the transit falls in such a period, and otherwise the end of the period nearer the transit. `null` when the body is never up in a dark sky that day, which includes a midnight sun. The Sun throws a `RangeError`: this is for a body you look for against a dark sky.
  *
  * @param body - The Moon or a planet (`"mars"`). Not the Sun.
  * @param date - Any moment inside the day wanted.
  * @param options - The observer and the IANA time zone, as for `riseSetTimes`.
- * @returns The moment, or `null` when there is no dark stretch with the body up.
+ * @returns The moment, or `null` when there is no dark period with the body up.
  * @experimental
  * @example
  * ```ts
@@ -1220,9 +1220,9 @@ function offsetFrom(body: Body, target: number, at: FlexibleDateTime): number {
 
 /**
  * The next time a body is in conjunction with the Sun, opposite it or at quadrature, by ecliptic longitude as seen from the Earth (the longitudes of the body and the Sun differ by 0, 180 or 90 or 270 degrees, the apparent ones, as the Astronomical Almanac and Horizons give them), at or after `from` (an event within a quarter of a second before it counts as at it), or `null` when none falls inside `within.days`
- * (850 days when not given, enough for the slowest planet's cycle). It is the longitude alignment, which is why it is named so: it is not the closest approach of two bodies in the sky (`/nearest`). A planet at opposition is on the meridian at midnight, and its time is not quite
- * that of its closest approach to the Earth or its brightest moment.
- * Mercury and Venus have conjunctions only (inferior and superior, told apart by `inferior`); asking either for an opposition or a quadrature, or asking for the Sun, throws a `RangeError`, since they never happen. For the Moon, a conjunction is the new Moon, an opposition the full Moon and a quadrature a first or last quarter.
+ * (850 days when not given, enough for the slowest planet's cycle). It is an alignment in longitude, hence the name: it is not the closest approach of two bodies in the sky (`/nearest`). A planet at opposition is on the meridian at midnight, and its time does not exactly
+ * match its closest approach to the Earth or its brightest moment.
+ * Mercury and Venus have conjunctions only (inferior and superior, distinguished by `inferior`); asking either for an opposition or a quadrature, or asking for the Sun, throws a `RangeError`, since they never happen. For the Moon, a conjunction is the new Moon, an opposition the full Moon and a quadrature a first or last quarter.
  *
  * @param body - A body of this package except the Sun.
  * @param from - Where to start looking, included.
@@ -1295,7 +1295,7 @@ export interface PeakMagnitude {
 
 /**
  * The next time Venus is at its brightest as seen from the Earth, after `from`: the moment and its magnitude. Only Venus is supported, because astronomy-engine supports only Venus: Mercury's brightest moment is at superior conjunction, when it cannot be seen, and any other body throws a `RangeError`
- * that says where to look. The other planets are brightest very near their opposition (`nextAlignment`), and the Moon near the full Moon (`nextMoonPhase`); their magnitudes at any moment are in `skyBody()`.
+ * that says where to look instead. The other planets are brightest very near their opposition (`nextAlignment`), and the Moon near the full Moon (`nextMoonPhase`); their magnitudes at any moment are in `skyBody()`.
  *
  * @param body - `"venus"`.
  * @param from - Where to start looking.

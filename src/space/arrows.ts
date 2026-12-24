@@ -26,7 +26,7 @@ export const ARROWS_PER_ORBIT = 2;
 export const MAX_ARROWS_PER_ORBIT = 4;
 
 /**
- * Reads the number of arrowheads a page asks for (the attribute `arrows` or the property): a whole number from 0 (none) to `MAX_ARROWS_PER_ORBIT`; more is four, less is none, and anything that is not a number is
+ * Reads the number of arrowheads a page asks for (the attribute `arrows` or the property): a whole number from 0 (none) to `MAX_ARROWS_PER_ORBIT`; a larger number gives four, a negative one none, and anything that is not a number is
  * the default, `ARROWS_PER_ORBIT`.
  *
  * @param value - A number, the text of an attribute, or nothing.
@@ -62,9 +62,9 @@ export interface OrbitArrow {
 }
 
 /**
- * Where the arrowheads go on an orbit line, and which way each points. The line is the points of `planetOrbit` as the view places them: they run from where the body is now once round in the order the body
- * goes, so the direction of each arrow is the line's own direction there, from the point before to the point after. The arrows are spread evenly round the line and stay clear of the body, which is at its first point.
- * They show the real way the body travels, which is the same whichever way the clock runs.
+ * Where the arrowheads go on an orbit line, and which way each points. The line is the points of `planetOrbit` as the view places them: they run from the body's current position once around, in its direction of travel,
+ * so the direction of each arrow is the line's own direction there, from the point before to the point after. The arrows are spread evenly around the line and stay clear of the body, which is at its first point.
+ * They show the direction the body really travels, which is the same whichever way the clock runs.
  *
  * @param line - The orbit line, `count + 1` points whose last is near the first.
  * @param arrows - How many arrowheads (`ARROWS_PER_ORBIT`, two, by default; at most `MAX_ARROWS_PER_ORBIT`).
@@ -95,8 +95,8 @@ export function arrowSites(line: readonly (readonly [number, number, number])[],
 }
 
 /**
- * The three points of a small arrowhead that is `size` long in the picture: its tip at `position`, and the ends of its two wings, laid in the plane of the picture so it points the way `direction` goes on the screen.
- * A direction straight into or out of the picture has no way on the screen and gives none.
+ * The three points of a small arrowhead that is `size` long in the picture: its tip at `position`, and the ends of its two wings, laid in the plane of the picture so it points the way `direction` runs on the screen.
+ * A direction straight into or out of the picture has no direction on the screen and gives no arrowhead.
  *
  * @param position - The tip, in the scene's units.
  * @param direction - The way it points in the scene.
@@ -129,8 +129,8 @@ export function chevron(position: Vec3, direction: Vec3, right: Vec3, up: Vec3, 
 }
 
 /**
- * The curved arrow of the help mode: points on a circle round the axis a body spins about, turning the way it turns (by the right-hand rule about `axis`), as `segments + 1` points from its tail to its head, and the
- * two ends of the head's wings. The circle has radius `radius` and sits `lift` along the axis from `centre`; the arc covers 250 degrees, ending where it started 250 degrees on.
+ * The curved arrow of the help mode: points on a circle around the axis a body spins about, turning the way it turns (by the right-hand rule about `axis`), as `segments + 1` points from its tail to its head, and the
+ * two ends of the head's wings. The circle has radius `radius` and sits `lift` along the axis from `centre`; the arc covers 250 degrees from where it starts.
  *
  * @param centre - The body's centre.
  * @param axis - The unit axis it spins about (the right-hand rule: the fingers curl the way it turns).
@@ -180,7 +180,7 @@ export function spinArrow(centre: Vec3, axis: Vec3, radius: number, lift: number
 export type HelpPlace = "pole" | "across";
 
 /**
- * Which place a page asked for (the attribute `help-place`). `across` is the wide arrow across the body. Anything else, including nothing, is `pole`.
+ * Which placement a page asked for (the attribute `help-place`). `across` is the wide arrow across the body. Anything else, including nothing, is `pole`.
  *
  * @param value - The attribute's text, or the property.
  * @returns `pole` or `across`.
@@ -197,8 +197,8 @@ export function readHelpPlace(value: string | null | undefined): HelpPlace {
 }
 
 /**
- * The help mode's spin arrow in one of its two places. `pole` (the default) is a small circle just outside the surface, centred on the north-pole line. `across` is the wide circle a little off the centre, the way the arrow was drawn
- * before. Either way the arrow turns by the right-hand rule about `axis`, so a body that spins backwards still shows that.
+ * The help mode's spin arrow in one of its two positions. `pole` (the default) is a small circle just outside the surface, centred on the north-pole line. `across` is the wide circle a little off the centre, as the arrow used to
+ * be drawn. Either way the arrow turns by the right-hand rule about `axis`, so a body that spins backwards still shows that.
  *
  * @param centre - The body's centre.
  * @param axis - The unit axis it spins about.

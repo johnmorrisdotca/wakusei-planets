@@ -42,8 +42,8 @@ export type PlaceOnBodyMark = EarthPlaceMark & { body: string };
 export const BODY_PLACES_KEPT = 5000;
 
 /**
- * Read the text of the `body-places` attribute (a JSON array) as the list the view draws. Each entry needs a `body` (lower case letters, digits and hyphens, not `earth`) and what an `earth-places` entry needs: they are grouped by body and each group
- * is read by chikyu-earth's own reader, so a longitude from -180 to 180, a latitude from -90 to 90, a label of 80 letters at most, `here` or `favourite` and a safe colour mean the same here. An entry that fails is left out; a text that is not a list is no list.
+ * Read the text of the `body-places` attribute (a JSON array) as the list the view draws. Each entry needs a `body` (lower case letters, digits and hyphens, not `earth`) plus the fields an `earth-places` entry needs: they are grouped by body and each group
+ * is read by chikyu-earth's own reader, so a longitude from -180 to 180, a latitude from -90 to 90, a label of 80 letters at most, `here` or `favourite` and a safe colour apply here too. An entry that fails is left out; text that is not a list gives no places.
  *
  * @param value - The attribute's text, or null.
  * @param read - chikyu-earth's `readPlaces`: the text of one body's list to the places to draw.
@@ -92,7 +92,7 @@ export interface BodySurface {
   sun: Vec3 | null;
 }
 
-/** The body's shape as the places lie on it: its three axes where it has them, else its flattening, as the marks of `places` do. */
+/** The body's shape, for positioning places on it: its three axes where it has them, else its flattening, as the marks of `places` do. */
 export function bodyScale(id: string): Vec3 | undefined {
   const facts = (BODIES as Readonly<Record<string, (typeof BODIES)[BodyId] | undefined>>)[id];
   if (facts === undefined) return undefined;
@@ -113,15 +113,15 @@ export interface BodyLayoutOptions {
 }
 
 /**
- * Lay the places of every body in sight in one go: for each body of `surfaces` with places in the list, big enough on the screen (`EARTH_PLACES_FROM_PX` CSS pixels of radius) and not covered, chikyu-earth's layout on that body's picture, names keeping
- * clear of each other across bodies. The markers of `here` places come first, then the rest in the order given, and only the first `marks` stand up; the rest are counted in `omitted`.
+ * Lay out the places of every body in sight at once: for each body of `surfaces` with places in the list, big enough on the screen (`EARTH_PLACES_FROM_PX` CSS pixels of radius) and not covered, chikyu-earth's layout on that body's picture, names keeping
+ * clear of each other across bodies. The markers of `here` places come first, then the rest in the order given, and only the first `marks` are drawn; the rest are counted in `omitted`.
  *
  * @param places - The places, as `readBodyPlaces` makes them.
  * @param surfaces - The bodies as the last draw left them.
  * @param using - chikyu-earth's reading and layout.
  * @param look - `beam`, `pin` or `ring`.
  * @param options - The width of a name, the boxes in use and which bodies are covered.
- * @returns The places the shapes index, the layout of all of them, and how many were left out for the limit.
+ * @returns The places that the shapes refer to by index, the layout of all of them, and how many were left out for the limit.
  */
 export function layBodyPlaces(places: readonly PlaceOnBody[], surfaces: readonly BodySurface[], using: EarthPlacesLayout, look: EarthPlaceLook, options: BodyLayoutOptions): { places: PlaceOnBody[]; layout: EarthPlaceLayout; omitted: number } {
   const merged: PlaceOnBody[] = [];
