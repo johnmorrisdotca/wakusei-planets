@@ -30,7 +30,7 @@ const BASIS: Partial<Record<BodyId, ShapeBasis>> = {
 };
 
 /**
- * How the picture of a body rests on measurement, or `undefined` for a body drawn from its facts alone (a sphere or an ellipsoid).
+ * What measurements the picture of a body is based on, or `undefined` for a body drawn from its facts alone (a sphere or an ellipsoid).
  *
  * @param id - The body.
  * @returns The basis, or `undefined` for a body drawn from its facts alone.
@@ -47,7 +47,7 @@ export function shapeBasis(id: BodyId): ShapeBasis | undefined {
 }
 
 /**
- * The line a card says about how the body is drawn: for a moon drawn with its measured shape, "shape measured; colour from its measured brightness" when it has no map, and "shape and surface measured by spacecraft" when it has one.
+ * The line a card shows about how the body is drawn: for a moon drawn with its measured shape, "shape measured; colour from its measured brightness" when it has no map, and "shape and surface measured by spacecraft" when it has one.
  * An empty string for any other body.
  *
  * @param id - The body.

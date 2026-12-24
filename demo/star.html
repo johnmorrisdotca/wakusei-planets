@@ -22,7 +22,7 @@
 
       <div class="fam-panels">
         <div class="fam-panel controls">
-          <div class="fam-row" data-help-en="Pick a star. Each is drawn from a few numbers: its temperature, its size, its class, how it turns." data-help-ja="星を選びます。どの星も、温度・大きさ・階級・自転などの数字から描いています。">
+          <div class="fam-row" data-help-en="Pick a star. Each is drawn from a few numbers: temperature, size, class and rotation." data-help-ja="星を選びます。どの星も、温度・大きさ・階級・自転などの数字から描いています。">
             <span class="fam-label" data-say="st_star">Star</span>
             <div class="group fam-seg" id="presets" role="group" aria-label="Star" data-say-label="st_star" data-testid="presets"></div>
           </div>
@@ -52,12 +52,12 @@
 
       <section class="fam-panel bodies" aria-labelledby="numbers-h">
         <h2 id="numbers-h" data-say="st_numbers">The numbers</h2>
-        <p class="fam-fine" data-say="st_numbers_text">Change a number and the star changes. Nothing else is used to draw it.</p>
+        <p class="fam-fine" data-say="st_numbers_text">Change a number and the star changes. These numbers are all that is used to draw it.</p>
         <div class="fam-row numbers" id="numbers">
           <label class="field"><span data-say="st_temperature">Temperature (K)</span><input id="n-temperature" class="fam-field" type="number" min="1000" max="200000" step="100" /></label>
           <label class="field"><span data-say="st_radius">Radius (Sun = 1)</span><input id="n-radius" class="fam-field" type="number" min="0.0001" max="5000" step="any" /></label>
           <label class="field"><span data-say="st_class">Class</span><select id="n-class" class="fam-field"></select></label>
-          <label class="field"><span data-say="st_rotation">Turn once in (days)</span><input id="n-rotation" class="fam-field" type="number" step="any" /></label>
+          <label class="field"><span data-say="st_rotation">Rotation period (days)</span><input id="n-rotation" class="fam-field" type="number" step="any" /></label>
           <label class="field"><span data-say="st_oblateness">Flattening (0 to 0.4)</span><input id="n-oblateness" class="fam-field" type="number" min="0" max="0.4" step="0.01" /></label>
           <label class="field"><span data-say="st_activity">Spots (0 to 1)</span><input id="n-activity" class="fam-field" type="number" min="0" max="1" step="0.05" /></label>
         </div>
@@ -66,7 +66,7 @@
 
       <section class="fam-panel bodies" aria-labelledby="parts-h">
         <h2 id="parts-h" data-say="st_parts">What is measured and what is drawn</h2>
-        <p class="fam-fine" id="parts-text" data-say="st_parts_text">Drawn from its numbers, not a photo. Each part below says how well it is known.</p>
+        <p class="fam-fine" id="parts-text" data-say="st_parts_text">It is drawn from its numbers, not from a photo. Each part below says how well it is known.</p>
         <ul class="parts" id="parts" data-testid="parts"></ul>
       </section>
 
@@ -80,7 +80,7 @@
         </div>
       </section>
 
-      <p class="fam-fine credits"><span data-say="st_credits">The numbers are the best published values; the picture is drawn from them with no photographs. Temperature gives the colour, radius the size, the luminosity class the grain of the surface. Cells, spots and glow are illustrative.</span></p>
+      <p class="fam-fine credits"><span data-say="st_credits">The numbers are the best published values; the picture is drawn from them with no photographs. Temperature sets the colour, radius the size, and luminosity class the surface grain. Cells, spots and glow are illustrative.</span></p>
 
       <!--family:unreviewed-->
       <!--frame:credits-->

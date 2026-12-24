@@ -10,7 +10,7 @@ repository-code: "https://github.com/johnmorrisdotca/wakusei-planets"
 repository-artifact: "https://www.npmjs.com/package/@johnmorrisdotca/wakusei-planets"
 url: "https://johnmorrisdotca.github.io/wakusei-planets/"
 license: MIT
-abstract: "The Sun, the planets and their moons for the web: each as a line drawing, a shaded drawing or a painted surface map, with real sizes, axial tilt and rotation, and positions checked against JPL Horizons. Every source is credited in NOTICE.md."
+abstract: "The Sun, the planets and their moons for the web: as line drawings, shaded drawings or painted surface maps, with real sizes, axial tilt and rotation, and positions checked against JPL Horizons. Every source is credited in NOTICE.md."
 keywords:
   - planets
   - planet

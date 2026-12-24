@@ -49,7 +49,7 @@ export const SKY_RANGE = { from: Date.UTC(1750, 0, 1), to: Date.UTC(2250, 0, 1) 
 /** The moment in milliseconds, held to {@link SKY_RANGE}. */
 function inRange(when: Date | number): number {
   const ms = moment(when);
-  if (ms < SKY_RANGE.from || ms >= SKY_RANGE.to) throw new RangeError("the sky is worked out for the years 1750 to 2250 only (from 1750-01-01 to 2250-01-01 UTC), the years the planet series is held to");
+  if (ms < SKY_RANGE.from || ms >= SKY_RANGE.to) throw new RangeError("the sky is calculated only for the years 1750 to 2250 (from 1750-01-01 to 2250-01-01 UTC), the range the planet series is limited to");
   return ms;
 }
 
@@ -422,7 +422,7 @@ export function planetMotion(id: SkyPlanetId, when: Date | number): PlanetMotion
 }
 
 /**
- * Planetary stations in UTC order, from the included start to the excluded end. Dates use the `SKY_RANGE`.
+ * Planetary stations in UTC order, from the included start to the excluded end. Dates are limited to `SKY_RANGE`.
  * @param id - The planet as seen from Earth.
  * @param from - Included UTC Date or milliseconds since 1970.
  * @param to - Excluded UTC Date or milliseconds since 1970.
@@ -466,14 +466,14 @@ export function planetStations(id: SkyPlanetId, from: Date | number, to: Date | 
 
 /**
  * Where the Sun, the Moon and the planets (and Pluto) are in the sky at a moment: right ascension and declination of date and of J2000, distance, apparent magnitude, angular diameter, phase and elongation from the Sun,
- * and, when a place is given, azimuth and altitude (the Moon's parallax in). Pure: the moment is passed in, nothing reads a clock. The list is plain data in the order `SKY_BODY_IDS`: a star chart takes it as data the page
- * passes in, it does not import this package. Rise, set and transit are in `/suncalc`.
+ * and, when a place is given, azimuth and altitude (including the Moon's parallax). A pure function: the moment is passed in and no clock is read. The list is plain data in the order `SKY_BODY_IDS`: a star chart takes it as data that the page
+ * passes in, and does not import this package. Rise, set and transit are in `/suncalc`.
  *
- * Every body has `accurate`: true where the figures hold to the accuracy below; Pluto outside the years its table is fitted for (1800 to 2199) is returned with `accurate: false`, because its place there is from an approximate orbit that can be wrong by degrees.
+ * Every body has `accurate`: true where the figures meet the accuracy below; Pluto outside the years its table is fitted for (1800 to 2199) is returned with `accurate: false`, because its position there is from an approximate orbit that can be wrong by degrees.
  *
- * Accuracy, as the tests prove it, CHECKED against JPL Horizons on three dates, 2024-03-20, 2026-06-21 and 2030-12-01 (2024 to 2030 only), and two places; the series are held to it for the years 1750 to 2250 by the package's own checks, and a moment outside those years throws a `RangeError` ({@link SKY_RANGE}). Within them: the Sun, the planets and Pluto are within 0.1 arcminute in right ascension and declination, of date and of J2000;
- * the Moon within 0.02 arcminute of date and 0.015 of J2000; the distance-derived diameters within 0.1 per cent; the illuminated fraction within 0.02 per cent points and the elongation within 0.02 degrees; azimuth and altitude within
- * 0.1 arcminute, the Moon's parallax in. Magnitudes: within 0.02 for the Sun, Mercury, Venus, Jupiter and Saturn, 0.03 for Uranus and Neptune, 0.06 for the Moon, 0.1 for Mars (its surface markings are not modelled) and 0.5 for Pluto
+ * Accuracy, as the tests prove it, CHECKED against JPL Horizons on three dates, 2024-03-20, 2026-06-21 and 2030-12-01 (2024 to 2030 only), and two places; the package's own checks hold the series to it for the years 1750 to 2250, and a moment outside those years throws a `RangeError` ({@link SKY_RANGE}). Within those years: the Sun, the planets and Pluto are within 0.1 arcminute in right ascension and declination, of date and of J2000;
+ * the Moon within 0.02 arcminute of date and 0.015 of J2000; the distance-derived diameters within 0.1 per cent; the illuminated fraction within 0.02 percentage points and the elongation within 0.02 degrees; azimuth and altitude within
+ * 0.1 arcminute, including the Moon's parallax. Magnitudes: within 0.02 for the Sun, Mercury, Venus, Jupiter and Saturn, 0.03 for Uranus and Neptune, 0.06 for the Moon, 0.1 for Mars (its surface markings are not modelled) and 0.5 for Pluto
  * (a fixed absolute magnitude, no more). Angles are degrees, distances astronomical units, sizes arcseconds.
  *
  * @param when - The moment: a `Date` or milliseconds since 1970 (UTC).

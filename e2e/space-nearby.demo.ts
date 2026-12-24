@@ -16,7 +16,7 @@ test("nearby has the right units, highlights the pair and follows a different bo
   await panel.scrollIntoViewIfNeeded();
   await expect(panel.locator("#nearby-target")).toHaveText("Near Earth");
   await expect(panel.getByRole("button", { name: "Angle in Earth's sky" })).toBeDisabled();
-  await expect(panel.locator("#nearby-note")).toContainText("Sky angles are measured from Earth. Distances at ");
+  await expect(panel.locator("#nearby-note")).toContainText("Sky angles are measured from Earth. Distances are for ");
   await expect(panel.locator("#nearby-note")).not.toContainText("..");
   const moon = panel.locator("#nearby-results button").first();
   await expect(moon).toContainText(/Moon.*km/);

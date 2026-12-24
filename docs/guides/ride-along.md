@@ -2,10 +2,10 @@
 title: Riding along
 section: how-to
 order: 17
-description: Put the camera on a moving point, a moon, a planet or anything of your own, and look at the body it goes round, straight down or at the horizon, for any body by its radius.
+description: Attach the camera to a moving point (a moon, a planet or your own) and look at the body it orbits, straight down or toward the horizon, for a body of any radius.
 ---
 
-`space.ride(target, options)` on `<wakusei-space>` puts the camera at a moving point at its real place for the moment shown, and looks at the body it goes round. The pure maths of where the camera looks is `ridePose`, in `@johnmorrisdotca/wakusei-planets/space`, so a page or a test can ask the same question.
+`space.ride(target, options)` on `<wakusei-space>` puts the camera at a moving point, at its real position for the time shown, looking at the body it orbits. The camera calculation is the pure function `ridePose` in `@johnmorrisdotca/wakusei-planets/space`, so a page or test can use it too.
 
 ```ts no-run
 import "@johnmorrisdotca/wakusei-planets/space/element";
@@ -17,19 +17,27 @@ space.ride({ at: (ms) => ({ position: [6778, 0, 0], velocity: [0, 7.66, 0] }) },
 space.ride(null);
 ```
 
-A ride goes on with the clock: at `speed="0"` the camera holds still at the moment shown, so the demo starts the clock (Play) when a ride is chosen, and its date box follows it through `wakusei-timechange` (see [Moons and time](moons-and-time.md)).
+A ride follows the clock. At `speed="0"` the camera stays still, so the demo starts the clock (Play) when you choose a ride, and its date box follows along through `wakusei-timechange` (see [Moons and time](moons-and-time.md)).
 
-## What can be ridden
+## What you can ride
 
-- **A body of the view** (`"moon"`, `"sun"`, `"mars"`, ...): it goes round the Earth. The camera is at its place in the view's scale and looks at the Earth.
-- **A moon** (`"io"`, `"titan"`, `"phobos"`, ...): it goes round its planet. The camera is at the moon's real place from its planet, in the planet's radii, and looks at the planet.
-- **A point of your own**: `{ at(ms) }` returns `{ position, velocity }` in kilometres and kilometres a second from the centre of the body it goes round, in J2000 equatorial axes (x to the vernal equinox, y north), or `null` when it cannot be placed then. `around` names that body (the Earth by default). The view knows nothing of what the point is: a satellite from your own SGP4, a probe from your own table.
+- **A body in the view** (`"moon"`, `"sun"`, `"mars"`, ...): treated as orbiting the Earth. The camera sits at its position in the view's scale and looks at the Earth.
+- **A moon** (`"io"`, `"titan"`, `"phobos"`, ...): orbits its planet. The camera sits at the moon's real position relative to the planet, in planet radii, and looks at the planet.
+- **Your own point**: `{ at(ms) }` returns `{ position, velocity }` in kilometres and kilometres per second from the centre of the body it orbits, in J2000 equatorial axes (x toward the vernal equinox, y north), or `null` when it has no position then. `around` names that body (the Earth by default). The view does not care what the point is: a satellite from your own SGP4 or a probe from your own table.
 
-`look` is `down` (straight at the centre of the body: the ground goes by under the camera), `horizon` (tipped forward along the way it is going until the horizon is a little above the middle) or `ahead` (along the way it is going with the ecliptic's north at the top, as a pilot looks, for a flight where there is no ground: `space.enterBelt()` uses it, see [the belts](belts.md)). The way of going is the point's velocity less the part that points at the body; for a moon it comes from its places a second apart. `view: "follow"` keeps the camera a distance from the target and looks at it instead (`distanceKm` for a point of your own; a body or a moon is kept at the distance the zoom says).
+`look` is `down` (straight at the body's centre, with the ground passing beneath), `horizon` (tipped forward in the direction of travel until the horizon is just above the middle) or `ahead` (facing the direction of travel with ecliptic north up, like a pilot, for flights with no ground below; `space.enterBelt()` uses it, see [the belts](belts.md)). The direction of travel is the point's velocity minus its component toward the body; for a moon it is computed from positions a second apart. `view: "follow"` instead keeps the camera at a distance from the target, looking at it (`distanceKm` for your own point; a body or moon uses the distance set by the zoom).
 
-## From beside a moon
+## Viewing from beside a moon
 
-`space.ride("moon", { view: "beside" })` (or `space.ride("io", { view: "beside" })`, for any moon of a planet in the view) puts the camera beyond the moon, on the side away from its planet and a little off the line to it. The moon is large in the foreground, about 20 degrees across its radius, and the planet is in view behind it at the angular size it really has from there (the Earth is about two degrees across from the Moon in the true scale). It opens off the line, from 25 degrees, until the two discs no longer touch, so the moon never hides the planet; it sits on the Sun's side of that line where it can, so the moon shows a lit face; it keeps north up (the planet's own north pole laid across the line of sight), so the planet is above, below or beside the moon as that leaves it; and it widens the field of view until both fit the narrower side of the view, on a phone as on a desk. A drag swings the camera round the line from the planet through the moon (yaw) and opens the angle (tilt); the zoom goes closer and further (1 is 5.8 moon radii away). It glides there from where the camera was, and `ride(null)` glides back to the body it was looking at. The pure maths is `besideMoon` in `@johnmorrisdotca/wakusei-planets/space`:
+`space.ride("moon", { view: "beside" })` (or `space.ride("io", { view: "beside" })`, for any moon of a planet in the view) puts the camera just beyond the moon, on the side away from its planet and slightly off the line to it:
+
+- The moon fills the foreground, with an angular radius of about 20 degrees, and the planet appears behind it at its true angular size from there (from the Moon, the Earth is about two degrees across at true scale).
+- The camera starts at least 25 degrees off the line and moves further until the two discs no longer overlap, so the moon never hides the planet. Where possible it is on the Sun's side of the line, so you see the lit face.
+- North stays up (the planet's north pole projected across the line of sight), so the planet appears above, below or beside the moon accordingly.
+- The field of view widens until both fit across the narrower side of the view, on phones and desktops.
+- Dragging swings the camera around the planet-moon line (yaw) and changes the angle off it (tilt). Zoom moves closer or further (1 is 5.8 moon radii away).
+
+The camera glides there from where it was, and `ride(null)` glides back to the body it was looking at. The calculation is `besideMoon` in `@johnmorrisdotca/wakusei-planets/space`:
 
 ```ts
 import { besideMoon } from "@johnmorrisdotca/wakusei-planets/space";
@@ -38,7 +46,7 @@ const view = besideMoon({ moon: [60.3, 0, 0], moonRadius: 0.2724, host: [0, 0, 0
 console.log(view.distance.toFixed(2), view.separation.toFixed(0));
 ```
 
-The view is for a moon: a planet or a point of your own with `view: "beside"` is refused. The demo's Ride along row has it as "Beside the Moon", which also makes a good end for an opening pull-back from the Moon out to the Earth.
+This view only works for moons; `view: "beside"` is rejected for a planet or your own point. The demo's Ride along row offers it as "Beside the Moon", which also makes a good end point for an opening pull-back from the Moon out to the Earth.
 
 ## The camera
 
@@ -51,12 +59,12 @@ console.log(pose.forward.map((n) => n.toFixed(2)).join(","), pose.bodyRadiusDegr
 
 `position` and `velocity` are in any unit, from the centre of the body, and `radius` is the body's radius in the same unit: radii of Jupiter and `radius: 1`, or kilometres and `radius: 69911`, make the same camera. The pose is the camera's place, the unit directions it looks and has up, the field of view (60 degrees at zoom 1, narrower with `zoom`), and the body's angular radius from there.
 
-A drag looks about from there, as a head on a pivot does: a drag right turns the camera to its left, a drag up tips it towards the bottom of its picture, so the ground follows the pointer, about one and a half pixels for each pixel of the drag, whatever the zoom.
+Dragging looks around from the camera's position, like turning your head: dragging right turns the camera left and dragging up tilts it down, so the ground follows the pointer, moving about one and a half pixels per pixel dragged at any zoom.
 
 ## Changing and stopping
 
-Another `ride` call glides from the old camera to the new one in about a second and a bit (`smooth: false`, or a reader who prefers reduced motion, jumps). `ride(null)` stops and gives the camera back to the body it was looking at. The body ridden, and the body it goes round, are not named on the view while you ride. A point that cannot be placed fires `wakusei-ride-lost` once and the ordinary camera is used. `space.riding` says what is ridden; `stats.ride` says `riding`, `lost` and `gliding`.
+Calling `ride` again glides from the old camera to the new one in just over a second (with `smooth: false` or reduced motion, it jumps). `ride(null)` ends the ride and returns the camera to the body it was looking at. While you ride, the ridden body and the body it orbits are not labelled. A point that cannot be positioned fires `wakusei-ride-lost` once, and the normal camera is used. `space.riding` says what is being ridden, and `stats.ride` reports `riding`, `lost` and `gliding`.
 
-## When it draws
+## When it redraws
 
-The view draws only when something changes and at most 30 times a second. A ride changes the picture all the time, so the clock draws as often as the picture moves a pixel (the speed of the ground under the camera over its height, times the focal length in pixels, times the clock's speed), from 1 to 30 times a second. Paused: nothing is drawn. Out of sight: nothing is drawn. Reduced motion: one update a second and no glide. `pnpm test:freeze` and `e2e/space.demo.ts` test each of these.
+The view redraws only when something changes, at most 30 times a second. During a ride the picture changes constantly, so the redraw rate follows how many pixels a second the picture moves (ground speed under the camera divided by height, times the focal length in pixels, times the clock speed), from 1 to 30 times a second. Nothing is drawn while paused or out of view. With reduced motion there is one update a second and no glide. `pnpm test:freeze` and `e2e/space.demo.ts` test each of these.

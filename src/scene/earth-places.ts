@@ -183,7 +183,7 @@ export interface EarthPlaceLayoutOptions {
 
 /**
  * Which layers of places are shown (the attribute `earth-place-layers`): a JSON object of layer names to true or false, such as `{"harbours":false}`. A layer that is not named is shown, and so is a place with no layer. Anything that is not an object
- * of that kind is no switches. chikyu-earth's `readPlaceLayers`.
+ * of that kind gives no switches. This is chikyu-earth's `readPlaceLayers`.
  *
  * @param value - The attribute's text, or null.
  * @returns The switches, a name to whether it is shown.
@@ -209,7 +209,7 @@ export function readEarthPlaceLayers(value: string | null | undefined): Record<s
 }
 
 /**
- * The places whose layer is shown: a place with no layer is always in, and a layer is in unless `layers` says `false` for it. A place of a layer that is off is not drawn, not named and cannot be pressed. The list is returned as it came when nothing is left out.
+ * The places whose layer is shown: a place with no layer is always included, and a layer is shown unless `layers` says `false` for it. A place of a layer that is off is not drawn, not named and cannot be pressed. The list is returned as it came when nothing is left out.
  *
  * @param places - The places, as `readEarthPlaces` makes them.
  * @param layers - The switches, a layer's name to whether it is shown (`readEarthPlaceLayers`).
@@ -228,15 +228,15 @@ export function shownEarthPlaces<T extends EarthPlace>(places: readonly T[], lay
   return shown.length === places.length ? places : shown;
 }
 
-/** The order the markers are given out in: where the reader is, then the rest in the order given, then the places whose name is `low`. */
+/** The order in which markers are assigned: where the reader is, then the rest in the order given, then the places whose name is `low`. */
 export const placeRank = (place: EarthPlace): number => (place.kind === "here" ? 0 : place.namePriority === "low" ? 2 : 1);
 
 /** The places in that order (the order given within each rank). */
 export const inMarkOrder = <T extends EarthPlace>(places: readonly T[]): T[] => [0, 1, 2].flatMap((rank) => places.filter((place) => placeRank(place) === rank));
 
 /**
- * The fields beyond chikyu-earth's own that a place may carry (`layer`, `size`, `look`, `namePriority`), put back on the places its reader (older than them) made from the same text, so the views need no newer chikyu-earth. A place is found by its `id`
- * (or, with none, its place in the list, as chikyu-earth gives it); a field that is not valid is left out.
+ * The fields beyond chikyu-earth's own that a place may carry (`layer`, `size`, `look`, `namePriority`), restored on the places that its reader (which predates them) made from the same text, so the views do not need a newer chikyu-earth. A place is found by its `id`
+ * (or, with none, its index in the list, as chikyu-earth gives it); a field that is not valid is left out.
  */
 export function keepPlaceFields(value: string | null | undefined, places: EarthPlace[]): EarthPlace[] {
   let raw: unknown;
@@ -261,7 +261,7 @@ export function keepPlaceFields(value: string | null | undefined, places: EarthP
 }
 
 /**
- * A layout that gives each place its own `size` and `look`: the places' markers are laid as beams (chikyu-earth knows one look for a whole list), then a `small` place's stick is cut to about half and its ring to 70 per cent, and a place whose look is `ring`
+ * A layout that gives each place its own `size` and `look`: the places' markers are laid out as beams (chikyu-earth supports only one look for a whole list), then a `small` place's stick is shortened to about half and its ring to 70 per cent, and a place whose look is `ring`
  * (its own or the list's) has no stick, its name moving with the top of what is left. A list with no `size` or `look` of its own is laid as `layout` lays it, untouched.
  */
 export function layWithOwn(layout: EarthPlacesLayout["layout"], places: readonly EarthPlace[], view: SpotView, look: EarthPlaceLook, options?: EarthPlaceLayoutOptions): EarthPlaceLayout {
@@ -322,7 +322,7 @@ export function setEarthPlacesLayout(using: EarthPlacesLayout): void {
 /** The layout `setEarthPlacesLayout` was given, if any. */
 export const earthPlacesLayout = (): EarthPlacesLayout | undefined => slot.using;
 
-/** Hear `setEarthPlacesLayout`; returns the call that stops it. */
+/** Listens for `setEarthPlacesLayout`; returns a function that stops listening. */
 export function onEarthPlacesLayout(heard: () => void): () => void {
   slot.heard.add(heard);
   return () => slot.heard.delete(heard);
@@ -420,7 +420,7 @@ interface Item {
 }
 
 /**
- * Make the layer of markers inside a view's shadow root, above its picture. It holds a handful of elements made once and kept; a draw only writes the numbers that changed.
+ * Make the layer of markers inside a view's shadow root, above its picture. It contains a handful of elements that are created once and reused; a draw only writes the numbers that changed.
  *
  * @param root - The view's shadow root.
  * @param options - `press`, called with the mark, the pointer event and the place when a press that did not move ends over a drawn name or a foot ring (the layer itself takes no pointer: a press on it goes on to the view's controls, as a name on a body's surface does).

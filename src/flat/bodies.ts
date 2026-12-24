@@ -131,7 +131,7 @@ const INFO = Object.fromEntries(FLAT_BODIES.map((id) => [id, infoOf(id)])) as Re
 export const isFlatBody = (value: string | null | undefined): value is FlatBodyId => value !== null && value !== undefined && (FLAT_BODIES as readonly string[]).includes(value.trim().toLowerCase());
 
 /**
- * What is particular to a body on the flat map.
+ * The body-specific settings of the flat map.
  *
  * @param id - Any of `FLAT_BODIES`, in any case.
  * @returns Its numbers.

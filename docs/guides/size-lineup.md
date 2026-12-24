@@ -2,24 +2,24 @@
 title: The size line-up
 section: how-to
 order: 7
-description: The Sun and the largest stars known side by side at true relative size, each drawn from its numbers and labelled with its radius, its error and its paper; zoom, turn, save and print, and every way to put it in a page.
+description: The Sun and the largest known stars side by side at true relative size, each drawn from its numbers and labelled with its radius, error and source paper. Zoom, turn, save and print them, and add the view to a page.
 ---
 
-`<wakusei-lineup>` shows stars at **true relative size**, side by side or one above the next, each drawn with the package's star look, each labelled with its radius in Suns and in kilometres, the error on it and the paper it comes from. A slider zooms smoothly from the smallest body up to the largest star; each star turns slowly, and a drag turns the one it takes hold of. An option adds the Earth and Jupiter from the package's own facts. The stars are drawn through the page's one shared WebGL context, with the same freeze rules as every other element: nothing is drawn at rest or out of sight.
+`<wakusei-lineup>` shows stars at **true relative size**, in a row or stacked in a column. Each is drawn with the package's star look and labelled with its radius in Suns and in kilometres, the error and the source paper. A slider zooms smoothly from the smallest body to the largest star. The stars turn slowly, and dragging one turns it. You can also add the Earth and Jupiter, using the package's own data. Every star is drawn through the page's one shared WebGL context, and, as with the other elements, nothing is drawn while the view is at rest or out of sight.
 
-## What is in it
+## Which stars are included
 
-The Sun, Sirius A, Vega, Arcturus, Aldebaran, Rigel, Antares, Betelgeuse and the largest stars known: VY Canis Majoris, WOH G64, UY Scuti and Stephenson 2-18. `stars="bright"` keeps the first eight, `stars="largest"` the Sun and the largest; `stars="sun,rigel,antares"` is a list of your own (the ids are in `LINEUP_STARS`). `planets` adds the Earth (equatorial radius 6,378 km, 0.00917 Suns) and Jupiter (71,492 km, 0.103 Suns).
+The Sun, Sirius A, Vega, Arcturus, Aldebaran, Rigel, Antares and Betelgeuse, plus the largest known stars: VY Canis Majoris, WOH G64, UY Scuti and Stephenson 2-18. `stars="bright"` shows the first eight, `stars="largest"` shows the Sun and the largest ones, and a list such as `stars="sun,rigel,antares"` picks your own (the ids are in `LINEUP_STARS`). `planets` adds the Earth (equatorial radius 6,378 km, 0.00917 Suns) and Jupiter (71,492 km, 0.103 Suns).
 
 ## How the zoom works
 
-The bodies stand in a row (or a column, `layout="stack"`), smallest first, a quarter of the bigger neighbour's radius apart. The zoom is one number from 0 to 1 on a **logarithmic scale of radius**: at 0 the camera frames the smallest body, at 1 the largest, and in between its centre glides from one body to the next and rests on each as the size it frames reaches that body's radius. From the Earth to Stephenson 2-18 is a factor of two hundred thousand, so most of the slider is spent among the stars you cannot see at the Sun's size, and the Earth is a speck beside the Sun: a ring marks any body too small to see.
+The bodies stand in a row (or a column, with `layout="stack"`), smallest first, separated by a quarter of the larger neighbour's radius. The zoom is a single number from 0 to 1 on a **logarithmic scale of radius**. At 0 the camera frames the smallest body and at 1 the largest. In between, the view centre glides from one body to the next and pauses on each when the framed size matches its radius. Stephenson 2-18 is two hundred thousand times the size of the Earth, so most of the slider is spent among stars too large to fit in a Sun-sized view, and the Earth is a speck beside the Sun. A ring marks any body too small to see.
 
-`zoom="0.4"` or `at="betelgeuse"` sets where the camera starts; the Sun when neither is given. In a narrow picture the camera is further back so the framed body still fits across.
+`zoom="0.4"` or `at="betelgeuse"` sets where the camera starts. With neither, it starts at the Sun. In a narrow picture, the camera moves further back so that the framed body still fits.
 
 ## The radii
 
-Every radius comes from a **refereed paper that measured the star's angular diameter** (interferometry where it exists) and used a distance. Nothing is read from an infographic, from an encyclopedia, or from the Gaia, Hipparcos and Tycho catalogues: where a paper's distance is a catalogue parallax, the paper's radius is typed here and the parallax is not. The table is typed in `src/lineup/data.ts` as `LINEUP_STARS`; each row has the radius, the error below and above, the method, the paper's ADS bibcode and the date it was read (2026-11-09), and `NOTICE.md` lists the sources.
+Every radius comes from a **peer-reviewed paper that measured the star's angular diameter** (by interferometry where possible) and used a distance. Nothing is taken from infographics, encyclopedias, or the Gaia, Hipparcos or Tycho catalogues: where a paper's distance is a catalogue parallax, the package records the paper's radius but not the parallax. The table, `LINEUP_STARS`, is entered by hand in `src/lineup/data.ts`. Each row has the radius, its lower and upper errors, the method, the paper's ADS bibcode and the date it was read (2026-11-09). `NOTICE.md` lists the sources.
 
 | Star | Radius | The size is | Paper | ADS bibcode |
 |---|---|---|---|---|
@@ -36,17 +36,24 @@ Every radius comes from a **refereed paper that measured the star's angular diam
 | UY Scuti | 1,708 Suns (±192) | measured angle, distance not a parallax | Arroyo-Torres et al. 2013 | `2013A&A...554A..76A` |
 | Stephenson 2-18 | 2,150 Suns (+710 −290) | from brightness and temperature | Fok et al. 2012 | `2012ApJ...760...65F`, `2007ApJ...671..781D`, `2010PASJ...62..391D` |
 
-The third column is the row's `basis`: **defined** (the Sun's nominal radius, 695,700 km); **measured angle and distance**; **measured angle, distance not a parallax** (UY Scuti: the radius could be well off); and **from brightness and temperature** (WOH G64 and Stephenson 2-18: no angular diameter has been measured, so the size is estimated, and the picture and the label say *estimated*). A radius that is half an angle times a distance is checked in the tests against the distance its paper adopted. Two radii are worked out here from the paper's numbers (`how: "worked-out"`): Betelgeuse's, as half of the measured angle times the paper's distance, and Stephenson 2-18's, by the Stefan-Boltzmann law from the paper's luminosity and temperature. Vega is flattened by 0.113 (equatorial radius 2.726 Suns, polar 2.418), seen from its pole in the sky but drawn with its pole upright. The Sun is the IAU's nominal one.
+The third column is the row's `basis`:
+
+- **defined**: the Sun's nominal radius, 695,700 km.
+- **measured angle and distance**.
+- **measured angle, distance not a parallax**: UY Scuti, whose radius could be well off.
+- **from brightness and temperature**: WOH G64 and Stephenson 2-18. No angular diameter has been measured, so the size is estimated, and the picture and label say *estimated*.
+
+For radii derived from half the angle times a distance, the tests check the result against the distance the paper adopted. Two radii are calculated by the package from the paper's numbers (`how: "worked-out"`): Betelgeuse's, from half the measured angle times the paper's distance, and Stephenson 2-18's, from the paper's luminosity and temperature using the Stefan-Boltzmann law. Vega is flattened by 0.113 (equatorial radius 2.726 Suns, polar 2.418). We see it nearly pole-on, but it is drawn with its pole upright. The Sun uses the IAU's nominal radius.
 
 ## Where the papers disagree
 
-The label says so, and each row's `note` and `others` hold it in both languages. The value used is always the measured one, with the reason.
+The label says when they do, and each row's `note` and `others` explain it in both languages. The package always uses a measured value and gives the reason.
 
-- **Betelgeuse** is only as big as its distance says, and a distance is hard to measure for a star this large. The measured angle (44.28 mas, Haubois et al. 2009) at the distance of Harper et al. 2017 (222 pc) gives **1,057 Suns** (+228, -162). The same angle at their other solution (190 pc) gives about 905, and Joyce et al. 2020 get 764 from stellar models and a distance of 168 pc: a size from models is not a measurement, so it is named and not used. The star page's presets for Sirius A, Betelgeuse, Rigel and Vega read this table, so the two pages agree.
-- **UY Scuti** has a measured angle (5.48 mas, Arroyo-Torres et al. 2013) but no measured distance: the paper's 2.9 kpc is an old estimate. That gives **1,708 Suns** (±192) and the row says the size is uncertain. At about 1.8 kpc from Gaia-era work the same angle gives about 1,060, and Healy et al. 2024 give a revised 909 from photometry and a Gaia distance, not from a measured size. This line-up keeps the measured angle at the distance the measuring paper used. Take 900 to 1,700 Suns as the range.
-- **VY Canis Majoris** was drawn larger in older papers, which assumed 1.5 kpc. The radio parallaxes of Choi et al. 2008 and Zhang et al. 2012 brought the distance to about 1.2 kpc, and Wittkowski et al. 2012 measured its Rosseland diameter (11.3 mas) for **1,420 Suns** (±120).
-- **WOH G64** has no measured angular diameter of its own: the 2 mas image of 2024 (Ohnaka et al.) is the dust round it. Levesque et al. 2009 fit its spectrum for 3,400 K and take its brightness at the 50 kpc of the Large Magellanic Cloud for **1,540 Suns** (±5 percent, estimated). Ohnaka et al. 2008 got 1,730 from a dust model, and the star changed between 2009 and 2016, so no single radius is final.
-- **Stephenson 2-18** has no measured angle and a kinematic distance, uncertain by about a third, and a temperature from a dust model (Fok et al. 2012). Its **2,150 Suns** (+710, -290; the error is from the distance alone) is the least certain size here, and whether it or another star is the largest depends on those numbers.
+- **Betelgeuse's** size depends on its distance, which is hard to measure for a star this large. The measured angle (44.28 mas, Haubois et al. 2009) at the distance from Harper et al. 2017 (222 pc) gives **1,057 Suns** (+228, -162). At their other solution (190 pc), the same angle gives about 905. Joyce et al. 2020 get 764 from stellar models and a distance of 168 pc; because a model size is not a measurement, the label mentions it but the package does not use it. The star page's presets for Sirius A, Betelgeuse, Rigel and Vega read this table, so the two pages agree.
+- **UY Scuti** has a measured angle (5.48 mas, Arroyo-Torres et al. 2013) but no measured distance: the paper's 2.9 kpc is an old estimate. That gives **1,708 Suns** (±192), and the row says the size is uncertain. At about 1.8 kpc, from Gaia-era work, the same angle gives about 1,060, and Healy et al. 2024 give a revised 909 from photometry and a Gaia distance rather than a measured size. The line-up keeps the measured angle at the distance used by the paper that measured it. Treat 900 to 1,700 Suns as the range.
+- **VY Canis Majoris** appears larger in older papers, which assumed a distance of 1.5 kpc. Radio parallaxes (Choi et al. 2008, Zhang et al. 2012) put it at about 1.2 kpc, and Wittkowski et al. 2012 measured its Rosseland diameter (11.3 mas), giving **1,420 Suns** (±120).
+- **WOH G64** has no measured angular diameter of its own: the 2 mas image from 2024 (Ohnaka et al.) shows the dust around it. Levesque et al. 2009 fit its spectrum to get 3,400 K and combine its brightness with the 50 kpc distance of the Large Magellanic Cloud, giving **1,540 Suns** (±5 percent, estimated). Ohnaka et al. 2008 got 1,730 from a dust model, and the star changed between 2009 and 2016, so no single radius is final.
+- **Stephenson 2-18** has no measured angle, a kinematic distance that is uncertain by about a third, and a temperature from a dust model (Fok et al. 2012). Its **2,150 Suns** (+710, -290; the error comes from the distance alone) is the least certain size here. Whether it or another star is the largest depends on these numbers.
 
 ## In a plain page
 
@@ -65,23 +72,23 @@ The label says so, and each row's `note` and `others` hold it in both languages.
 </html>
 ```
 
-The element is `<wakusei-lineup>`; its entry point, `/lineup`, holds the stars' look, the Earth's and Jupiter's looks and the element, and loads three.js only when a 3D view is wanted.
+The element is `<wakusei-lineup>`. Its entry point, `/lineup`, includes the star, Earth and Jupiter looks and the element, and loads three.js only when a 3D view is needed.
 
 | Attribute | What it does |
 |---|---|
 | `stars` | `all` (default), `bright`, `largest`, or ids separated by commas |
-| `planets` | adds the Earth and Jupiter (`planets="off"` takes them away) |
+| `planets` | adds the Earth and Jupiter (`planets="off"` removes them) |
 | `layout` | `row` (default) or `stack` |
 | `zoom` / `at` | where the camera starts: 0 to 1, or the id of a body (the Sun by default) |
 | `turn` | `off` stops the bodies turning by themselves; under reduced motion they do not turn unless it is `on` |
 | `look` | the planets': `realistic` (default) or `painted` (the maps of the Earth and Jupiter are both public domain) |
 | `labels` | `off` hides the labels |
 | `controls` | `none` hides the zoom slider |
-| `size`, `lang` | pixels across (720), and `en` or `ja` |
-| `quality` | `full` or `low` (a still surface for a weak device; chosen by itself on 2 GB or two cores) |
+| `size`, `lang` | pixels across (720), and `en`, `ja` or `fr` |
+| `quality` | `full` or `low` (a static surface for a weak device; `low` is selected automatically on devices with 2 GB of memory or two cores) |
 | `live` | `always` (default), `hover` or `off`: when it takes the page's one WebGL context |
 
-A drag on a star turns it (a horizontal swipe on a touch screen); Ctrl, Command or Alt with the wheel zooms; with the element focused, the arrow keys go to the next body, `+` and `-` zoom a little, Home and End go to the ends, and a double click puts every star back. `zoomTo("betelgeuse")` glides there (at once under reduced motion) and resolves on arrival; `zoom` is the number, `focused` the id in frame, and `wakusei-lineup-zoom` is sent whenever it changes.
+Drag a star to turn it (swipe horizontally on a touch screen). To zoom, hold Ctrl, Command or Alt and scroll. With the element focused, the arrow keys move to the next body, `+` and `-` zoom in small steps, Home and End jump to the ends, and a double-click resets every star. `zoomTo("betelgeuse")` glides to a body (instantly under reduced motion) and resolves on arrival. `zoom` holds the current number and `focused` the framed body's id, and `wakusei-lineup-zoom` fires whenever the zoom changes.
 
 ## As an ES module
 
@@ -233,11 +240,11 @@ The embed page takes the same names in its address, with `lineup=1`: `stars`, `p
 </html>
 ```
 
-The demo's [size line-up page](https://johnmorrisdotca.github.io/wakusei-planets/lineup.html) writes this code, and the other ways above, for what you have set up.
+The demo's [size line-up page](https://johnmorrisdotca.github.io/wakusei-planets/lineup.html) generates this code, and the other options above, for your current settings.
 
 ## Save as an image, print as a poster
 
-The page's buttons use two parts of kazoku-ui. `picture()` gives the picture as it is now as an SVG: the stars as an image, the labels as vector text. `toSvg()` and `toPng(scale)` are the same picture as text and as a PNG. The page hands the SVG to kazoku-ui's `saveImage`, and to `buildSheet` and `printSheet` for a poster on A4 or US Letter, with the name of the star in frame, its radius and its source in the info boxes and a QR code back to the page.
+The page's buttons use two parts of kazoku-ui. `picture()` returns the current picture as an SVG, with the stars as an image and the labels as vector text. `toSvg()` and `toPng(scale)` return the same picture as text and as a PNG. The page passes the SVG to kazoku-ui's `saveImage`, and to `buildSheet` and `printSheet` to make a poster on A4 or US Letter, with the framed star's name, radius and source in the info boxes and a QR code linking back to the page.
 
 ```ts no-run
 import "@johnmorrisdotca/wakusei-planets/lineup";
@@ -255,7 +262,7 @@ printSheet(buildSheet({ page: "letter", orientation: "landscape", title: "Size l
 
 ## Without a page
 
-The table and the arithmetic need no browser: `lineupBodies`, `lineupText`, `placeLineup`, `lineupView`, `lineupProject` and `lineupLabels` are pure.
+The table and the calculations need no browser: `lineupBodies`, `lineupText`, `placeLineup`, `lineupView`, `lineupProject` and `lineupLabels` are pure functions.
 
 ```js
 import { lineupBodies, lineupText } from "@johnmorrisdotca/wakusei-planets";
@@ -269,8 +276,8 @@ console.log(`${text.name}: ${text.radius}, ${text.km}, ${text.source}`);
 
 ## Speed and memory
 
-All the bodies are in one three.js scene, drawn through the shared renderer: one WebGL context, a canvas within 6 million pixels and 4096 on a side, nothing drawn at rest or while the element is out of sight or the tab is hidden, a lost context recovered, and every geometry, material and texture given back. A star too small to see (under a fifth of a pixel) and one outside the picture are not drawn at all. The bodies turn while the page is in sight; `turn="off"` stops that, and the picture then draws only when you move it. The element adds no frame cap of its own; it asks the shared renderer for the next frame only while something is moving.
+All the bodies are in one three.js scene, drawn by the shared renderer with one WebGL context and a canvas of at most 6 million pixels, 4096 per side. Nothing is drawn while the view is at rest, the element is out of sight or the tab is hidden. A lost context is recovered, and all geometry, materials and textures are freed. Stars too small to see (under a fifth of a pixel) or outside the picture are not drawn. The bodies turn while the page is visible; with `turn="off"`, the picture redraws only when you move it. The element does not cap the frame rate itself; it asks the shared renderer for the next frame only while something is moving.
 
 ## What is measured and what is drawn
 
-Each star is drawn from its temperature (the colour), its radius (the size) and its luminosity class (the grain of the surface). The cells, the spots and the glow are illustrative, as on [the star page](star-look.md#what-is-measured-and-what-is-drawn); the sizes are the ones in the table, and the table says how well each is known.
+Each star is drawn from its temperature (colour), radius (size) and luminosity class (surface grain). The cells, spots and glow are illustrative, as on [the star page](star-look.md#what-is-measured-and-what-is-drawn). The sizes are those in the table, which also says how well each one is known.

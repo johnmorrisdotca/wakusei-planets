@@ -82,7 +82,7 @@ const KINDS: Readonly<Record<string, PlaceKind>> = { c: "crewed", l: "landing", 
 
 /**
  * Reads a body's table into its list. The table is one string: the date its Gazetteer file was read, then one line for each place, with the columns id, kind, name, Japanese name, type, latitude, longitude, size, source and date, flags.
- * A feature's Gazetteer id is written as the step from the feature before it. Used by the entry points of `/places/search/<body>`.
+ * A feature's Gazetteer id is written as the difference from that of the feature before it. Used by the entry points of `/places/search/<body>`.
  *
  * @param body - The body the table is of.
  * @param text - The table.
@@ -133,7 +133,7 @@ function slugOf(name: string): string {
 }
 
 /**
- * An id as the lists now have it: an id of an earlier release whose place was renamed (or held twice) turned into its current id, any other id as it is. A page that saved favourites with 0.66.0's ids calls this before it looks one up.
+ * Returns the current form of a place id: an id from an earlier release whose place was renamed (or listed twice) is converted to its current id, and any other id is returned unchanged. A page that saved favourites with 0.66.0's ids calls this before it looks one up.
  *
  * @param id - A place id.
  * @returns The current id.
@@ -202,7 +202,7 @@ const KIND_ORDER: Readonly<Record<PlaceKind, number>> = { crewed: 0, landing: 1,
 
 /**
  * The places of a list that match what a reader typed, best first. A match is on the English name, the Japanese name, the French name or the id's name, ignoring case and accents: the whole name first, then a name that starts with the text, then a word that does, then any
- * name that holds it. Within a kind of match the visited sites come before the features, and a larger feature before a smaller one.
+ * name that contains it. Within each kind of match the visited sites come before the features, and a larger feature before a smaller one.
  *
  * @param hits - One or more lists (`loadPlaceSearch`); the lists of several bodies make a search of all of them.
  * @param query - What the reader typed. Empty text matches nothing.
@@ -242,7 +242,7 @@ export function searchPlaces(hits: readonly PlaceHit[], query: string, options: 
 }
 
 /**
- * A hit as a place for `<wakusei-space>`'s `bodyPlaces`: a beam on the ground of the hit's body at its latitude and longitude, named in English, Japanese or French, the id the hit has (a favourite's id, so a press says which one it was).
+ * A hit as a place for `<wakusei-space>`'s `bodyPlaces`: a beam on the ground of the hit's body at its latitude and longitude, named in English, Japanese or French, with the hit's id (a favourite's id, so a click identifies it).
  *
  * @param hit - A row of a search list.
  * @param options - `lang` for the label (`en` by default, `ja` or `fr`), `kind` (`favourite` by default, or `here`), `color` (a CSS colour for this place alone) and `label` (your own text, or `false` for none).

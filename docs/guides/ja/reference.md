@@ -19,7 +19,7 @@ description: 要素の属性、データ、外部のデータ、API、使用例�
 | `moon-orbits` | `"off"` で惑星の表示の衛星の軌道を隠します。 | オン |
 | `moon-status`、`moon-size-class`、`moon-group`、`moon-direction`、`moon-discovered` | 表示する衛星を絞り込みます。[カタログのガイド](moon-catalogue.md#衛星カタログを絞り込む)をご覧ください。 | 選んだ方式のすべて |
 | `rate` | 現実の1秒あたりの、表示の中で進む秒数。`0` は時計を止め、何も描きません。日付のある絵は、時計が動いている間と止まったときに1回、`wakusei-timechange`（`{ time, running }`）を送ります。 | `1` |
-| `turn` | 肖像が毎秒回る角度（度）。 | `0` |
+| `turn` | 肖像が毎秒回る角度（度）。 | `12` |
 | `tilt`、`pitch`、`phase`、`meridian` | 肖像の向き（度）。 | 天体自身の値 |
 | `scale-to` | 別の天体との大きさの比で描きます。 | 枠いっぱい |
 | `live` | `always`、`hover`、`off`：陰影のある天体が、ページの1つの WebGL コンテキストを使うとき。 | `always` |
@@ -29,7 +29,7 @@ description: 要素の属性、データ、外部のデータ、API、使用例�
 
 ## データ
 
-大きさ、扁平率、自転軸、自転は IAU と NASA の値です。水星から海王星は VSOP87B を削ったもの、冥王星は Horizons に当てはめた表です。月は月の理論 ELP2000-82B を削ったもの、木星の4つの大きな衛星は L1.2、ヒペリオンを含む土星の8つの衛星は TASS1.7（任意の表を読み込んだとき）を使い、ほかは JPL Horizons の位置に当てはめています。すべての天体を Horizons と比べて試験しています（[精度](accuracy.md)）。線画と陰影の見た目は実行中に何も取り寄せず、画像も使いません。[NOTICE.md](../../../NOTICE.md) をご覧ください。
+大きさ、扁平率、自転軸、自転は IAU と NASA の値です。水星から海王星は VSOP87B を削ったもの、冥王星は Horizons に当てはめた表です。月は月の理論 ELP2000-82B を削ったもの、木星の4つの大きな衛星は L1.2、ヒペリオンを含む土星の8つの衛星は TASS1.7（任意の表を読み込んだとき）を使い、ほかは JPL Horizons の位置に当てはめています。すべての天体を Horizons と比べて試験しています（[精度](accuracy.md)）。`line` と `illustrated` の見た目は実行中に何も取り寄せず、画像も使いません。[NOTICE.md](../../../NOTICE.md) をご覧ください。
 
 同じデータは、ほかの言語向けのファイルとしても提供しています。リリースごとに、天体、軌道要素、探査機とその出来事の CSV と Parquet の表を、スキーマ、データのライセンス、チェックサムつきで添付します。pandas、polars、R、Rust で使えます（[データファイル](data-files.md)）。[自分でサーバーを動かす](serve-it-yourself.md)は、天体の情報、ある日の位置、2天体の距離を返す小さな Node サーバーです。こちらでは何もホストしないので、ご自分で動かします。
 
@@ -57,7 +57,7 @@ console.log(findSpacecraft("outer solar system flyby probes"));
 ```js
 import { createSourceBook, creditLine, smallBodyAt } from "@johnmorrisdotca/wakusei-planets/door";
 
-// A source of your own: here two small bodies held in memory (the second has a number that is not one, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
+// A source of your own: here two small bodies held in memory (the second contains NaN, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
 const mine = {
   kind: "records",
   info: {

@@ -189,8 +189,8 @@ export function heliocentric(planet: HostId | MinorId, ms: number): Vec3 {
 }
 
 /**
- * The theory that `heliocentric(planet, ms)` answers with, given the tables loaded now: VSOP87B for Mercury to Neptune, a fitted Chebyshev table where one covers the moment, else
- * osculating elements (a dwarf planet) or JPL's approximate elements (Pluto outside its table). `worstArcseconds` is the fitted table's measured worst on samples held back from
+ * The theory that `heliocentric(planet, ms)` uses, given the tables loaded now: VSOP87B for Mercury to Neptune, a fitted Chebyshev table where one covers the moment, else
+ * osculating elements (a dwarf planet) or JPL's approximate elements (Pluto outside its table). `worstArcseconds` is the fitted table's worst measured error on samples held back from
  * the fit, not a bound for every date; `null` where no such measurement exists. Ask again after importing a table or for another moment.
  *
  * @param planet - A planet or dwarf planet.
@@ -488,11 +488,11 @@ export interface System {
 }
 
 /**
- * A planet and its moons as the Earth sees them at a time: each moon's place in planet radii, in the viewer's frame (x right, y up, z toward the viewer).
+ * A planet and its moons as the Earth sees them at a time: each moon's position in planet radii, in the viewer's frame (x right, y up, z toward the viewer).
  *
  * @param planet - The planet's name.
  * @param time - The instant, in milliseconds since 1970.
- * @returns The planet's pose and every moon of it, nearest first.
+ * @returns The planet's pose and all its moons, nearest first.
  *
  * @example
  * ```ts
@@ -518,7 +518,7 @@ export function system(planet: HostId, time: number): System {
 }
 
 /**
- * The path one moon follows round its planet over one trip, as the Earth sees it at `time`: x, y, z in planet radii, in the viewer's frame at that moment.
+ * The path one moon follows around its planet over one orbit, as the Earth sees it at `time`: x, y, z in planet radii, in the viewer's frame at that moment.
  *
  * @param id - The moon's name.
  * @param time - The instant, in milliseconds since 1970.

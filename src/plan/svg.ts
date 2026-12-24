@@ -101,7 +101,7 @@ const reachOf = (plan: Plan, lang: PlanLang): string => {
 };
 
 /**
- * The words a plan says besides names, in a language.
+ * The text a plan uses besides names, in a language.
  *
  * @param plan - The plan.
  * @param lang - `en`, `ja` or `fr`.
@@ -203,8 +203,8 @@ function boxesFor(text: string, width: number, x: number, y: number, size: numbe
 const touches = (a: LabelBox, b: LabelBox): boolean => a.x < b.x + b.width + LABEL_GAP && b.x < a.x + a.width + LABEL_GAP && a.y < b.y + b.height + LABEL_GAP && b.y < a.y + a.height + LABEL_GAP;
 
 /**
- * The plan as an SVG string, for a square of `size` pixels: the orbit lines, the Sun or planet at the middle, a dot for each body (the marked one larger, ringed and named), the names that do not overlap, and a line at the foot
- * saying how distances are drawn. Each body is a `<g data-id>` with a `role="button"`, so a page can turn a press into the body's id (the target is 24 pixels across, and a dot reached with the keyboard shows a focus ring); the colours are CSS custom properties (`--wakusei-plan-ink`, `-muted`, `-line`, `-sun`, `-dot`, `-mark`)
+ * The plan as an SVG string, for a square of `size` pixels: the orbit lines, the Sun or planet at the middle, a dot for each body (the marked one larger, ringed and named), the names that do not overlap, and a line at the bottom
+ * saying how distances are drawn. Each body is a `<g data-id>` with a `role="button"`, so a page can turn a click into the body's id (the target is 24 pixels across, and a dot reached with the keyboard shows a focus ring); the colours are CSS custom properties (`--wakusei-plan-ink`, `-muted`, `-line`, `-sun`, `-dot`, `-mark`)
  * that default to the family's and follow light and dark with the page's `color-scheme`.
  *
  * @param plan - The plan from `planAt`.

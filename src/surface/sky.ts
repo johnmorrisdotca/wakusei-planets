@@ -76,12 +76,12 @@ export function localFrame(lat: number, lon: number, time: number, body: "moon" 
 }
 
 /**
- * The Sun and the Earth in the sky of a point on the Moon at a moment, from the package's own ephemeris: the Moon's real turn and libration, the Sun's real place.
+ * The Sun and the Earth in the sky of a point on the Moon at a moment, from the package's own ephemeris: the Moon's actual rotation and libration, the Sun's actual position.
  *
  * @param lat - Latitude in degrees, positive north.
  * @param lon - Longitude in degrees, positive east.
  * @param time - Milliseconds since 1970.
- * @returns The two directions, their sizes and the Earth's lit share.
+ * @returns The two directions, their sizes and the Earth's lit fraction.
  *
  * @example
  * ```ts
@@ -151,7 +151,7 @@ const smooth = (a: number, b: number, x: number): number => {
 };
 
 /**
- * The sky colours of Mars for a height of the Sun: butterscotch by day, a blue glow round a low Sun, black at night, with a twilight that lasts until the Sun is about 12 degrees down (dust holds the light).
+ * The sky colours of Mars for a given height of the Sun: butterscotch by day, a blue glow round a low Sun, black at night, with a twilight that lasts until the Sun is about 12 degrees down (dust holds the light).
  *
  * @param sunAltitude - The Sun's height over the horizon in degrees.
  * @returns The colours and the light the sky gives the ground.

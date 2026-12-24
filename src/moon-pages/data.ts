@@ -133,7 +133,7 @@ export interface MoonPage {
   counts: { total: number; named: number; retrograde: number; prograde: number; estimated: number; featured: number; shaped: number };
 }
 
-/** The axes of the planet's north pole in the J2000 ecliptic (the plan's own): x along its equator, y a quarter turn on, z up the pole. */
+/** The axes of the planet's north pole in the J2000 ecliptic (the plan's own): x along its equator, y a quarter turn further on, z up the pole. */
 export function poleBasis(host: MoonPageHost): [Vec3, Vec3, Vec3] {
   const { ra, dec } = BODIES[host].pole;
   const z = toEcliptic(fromRaDec(ra, dec));
@@ -144,7 +144,7 @@ export function poleBasis(host: MoonPageHost): [Vec3, Vec3, Vec3] {
 const made = new Map<MoonPageHost, MoonPage>();
 
 /**
- * Work out one giant planet's moon pages from the package's data (`/moon-catalogue`, the discovery records and the facts). It takes a few milliseconds and the same planet gives the same object again.
+ * Calculates one giant planet's moon pages from the package's data (`/moon-catalogue`, the discovery records and the facts). It takes a few milliseconds, and the same object is returned for the same planet.
  *
  * @param host - `jupiter`, `saturn`, `uranus` or `neptune`.
  * @returns The pages' numbers.

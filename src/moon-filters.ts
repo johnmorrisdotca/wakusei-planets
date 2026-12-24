@@ -143,7 +143,7 @@ export function moonStatus(moon: Pick<CatalogueMoon, "named" | "number">): MoonS
 }
 
 /**
- * Size classes use the full rendering and the source of the catalogue radius.
+ * A moon's size class, based on whether it is drawn in full and on the source of its catalogue radius.
  * @param moon - The catalogue row, or its full rendering flag and radius source.
  * @returns Its size class, or `undefined` for a small moon with only a data-sheet radius or no radius.
  * @example

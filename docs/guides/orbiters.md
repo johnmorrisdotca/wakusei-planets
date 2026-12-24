@@ -2,10 +2,10 @@
 title: The orbiters of the Moon and Mars
 section: how-to
 order: 18
-description: "Where thirteen spacecraft in orbit round the Moon and Mars are at a moment, from mean elements fitted to JPL Horizons, with their numbers, their facts, and an honest word on which paths are tracked, modelled or missing."
+description: "Where thirteen spacecraft orbiting the Moon and Mars are at a given time, from mean elements fitted to JPL Horizons, with their numbers and facts, and a clear statement of which paths are tracked, modelled or missing."
 ---
 
-`/orbiters` knows the working spacecraft round the Moon and Mars: Lunar Reconnaissance Orbiter, Chandrayaan-2, Danuri, ARTEMIS P1 and P2 and CAPSTONE round the Moon; Mars Reconnaissance Orbiter, 2001 Mars Odyssey, MAVEN, Mars Express, ExoMars Trace Gas Orbiter, Hope and Tianwen-1 round Mars. For each it gives where it is at a moment, its numbers, and what is known about it. The deep-space craft (Voyager, New Horizons, Webb and the rest) are in [Spacecraft](spacecraft.md); the Earth's own satellites are chikyu-earth's.
+`/orbiters` covers the working spacecraft around the Moon and Mars: Lunar Reconnaissance Orbiter, Chandrayaan-2, Danuri, ARTEMIS P1 and P2 and CAPSTONE at the Moon; and Mars Reconnaissance Orbiter, 2001 Mars Odyssey, MAVEN, Mars Express, ExoMars Trace Gas Orbiter, Hope and Tianwen-1 at Mars. For each, it gives the position at a given time, orbital numbers and facts. Deep-space craft (Voyager, New Horizons, Webb and others) are in [Spacecraft](spacecraft.md); the Earth's satellites are covered by chikyu-earth.
 
 ```ts
 import { ORBITER_IDS, orbiterFacts, orbiterNumbers, orbiterPosition, orbiterStatus } from "@johnmorrisdotca/wakusei-planets/orbiters";
@@ -22,11 +22,19 @@ console.log("LRO is", Math.hypot(x, y, z).toFixed(0), "km from the Moon's centre
 
 ## Where the paths come from
 
-Each path is a Kepler ellipse round the body, in the body's own equator frame (its IAU pole), whose node and periapsis drift at fitted rates: nine numbers a craft, fitted by `scripts/make-orbiter-data.py` to JPL Horizons' own track over the last days before the read date (7 days for the low orbits, 10 for Mars Express and Hope, 14 for ARTEMIS). The script is run by hand from the Mac, about monthly or after a manoeuvre, and never on a timer; the page never calls a server. In the body's frame a low orbit's inclination stays put and its node turns steadily round the pole; in the ecliptic both would swing (TGO's inclination by tens of degrees a month) and no ellipse would follow it, so the elements' inclination is the one the agencies give, to the body's equator. Positions come back in kilometres from the body's centre, ecliptic and equinox J2000, the same axes as `/roadster`; `eclipticToScene` from `/space` turns them into the space view's.
+Each path is a Kepler ellipse around the body, in the body's equatorial frame (its IAU pole), with the node and periapsis drifting at fitted rates. That is nine numbers per craft, fitted by `scripts/make-orbiter-data.py` to JPL Horizons' track over the last days before the read date (7 days for the low orbits, 10 for Mars Express and Hope, 14 for ARTEMIS). The script is run by hand by the maintainer, about monthly or after a manoeuvre, never on a timer, and the page never calls a server. In the body's frame, a low orbit keeps a constant inclination while its node rotates steadily around the pole. In the ecliptic frame both would vary (TGO's inclination by tens of degrees a month) and no ellipse would fit, so the inclination in the elements is relative to the body's equator, as the agencies give it. Positions are returned in kilometres from the body's centre, in ecliptic J2000 coordinates, on the same axes as `/roadster`; `eclipticToScene` from `/space` converts them to the space view's.
 
-Times: a `Date` is UTC, Horizons' vectors and the fitted epoch (`epochJd`) are TDB. The package adds 69.184 s (37 s of TAI - UTC and 32.184 s of TT - TAI; TDB - TT is under 2 ms) before it uses an epoch. Left out, every craft would lag its true place by about 69 s of its motion: 110 km for LRO, 235 km for MRO.
+On time scales: a `Date` is UTC, while Horizons' vectors and the fitted epoch (`epochJd`) are TDB. The package adds 69.184 s (37 s of TAI - UTC plus 32.184 s of TT - TAI; TDB - TT is under 2 ms) before using an epoch. Without this, every craft would lag its true position by about 69 s of motion: 110 km for LRO, 235 km for MRO.
 
-`orbiterElements(id)` gives the elements with the window they were fitted over (`validFrom` to `fitUntil`), the end of the days the ellipse is carried on for (`validUntil`), the day Horizons was read (`retrieved`: the age of the elements), how far Horizons' tracking data reached (`trackedUntil`) and two errors against Horizons: over the fit's window (`fitErrorKm`) and over the days after it (`predictedErrorKm`), each median and worst. Both are measured by the script, in kilometres:
+`orbiterElements(id)` returns the elements along with:
+
+- the window they were fitted over (`validFrom` to `fitUntil`);
+- the last day the ellipse is extrapolated to (`validUntil`);
+- the day Horizons was read (`retrieved`, the age of the elements);
+- how far Horizons' tracking data reached (`trackedUntil`);
+- the error against Horizons over the fit window (`fitErrorKm`) and over the days after it (`predictedErrorKm`), each as median and worst.
+
+Both errors are measured by the script, in kilometres:
 
 | Craft | Tracked: median, worst | Predicted: median, worst |
 |---|---|---|
@@ -39,26 +47,26 @@ Times: a `Date` is UTC, Horizons' vectors and the fitted epoch (`epochJd`) are T
 | TGO | 8, 16 | 9, 28 |
 | Hope | 4, 12 | 14, 28 |
 
-A mean ellipse cannot follow ARTEMIS P1 and P2 (about 3,000 km of a 10,000 km orbit, pulled about by the Earth), so those are marked `modelled`. These are the numbers of the file read on 2026-11-12; the script rewrites them.
+A mean ellipse cannot follow ARTEMIS P1 and P2, which the Earth pulls around (errors of about 3,000 km on a 10,000 km orbit), so they are marked `modelled`. These figures are from the file read on 2026-11-12; the script rewrites them.
 
 ## Tracked, predicted, modelled, none
 
-`orbiterStatus(id, when)` says what a position at a moment is worth, and a page says it next to the craft:
+`orbiterStatus(id, when)` says how much to trust a position at a given time, so that a page can show it next to the craft:
 
 | Status | Meaning |
 |---|---|
-| `tracked` | inside the window the ellipse was fitted over, up to `fitUntil`: its error against Horizons there is `fitErrorKm` |
-| `predicted` | after that window, for as many days again: the same ellipse carried on, and the error there, measured against Horizons the same way, is `predictedErrorKm` (larger: for the low orbits two to five times) |
-| `modelled` | a mean orbit only: outside both spans, a craft whose ellipse misses by more than the limit, or one whose track has ended (MAVEN, lost in December 2025 and ended by NASA in 2026, keeps its last orbit) |
-| `none` | no path: CAPSTONE's near-rectilinear halo orbit is no ellipse and its mission is complete; Tianwen-1's only public record is a volunteers' track of its cruise, ending at arrival |
+| `tracked` | within the window the ellipse was fitted over, up to `fitUntil`: the error against Horizons there is `fitErrorKm` |
+| `predicted` | after that window, for the same number of days again: the same ellipse extrapolated, with the error, measured the same way, in `predictedErrorKm` (two to five times larger for the low orbits) |
+| `modelled` | a mean orbit only: outside both periods, a craft whose ellipse error exceeds the limit, or one whose tracking has ended (MAVEN, lost in December 2025 and ended by NASA in 2026, keeps its last orbit) |
+| `none` | no path: CAPSTONE's near-rectilinear halo orbit is not an ellipse and its mission is complete; Tianwen-1's only public record is a track of its cruise made by volunteers, which ends at arrival |
 
-`tracked` means the ellipse follows Horizons' track over the fit's window, where the track is itself the agency's measurement, or, for the last days before the read date, its prediction (`trackedUntil` says where Horizons' tracking data ended). Never present a guess as live: a `modelled` craft is drawn dim, and so is a `predicted` one whose worst error after the fit (`predictedErrorKm.max`) is more than 2 per cent of its body's mean radius, about 35 km at the Moon and 68 km at Mars (`orbiterDim(id, when)`, `ORBITER_DIM_SHARE`); each is said to be what it is, with the error that goes with it (`orbiterNumbers(id, when).errorKm`: the worst error for the status, `null` when modelled), and one with `none` carries its facts and no marker.
+`tracked` means the ellipse follows Horizons' track over the fit window. That track is the agency's measurement or, for the last days before the read date, its prediction (`trackedUntil` says where the tracking data ended). Never present a guess as live data. A `modelled` craft is drawn dim, as is a `predicted` one whose worst error after the fit (`predictedErrorKm.max`) is over 2 per cent of the body's mean radius, about 35 km at the Moon and 68 km at Mars (`orbiterDim(id, when)`, `ORBITER_DIM_SHARE`). Each is labelled with its status and error (`orbiterNumbers(id, when).errorKm`: the worst error for that status, or `null` when modelled). A craft with status `none` has facts but no marker.
 
-## The numbers and the facts
+## Numbers and facts
 
-`orbiterNumbers(id, when)` gives the height above the body's mean surface, the speed, the period and the inclination to the body's equator; `orbiterPath(id, when, points)` the orbit's points round one trip for a line; `orbiterSpeed` the speed alone. `orbiterFacts(id)` (and `ORBITER_FACTS`) holds the names in English and Japanese, a short name for a button or label (`LRO`, `TGO`), the operator, the launch (date, rocket, site), the instruments as listed, one line about the craft in our own words, and the mission's state (`flying` or `ended`, with a note). Every fact is typed from the craft's own JPL Horizons object page, read on the date `NOTICE.md` gives; a fact the page does not give is left out.
+`orbiterNumbers(id, when)` gives the altitude above the body's mean surface, the speed, period and inclination to the body's equator. `orbiterPath(id, when, points)` gives points for drawing one orbit, and `orbiterSpeed` gives just the speed. `orbiterFacts(id)` (and `ORBITER_FACTS`) holds the names in English and Japanese, a short name for a button or label (`LRO`, `TGO`), the operator, the launch (date, rocket, site), the listed instruments, a one-line description written for this package and the mission state (`flying` or `ended`, with a note). Every fact comes from the craft's JPL Horizons object page, read on the date given in `NOTICE.md`; facts the page does not give are omitted.
 
-## The ground beneath, and the next pass over a place
+## Ground track and next pass
 
 ```ts
 import { orbiterElements, orbiterGround, orbiterGroundTrack, orbiterNextPass } from "@johnmorrisdotca/wakusei-planets/orbiters";
@@ -73,7 +81,7 @@ const pass = orbiterNextPass("mro", { lat: 18.4446, lon: 77.4508 }, now)!;
 console.log("next over Jezero at", new Date(pass.highest).toISOString(), pass.elevationDeg.toFixed(0), "degrees up,", pass.status);
 ```
 
-`orbiterGround(id, when)` is the point straight below the craft (planetocentric latitude and east longitude), from the body's IAU pole and prime meridian; the Moon's small wobbles, a degree or two, are left out. `orbiterGroundTrack(id, from, to, points)` is the line of those points: the body turns beneath the orbit, so each trip crosses the equator further west (about 27 degrees a trip for MRO). `orbiterNextPass(id, place, when, { minElevationDeg, withinDays })` finds the first time from `when` the craft is above `minElevationDeg` (10 by default) as seen from a place on the body's mean sphere, with its rise, its highest moment and elevation, and its set, searched up to `withinDays` ahead (30 by default: a polar orbit round the slow-turning Moon comes back over a place about every two weeks). When the craft is already up at `when`, that pass is the one given. A low orbiter is up for two or three minutes; Hope, far out, for hours. A pass far past the data's days is worked out on a `modelled` path, and says so in its `status`.
+`orbiterGround(id, when)` is the point directly below the craft (planetocentric latitude and east longitude), based on the body's IAU pole and prime meridian; the Moon's small librations (wobbles of a degree or two) are ignored. `orbiterGroundTrack(id, from, to, points)` is the line of those points. Because the body rotates beneath the orbit, each orbit crosses the equator further west (about 27 degrees per orbit for MRO). `orbiterNextPass(id, place, when, { minElevationDeg, withinDays })` finds the first time from `when` that the craft rises above `minElevationDeg` (10 by default) as seen from a place on the body's mean sphere. It returns the rise, the highest point with its elevation, and the set, searching up to `withinDays` ahead (30 by default: a polar orbit around the slowly rotating Moon returns over a place about every two weeks). If the craft is already up at `when`, that pass is returned. A low orbiter stays up for two or three minutes; Hope, far out, for hours. A pass well beyond the data's dates is computed on a `modelled` path, and its `status` says so.
 
 ## Refreshing
 
@@ -81,17 +89,17 @@ console.log("next over Jezero at", new Date(pass.highest).toISOString(), pass.el
 pnpm orbiters:refresh
 ```
 
-That runs `python3 -I scripts/make-orbiter-data.py --brief --cache ~/.cache/wakusei-planets/horizons-orbiters` and ends with one line a craft: its status, its worst error over the fit and after it, and the dates they reach (without `--brief` the script prints its working too). The fits are good for a week or two past the day they are read, so the maintainer runs it from the Mac about once a month and releases a patch; no workflow runs it, and a page never calls a server for them. Four requests per craft (the object page, the fit's window, the days after it, and four test points asked at UTC calendar dates), two seconds apart, one at a time, with a generic User-Agent; the cache is outside the repository, so a second run asks nothing again. The script prints each fit's error and says which craft Horizons no longer tracks; it rewrites `src/data/orbiters.ts` and the test points in `test/data/orbiters-horizons.json`, and `pnpm test` checks every craft against them.
+That runs `python3 -I scripts/make-orbiter-data.py --brief --cache ~/.cache/wakusei-planets/horizons-orbiters` and prints one line per craft: its status, its worst error over the fit and after it, and the dates they cover (without `--brief` the script also prints its working). The fits stay good for a week or two after they are read, so the maintainer runs the script by hand about once a month and releases a patch. No workflow runs it, and a page never calls a server for the data. It makes four requests per craft (the object page, the fit window, the days after it, and four test points at UTC calendar dates), two seconds apart, one at a time, with a generic User-Agent. The cache is outside the repository, so a second run fetches nothing again. The script prints each fit's error and reports which craft Horizons no longer tracks. It rewrites `src/data/orbiters.ts` and the test points in `test/data/orbiters-horizons.json`, and `pnpm test` checks every craft against them.
 
 ## In the space view
 
-`<wakusei-space orbiters>` (and `space.orbiters = true`) draws each craft with a path as a small dot where the table puts it on the date shown, scaled with its body in both scales, on its orbit line, with its name beside it in the page's language, once the Moon or Mars is at least 24 CSS pixels in radius on the screen (nearer, every dot would sit on the body's own). A path `orbiterDim` calls dim (a `modelled` one, or a `predicted` one with a large error) is drawn dim; a craft with `none` is not drawn. Off by default, and this module is loaded the first time they are shown. `stats.orbiters` says what was drawn: how many craft, each one's status, which were drawn dim, how many orbit lines and how many points of ground track.
+`<wakusei-space orbiters>` (or `space.orbiters = true`) draws each craft that has a path as a small dot at its tabulated position for the date shown, scaled with its body in both scales, on its orbit line and labelled with its name in the page's language. They appear once the Moon or Mars is at least 24 CSS pixels in radius on screen (any smaller and the dots would sit on top of the body's own). A path that `orbiterDim` calls dim (`modelled`, or `predicted` with a large error) is drawn dim, and a craft with status `none` is not drawn. The layer is off by default, and its code loads the first time it is shown. `stats.orbiters` reports what was drawn: the number of craft, each one's status, which are dim, and the number of orbit lines and ground track points.
 
-- `orbiter="mro"` (and `space.orbiter`) picks one craft out: its line is drawn brighter.
-- `orbiter-lines="all|chosen|none"` (and `space.orbiterLines`) draws every craft's orbit line (the default), the chosen one's only, or none. It is apart from `orbits`, the planets' and moons' lines.
-- `orbiter-track` (and `space.orbiterTrack = true`) draws the chosen craft's ground track on its body, from one trip before the moment to one trip after.
-- To ride along with one: `space.ride(orbiterRidePoint("lro"), { around: "moon" })`, the camera at the craft looking at the Moon ([Riding along](ride-along.md)).
+- `orbiter="mro"` (or `space.orbiter`) selects one craft and draws its line brighter.
+- `orbiter-lines="all|chosen|none"` (or `space.orbiterLines`) draws every craft's orbit line (the default), only the selected one's, or none. This is separate from `orbits`, which controls the planets' and moons' lines.
+- `orbiter-track` (or `space.orbiterTrack = true`) draws the selected craft's ground track on its body, from one orbit before the time shown to one orbit after.
+- To ride along with a craft, use `space.ride(orbiterRidePoint("lro"), { around: "moon" })`, which puts the camera at the craft looking at the Moon ([Riding along](ride-along.md)).
 
-The demo's Orbiters switch opens a row of the craft by body (their short names, `orbiterFacts(id).short`), the line and track switches, a ride along with the chosen craft, and a card with its facts, its numbers, where its path comes from and until when, and its next pass over Apollo 11's landing site or Perseverance's, all kept in the address.
+The demo's Orbiters switch opens a row of craft grouped by body (using the short names, `orbiterFacts(id).short`), the line and track switches, a ride along with the selected craft, and a card with its facts, numbers, the source and end date of its path, and its next pass over the Apollo 11 or Perseverance landing site. All of these are saved in the URL.
 
-`space.paint = { id: "lro", length: "1d", swath: "track" }` paints that craft's ground track on the body it goes round. `length` is `1d` (the default), `1w` or `1m`, in the clock's time. `swath` is `track` (the point under the craft) or `coverage` (the ground where the craft is at least 10° above the horizon). `space.clearPaint()` takes it off, and choosing another craft clears the old trail. Parts older than `length` fade and are dropped. The line is filled in between frames, so a fast clock stays continuous, and a clock run backwards paints backwards. One picture is uploaded each frame while time moves, and nothing is uploaded at rest or while paint is off, when the picture and its sphere are given back to the graphics card. Samples are taken often enough (at most a third of a trip apart) that the line follows the orbit however fast the clock runs. The date-line split and the swath radius are `@johnmorrisdotca/wakusei-planets/ground-track`, with no DOM and no three.js.
+`space.paint = { id: "lro", length: "1d", swath: "track" }` paints that craft's ground track on the body it orbits. `length` is `1d` (the default), `1w` or `1m`, in the view's clock time. `swath` is `track` (the point under the craft) or `coverage` (the ground from which the craft is at least 10° above the horizon). `space.clearPaint()` removes it, and choosing another craft clears the old trail. Paint older than `length` fades out. The line is interpolated between frames, so it stays continuous with a fast clock and paints backwards when the clock runs backwards. While time moves, one picture is uploaded per frame; nothing is uploaded at rest. With paint off, nothing is uploaded either, and the picture and its sphere are released from the graphics card. Samples are taken at most a third of an orbit apart, so the line follows the orbit at any clock speed. The date line splitting and swath radius functions are in `@johnmorrisdotca/wakusei-planets/ground-track`, which needs no DOM or three.js.

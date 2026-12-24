@@ -68,8 +68,8 @@ export const OWN_BY_ID: ReadonlyMap<string, SourceInfo> = new Map(OWN_SOURCES.ma
 export { isOwnSource, madeHere } from "./made.ts";
 
 /**
- * The credit of one of the package's own sources, for a page that draws something itself: the pictures and positions of the elements are credited by the elements' own `credits()`, and a page that draws a body from the
- * painter puts `ownCredit("wakusei-pictures", 1)` in its credit line.
+ * The credit of one of the package's own sources, for a page that draws something itself: the elements' own `credits()` cover their pictures and positions, and a page that draws a body with the
+ * painter adds `ownCredit("wakusei-pictures", 1)` to its credit line.
  *
  * @param id - `wakusei-pictures`, `wakusei-tiles` or `wakusei-orbits`.
  * @param used - How many marks were drawn from it.

@@ -2,11 +2,11 @@
 title: Which face of a body the view looks at
 section: how-to
 order: 21
-description: "Read which longitude and latitude of the body in the middle lies under the camera, and turn the view to bring a point there, on the space view and on a picture of a body: for a card picture that follows the main view, and the reverse."
+description: "Find which longitude and latitude of the centred body are under the camera, and turn the view to bring a point there, in the space view or on a body picture, for example to keep a card picture in step with the main view."
 ---
 
-`<wakusei-space>` and `<wakusei-body>` turn round the body in the middle with a yaw and a tilt. Those two numbers do not say which part of the surface you are looking at: a camera held in the stars sees the
-body turn under it. `subCameraPoint()` says it, as a longitude (east) and a latitude (north) in the body's own fixed frame, and `faceTo({ lon, lat })` is the other way round.
+`<wakusei-space>` and `<wakusei-body>` rotate the centred body with a yaw and a tilt. Those two numbers do not tell you which part of the surface you are seeing, because a camera fixed relative to the stars sees the
+body turn beneath it. `subCameraPoint()` returns that point as a longitude (east) and latitude (north) in the body's own fixed frame, and `faceTo({ lon, lat })` does the reverse.
 
 ```ts no-run
 import type { WakuseiSpace } from "@johnmorrisdotca/wakusei-planets/space/element";
@@ -19,25 +19,25 @@ console.log(space.subCameraPoint(), space.stats.camera.sub);
 
 | Call | On | Means |
 |---|---|---|
-| `subCameraPoint()` | `<wakusei-space>` | The point of the centred body under the camera, `{ lon, lat }`, at the moment shown. Beside a moon (the way a moon is visited) it is the point under the line from the moon's centre to the camera. `null` while the camera is riding along with anything else. |
-| `faceTo(point, { smooth })` | `<wakusei-space>` | Turn the view round the body so the point is under the camera: a glide (at once with `smooth: false` or for reduced motion), the zoom kept. Beside a moon the camera keeps beyond the moon, off the line to its planet, so it is stood as near the side of the point as the view allows: in a ride beside a moon the face is "as near as the view allows" (the opening off the line to the planet grows in steps of a degree, so a point can be missed by a degree or so, and the planet's own side by a good deal more). `false` while riding along with anything else. |
+| `subCameraPoint()` | `<wakusei-space>` | The point of the centred body under the camera, `{ lon, lat }`, at the time shown. Beside a moon (how moons are visited), it is the point under the line from the moon's centre to the camera. `null` while riding along with anything else. |
+| `faceTo(point, { smooth })` | `<wakusei-space>` | Rotates the view around the body to put the point under the camera, keeping the zoom, with a glide (instant with `smooth: false` or reduced motion). Beside a moon, the camera must stay beyond the moon and off the line to its planet, so it gets as close to the point as the view allows. The angle off that line grows in one-degree steps, so a point can be missed by a degree or so, and points on the planet-facing side by much more. Returns `false` while riding along with anything else. |
 | `stats.camera.sub` | `<wakusei-space>` | The same point as of the last draw, for tests and readouts. |
-| `subCameraPoint()` | `<wakusei-body>` | The point in the middle of the picture, with the date's pose (or the portrait's), the view's turn, tilt and roll counted in. `undefined` for a star. |
-| `faceTo(point, { smooth })` | `<wakusei-body>` | Turn the body so the point is in the middle: what `goToPlace` does for a named place. |
+| `subCameraPoint()` | `<wakusei-body>` | The point at the centre of the picture, taking into account the date's pose (or the portrait pose) and the view's turn, tilt and roll. `undefined` for a star. |
+| `faceTo(point, { smooth })` | `<wakusei-body>` | Turns the body to put the point in the middle, as `goToPlace` does for a named place. |
 
-The pure functions are `subCameraPoint(body, view, centre, anchor, time)` and `faceView(body, face, centre, anchor, time, from)` from `/space`, for a page or a server that works with the numbers.
+The pure functions `subCameraPoint(body, view, centre, anchor, time)` and `faceView(body, face, centre, anchor, time, from)` in `/space` are for pages or servers that work with the numbers directly.
 
-## How it is worked out
+## How it is calculated
 
-The view aims the camera along the Earth's ground direction of the `center` less the yaw and tilt, as the stars saw it at the moment the camera was last pointed (the anchor). That direction is then put into
-the body's own frame: its pole and its prime meridian at the moment shown, which carry its spin and, for the Moon, how its prime meridian is set from the line to the Earth. The Moon seen from the Earth's side
-therefore has its sub-Earth point at longitude 0; Mars goes by 14.6 degrees an hour under a camera that is held in the stars.
+The view aims the camera along the Earth-fixed direction of the `center` minus the yaw and tilt, as oriented against the stars when the camera was last pointed (the anchor). That direction is then converted into
+the body's frame, using its pole and prime meridian at the time shown, which account for its rotation and, for the Moon, the fact that its prime meridian is defined by the line to the Earth. So the Moon seen from the Earth's side
+has its sub-Earth point at longitude 0, while Mars turns 14.6 degrees an hour under a camera fixed to the stars.
 
-## For a card picture that follows the view
+## Keeping a card picture in step with the view
 
-Read the view with `subCameraPoint()`, give it to the picture with `faceTo`, and when the reader drags the picture read its `subCameraPoint()` and give it to the view the same way. Keep a flag for who
-started the change so the two never answer each other, and change the other one only when the point has moved by half a degree or so: nothing is drawn at rest.
+Read the view with `subCameraPoint()` and pass it to the picture with `faceTo`; when the reader drags the picture, read its `subCameraPoint()` and pass it back to the view. Keep a flag for which side
+started the change so the two do not loop, and update the other only when the point has moved by about half a degree, so that nothing is drawn at rest.
 
-## The budget
+## Performance
 
-Both calls are arithmetic on a few vectors; `faceTo` makes the same glide `goToPlace` makes and nothing else is drawn for it. Nothing runs on a timer.
+Both calls are a few vector operations. `faceTo` performs the same glide as `goToPlace` and draws nothing extra. Nothing runs on a timer.

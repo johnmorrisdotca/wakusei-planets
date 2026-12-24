@@ -41,8 +41,8 @@ const wrap = (deg: number): number => ((((deg + 180) % 360) + 360) % 360) - 180;
 
 /**
  * The longitude and latitude, on the body in the middle of the space view, of the point under the camera: the camera looks along the line from that point through the body's centre. It is the camera's
- * direction (the Earth's ground direction of `center` less the yaw and tilt, as the stars saw it at `anchor`) put into the body's own frame (its pole and prime meridian at `time`, which carry its spin
- * and, for the Moon, its libration). A body that turns with the clock moves under a camera held in the stars, so the same view names another face a minute later.
+ * direction (the Earth's ground direction of `center` less the yaw and tilt, as the stars saw it at `anchor`) converted into the body's own frame (its pole and prime meridian at `time`, which carry its spin
+ * and, for the Moon, its libration). A body rotates with the clock under a camera fixed to the stars, so the same view shows a different point a minute later.
  *
  * @param body - The body in the middle of the view.
  * @param view - The view's yaw and tilt, degrees.
@@ -67,7 +67,7 @@ export function subCameraPoint(body: BodyId, view: FaceView, centre: Face, ancho
 }
 
 /**
- * The yaw and tilt that put a point of the body under the camera: the other way round from {@link subCameraPoint}, for the same centre, anchor and moment. The yaw is the shorter way round from `from`.
+ * The yaw and tilt that put a point of the body under the camera: the inverse of {@link subCameraPoint}, for the same centre, anchor and moment. The yaw is the one reached by the shorter turn from `from`.
  *
  * @param body - The body in the middle of the view.
  * @param face - The point to bring to the middle.
@@ -99,7 +99,7 @@ export function faceView(body: BodyId, face: Face, centre: Face, anchor: number,
 }
 
 /**
- * The longitude and latitude on a body of a direction from its centre in the scene's axes: what a camera standing along that direction has under it. The body's pole and prime meridian are those at `time`.
+ * The longitude and latitude on a body of a direction from its centre in the scene's axes: the point under a camera positioned along that direction. The body's pole and prime meridian are those at `time`.
  *
  * @param body - The body.
  * @param direction - A direction from the body's centre (any length).
@@ -122,7 +122,7 @@ export function facingPoint(body: BodyId, direction: Vec3, time: number): Face {
 }
 
 /**
- * The direction from a body's centre, in the scene's axes, of a point on its surface at a moment: the unit vector the other way from {@link facingPoint}.
+ * The direction from a body's centre, in the scene's axes, of a point on its surface at a moment: a unit vector; the inverse of {@link facingPoint}.
  *
  * @param body - The body.
  * @param face - The point on its surface.
@@ -144,9 +144,9 @@ export function surfaceDirection(body: BodyId, face: Face, time: number): Vec3 {
 }
 
 /**
- * The yaw and tilt of a camera beside a moon (the view `ride(moon, { view: "beside" })` gives) that put it on the side of the moon the point is on: the camera stands along the direction from the moon's
- * centre through the point. The camera there is placed by `besideMoon` (beyond the moon, off the line to its planet), so not every point can be reached: the pair returned brings the camera as near as
- * the view goes, and `error` says by how many degrees it is still off.
+ * The yaw and tilt of a camera beside a moon (the view `ride(moon, { view: "beside" })` gives) that bring it to the side of the moon where the point is: the camera is placed along the direction from the moon's
+ * centre through the point. The camera there is placed by `besideMoon` (beyond the moon, off the line to its planet), so not every point can be reached: the returned yaw and tilt bring the camera as close as
+ * the view allows, and `error` says by how many degrees it is still off.
  *
  * @param input - What `besideMoon` is given, without the yaw and tilt.
  * @param body - The moon.

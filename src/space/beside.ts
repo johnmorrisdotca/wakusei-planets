@@ -79,11 +79,11 @@ const across = (v: Vec3, along: Vec3): Vec3 => minus(v, scale(along, dot(v, alon
 
 /**
  * The camera for a view from near a moon with its planet still in view: beyond the moon on the side away from the planet and a little off the line to it, so the moon is large in the foreground and the planet is behind it,
- * at the angular size it really has from there. The camera sits on the Sun's side of that line where it can, so the moon shows a lit face. It opens off the line, from 25 degrees, until the two discs no longer touch
+ * at the angular size it really has from there. The camera sits on the Sun's side of that line where it can, so the moon shows a lit face. The angle off that line starts at 25 degrees and widens until the two discs no longer touch
  * (with 2 degrees to spare), keeps the planet's own north pole up (laid across the line of sight, so the equator and any rings stay level whatever the date), and widens the field of view until both discs fit the view.
- * Where the Sun lies near the line from the planet through the moon, the camera goes round over the planet's north side a little at a time, rather than hopping to the Sun's other side from one moment to the next.
+ * Where the Sun lies near the line from the planet through the moon, the camera moves around over the planet's north side a little at a time, rather than jumping to the Sun's other side from one moment to the next.
  *
- * @param input - The places and sizes, the view's shape, and the zoom, yaw and tilt.
+ * @param input - The positions and sizes, the view's shape, and the zoom, yaw and tilt.
  * @returns The camera.
  *
  * @example

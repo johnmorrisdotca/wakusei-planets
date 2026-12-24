@@ -7,13 +7,13 @@ description: Run a small JSON service on your own computer.
 
 [日本語](ja/serve-it-yourself.md)
 
-You host this service yourself; we do not host it. Build the package and run `node examples/serve/server.mjs`. It listens on `127.0.0.1:8235`; set `PORT` to choose another port.
+You host this service; the project does not. Build the package and run `node examples/serve/server.mjs`. It listens on `127.0.0.1:8235`; set `PORT` to use another port.
 
 - `GET /body?id=mars` returns facts.
 - `GET /position?body=mars&date=2026-11-08T00:00Z` returns heliocentric ecliptic J2000 coordinates in au.
 - `GET /distance?a=earth&b=mars&date=2026-11-08T00:00Z` returns the package's distance result.
 
-Dates need `Z` or a numeric UTC offset. Bad input gets 400; an unknown route gets 404.
+Dates need `Z` or a numeric UTC offset. Invalid input returns 400 and an unknown route 404.
 
 ## Server
 

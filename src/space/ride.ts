@@ -80,13 +80,13 @@ export interface RidePose {
 }
 
 /**
- * The camera of a body-borne view: at `position`, looking at the body it goes round (a Moon over the Earth, a moon over Jupiter, a spacecraft over Mars: any centre, by `radius`), with the way
- * it is going at the top of the picture. `look: "horizon"` tips it forward until the horizon is a little above the middle. A drag looks about from there, as a head on a pivot does: `yaw` turns the
+ * The camera of a body-borne view: at `position`, looking at the body it orbits (a Moon over the Earth, a moon over Jupiter, a spacecraft over Mars: any centre, by `radius`), with its direction
+ * of travel at the top of the picture. `look: "horizon"` tips it forward until the horizon is a little above the middle. A drag looks around from there, like a head turning on a pivot: `yaw` turns the
  * camera to its left and `tilt` tips it towards the bottom of its picture, so the ground follows the pointer (right for a drag right, up for a drag up); the angle for each pixel of the drag is the
  * field of view's, so the pace is the same at any zoom. `zoom` narrows the field of view.
  *
- * @param input - The camera's place, its way of travel, the radius of what it goes round, the look, and the shared controls' yaw, tilt and zoom.
- * @returns The camera's place, forward and up directions (unit vectors), its field of view, and the body's angular radius from there.
+ * @param input - The camera's position, its direction of travel, the radius of what it orbits, the look, and the shared controls' yaw, tilt and zoom.
+ * @returns The camera's position, forward and up directions (unit vectors), its field of view, and the body's angular radius from there.
  *
  * @example
  * ```ts

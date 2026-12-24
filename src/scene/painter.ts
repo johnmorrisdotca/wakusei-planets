@@ -31,7 +31,7 @@ import { roundShape } from "./round.ts";
 let pictureLoads = 0;
 
 /**
- * How many surface pictures are still being fetched. A view draws once more when one arrives, so a rest test waits for this to be 0.
+ * How many surface pictures are still being fetched. A view draws once more when one arrives, so a test waiting for the view to settle waits for this to be 0.
  *
  * @returns The number of picture fetches that have not finished.
  *

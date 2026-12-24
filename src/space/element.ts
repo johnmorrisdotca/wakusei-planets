@@ -271,7 +271,7 @@ const readTime = (value: string | null): number | "now" => {
   const ms = Date.parse(value);
   return Number.isFinite(ms) ? ms : "now";
 };
-/** A body the view can put at its middle: the eleven of `SPACE_BODIES` and the moons of the planets in them. */
+/** A body the view can put at its middle: those in `SPACE_BODIES` and the moons of the planets among them. */
 const canCentre = (id: BodyId): boolean => (SPACE_BODIES as readonly string[]).includes(id) || (BODIES[id].kind === "moon" && (SPACE_BODIES as readonly string[]).includes(hostOf(id) ?? ""));
 const readBody = (value: string): BodyId | undefined => {
   const id = findBody(value);
@@ -280,7 +280,7 @@ const readBody = (value: string): BodyId | undefined => {
 
 /**
  * The zoom range of the space view when it carries its own controls. The floor, a millionth, takes the camera out past Neptune in the true scale. The ceiling is where the camera reaches the body: it is held at
- * 1.05 radii from the surface (`FIT_DISTANCE` over the zoom), so past a zoom of about 3.9 nothing moves; 3.6 is where the finest map tiles of the Earth, Mars and the Moon (16384 pixels round) run out of detail too, so it is the same ceiling for both.
+ * 1.05 radii from the centre (`FIT_DISTANCE` over the zoom), so past a zoom of about 3.9 nothing moves; 3.6 is where the finest map tiles of the Earth, Mars and the Moon (16384 pixels round) run out of detail too, so it is the same ceiling for both.
  */
 const CARRIED_LIMITS = { zoomMin: 1e-6, zoomMax: 3.6, tiltMax: 90 } as const;
 
@@ -296,21 +296,21 @@ const orbiterLines = (value: string | null): "all" | "chosen" | "none" => (value
 
 /**
  * The `<wakusei-space>` custom element: the Earth, the Moon, the Sun and the planets where they are at a date and time, drawn with three.js through the shared renderer. It takes `center`
- * (`"lon,lat"`), `time` (`now` or an ISO date), `speed` (1 is real time, 0 holds, 86400 is a day a second, negative runs backwards), `scale` (`compressed` or `true`), `look` (`realistic` or `painted`),
- * `light` (`sun` or `lit`), `lang` (`en`, `ja` or `fr`: the names), `labels` and `orbits` (`off` hides them), `moons` (`major`, the default, or `all`: every known moon of every planet as a pressable dot with its orbit, from `/moon-catalogue`, fetched when first asked for), `moons-of` (`"jupiter=all saturn=major"`: a planet's own choice) and `moon-colors` (`group` or `direction`: what the orbits' colours say), and `texture-base`, `texture-far-base`, `max-texture` and `tiles` (where the finer map tiles are, for a close zoom; `off` for none). Positions come from this package's own models. It draws
- * only when something changes, and nothing while it is out of sight.
+ * (`"lon,lat"`), `time` (`now` or an ISO date), `speed` (1 is real time, 0 pauses, 86400 is a day a second, negative runs backwards), `scale` (`compressed` or `true`), `look` (`realistic` or `painted`),
+ * `light` (`sun` or `lit`), `lang` (`en`, `ja` or `fr`: the names), `labels` and `orbits` (`off` hides them), `moons` (`major`, the default, or `all`: every known moon of every planet as a clickable dot with its orbit, from `/moon-catalogue`, fetched when first asked for), `moons-of` (`"jupiter=all saturn=major"`: a planet's own choice) and `moon-colors` (`group` or `direction`: what the orbits' colours indicate), and `texture-base`, `texture-far-base`, `max-texture` and `tiles` (where the finer map tiles are, for a close zoom; `off` for none). Positions come from this package's own models. It draws
+ * only when something changes, and nothing while it is off screen.
  *
- * The names and markers of bodies outside the system in the middle of the view are drawn at half strength (`far-opacity`, 0 to 1). A body under the pointer, a finger or the keyboard's focus lights its own system instead and
- * sends `wakusei-body-hover` with the body and its system (`wakusei-body-hover-end` when none is). `sight()` says which bodies are in view and, for the rest, the edge of the picture each lies beyond; `wakusei-sight`
+ * The names and markers of bodies outside the system in the middle of the view are drawn at half strength (`far-opacity`, 0 to 1). A body under the pointer, a finger or the keyboard's focus highlights its own system instead and
+ * sends `wakusei-body-hover` with the body and its system (`wakusei-body-hover-end` when none is). `sight()` reports which bodies are in view and, for the rest, the edge of the picture each lies beyond; `wakusei-sight`
  * fires when that changes. None of these draws the picture again.
  *
  * `immersive` makes it a full-screen view: it fills the box it is in, whatever the shape (the body looked at is framed by the shorter side), the plain wheel zooms and a drag anywhere on it turns it. Without it Ctrl, Command or Alt with the wheel zooms and the plain wheel scrolls the page.
  *
- * It carries the shared view controls itself: a drag turns the camera round the body, two fingers pinch, Ctrl, Command or Alt with the wheel zooms (the plain wheel scrolls the page), and the arrow keys, + and - and 0 work once it is
- * focused. `controls="none"` turns them off; `zoom-min` and `zoom-max` set the range (a millionth to 3 by default); a `<kazoku-view-controls for="...">` takes over and reads it.
+ * It has the shared view controls built in: a drag turns the camera round the body, two fingers pinch, Ctrl, Command or Alt with the wheel zooms (the plain wheel scrolls the page), and the arrow keys, + and - and 0 work once it is
+ * focused. `controls="none"` turns them off; `zoom-min` and `zoom-max` set the range (a millionth to 3 by default); a `<kazoku-view-controls for="...">` takes over and reads the range.
  *
  * While time runs (`speed` is not 0) it sends `wakusei-timechange` with `detail: { time, running: true }`, `time` being the moment shown in milliseconds since 1970, at most four times a second however fast the picture is
- * drawn, and once with `running: false` when the clock holds (`speed` set to 0): a page writes the date into its date box from it. It is not sent for a `time` the page sets itself. `wakusei-time` is sent at every step the clock takes.
+ * drawn, and once with `running: false` when the clock pauses (`speed` set to 0), so a page can write the date into its date box. It is not sent for a `time` the page sets itself. `wakusei-time` is sent at every step the clock takes.
  *
  * @example
  * ```ts no-run
@@ -1322,7 +1322,7 @@ export class WakuseiSpace extends HTMLElement {
       if (prefixed || this.#model.asteroids) throw new RangeError(`${call}(${JSON.stringify(target)}): not a body of the view and not an asteroid of /asteroids (an asteroid's id is one of asteroidList(), such as "itokawa")`);
       return undefined;
     }
-    if (!this.#model.asteroids) throw new RangeError(`${call}(${JSON.stringify(target)}): "${id}" is an asteroid of /asteroids, which the view places only with the option asteroids on (the attribute asteroids, or space.asteroids = true)`);
+    if (!this.#model.asteroids) throw new RangeError(`${call}(${JSON.stringify(target)}): "${id}" is an asteroid of /asteroids, which the view shows only when the asteroids option is on (the attribute asteroids, or space.asteroids = true)`);
     return id;
   }
   /**
@@ -1331,7 +1331,7 @@ export class WakuseiSpace extends HTMLElement {
    * is made when they are in, unless another move is asked for first.
    */
   #moveToAsteroid(id: string, call: "goTo" | "ride", options: RideOptions & { zoom?: number }): boolean {
-    if (options.view === "beside") throw new RangeError(`${call}(${JSON.stringify(id)}): the view beside is for a moon`);
+    if (options.view === "beside") throw new RangeError(`${call}(${JSON.stringify(id)}): the "beside" view is only for a moon`);
     const set = this.#model.asteroidSet;
     if (set === null) {
       const waiting = {};

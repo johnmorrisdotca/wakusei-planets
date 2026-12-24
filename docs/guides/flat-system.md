@@ -2,10 +2,10 @@
 title: The flat solar system
 section: how-to
 order: 36
-description: The Sun, the planets, the belts, the comets and our spacecraft (the Tesla Roadster among them) on a flat top-down map for any time, with squeezed distances so the inner planets show. A canvas with no WebGL, the same attributes and events as the flat maps of the Moon and Mars.
+description: A flat top-down map of the Sun, planets, belts, comets and spacecraft (including the Tesla Roadster) for any time, with compressed distances so the inner planets are visible. It uses a canvas without WebGL, with the same attributes and events as the flat maps of the Moon and Mars.
 ---
 
-`<wakusei-flat-system>` is the solar system seen from above the ecliptic's north pole, as a map you can pan, zoom and press. The Sun is in the middle, the planets are at their places for the time you give it with their orbits drawn, the dwarf planets and a few small bodies are there, the asteroid belts and the Kuiper belt are clouds of points, 34 comets carry a tail turned away from the Sun when they are near it, and the spacecraft are on it, the Tesla Roadster among them, each with its whole path to draw. It is two 2D canvases: no WebGL, no three.js, nothing to install beside the package.
+`<wakusei-flat-system>` shows the solar system from above the ecliptic's north pole, as a map you can pan, zoom and click. The Sun is in the middle and the planets are where they are at the time you give, with their orbits drawn. It also shows the dwarf planets, a few small bodies, the asteroid and Kuiper belts as clouds of points, 34 comets (with tails pointing away from the Sun when they are near it) and the spacecraft, including the Tesla Roadster, each with a path you can draw. It uses two 2D canvases, with no WebGL or three.js, and needs nothing else installed.
 
 ```html
 <!doctype html>
@@ -23,49 +23,62 @@ description: The Sun, the planets, the belts, the comets and our spacecraft (the
 </html>
 ```
 
-The first map is live, with the Tesla Roadster chosen and the whole path of the car drawn. The second is held at one moment, shows only the planets and the craft, and has true distances. In a bundled app, `import "@johnmorrisdotca/wakusei-planets/flat/system/define"` registers the tag; `@johnmorrisdotca/wakusei-planets/flat/system` is the pure side, with no DOM.
+The first map is live, with the Tesla Roadster selected and the car's whole path drawn. The second is frozen at one moment, shows only the planets and craft, and uses true distances. In a bundled app, `import "@johnmorrisdotca/wakusei-planets/flat/system/define"` registers the tag. `@johnmorrisdotca/wakusei-planets/flat/system` is the pure module, with no DOM.
 
-## A body value or an element of its own
+## Why it is a separate element
 
-`<wakusei-flat>` is a map of a body's surface: longitude across, latitude down, the body's own picture, wrapping round its sides, with the night shaded from the Sun's place. The solar system has none of that: it has no picture, no wrap and no latitude, and its place is a radius and a direction in the plane of the ecliptic. Putting it in `<wakusei-flat body="sun">` would have meant a second map inside the 1,600 lines of the first, so it is an element of its own, `<wakusei-flat-system>`, built the way `<wakusei-flat>` is built (the same clock, two canvases, the same controls, events and keyboard) and named so that the two sit together. The attributes and events that mean the same thing have the same names.
+`<wakusei-flat>` maps a body's surface: longitude across, latitude down, the body's own picture wrapping around at the sides, and night shaded according to the Sun's position. The solar system map has no picture, wrapping or latitude, and positions on it are a radius and a direction in the plane of the ecliptic. Supporting it as `<wakusei-flat body="sun">` would have meant a second map inside the first one's 1,600 lines. Instead it is a separate element, `<wakusei-flat-system>`, built like `<wakusei-flat>` (the same clock, two canvases, and the same controls, events and keyboard handling) and named to match. Attributes and events that mean the same thing have the same names.
 
 ## The scale
 
-The solar system is mostly empty: Neptune is 78 times as far from the Sun as Mercury. So distances are squeezed by a logarithm, the one [the top-down plan](plan.md) uses (`planRadius`): a body goes at `ln(1 + d / 0.1 au) / ln(1 + edge / 0.1 au)` of the way from the Sun to the edge. Every planet gets room, the inner ones a good deal and the outer ones a little, and the order is the order of distance. Directions are never changed. With the edge at 50 au Earth is 39 per cent of the way out, Jupiter 64, Neptune 92. Rings at 1, 5, 10, 30 and 100 au are labelled on the map, and the line at the foot says which scale it is: read the order and the directions, not the gaps. `spacing="true"` draws the real proportion instead, which crowds the inner planets into the middle; the "Squeezed scale" button toggles them.
+The solar system is mostly empty: Neptune is 78 times as far from the Sun as Mercury is. The map therefore compresses distances logarithmically, using the same function as [the top-down plan](plan.md) (`planRadius`): a body is drawn `ln(1 + d / 0.1 au) / ln(1 + edge / 0.1 au)` of the way from the Sun to the edge. Every planet gets room, the inner ones more and the outer ones less, and they stay in order of distance. Directions are never changed. With the edge at 50 au, Earth is 39 per cent of the way out, Jupiter 64 and Neptune 92. The rings at 1, 5, 10, 30 and 100 au are labelled, and a line at the bottom says which scale is in use. On the compressed scale, trust the order and directions, not the gaps. `spacing="true"` shows real proportions, which crowds the inner planets into the middle. The "Squeezed scale" button toggles between them.
 
-**The edge** is the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that holds the planets, the dwarf planets and the craft shown (`extent` sets it yourself). With every layer on it is 200 au, because Voyager 1 is about 140 au out in the plane of the map. Switch the craft off and it is 50. Comets and belt bodies further out than the edge are left off; the orbit lines are cut by it.
+**The edge** is the smallest of 50, 100, 200, 500, 1,000 and 2,000 au that contains the planets, dwarf planets and craft shown (or set it with `extent`). With every layer on, it is 200 au, because Voyager 1 is about 140 au out in the plane of the map; with the craft off, it is 50. Comets and belt bodies beyond the edge are omitted, and orbit lines are clipped there.
 
 ## What it shows
 
-- **The planets** (eight and Pluto) at their places from the package's own positions (VSOP87B, a fitted table for Pluto), each with its orbit as a line (`orbits="off"` hides the lines).
-- **Dwarf planets and small bodies**: Ceres, Orcus, Haumea, Quaoar, Makemake, Gonggong, Eris, Sedna, and the asteroids Vesta and Pallas and the centaurs Chiron and Pholus. Their places come from their fitted tables where `/tables` is loaded, else from the elements of one epoch, good for years either side of it.
-- **The belts** (`layers` has `belts`): the main belt, the Hildas, the Jupiter Trojans, the Centaurs and the Kuiper belt as classical, resonant and scattered objects, as clouds of points in the colours of [the belts guide](belts.md). It is the package's sample, 3,340 of the 1.5 million known, so the clouds show the shapes (the gap at Jupiter, the two Trojan swarms 60 degrees ahead of and behind it) and not the true density. A point can be pressed. The elements are fetched, about 70 kB gzipped, when the layer is first on.
-- **Comets**: the 34 of [the comets guide](comets.md), on two-body motion from JPL's elements, with a short tail turned from the Sun that is longest at perihelion. With `track`, or when one is chosen, its orbit as far as the edge.
-- **Spacecraft**: the 19 craft of [the spacecraft guide](spacecraft.md), the Tesla Roadster (named by its car, with Starman at the wheel in the facts) in red with a white outline. A craft is drawn only while its path covers the moment (Cassini and Galileo ended long ago; the others start at launch). With `track`, or when one is chosen, its whole path, dashed where it has been and solid ahead. A craft whose place is a prediction (the car, whose path is Horizons' prediction from 2018's observations, and any craft after its mission ended) is drawn as a ring, as the flat maps draw an approximate orbiter. The craft's paths are fetched when the layer is first on.
+- **The planets** (eight and Pluto), at positions from the package's own calculations (VSOP87B, and a fitted table for Pluto), each with its orbit line (`orbits="off"` hides the lines).
+- **Dwarf planets and small bodies**: Ceres, Orcus, Haumea, Quaoar, Makemake, Gonggong, Eris, Sedna, the asteroids Vesta and Pallas and the centaurs Chiron and Pholus. Their positions come from their fitted tables where `/tables` is loaded, and otherwise from orbital elements at a single epoch, good for a few years either side of it.
+- **The belts** (`belts` in `layers`): the main belt, the Hildas, the Jupiter Trojans, the Centaurs, and the classical, resonant and scattered Kuiper belt objects, drawn as point clouds in the colours used in [the belts guide](belts.md). They are the package's sample of 3,340 out of 1.5 million known objects, so the clouds show the shapes (the gap at Jupiter's orbit and the two Trojan swarms 60 degrees ahead of and behind it), not the true density. You can click a point. The elements, about 70 kB gzipped, are fetched when the layer is first turned on.
+- **Comets**: the 34 in [the comets guide](comets.md), using two-body motion from JPL's elements, each with a short tail pointing away from the Sun, longest at perihelion. With `track`, or when a comet is selected, its orbit is drawn as far as the edge.
+- **Spacecraft**: the 19 craft in [the spacecraft guide](spacecraft.md), including the Tesla Roadster (labelled with the car's name, with Starman at the wheel in its facts), drawn in red with a white outline. A craft appears only while its path covers the time shown (Cassini and Galileo ended long ago; the others start at launch). With `track`, or when a craft is selected, its whole path is drawn, dashed for the past and solid for the future. A craft whose position is a prediction (the car, following Horizons' prediction from 2018 observations, and any craft after its mission ended) is drawn as a ring, as the flat maps draw an approximate orbiter. The paths are fetched when the layer is first turned on.
 
-## The attributes
+## Attributes
 
 | Attribute | What it does |
 |---|---|
 | `time` | `now`, an ISO date or milliseconds since 1970; live when left out |
-| `speed` | 1 is real time, 0 holds, 86400 is a day a second, negative runs backwards |
-| `paused` | holds the clock and keeps the speed; nothing is drawn while it is held |
-| `selected` | the chosen body's id: `earth`, `halley`, `roadster`, or a belt body's name |
-| `center` | a body to centre the map on and follow, or `sun` (the default); a drag lets go of it |
+| `speed` | 1 is real time, 0 stops, 86400 is a day per second, negative runs backwards |
+| `paused` | stops the clock but keeps the speed; nothing is redrawn while paused |
+| `selected` | the selected body's id: `earth`, `halley`, `roadster`, or a belt body's name |
+| `center` | the body the map centres on and follows, or `sun` (the default); dragging releases it |
 | `layers` | `planets dwarfs belts comets craft`, all by default, or `off` |
 | `craft`, `comets`, `belts` | which ones: `all`, `off`, or ids with commas |
 | `orbits` | `off` hides the orbit lines of the planets and dwarf planets |
-| `track` | the whole path of the chosen craft and the orbit of the chosen comet, or of every one shown when none is chosen |
+| `track` | draws the whole path of the selected craft and the orbit of the selected comet, or of all those shown when none is selected |
 | `spacing` | `squeezed` (the default) or `true` |
 | `extent` | the distance at the edge, in au; automatic when left out |
-| `names` | `off` for no names beside the bodies, or the most names to show |
-| `dot-size`, `controls`, `lang` | the dots' size, the buttons shown (`none`, or any of `centre zoom orbits track scale chips`), and `en` or `ja` (the page's language by default) |
+| `names` | `off` hides the names, or give the maximum number to show |
+| `dot-size`, `controls`, `lang` | the size of the dots; the buttons shown (`none`, or any of `centre zoom orbits track scale chips`); and `en` or `ja` (the page's language by default) |
 
-`footprint`, `shade`, `home-lon` and `home-lat` belong to a map of a surface and are not read here. The element also has `selected`, `center`, `zoom`, `time`, `speed`, `paused`, `language`, `layers` and `extent` properties, a `bodies` property (what was drawn, with each body's kind, layer and distance), a `stats` property (draws, map draws, bodies and belt points drawn, how long a draw takes, the canvases' size), `placeOf(id)` (where a body is on the screen and in au), `auAt(x, y)` (the distance under a point of the box) and `pick(id)`.
+`footprint`, `shade`, `home-lon` and `home-lat` apply only to surface maps and are ignored here. The element also has these properties:
 
-## The same as the flat maps
+- `selected`, `center`, `zoom`, `time`, `speed`, `paused`, `language`, `layers` and `extent`.
+- `bodies`: what was drawn, with each body's kind, layer and distance.
+- `stats`: draw count, map draw count, bodies and belt points drawn, drawing time and canvas sizes.
 
-The names and meanings of `time`, `speed`, `paused`, `selected`, `dot-size`, `controls`, `lang`, `track` and `names` are `<wakusei-flat>`'s, and the events are the same: `wakusei-flat-pick` (`detail` is `{ kind, id, name, layer, belt, distanceAu, x, y, predicted, via }`: `kind` is `star`, `planet`, `dwarf-planet`, `asteroid`, `centaur`, `comet`, `spacecraft` or `belt`; `via` is `hover`, `tap` or `key`; a tap on nothing sends `id: null`), `wakusei-flat-filter` (`{ layers }`), `wakusei-flat-view` (`{ center, x, y, zoom }`) and `wakusei-timechange` (`{ time, running, paused }`). A page can set the same attributes on whichever of the elements is showing and use one listener. A drag pans, two fingers pinch, the plus and minus buttons and keys zoom (up to 8 times), and Control or Command with the wheel zooms. The map is one control for the keyboard: Tab to it, the arrow keys, Page Up and Page Down, Home and End go from one body to the next from left to right, Enter chooses, Escape lets go; each step is spoken in a live region. The belt bodies, thousands of them, are reached with the pointer only, and the belts' chips are buttons.
+Its methods include `placeOf(id)` (a body's position on screen and in au), `auAt(x, y)` (the distance at a point in the element) and `pick(id)`.
+
+## Shared behaviour with the flat maps
+
+`time`, `speed`, `paused`, `selected`, `dot-size`, `controls`, `lang`, `track` and `names` have the same names and meanings as on `<wakusei-flat>`, and the events match:
+
+- `wakusei-flat-pick`: `detail` is `{ kind, id, name, layer, belt, distanceAu, x, y, predicted, via }`. `kind` is `star`, `planet`, `dwarf-planet`, `asteroid`, `centaur`, `comet`, `spacecraft` or `belt`, and `via` is `hover`, `tap` or `key`. Tapping empty space sends `id: null`.
+- `wakusei-flat-filter`: `{ layers }`.
+- `wakusei-flat-view`: `{ center, x, y, zoom }`.
+- `wakusei-timechange`: `{ time, running, paused }`.
+
+A page can set the same attributes on whichever element is showing and use one listener. Drag to pan and pinch to zoom; the plus and minus buttons and keys zoom up to 8 times, as does the wheel with Control or Command held. The map is a single keyboard control: Tab to it, move from body to body, left to right, with the arrow keys, Page Up, Page Down, Home and End, press Enter to select and Escape to deselect. Each step is announced in a live region. The thousands of belt bodies can only be reached with a pointer; the belt chips are buttons.
 
 ```ts no-run
 import "@johnmorrisdotca/wakusei-planets/flat/system/define";
@@ -80,13 +93,13 @@ system.center = "roadster";
 
 ## Time and drawing
 
-The demo opens at the current time and advances one simulated day per second. At that speed the movement of the inner planets is visible in the whole-system view. Pause preserves the date and speed in the link. Reduced motion starts held.
+The demo opens at the current time and advances one simulated day per second. At that speed the movement of the inner planets is visible in the whole-system view. Pause preserves the date and speed in the link. With reduced motion, the demo starts paused.
 
-The map keeps the same clock as [the space view](space-view.md): it advances by the time that really passed between two looks, never by a frame's step. Every place is worked out for the exact moment of each draw. A running clock draws as often as Mercury, the fastest planet on the map, moves half a pixel (up to once a frame, and at least once in 30 seconds); at ten days a second or more a short streak is drawn behind each body, since a planet would otherwise jump. A held clock, a paused one, a map scrolled out of sight and a hidden tab draw nothing at all, and the element has no timer then. The canvases stay inside 6 million pixels and 4,096 a side. The disc, the rings and the orbit lines are drawn again only when the view, the scale or a layer changes (the lines once a year of map time), and what moves is on a second canvas.
+The map keeps the same clock as [the space view](space-view.md): it advances by the actual time elapsed between updates, not by a fixed step per frame. Every position is calculated for the exact moment of each draw. While the clock runs, the map redraws as often as needed for Mercury, the fastest planet shown, to move half a pixel (at most once per frame and at least once every 30 seconds). At ten days per second or more, each body gets a short streak, because the planets would otherwise appear to jump. Nothing is drawn, and no timer runs, while the clock is stopped or paused, the map is scrolled out of view or the tab is hidden. Canvases are limited to 6 million pixels and 4,096 per side. The disc, rings and orbit lines are redrawn only when the view, scale or layers change (the orbit lines also once per year of map time); moving objects are on a second canvas.
 
-## Words
+## Language
 
-The words are English and Japanese (`lang`), in `SYSTEM_WORDS` and `saySystem`; the planets, dwarf planets, comets and craft are named from the package's own tables in the language asked for. The rings' labels are "1 au" in both: au is the IAU's symbol, and Japanese astronomy writes it the same way.
+The interface is available in English and Japanese (`lang`), through `SYSTEM_WORDS` and `saySystem`. Planet, dwarf planet, comet and spacecraft names come from the package's own tables in the requested language. The ring labels read "1 au" in both languages: au is the IAU's symbol, and Japanese astronomy writes it the same way.
 
 ## Without a browser
 
@@ -111,8 +124,8 @@ The Tesla Roadster is 1.39 au from the Sun, the Earth 0.99 au
 With the edge at 50 au, the Earth is 39 per cent of the way out, squeezed, and 2 per cent to scale
 ```
 
-`systemMarks` places everything for a moment (the craft need `loadSpacecraft` first), `systemBelts` places the belts' bodies, `systemOrbit`, `systemCometOrbit` and `craftPath` give the lines, and `projectSystem`, `unprojectSystem`, `zoomSystemAbout` and `clampSystemView` are the view.
+`systemMarks` returns every object's position at a given time (load the craft with `loadSpacecraft` first), `systemBelts` positions the belt bodies, `systemOrbit`, `systemCometOrbit` and `craftPath` return the lines, and `projectSystem`, `unprojectSystem`, `zoomSystemAbout` and `clampSystemView` handle the view.
 
-## What is exact and what is not
+## What is exact and what is approximate
 
-The planets are exact for the moment (no allowance for the time light takes to arrive). The map is a view from above: a body well above or below the ecliptic (Pluto, Sedna, a comet, a craft out of the plane) is drawn where it is over the plane, and its distance for the scale is the distance in the plane; the card of the demo gives the distance in three dimensions. A comet is on two-body motion from one epoch's elements and is good within a year of it ([the comets guide](comets.md) says how far). The belts are a sample and two-body motion. The Tesla Roadster's place is a prediction that drifts from the real car as the years pass after 2018's observations.
+Planet positions are exact for the moment shown, without a correction for light travel time. The map is a view from above, so a body well above or below the ecliptic (Pluto, Sedna, or an out-of-plane comet or craft) is drawn at its projection onto the plane, and its in-plane distance sets its scale; the demo's info card gives the three-dimensional distance. Comets follow two-body motion from elements at one epoch and are good within a year of it ([the comets guide](comets.md) says how good). The belts are a sample, also using two-body motion. The Tesla Roadster's position is a prediction, and it drifts further from the real car as the years pass since the 2018 observations.

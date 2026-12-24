@@ -1,4 +1,4 @@
-// The standing view at the sites that have no height model yet, in a real browser (Chromium, drawn in software): nothing is fetched for the ground, the page says the ground is a flat stand-in, there are no
+// The standing view at the sites that have no height model yet, in a real browser (Chromium, drawn in software): nothing is fetched for the ground, the page says the ground is a flat placeholder, there are no
 // made rocks, Mars's sky is butterscotch over a reddish ground, the Moon's is black, and the view draws nothing at rest. The pictures are drawn small with the shadows off (software takes seconds a picture). Nothing is
 // downloaded from anywhere. Written to the rules of the test-rules page: what is counted is counted in the page.
 import { expect, test, type Page } from "@playwright/test";
@@ -81,8 +81,8 @@ test("Perseverance: no tiles are asked for, the ground says it is flat, Mars's s
   const first = await page.locator("#test-surface").evaluate((el) => (el as Surface).stats.renderer!.draws);
   await page.waitForTimeout(1500);
   expect(await page.locator("#test-surface").evaluate((el) => (el as Surface).stats.renderer!.draws)).toBe(first);
-  expect(tiles, "a flat stand-in fetches nothing").toEqual([]);
-  expect(await page.locator("#test-surface").evaluate((el) => (el as Surface).stats.rocks), "no made rocks on a flat stand-in").toBe(0);
+  expect(tiles, "a flat placeholder fetches nothing").toEqual([]);
+  expect(await page.locator("#test-surface").evaluate((el) => (el as Surface).stats.rocks), "no made rocks on a flat placeholder").toBe(0);
   expect(await page.locator("#test-surface").evaluate((el) => ((el as Surface).sky!.air !== null) && !(el as Surface).sky!.earthDisc)).toBe(true);
   const { sky, ground } = await strips(page);
   expect(sky[0]!, "a lit sky, not black").toBeGreaterThan(60);

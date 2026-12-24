@@ -26,7 +26,7 @@ test("choosing a site names it on Land and says which rover that site drives", a
   await expect(page.locator("#land")).toHaveText("Land at Chang'e 4 and Yutu-2, Von Kármán");
   await expect(page.locator("#orbit")).toHaveJSProperty("body", "moon");
   await expect(page.locator("#rover-note")).toContainText("Yutu-2");
-  await expect(page.locator("#ground-words")).toContainText("flat stand-in");
+  await expect(page.locator("#ground-words")).toContainText("flat placeholder");
 
   await page.locator("[data-testid=site-apollo-17]").click();
   await expect(page.locator("#land")).toHaveText("Land at Apollo 17");

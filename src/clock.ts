@@ -25,8 +25,8 @@ export const LEAP_SECONDS: readonly (readonly [number, number])[] = [
 ];
 
 /**
- * A time as a Julian date: the days since noon on 1 January 4713 BC (Julian calendar), as a number. A `Date` or milliseconds since 1970 in, the same scale out (UTC stays UTC).
- * A number near today holds about a tenth of a millisecond; `toJulianDay` and `toMillisecondsInJulianDay` give the same instant with nothing lost.
+ * A time as a Julian date: the days since noon on 1 January 4713 BC (Julian calendar), as a number. It takes a `Date` or milliseconds since 1970 and stays on the same time scale (UTC stays UTC).
+ * A number near today is precise to about a tenth of a millisecond; `toJulianDay` and `toMillisecondsInJulianDay` give the same instant with no loss.
  * @param when - A `Date` or milliseconds since 1970.
  * @returns The Julian date.
  *
@@ -90,7 +90,7 @@ export function toJulianDay(when: When): number {
 }
 
 /**
- * The milliseconds since noon, the start of the Julian day, that a time is into it.
+ * How many milliseconds a time is into its Julian day, which starts at noon.
  * @param when - A `Date` or milliseconds since 1970.
  * @returns Milliseconds from 0 up to one day.
  *
@@ -154,7 +154,7 @@ export function deltaTPolynomial(year: number): number {
 }
 
 /**
- * Terrestrial time minus the clock's time, in seconds, at a moment given in UTC: 69.184 from the last leap second in 2017 on (until another is added), exact from 1972, and delta T before.
+ * Terrestrial time minus clock time, in seconds, at a moment given in UTC: 69.184 from the last leap second in 2017 on (until another is added), exact from 1972, and delta T before that.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
  * @returns Seconds to add to UTC to get TT.
  *
@@ -275,7 +275,7 @@ export function toDate(jd: number | string): Date {
 /**
  * Julian centuries (36,525 days) from J2000.0: the time argument of most theories. In terrestrial time unless `scale` says UTC.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
- * @param scale - `"tt"` (the default, what the theories want) or `"utc"` to count the clock's days.
+ * @param scale - `"tt"` (the default, which the theories expect) or `"utc"` to count the clock's days.
  * @returns Julian centuries, negative before 2000.
  *
  * @example
@@ -308,7 +308,7 @@ export function julianMillennia(when: When, scale: "tt" | "utc" = "tt"): number 
 }
 
 /**
- * TAI minus UTC in seconds: the leap seconds from 1972 (10 then, 37 since 2017), and before 1972 delta T less 32.184, which is how far the atomic scale would have been from the Earth's turn.
+ * TAI minus UTC in seconds: the leap seconds from 1972 (10 then, 37 since 2017), and before 1972 delta T less 32.184, which is the offset an atomic scale would have had from the Earth's rotation.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
  * @returns Seconds to add to UTC to get TAI.
  *

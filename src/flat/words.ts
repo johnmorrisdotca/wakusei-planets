@@ -56,7 +56,7 @@ export const FLAT_WORDS: Readonly<Record<FlatLang, Readonly<Record<string, strin
     kind_hardware: "hardware",
     kind_orbiter: "orbiter",
     status_tracked: "path fitted to tracking",
-    status_predicted: "path carried on from tracking",
+    status_predicted: "path extrapolated from tracking",
     status_modelled: "mean orbit only, position approximate",
     status_none: "no public path",
     announceOrbiter: "{name}, orbiting {body}, {altitude} km up{note}",
@@ -229,11 +229,11 @@ export const FLAT_WORDS: Readonly<Record<FlatLang, Readonly<Record<string, strin
 };
 
 /**
- * The words with their `{name}` places filled in; a key a language does not have is said in English, and a key neither has comes back as it is.
+ * Returns a message with its `{name}` placeholders filled in. A key missing in the language falls back to English, and a key missing from both is returned unchanged.
  *
  * @param lang - `en`, `ja` or `fr`.
  * @param key - A key of `FLAT_WORDS`.
- * @param values - What goes in the `{...}` places.
+ * @param values - The values for the `{...}` placeholders.
  * @returns The sentence.
  *
  * @example

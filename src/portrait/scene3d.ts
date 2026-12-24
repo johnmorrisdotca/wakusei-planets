@@ -66,7 +66,7 @@ const occludersFor = (placed: readonly Placed[], index: number): [number, number
 };
 
 /**
- * The item the shared renderer shows for a portrait: its `build` makes the scene, whose `apply` is handed each state.
+ * The item the shared renderer shows for a portrait: its `build` makes the scene, whose `apply` receives each state.
  */
 export function createPortraitItem(options: PortraitItemOptions): Item3D<ThreeParts> {
   return {

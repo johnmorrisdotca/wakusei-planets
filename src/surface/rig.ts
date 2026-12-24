@@ -63,8 +63,8 @@ export interface ModelNodes {
 }
 
 /**
- * The rig of a model: its four corner wheels where its `wheel-fl`, `wheel-fr`, `wheel-rl` and `wheel-rr` nodes are, its wheelbase and track from them, its eyes where `eye` (or `seat-commander`) is. What a model does
- * not say is the lunar rover's value; a model with no corner wheel at all is `undefined` (it cannot be driven by its wheels).
+ * The rig of a model: its four corner wheels where its `wheel-fl`, `wheel-fr`, `wheel-rl` and `wheel-rr` nodes are, its wheelbase and track from them, its eyes where `eye` (or `seat-commander`) is. Anything a model does
+ * not specify takes the lunar rover's value; a model with no corner wheel at all is `undefined` (it cannot be driven by its wheels).
  *
  * @param nodes - What was found in the model.
  * @returns The rig, or `undefined` when a corner wheel is missing.
@@ -112,7 +112,7 @@ export function modelPose(state: Pick<DriveState, "spin" | "steer">): { roll: Re
 }
 
 /**
- * Where a model's glTF frame (+Y up, front +Z, the left on +X) puts a point of the model in the drive frame (x right, y up, z forward): the left and right swapped.
+ * Converts a point of a model from its glTF frame (+Y up, front +Z, the left on +X) to the drive frame (x right, y up, z forward): left and right are swapped.
  *
  * @param p - A point in the model's metres.
  * @returns The point in the drive frame.
@@ -127,11 +127,11 @@ export function modelPose(state: Pick<DriveState, "spin" | "steer">): { roll: Re
 export const fromModelFrame = (p: readonly [number, number, number]): V3 => [-p[0], p[1], p[2]];
 
 /**
- * The shadow of a model: the points of its meshes, placed as the drive state puts the vehicle. One cloud is one mesh, in the drive frame at rest (x right, y up, z forward). `partShadows` takes the hull of each cloud, so the shadow follows the rover.
+ * The shadow of a model: the points of its meshes, positioned according to the drive state. One cloud is one mesh, in the drive frame at rest (x right, y up, z forward). `partShadows` takes the hull of each cloud, so the shadow follows the rover.
  *
  * @param state - The vehicle.
  * @param clouds - The meshes' points, as `VehicleModel.shadowClouds` keeps them.
- * @returns One part a mesh, to hand to `partShadows`.
+ * @returns One part per mesh, to pass to `partShadows`.
  *
  * @example
  * ```ts

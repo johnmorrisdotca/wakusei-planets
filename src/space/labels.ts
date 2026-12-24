@@ -61,13 +61,13 @@ const crosses = (a: LabelBox, b: LabelBox, gap: number): boolean => a.x < b.x + 
 const hits = (box: { x: number; y: number; width: number; height: number }, area: KeepOut, gap: number): boolean => box.x < area.x + area.w + gap && area.x < box.x + box.width + gap && box.y < area.y + area.h + gap && area.y < box.y + box.height + gap;
 
 /**
- * Where each name that gets a place goes: the surest first, and each in the first of its places (its own, then its `alternates`) that touches no name already placed and no rectangle of `keepOut`; a name with no such place is left out.
+ * Places the names, highest priority first: each goes in the first of its positions (its own, then its `alternates`) that touches no name already placed and no rectangle of `keepOut`; a name with no such position is left out.
  * A moon gives way to its planet and a planet to the Sun, because their ranks say so, and a craft's name to every body's.
  *
  * @param boxes - The names with their boxes, ranks and other places to try.
  * @param gap - The room to keep between two names, in CSS pixels.
  * @param keepOut - The rectangles the names are kept out of (the page's bar and notices), in the view's coordinates.
- * @returns The place of each name shown, by id.
+ * @returns The position of each name shown, by id.
  *
  * @example
  * ```ts
@@ -101,7 +101,7 @@ export function placeLabels(boxes: readonly LabelBox[], gap = LABEL_GAP, keepOut
 }
 
 /**
- * The names to show from those that want a place: the surest first, and each kept only if it does not touch one already kept (or a rectangle of `keepOut`). A moon gives way to its planet and a planet to the Sun, because their ranks say so.
+ * The names to show out of all those that want to be shown: highest priority first, and each kept only if it does not touch one already kept (or a rectangle of `keepOut`). A moon gives way to its planet and a planet to the Sun, because their ranks say so.
  * The same as `placeLabels`, for the ids alone.
  *
  * @param boxes - The names with their boxes and ranks.
@@ -125,9 +125,9 @@ export function chooseLabels(boxes: readonly LabelBox[], gap = LABEL_GAP, keepOu
 }
 
 /**
- * Where a floating name goes: beside its body's dot, and kept inside the view (MODULES-1144). It starts to the right of the dot, at `max(4, min(r, 40))` pixels from its middle and 8 pixels above it. A name that would run past the right edge goes to the dot's left side instead (`flipped`); one that fits on neither side is held against the edge, and a name past the top or the bottom is held inside. A body whose dot is itself outside the view keeps its name where it falls, since the view cuts it with the body.
+ * Where a floating name goes: beside its body's dot, and kept inside the view (MODULES-1144). It starts to the right of the dot, at `max(4, min(r, 40))` pixels from its middle and 8 pixels above it. A name that would run past the right edge goes to the dot's left side instead (`flipped`); one that fits on neither side is held against the edge, and a name past the top or the bottom is kept inside. A body whose dot is itself outside the view keeps its name where it falls, since the view clips it along with the body.
  *
- * @param dot - The body's place on the screen in CSS pixels: its middle and its radius on the screen.
+ * @param dot - The body's position on the screen in CSS pixels: its middle and its radius on the screen.
  * @param size - The name's width and height in CSS pixels.
  * @param frame - The view's width and height in CSS pixels.
  * @returns The name's top-left corner, and whether it went to the left of the dot.
@@ -161,7 +161,7 @@ export function nameSpot(dot: { x: number; y: number; r: number }, size: { width
 }
 
 /**
- * The rank of a craft's name among the names of the space view: after every body's (a moon is 4), so a body's name always wins over a craft's. The craft the view is about (chosen) is surest, then a favourite, then the rest,
+ * The rank of a craft's name among the names of the space view: after every body's (a moon is 4), so a body's name always wins over a craft's. The craft the view is about (chosen) ranks first, then a favourite, then the rest,
  * and among those of one rank the one nearer the body in view wins (`craftSize`).
  *
  * @param craft - Whether the craft is the one chosen (the one the view is on, or pressed), and whether it is a favourite.
@@ -182,7 +182,7 @@ export function craftRank(craft: { chosen: boolean; favourite: boolean }): numbe
  * The size that breaks a tie between two craft of one rank: the nearer one, in CSS pixels from the middle of the body in view, is the bigger and its name wins.
  *
  * @param pixels - The craft's distance on the screen from the body in view, in CSS pixels.
- * @returns A number that falls as the craft goes further.
+ * @returns A number that falls as the craft gets farther away.
  *
  * @example
  * ```ts
@@ -196,12 +196,12 @@ export function craftSize(pixels: number): number {
 }
 
 /**
- * Other places for a craft's name round its dot when the first is taken: to the left, above and below, each inside the view. The first place is `nameSpot`'s.
+ * Other positions for a craft's name around its dot when the first is taken: to the left, above and below, each inside the view. The first place is `nameSpot`'s.
  *
- * @param dot - The craft's place on the screen in CSS pixels: its middle and its radius.
+ * @param dot - The craft's position on the screen in CSS pixels: its middle and its radius.
  * @param size - The name's width and height in CSS pixels.
  * @param frame - The view's width and height in CSS pixels.
- * @returns The places to try after the first, in order.
+ * @returns The positions to try after the first, in order.
  *
  * @example
  * ```ts

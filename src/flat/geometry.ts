@@ -1,7 +1,7 @@
 // The flat map's own geometry: an equirectangular (plate carree) map of a body that wraps round it. The same functions, with the same names and numbers, as chikyu-earth's flat map, so one page can swap bodies behind one control. Pure: numbers in, numbers out.
 
 /**
- * Longitude brought into -180 up to (not including) 180.
+ * Wraps a longitude into the range from -180 up to (not including) 180.
  *
  * @param lon - Degrees.
  * @returns The same direction, wrapped.
@@ -47,7 +47,7 @@ export interface FlatView {
 export const MAX_ZOOM = 8;
 
 /**
- * Pixels for one degree: the world fills the box, as wide as it is, or as tall as it is when the box is taller than 2 to 1, so a phone's box is filled and the map wraps round its sides.
+ * Pixels per degree. The world is as wide as the box, or as tall as the box when the box is narrower than 2 to 1, so a phone's box is filled and the map wraps around its sides.
  *
  * @param view - The view.
  * @returns Pixels a degree, of longitude or latitude (they are the same on this map).
@@ -62,7 +62,7 @@ export const MAX_ZOOM = 8;
 export const pixelsPerDegree = (view: FlatView): number => Math.max(view.width / 360, view.height / 180) * view.zoom;
 
 /**
- * Where a longitude and latitude fall in the box, in pixels from its top left. The longitude is taken the short way round from the middle, so a place wraps cleanly at the map's edges.
+ * Where a longitude and latitude fall in the box, in pixels from its top left. The longitude is measured the shorter way around from the middle, so a place wraps cleanly at the map's edges.
  *
  * @param view - The view.
  * @param lon - Degrees east.
@@ -83,7 +83,7 @@ export function projectFlat(view: FlatView, lon: number, lat: number): { x: numb
 }
 
 /**
- * The longitude and latitude at a point of the box: the opposite of `projectFlat`. The latitude is not limited to the map (a point above the top gives more than 90).
+ * The longitude and latitude at a point of the box: the inverse of `projectFlat`. The latitude is not limited to the map (a point above the top gives more than 90).
  *
  * @param view - The view.
  * @param x - Pixels from the left.
@@ -103,7 +103,7 @@ export function unprojectFlat(view: FlatView, x: number, y: number): { lon: numb
 }
 
 /**
- * The view kept inside what the map can show: the zoom between 1 and 8, the longitude wrapped, and the middle's latitude so that the poles are never further in than the box's edges.
+ * The view kept inside what the map can show: the zoom between 1 and 8, the longitude wrapped, and the centre latitude limited so that the poles never come inside the box's edges.
  *
  * @param view - The view asked for.
  * @returns The view to use.
@@ -124,7 +124,7 @@ export function clampView(view: FlatView): FlatView {
 }
 
 /**
- * Zoom by a factor about a point of the box, so the place under that point stays under it.
+ * Zooms by a factor around a point of the box, so the place under that point stays under it.
  *
  * @param view - The view.
  * @param factor - Above 1 zooms in.

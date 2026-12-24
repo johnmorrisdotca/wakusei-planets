@@ -48,9 +48,9 @@ const length = (v: Vec3): number => Math.hypot(v[0], v[1], v[2]);
 const scaled = (v: Vec3, k: number): Vec3 => [v[0] * k, v[1] * k, v[2] * k];
 
 /**
- * A place in astronomical units from the Earth's centre, at true distance, in Earth radii.
+ * A position in astronomical units from the Earth's centre, converted to Earth radii at true distance.
  *
- * @param v - The place, in astronomical units.
+ * @param v - The position, in astronomical units.
  * @returns The same direction, in Earth radii.
  *
  * @example
@@ -65,8 +65,8 @@ export const truePosition = (v: Vec3): Vec3 => scaled(v, AU_IN_EARTH_RADII);
 /**
  * The same direction at a compressed distance from the Earth: the Moon is 10 Earth radii away, and a body k times further than the Moon is k^0.25 times as far here.
  *
- * @param v - The place, in astronomical units from the Earth's centre.
- * @returns The place in Earth radii, compressed; the centre stays at the centre.
+ * @param v - The position, in astronomical units from the Earth's centre.
+ * @returns The position in Earth radii, compressed; the centre stays at the centre.
  *
  * @example
  * ```ts
@@ -84,7 +84,7 @@ export function compress(v: Vec3): Vec3 {
  * The Moon, from the Earth's centre.
  *
  * @param mode - The scale.
- * @param geo - The Moon's place in astronomical units from the Earth's centre.
+ * @param geo - The Moon's position in astronomical units from the Earth's centre.
  * @returns Where to draw it, in Earth radii.
  *
  * @example
@@ -100,7 +100,7 @@ export const placeMoon = (mode: ScaleMode, geo: Vec3): Vec3 => (mode === "true" 
  * The Sun, from the Earth's centre. In a compressed view it is in its real direction at the distance the Earth's orbit has from the Sun there, so the Earth lies on its own orbit.
  *
  * @param mode - The scale.
- * @param geo - The Sun's place in astronomical units from the Earth's centre.
+ * @param geo - The Sun's position in astronomical units from the Earth's centre.
  * @returns Where to draw it, in Earth radii.
  *
  * @example
@@ -117,13 +117,13 @@ export function placeSun(mode: ScaleMode, geo: Vec3): Vec3 {
 }
 
 /**
- * A place `helio` astronomical units from the Sun (a planet, or a point on its orbit), round the Sun at `sun`. True: as it is. Compressed: the same direction from
- * the Sun, at `SUN_COMPRESSED` Earth radii times its distance in astronomical units to the power 0.45, so Neptune's orbit is about 4.6 times the Earth's (30 times as far, really).
+ * A position `helio` astronomical units from the Sun (a planet, or a point on its orbit), placed around the Sun drawn at `sun`. At true scale it is unchanged. Compressed: the same direction from
+ * the Sun, at `SUN_COMPRESSED` Earth radii times its distance in astronomical units to the power 0.45, so Neptune's orbit is about 4.6 times the Earth's (in reality it is 30 times as far).
  *
  * @param mode - The scale.
  * @param sun - Where the Sun is drawn, in Earth radii.
- * @param helio - The place in astronomical units from the Sun.
- * @returns Where to draw the place, in Earth radii from the Earth's centre.
+ * @param helio - The position in astronomical units from the Sun.
+ * @returns Where to draw it, in Earth radii from the Earth's centre.
  *
  * @example
  * ```ts
@@ -198,12 +198,12 @@ function reachOf(host: SpacePlanet | SpaceDwarf): number {
 }
 
 /**
- * How far from its planet a moon is drawn, in the planet's radii, when it is really `distance` radii away. True: as it is. Compressed: the same (but never inside the planet's rings: a moon that really goes through them is drawn just outside), until the farthest of the planet's moons would
- * reach across the gap to the next planet's orbit; then every moon is drawn nearer, the farthest at about a third of the gap and the nearer ones in the order they are, so no moon's orbit crosses another planet's,
+ * How far from its planet a moon is drawn, in the planet's radii, when it is really `distance` radii away. At true scale it is unchanged. Compressed: the same (but never inside the planet's rings: a moon that really goes through them is drawn just outside), until the farthest of the planet's moons would
+ * reach across the gap to the next planet's orbit; then every moon is drawn nearer, the farthest at about a third of the gap and the nearer ones keeping their order, so no moon's orbit crosses another planet's,
  * and none is drawn nearer than 1.5 radii or inside the planet's rings (Mimas stays outside Saturn's, Proteus outside Neptune's), so a camera at a moon is never in the ring plane.
  *
  * @param mode - The scale.
- * @param host - The planet or dwarf planet the moon goes round.
+ * @param host - The planet or dwarf planet the moon orbits.
  * @param distance - The moon's distance from the centre of the planet, in the planet's radii.
  * @returns The distance to draw it at, in the planet's radii.
  *
@@ -238,7 +238,7 @@ export const MOON_SIZE_DEFAULT = 2;
  * How many times larger than life to draw a planet's moons in the squeezed view. Every moon gets the same factor, so they keep their real order of size. The factor is the one asked for, or less when that would draw a moon bigger than a quarter of its planet, into the planet or its rings, or across to the next moon's orbit. True scale always returns 1 and is not clamped.
  *
  * @param mode - The scale. `true` ignores `size`.
- * @param host - The planet the moons go round.
+ * @param host - The planet the moons orbit.
  * @param size - The factor asked for (1, 2, 4, 8, or any number from 1 to 8).
  * @param moons - Each moon's radius and orbital distance, both in radii of the planet. The distance is the one `moonDistance` draws.
  * @returns The factor to use, and whether it is less than the one asked for.
@@ -317,7 +317,7 @@ export function placeBodies(mode: ScaleMode, frame: SpaceFrame): Record<BaseBody
 }
 
 /**
- * The line of a body's orbit as the view draws it: the points from `planetOrbit` (astronomical units from the Sun) placed round the Sun at `sun` by the same mapping as the bodies.
+ * The line of a body's orbit as the view draws it: the points from `planetOrbit` (astronomical units from the Sun) placed around the Sun at `sun` by the same mapping as the bodies.
  *
  * @param mode - The scale.
  * @param sun - Where the Sun is drawn, from `placeSun` or `placeBodies`.

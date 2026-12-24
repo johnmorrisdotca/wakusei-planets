@@ -51,13 +51,13 @@ export function beltStatus(name: string): BeltStatus {
 export type BeltPart = "inner-main" | "middle-main" | "outer-main" | "trojan-l4" | "trojan-l5" | "plutino" | "detached";
 
 /**
- * Which part of its belt a body is in, or `undefined` where it is in none of the parts (a Hilda, a Centaur, a classical or other resonant body). A Trojan's camp needs Jupiter's heliocentric ecliptic longitude on the date (from `heliocentric("jupiter", ms)`);
+ * Which part of its belt a body is in, or `undefined` if it is in none of them (a Hilda, a Centaur, a classical or other resonant body). A Trojan's camp needs Jupiter's heliocentric ecliptic longitude on the date (from `heliocentric("jupiter", ms)`);
  * without it a Trojan has no part.
  *
  * @param body - The body.
  * @param jd - The date, as a Julian date (TT).
  * @param jupiterLongitude - Jupiter's longitude in degrees on that date, for the Trojans.
- * @returns The part, or `undefined` where the body is in none of them.
+ * @returns The part, or `undefined` if the body is in none of them.
  *
  * @example
  * ```ts
@@ -142,7 +142,7 @@ export function filterBeltBodies(bodies: readonly BeltBody[], filter: BeltFilter
 export const BELT_TIERS = [8, 10, 12, 14, 99] as const;
 
 /**
- * How many bodies this package carries in each size tier of each belt, with the number the database holds for the belt beside it, so a page can say how small a part is drawn. Tier `k` holds the bodies with H above the
+ * How many bodies this package includes in each size tier of each belt, alongside the number the database has for the belt, so a page can say how small a fraction is drawn. Tier `k` holds the bodies with H above the
  * tier before it and up to `BELT_TIERS[k]`.
  *
  * @param bodies - The bodies, from `loadBeltBodies`.

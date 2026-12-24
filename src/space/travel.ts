@@ -1293,8 +1293,8 @@ function faultsOf(route: Route): Faults {
 }
 export const total = (f: Faults): number => f.empty + f.lost + f.drift + f.step;
 /**
- * `now` has no kind of fault more than `was` (and no more of the drift in its worst sample) and fewer in all. A way that keeps the planet in the picture all through (`was.planet` is 0: the views promised it) must go
- * on keeping it; where the first way did not (plain views never promised it) the planet out of the picture is not a fault, and only breaks a tie between two ways.
+ * `now` has no more faults of any kind than `was` (and no more drift in its worst sample), and fewer in total. A path that keeps the planet in the picture throughout (`was.planet` is 0: the views promised it) must go
+ * on doing so; where the first path did not (plain views never promised it), having the planet out of the picture is not a fault, and only breaks a tie between two paths.
  */
 export const betterThan = (now: Faults, was: Faults): boolean =>
   now.empty <= was.empty && now.lost <= was.lost && now.drift <= was.drift && now.step <= was.step && now.pace <= was.pace && now.driftWorst <= was.driftWorst + 1e-12 && (was.planet > 0 || now.planet === 0) && total(now) < total(was);
@@ -1519,10 +1519,10 @@ function routeMade(input: TravelInput): { route: Route; plan: Omit<TravelPlan, "
 
 /**
  * The plan of a move: its stages and the share of the time each takes, how long it should last, and how it is eased. The length is a suggestion from how far the picture changes (16 milliseconds a degree
- * turned, 320 for each time the distance changes by a factor of e, between 1.2 and 9 seconds, times `pace`); a page may use its own, since `travelPose` takes the moment as a share of the move.
+ * turned, 320 for each factor of e by which the distance changes, between 1.2 and 9 seconds, times `pace`); a page may use its own, since `travelPose` takes the moment as a share of the move.
  *
  * @param input - The two views, the bodies and the picture's shape.
- * @returns The plan. Hand it to `travelPose` as its third argument to save working the path out at every frame.
+ * @returns The plan. Hand it to `travelPose` as its third argument to avoid calculating the path at every frame.
  *
  * @example
  * ```ts
@@ -1544,16 +1544,16 @@ export function travelPlan(input: TravelInput): TravelPlan {
 }
 
 /**
- * The camera at the moment `t` of a move, from 0 (the first view) to 1 (the last view), with where the two bodies are in the picture. The same input and moment always give the same camera. The default move,
- * `turn-travel`, never shows an empty picture between two framed views: the body being left (or the planet circled) is held in the picture through the turn until the way on starts, one of the two bodies is in it while the two overlap, and the destination from the end of the turn on,
- * where it only grows; the look direction turns one way only; no place is nearer a body than `TRAVEL_CLEARANCE`. `direct` and `look-back` are a straight eased glide and promise only the clearance. `cut`, or
+ * The camera at the moment `t` of a move, from 0 (the first view) to 1 (the last view), and where the two bodies are in the picture. The same input and moment always give the same camera. The default move,
+ * `turn-travel`, never shows an empty picture between two framed views: the body being left (or the planet being circled) is kept in the picture through the turn until the onward leg starts, one of the two bodies is in it while the two overlap, and the destination from the end of the turn on,
+ * where it only grows; the look direction turns one way only; the camera never comes closer to a body than `TRAVEL_CLEARANCE`. `direct` and `look-back` are a straight eased glide and promise only the clearance. `cut`, or
  * `reduced`, gives the last view for every `t` above 0.
  *
- * The bodies' places are taken at the two ends of the move (`from` and `to`): work out `end` for the destination's place at the end, and start a new move if the clock's speed changes on the way.
+ * The bodies' positions are taken at the two ends of the move (`from` and `to`): calculate `end` for the destination's place at the end, and start a new move if the clock's speed changes on the way.
  *
  * @param input - The two views, the bodies and the picture's shape.
  * @param t - The moment, as a share of the move from 0 to 1.
- * @param plan - The plan from `travelPlan(input)`, to save working it out again.
+ * @param plan - The plan from `travelPlan(input)`, to avoid calculating it again.
  * @returns The camera, the stage, and where the bodies are in the picture.
  *
  * @example
@@ -1621,14 +1621,14 @@ export interface ArrivalCompanion {
 const BEHIND_LIT = 0.5;
 
 /**
- * The side of a body to stand on so a companion is in the picture, and the body stays at least half lit.
+ * Chooses the side of a body to view it from, so that a companion is in the picture and the body stays at least half lit.
  * Companions are tried in rank order (1, then 2, then 3). The first rank that fits wins; within a rank the side nearest the approach is kept.
- * A side more than 90 degrees from the Sun is refused, so a lit globe is never traded for a black one. With no companion that fits, the side is the
- * approach, swung toward the Sun when it would show less than about three fifths of the body lit (never more than 75 degrees off the Sun).
+ * A side more than 90 degrees from the Sun is rejected, so a lit globe is never traded for a black one. With no companion that fits, the side is the
+ * approach direction, swung toward the Sun when it would show less than about three fifths of the body lit (never more than 75 degrees off the Sun).
  *
- * `behind` is the body the move comes from: a side that puts it in the picture at the back left or right of the body, clear of the disc, is taken before any companion where the body is still at least half lit
- * (`BEHIND_LIT`); a side that also frames a moon of the body is preferred, and that moon is the companion returned. Where the body would show its night side, or no side frames the body left (a picture too narrow),
- * the rules above stand: the lit side wins, with a moon where one fits, and the body left is not in the last view.
+ * `behind` is the body the move comes from: a side that puts it in the picture at the back left or right of the body, clear of the disc, is chosen ahead of any companion where the body is still at least half lit
+ * (`BEHIND_LIT`); a side that also frames a moon of the body is preferred, and that moon is the companion returned. Where the body would show its night side, or no side frames the body being left (a picture too narrow),
+ * the rules above apply: the lit side wins, with a moon where one fits, and the body being left is not in the last view.
  *
  * @param input - The body, where the move comes from, the Sun, the companions in rank order, and optionally `behind`.
  * @returns A unit side from the body toward the camera, how much of the disc is lit, the companion's id (null when none was framed), and whether the side is the one `behind` asked for.
@@ -1747,11 +1747,11 @@ export function arrivalSide(input: { body: Vec3; radius: number; from: Vec3; sun
 }
 
 /**
- * A framed view of a whole body to arrive at, from the side the move comes from, so the approach is straight and nothing has to be turned back: the camera stands on the line towards `from`, moved round
+ * A framed view of a whole body to arrive at, from the side the move comes from, so the approach is straight and nothing has to be turned back: the camera stands on the line towards `from`, moved around
  * towards the Sun where that side would show less than about three fifths of the body lit (never more than 75 degrees off the Sun's direction), and further round, still at least half lit, when that puts a
  * companion in the picture (`arrivalSide`). It stands at `fit` radii away (4.1, and as much again as a tall picture is taller than wide), looking at the body with `north` up.
  *
- * @param input - The body's place and radius, where the move comes from, the Sun's place (left out for the Sun itself), the picture's shape, the companions to keep in the picture, and optionally `fov`, `fit` and `north`.
+ * @param input - The body's position and radius, where the move comes from, the Sun's position (left out for the Sun itself), the picture's shape, the companions to keep in the picture, and optionally `fov`, `fit` and `north`.
  * @returns The view, `lit` (the share of the disc that is lit from there, 1 when no Sun is given), and `companion` (the id framed beside it, or null).
  *
  * @example

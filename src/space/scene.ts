@@ -70,7 +70,7 @@ const NO_HOSTS: ReadonlySet<string> = new Set();
 type OrbitBody = (typeof ORBIT_BODIES)[number];
 /** How many radii across the picture of a body is at zoom 1 when it has more than its globe: Saturn's rings (to 2.27 radii) are inside the view, not cut by it. */
 const FRAMED: Partial<Record<SpaceBody, number>> = { saturn: 2.3 };
-/** How much of the picture's shorter side a body's disc is framed across at zoom 1, in the body's radii: 1, and more for a ringed body. */
+/** How many times farther back than for a plain sphere the camera frames a body at zoom 1: 1, and more for a ringed body. */
 export const framedOf = (id: string): number => FRAMED[id as SpaceBody] ?? 1;
 const framedDistance = (id: BodyId, radius: number, width: number, height: number, zoom: number): number =>
   Math.max(1.05 * radius, FIT_DISTANCE * radius * framedOf(id) * Math.max(1, height / Math.max(1, width)) / Math.max(1e-9, zoom));
@@ -289,7 +289,7 @@ export interface SpaceModel {
   stepMs: number;
   /** Game seconds for each second of wall time, with its sign (0 when the clock holds): the places a move is worked out for are those the clock reaches by its end. */
   speed: number;
-  /** The body the camera looks at, and (in `zoom`) fills the view with at 1x: any body the package knows that the view can place (the eleven of `SPACE_BODIES` and the moons of the planets). */
+  /** The body the camera looks at, and (in `zoom`) fills the view with at 1x: any body the package knows that the view can place (those in `SPACE_BODIES` and the moons of the planets). */
   focus: BodyId;
   /** The body kept in the picture beside the one arrived at, or null. Its name is not dropped for a clash. */
   companion: string | null;
@@ -641,13 +641,13 @@ export interface SpaceDeps {
 const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 
 /**
- * The factor the squeezed view draws the moons of one planet at (1 at true distances), worked out from the planet's moons as the drawing does, so a camera that frames a moon frames the size it is drawn.
+ * The factor by which the squeezed view enlarges the moons of one planet (1 at true distances), calculated from the planet's moons as the drawing does, so a camera that frames a moon frames it at the size it is drawn.
  *
  * @param mode - The scale.
- * @param host - The planet or dwarf planet the moons go round.
+ * @param host - The planet or dwarf planet the moons orbit.
  * @param size - The `moon-size` asked for.
  * @param time - The moment, in milliseconds, that sets where the moons are.
- * @returns The factor used, and whether a limit cut it.
+ * @returns The factor used, and whether a limit reduced it.
  *
  * @example
  * ```ts no-run

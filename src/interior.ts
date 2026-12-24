@@ -241,7 +241,7 @@ export function inCutOpening(point: readonly [number, number, number], size?: Cu
 
 /**
  * The legend's rows for a body, outermost layer first, or `undefined` when `interiorOf` has nothing for it.
- * A depth is kilometres from the surface down to the layer's outside and then to its inside.
+ * A depth is kilometres from the surface down to the layer's outer boundary and then to its inner boundary.
  *
  * @param bodyId - A body's id.
  * @param lang - `en`, `ja` or `fr`.

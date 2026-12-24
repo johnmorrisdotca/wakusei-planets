@@ -1,4 +1,4 @@
-// The sites a person can stand at, one table, on the Moon and Mars. A site's ground is either measured (a pyramid of tiles made by `scripts/make-moon-terrain.py`) or, until a height model is added for it, a flat stand-in at the site's datum: never made-up relief.
+// The sites a person can stand at, one table, on the Moon and Mars. A site's ground is either measured (a pyramid of tiles made by `scripts/make-moon-terrain.py`) or, until a height model is added for it, a flat placeholder at the site's datum: never made-up relief.
 import type { Look } from "./view.ts";
 
 /**
@@ -18,7 +18,7 @@ export interface SurfaceSite {
   /** The body it is on. */
   body: "moon" | "mars";
   /**
-   * What the ground is: `measured` (height tiles made from a published height model) or `flat`, a flat stand-in at the site's datum until a model is added. A flat site has no relief, no made craters and no made rocks, and says so in the line the page shows.
+   * What the ground is: `measured` (height tiles made from a published height model) or `flat`, a flat placeholder at the site's datum until a model is added. A flat site has no relief, no made craters and no made rocks, and says so in the line the page shows.
    */
   ground: "measured" | "flat";
   /** The body's surface gravity at the site, m/s2: what the driven rover and the thrown dust fall at. */
@@ -61,7 +61,7 @@ export const MARS_GRAVITY = 3.71;
 /**
  * The sites a person can stand at. Apollo 17 is the one with measured heights: it stands in Taurus-Littrow, a valley a few kilometres wide between mountains 2 kilometres high; it is first looked at toward the South Massif,
  * at the moment of the landing, with the Sun 13 degrees up and the Earth above the mountain. Perseverance (Jezero), Curiosity (Gale), Apollo 15, Apollo 16, Chang'e 3 and Chang'e 4 have the real Sun, sky and gravity of
- * their place and time and a flat stand-in for the ground (`ground: "flat"`) until a height model is added. 
+ * their place and time and a flat placeholder for the ground (`ground: "flat"`) until a height model is added. 
  *
  * @example
  * ```ts

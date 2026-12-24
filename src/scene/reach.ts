@@ -19,7 +19,7 @@ export const ZOOM_CEILING = 1000;
 /** The width of map a body drawn by its shader alone is counted as: its craters and bands are drawn from numbers at any size, but only so finely. */
 export const SHADER_WIDTH = 4096;
 
-/** The widest map a body has, in texels round the equator: the finest tile level, else its widest painted picture, else what its shader counts for. */
+/** The widest map a body has, in texels around the equator: the finest tile level, else its widest painted picture, else the width its shader is equivalent to. */
 export function mapWidthOf(look: BodyLook | undefined, painted: boolean, levels: readonly TileLevel[] | undefined): number {
   if (!painted || look?.painted === undefined) return SHADER_WIDTH;
   const own = look.painted.widths[look.painted.widths.length - 1] ?? BASE_WIDTH;
@@ -28,7 +28,7 @@ export function mapWidthOf(look: BodyLook | undefined, painted: boolean, levels:
 }
 
 /**
- * The width of map round the equator that has as many texels to a kilometre as a body's picture of its rings has along a radius: the rings are one line of samples from their inner edge to their outer, so a body that has
+ * The width of map around the equator that has as many texels to a kilometre as a body's picture of its rings has along a radius: the rings are one line of samples from their inner edge to their outer, so a body that has
  * a picture of them (Saturn) can be zoomed to where the rings' detail runs out, which is further than its globe's. `0` for a body with none.
  */
 export function ringWidthOf(look: BodyLook | undefined, radiusKm: number): number {
@@ -38,11 +38,11 @@ export function ringWidthOf(look: BodyLook | undefined, radiusKm: number): numbe
 }
 
 /**
- * The zoom limit of a body: where its real detail runs out times how far its generic detail carries it, in zoom steps of a picture `extent` radii from the middle to the edge.
+ * The zoom limit of a body: the point where its real detail runs out, multiplied by how much further its generic detail reaches, in zoom steps of a picture `extent` radii from the middle to the edge.
  *
  * @param extent - Body radii from the middle of the picture to its edge at zoom 1.
- * @param width - The widest map the body has, in texels round the equator (`mapWidthOf`).
- * @param smooth - True for a body whose surface is soft (a gas giant, Venus, Titan): the generic detail carries it further.
+ * @param width - The widest map the body has, in texels around the equator (`mapWidthOf`).
+ * @param smooth - True for a body whose surface is soft (a gas giant, Venus, Titan): the generic detail reaches further.
  * @param ringWidth - The equivalent width of the body's picture of its rings (`ringWidthOf`), or 0.
  * @returns The zoom, from `ZOOM_FLOOR` to `ZOOM_CEILING`.
  */

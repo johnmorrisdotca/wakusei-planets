@@ -111,7 +111,7 @@ const luminanceOf = (hex: string): number => {
 };
 
 /**
- * The tone of letters that read on a body of this colour: `dark` when the body is light, `light` when it is dark. The two letters are the family's pale `#f4efe2` and dark `#1c140c`; laid over a surface at any
+ * The tone of letters that are legible on a body of this colour: `dark` when the body is light, `light` when it is dark. The two letter colours are the family's pale `#f4efe2` and dark `#1c140c`; laid over a surface at any
  * strength, the pale ones stand out more on a surface darker than about half way between them and the dark ones on a lighter one, which is a relative luminance of 0.5 in the body's mean colour (`BODIES[id].colour`):
  * Venus, Saturn, Uranus, the Sun, Io and the ice moons get dark letters, and Mars, the Moon, the Earth and Neptune pale ones.
  *
@@ -136,7 +136,7 @@ export function nameLabelColour(id: BodyId, colour: string, painted: boolean): s
 }
 
 /**
- * The look a name is drawn in once its tone is settled. A tone the page forces (`light` or `dark`) wins: `dark` makes `painted` and `etched` the dark `burned` look, and `light` makes `burned` the pale `painted` look. With `auto` (or no
+ * The look a name is drawn in once its tone is decided. A tone the page forces (`light` or `dark`) wins: `dark` makes `painted` and `etched` the dark `burned` look, and `light` makes `burned` the pale `painted` look. With `auto` (or no
  * tone) only a `painted` look is changed, to `burned` on a light body (`nameTone`); `etched`, `burned` and `outline` are drawn as the page asked. `outline` has one tone and is never changed.
  *
  * @param options - The label's look and tone.
@@ -275,7 +275,7 @@ let fontLoad: Promise<string> | undefined;
 let fontUrl: string | URL | undefined;
 
 /**
- * Where Microma JP is fetched from, for a page whose bundler does not carry kazoku-ui's font file along with its module (the label looks for it next to the module, `fonts/MicromaJP-Regular.woff2`). Call it before the
+ * Where Microma JP is fetched from, for a page whose bundler does not ship kazoku-ui's font file along with its module (the label looks for it next to the module, `fonts/MicromaJP-Regular.woff2`). Call it before the
  * first name is written. A page that sets `body-label-font` to a font of its own needs nothing here.
  *
  * @param url - The address of `MicromaJP-Regular.woff2`, with `OFL-Michroma.txt` and `OFL-M-PLUS-2.txt` beside it.
@@ -296,13 +296,13 @@ export function setBodyLabelFontUrl(url: string | URL): void {
 const ensureFont = (font: string): Promise<unknown> => (font === BODY_LABEL_FONT && canDraw() ? (fontLoad ??= (fontUrl === undefined ? loadBodyLabelFont() : loadBodyLabelFont(fontUrl)).catch(() => BODY_LABEL_FONT)) : Promise.resolve());
 
 /**
- * Make a body's name label. The group is empty until the font is in (at once when it is already loaded); `onReady` is called when the name is drawn, so the host can draw its view again.
+ * Makes a body's name label. The group is empty until the font has loaded (the name is drawn at once when it already has); `onReady` is called when the name is drawn, so the host can draw its view again.
  *
- * @param T - The three.js module the bodies use. Without `CanvasTexture`, `SRGBColorSpace` and `NormalBlending` there is no label, and a warning once.
+ * @param T - The three.js module the bodies use. Without `CanvasTexture`, `SRGBColorSpace` and `NormalBlending` there is no label, and a warning is logged once.
  * @param text - The name as it is written.
- * @param options - The look and the rest.
+ * @param options - The look and the other settings.
  * @param emissive - The body glows (the Sun): the name is lit fully, from no direction.
- * @param onReady - Called when the name is drawn, and again when a new font is in.
+ * @param onReady - Called when the name is drawn, and again when a new font has loaded.
  * @param colour - The body's mean colour, `#rrggbb`: with `tone: "auto"` the letters are dark on a light body and pale on a dark one. Left out, they are the look's own.
  * @param squeeze - The uniforms a body drawn round shares with its name (see `round.ts`), so the name is squeezed with the globe. Left out, the name is not squeezed.
  */
@@ -327,7 +327,7 @@ export function createNameLabel(T: ThreeParts, text: string, options: NameLabelO
   const able = hasLabelParts(T) && canDraw();
   if (!able && !warned && canDraw()) {
     warned = true;
-    console.warn("wakusei-planets: the three.js handed over lacks CanvasTexture, SRGBColorSpace or NormalBlending, so a name cannot be written on a body");
+    console.warn("wakusei-planets: the three.js module supplied lacks CanvasTexture, SRGBColorSpace or NormalBlending, so a name cannot be written on a body");
   }
 
   const make = (): void => {

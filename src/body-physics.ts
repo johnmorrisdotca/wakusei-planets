@@ -231,7 +231,7 @@ const scaled = (value: number, factor: number): number => Number((value * factor
  * density).
  *
  * @param id - `"sun"`, `"mercury"` to `"neptune"`, `"pluto"` or `"moon"`; any other id (a dwarf planet, another planet's moon) has no sheet.
- * @returns The physics (a new object each call), or `null` for a body that has no sheet, so a page can leave its physics out for it.
+ * @returns The physics (a new object each call), or `null` for a body that has no sheet, so a page can omit the physics for it.
  *
  * @example
  * ```ts

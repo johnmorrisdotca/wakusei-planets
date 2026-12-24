@@ -23,9 +23,9 @@ export function starBodyGroup(star: StarLook, pose: Pose, frame: Frame, hair: nu
 }
 
 /**
- * A star as a line drawing, as an SVG string: its outline (squeezed when it is oblate), its cells and spots as outlines, a ring of rays, and, drawn round it, the Sun's size and the orbits of the Earth and Jupiter
- * wherever they fall in the picture, so the size can be read against what we know. A caption under it gives the radius, the temperature and the class. It takes the options of `lineSvg` (the size, `pose`, `fill`, `zoom`,
- * `pan`, `lang` and the colours); a picture of a star with no `pose` is a portrait of the Sun's axis.
+ * A star as a line drawing, as an SVG string: its outline (squeezed when it is oblate), its cells and spots as outlines, a ring of rays, and, drawn around it, the Sun's size and the orbits of the Earth and Jupiter
+ * wherever they fall in the picture, so its size can be compared with familiar ones. A caption under it gives the radius, the temperature and the class. It takes the options of `lineSvg` (the size, `pose`, `fill`, `zoom`,
+ * `pan`, `lang` and the colours); a picture of a star with no `pose` is drawn in the Sun's portrait pose.
  *
  * @param star - The star's numbers, or a star already made with `starLook`.
  * @param options - The drawing's size, pose and colours.

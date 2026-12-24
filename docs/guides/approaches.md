@@ -2,10 +2,10 @@
 title: Close approaches to the Earth
 section: how-to
 order: 21
-description: "Every approach of a near-Earth object within 0.05 au of the Earth from 2026 to 2036, and the close ones since 1900, from JPL's close-approach data: dates, distances, speeds and sizes. A 134 kB table that only /approaches carries."
+description: "Every near-Earth object approach within 0.05 au of the Earth from 2026 to 2036, and the close ones since 1900, from JPL's close-approach data: dates, distances, speeds and sizes. The 134 kB table is included only by /approaches."
 ---
 
-`/approaches` lists 4,183 close approaches of near-Earth objects to the Earth: every one within 0.05 au (7.5 million km, 19 lunar distances) from 2026-01-01 to 2036-12-31 (3,013 approaches), and the close ones, within 0.002 au (0.8 lunar distances), from 1900 to the end of 2025 (1,170). The data is JPL's close-approach table, read on 2026-11-11. It runs anywhere, with no DOM and no three.js, reads no clock, and the table (about 134 kB gzipped) is part of this entry point only: a page that does not import `/approaches` does not carry it.
+`/approaches` lists 4,183 close approaches of near-Earth objects: every one within 0.05 au (7.5 million km, 19 lunar distances) from 2026-01-01 to 2036-12-31 (3,013 approaches), and those within 0.002 au (0.8 lunar distances) from 1900 to the end of 2025 (1,170). The data is JPL's close-approach table, read on 2026-11-11. It runs anywhere, with no DOM or three.js, and reads no clock. The table (about 134 kB gzipped) belongs to this entry point only, so a page that does not import `/approaches` does not download it.
 
 ```ts
 import { APPROACH_NOTE, nearestApproaches, nextApproach } from "@johnmorrisdotca/wakusei-planets/approaches";
@@ -18,25 +18,25 @@ console.log(APPROACH_NOTE.text);
 
 ## These are predictions
 
-An approach is a prediction from the orbit JPL knew on the day it was read. It changes as the orbit is refined by new observations, and a body found after that day is not here: nearly all the small ones are found only days before they pass. `APPROACH_NOTE` says so in words, with the date fetched and the two parts of the table (`coverage.wide` and `coverage.close`); each record has `predicted`, true after the fetch date. Show the note wherever the table is shown. The table is refreshed by running `scripts/make-approaches-data.py --refresh`, which asks JPL again.
+Each approach is a prediction from the orbit JPL had on the day the data was read. It changes as new observations refine the orbit, and objects discovered after that day are missing (nearly all small ones are found only days before they pass). `APPROACH_NOTE` says this, with the fetch date and the two parts of the table (`coverage.wide` and `coverage.close`), and each record has a `predicted` flag, which is true for dates after the fetch. Show the note wherever you show the table. To refresh the table, run `scripts/make-approaches-data.py --refresh`, which queries JPL again.
 
-## What a record holds
+## Record fields
 
-`designation`, `number`, `name` and `fullName`; `date` (milliseconds since 1970, UTC) and `jdTdb`, with `timeSigma` (JPL's 3-sigma uncertainty of the moment in minutes, and `lessThan` where JPL gives only "under a minute"); `distanceAu`, `distanceKm` and `distanceLunar` (between the centres, nominal) with `minDistanceAu` and `maxDistanceAu` (the 3-sigma range); `speedKmS` relative to the Earth; and the size. JPL's own calendar string is in TDB, about a minute ahead of UTC: Apophis' pass is 21:46 TDB on JPL's page and 21:45 UTC here.
+`designation`, `number`, `name` and `fullName`; `date` (milliseconds since 1970, UTC) and `jdTdb`, with `timeSigma` (JPL's 3-sigma time uncertainty in minutes, with `lessThan` where JPL gives only "under a minute"); `distanceAu`, `distanceKm` and `distanceLunar` (nominal, centre to centre), with `minDistanceAu` and `maxDistanceAu` (the 3-sigma range); `speedKmS` relative to the Earth; and the size. JPL's calendar strings are in TDB, about a minute ahead of UTC: Apophis' pass is 21:46 TDB on JPL's page and 21:45 UTC here.
 
-The size is two things. `H` is the absolute magnitude, and `sizeRange` is the diameter it implies for an albedo of 0.25 (a bright, stony body, the smaller size) and of 0.05 (a dark one, the larger), `APPROACH_ALBEDO`: the two differ by a factor of 2.2, so treat it as a range. Where JPL has a measured diameter (39 of the records) `diameterKm` and `diameterSigmaKm` hold it, and it is the better number. The close-approach table's H can differ from the orbit database's: Apophis is 19.09 here, 19.7 in `/asteroids`.
+Size is given two ways. `H` is the absolute magnitude, and `sizeRange` is the diameter it implies for albedos of 0.25 (bright, stony, smaller) and 0.05 (dark, larger), `APPROACH_ALBEDO`. The two differ by a factor of 2.2, so treat this as a range. Where JPL has a measured diameter (39 records), `diameterKm` and `diameterSigmaKm` give it, and it is the better figure. The close-approach table's H can differ from the orbit database's: Apophis is 19.09 here and 19.7 in `/asteroids`.
 
-## What you can ask
+## Functions
 
 | Function | Gives |
 |---|---|
 | `approachList()` | every approach, oldest first |
 | `approachesBetween(from, to)` | those in a range of dates |
-| `nearestApproaches(count, filter?)` | the closest ones, nearest first |
-| `nextApproach(object, after)` | the next approach of a number, designation or name after a moment (you give the moment: the module reads no clock) |
+| `nearestApproaches(count, filter?)` | the closest, nearest first |
+| `nextApproach(object, after)` | the next approach of a number, designation or name after a given time (you pass the time, since the module reads no clock) |
 | `approachesOf(object)` | every approach of one object |
 | `approachesWhere(filter)` | by date, distance (`maxAu`, `maxLunar`), size (`minDiameterKm`, `maxDiameterKm`), object or prediction |
-| `approachSizeRange(H)` and `approachDiameterKm(approach)` | the size range from H, and the best single width |
+| `approachSizeRange(H)` and `approachDiameterKm(approach)` | the size range from H, and the best single diameter |
 
 ```ts
 import { approachesWhere } from "@johnmorrisdotca/wakusei-planets/approaches";
@@ -45,8 +45,8 @@ const near = approachesWhere({ from: Date.UTC(2026, 10, 11), to: Date.UTC(2030, 
 for (const a of near) console.log(new Date(a.date).toISOString().slice(0, 10), a.fullName, a.distanceLunar.toFixed(2), "lunar distances");
 ```
 
-A width for a filter is the measured diameter, else the middle (the geometric mean) of the size range.
+For size filters, the diameter is the measured one, or otherwise the geometric mean of the size range.
 
-## Where the numbers come from
+## Data sources
 
-Two list requests to JPL's Close-Approach Data API (version 1.5), with the diameter and the full name asked for, made by `scripts/make-approaches-data.py` on 2026-11-11; NASA's data is a US government work and in the public domain, and [NOTICE.md](../../NOTICE.md) says so. The distance is between the centres of the body and the Earth; `/asteroids` and `/nearest` work out positions from orbits, and this table is JPL's own answer.
+`scripts/make-approaches-data.py` made two list requests to JPL's Close-Approach Data API (version 1.5), asking for diameter and full name, on 2026-11-11. NASA data is a US government work in the public domain, as [NOTICE.md](../../NOTICE.md) notes. Distances are between the centres of the object and the Earth. Unlike `/asteroids` and `/nearest`, which compute positions from orbits, this table is JPL's own result.

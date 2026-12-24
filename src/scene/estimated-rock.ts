@@ -66,7 +66,7 @@ vec4 surface(vec3 p) {
   return vec4(col, hr);
 }`;
 
-/** The albedo class: dark under 0.08, mid under 0.25, bright from there, and grey when the albedo is unknown. */
+/** The albedo class: dark under 0.08, mid under 0.25, bright from 0.25 up, and grey when the albedo is unknown. */
 export function albedoTone(albedo: number | null): AlbedoTone {
   if (albedo === null || !Number.isFinite(albedo)) return "grey";
   if (albedo < 0.08) return "dark";
@@ -202,7 +202,7 @@ function shapeOf(seed: number, radiusKm: number): ShapeTable {
   return { lon, lat, unit, steps: btoa(binary) };
 }
 
-/** How far the longest radius is past the shortest. A potato is well above 1; a globe is near 1. */
+/** The ratio of the longest radius to the shortest. A potato is well above 1; a globe is near 1. */
 export function rockSpread(seed: number, radiusKm: number): number {
   const radii = shapeRadii(shapeOf(seed, radiusKm));
   let low = Number.POSITIVE_INFINITY;

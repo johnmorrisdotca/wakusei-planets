@@ -3,7 +3,7 @@ import { orientation } from "../scene/orient.ts";
 import { cross, RAD, type Vec3 } from "../vec.ts";
 
 /**
- * The unit direction, in the scene's axes, of a longitude and latitude on the Earth as the stars see it at `ms`: the camera fixed to the stars looks at the same place on the ground only at that moment, and the Earth turns away under it as time runs.
+ * The unit direction, in the scene's axes, of a longitude and latitude on the Earth relative to the stars at `ms`: a camera fixed to the stars looks at that place on the ground only at that moment, because the Earth turns away under it as time runs.
  *
  * @param lon - Degrees east.
  * @param lat - Degrees north.

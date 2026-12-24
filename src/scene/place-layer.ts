@@ -94,8 +94,8 @@ interface Slot {
 const slot = ((globalThis as Record<symbol, Slot | undefined>)[SLOT] ??= { heard: new Set() });
 
 /**
- * Give the views the lists of places, for the marks of the `places` attribute: `loadPlaces` from `/places`, which fetches each body's table as a chunk of its own the first time it is asked for, or a function of your own
- * that returns a body's list. The views hold no table themselves, so a page that never marks a place never carries one; until this is called a view marks nothing. Views already on the page lay their marks at once.
+ * Gives the views the lists of places, for the marks of the `places` attribute: `loadPlaces` from `/places`, which loads each body's table as a separate chunk the first time it is requested, or a function of your own
+ * that returns a body's list. The views include no table themselves, so a page that never marks a place never downloads one; until this is called a view marks nothing. Views already on the page draw their marks immediately.
  *
  * @param load - A body's list of places, for a body of `PLACE_BODIES`.
  *
@@ -116,7 +116,7 @@ export function setPlacesLoader(load: PlacesLoader): void {
 /** The loader `setPlacesLoader` was given, if any. */
 export const placesLoader = (): PlacesLoader | undefined => slot.load;
 
-/** Hear `setPlacesLoader`; returns the call that stops it. */
+/** Listens for `setPlacesLoader`; returns a function that stops listening. */
 export function onPlacesLoader(heard: () => void): () => void {
   slot.heard.add(heard);
   return () => slot.heard.delete(heard);
@@ -134,10 +134,10 @@ export interface PlaceLayerView {
 }
 
 /**
- * Make the layer of marks inside a view's shadow root, above its picture. `pick` is called for a click or Enter on a mark, with the place and where its mark is.
+ * Makes the layer of marks inside a view's shadow root, above its picture. `pick` is called for a click or Enter on a mark, with the place and where its mark is.
  *
  * @param root - The view's shadow root.
- * @param options - `lang` reads the view's language at the time a tip is shown; `pick` hears a chosen place.
+ * @param options - `lang` reads the view's language at the time a tip is shown; `pick` receives a chosen place.
  * @returns The layer.
  */
 export function createPlaceLayer(root: ShadowRoot, options: { lang(): "en" | "ja" | "fr"; flags?(): boolean; pick(place: Place, site: LandingSite | undefined, at: { x: number; y: number }): void }): PlaceLayerView {

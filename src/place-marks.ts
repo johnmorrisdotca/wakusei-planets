@@ -48,7 +48,7 @@ export function layerOf(kind: PlaceKind): PlaceLayer {
 }
 
 /**
- * The layers an attribute asks for: a list of layer names with spaces or commas between (`"landing crash"`), `all` (or an empty value) for every layer, and `none` or `off` for none. Unknown words are left out.
+ * The layers an attribute asks for: a list of layer names separated by spaces or commas (`"landing crash"`), `all` (or an empty value) for every layer, and `none` or `off` for none. Unknown words are left out.
  *
  * @param value - The attribute's value, or `null` when it is absent (no layers).
  * @returns The layers, in `PLACE_LAYERS` order.
@@ -97,7 +97,7 @@ export interface SurfaceView {
 const RAD = Math.PI / 180;
 
 /**
- * A place's point on the body's surface in the scene, and the outward normal there: the planetocentric latitude and east longitude laid along the body's own axes onto its ellipsoid.
+ * A place's point on the body's surface in the scene, and the outward normal there: the planetocentric latitude and east longitude mapped onto the body's ellipsoid using its own axes.
  *
  * @param view - The body as drawn.
  * @param lat - Planetocentric latitude, degrees.
@@ -169,15 +169,15 @@ export interface PlaceMark {
 export const MARK_RULES = { fromPx: 40, featureFromPx: 14, gapPx: 12, sharePx: 4, most: 60, nameFromPx: 70, nameFadePx: 20, namePerPx: 20 } as const;
 
 /**
- * The marks to lay over a body: the places of the layers asked for that face the viewer (not too near the edge of the disc, where they would crowd), are inside the view, and are not crowded out by a mark
- * that comes first. The visited sites come first, the famous before the rest, then the named features by size, and a feature is marked only once it is big enough on the screen to show (`MARK_RULES`;
+ * Chooses the marks to draw over a body: the places in the requested layers that face the viewer (not too near the edge of the disc, where they would crowd), are inside the view, and are not crowded out by a mark
+ * chosen earlier. The visited sites come first, the famous ones before the rest, then the named features by size, and a feature is marked only once it is big enough on the screen to show (`MARK_RULES`;
  * any famous one). Nothing is marked on a body too small on the screen, and a small body gets fewer marks than a big one.
  *
  * @param places - The body's list.
  * @param layers - The layers to show.
  * @param view - The body as drawn.
  * @param radiusKm - The body's radius in kilometres, to tell a feature's size on the screen.
- * @param options - `limit` caps how many marks, `gapPx` is how far apart they stay, and `label` writes the name, `avoid` lists boxes a name keeps clear of (dots, other names) `lang` is the language the name is written in (`en`, `ja` or `fr`), and `nudge` lets a name move a little off its place (by up to 24 pixels) to find room. All may be left out.
+ * @param options - `limit` caps the number of marks, `gapPx` sets how far apart they stay, `label` writes the name, `avoid` lists boxes that names keep clear of (dots, other names), `lang` is the language names are written in (`en`, `ja` or `fr`), and `nudge` lets a name move a little from its position (by up to 24 pixels) to find room. All may be left out.
  * @returns The marks, in the order they were chosen.
  *
  * @example
@@ -277,7 +277,7 @@ const nameBox = (text: string): { halfWidth: number; halfHeight: number } => ({ 
 const touches = (a: Obstacle, b: Obstacle): boolean => Math.abs(a.x - b.x) < a.halfWidth + b.halfWidth && Math.abs(a.y - b.y) < a.halfHeight + b.halfHeight;
 
 /**
- * How important a place is for a name on the surface. Lower is more important. A body's hand-ranked head comes first (on the Moon the four great seas, Tycho and Copernicus; on Mars Olympus Mons, Valles Marineris, Hellas, the Tharsis volcanoes and Gale). Then fame: a famous place ranks ahead of every place that is not. Within each group a larger feature ranks ahead of a smaller one (its diameter in kilometres is taken off the rank). A place with no size ranks last in its group.
+ * How important a place is for a name on the surface. Lower is more important. A body's hand-ranked top places come first (on the Moon the four great seas, Tycho and Copernicus; on Mars Olympus Mons, Valles Marineris, Hellas, the Tharsis volcanoes and Gale). Then fame: a famous place ranks ahead of every place that is not. Within each group a larger feature ranks ahead of a smaller one (its diameter in kilometres is subtracted from the rank). A place with no size ranks last in its group.
  *
  * @param place - One place.
  * @returns The rank.
@@ -308,7 +308,7 @@ const NAME_HEAD: Readonly<Record<string, readonly string[]>> = {
 };
 
 /**
- * Read the `surface-names` attribute. Omitted, empty or `on` is on, with the view's own cap. `off` or `0` is off. A positive whole number is on and is the most names to show.
+ * Read the `surface-names` attribute. Names are on, with the view's own limit, when it is omitted, empty or `on`; `off` or `0` turns them off. A positive whole number turns them on and sets the most names to show.
  *
  * @param value - The attribute's value, or null when it is omitted.
  * @returns Whether names are on, and `limit`: the most names, or null when the attribute sets no number.
@@ -329,15 +329,15 @@ export function readSurfaceNames(value: string | null): { on: boolean; limit: nu
 }
 
 /**
- * The marks to lay for the places a page asked for and, when names are on, the most important features written as names. A name keeps its place ahead of a dot on the same feature. Names use a wider gap so the words do not crowd, and they fade toward the limb.
+ * The marks to draw for the places a page asked for and, when names are on, the most important features written as names. A name takes priority over a dot on the same feature. Names use a wider gap so the words do not crowd, and they fade toward the limb.
  *
  * @param places - The body's list.
  * @param layers - The layers asked for, possibly none.
  * @param view - The body as drawn.
  * @param radiusKm - The body's radius in kilometres.
  * @param names - From `readSurfaceNames`.
- * @param keepClear - Boxes on the screen the names stay off: other bodies' dots, craft, other names. May be left out.
- * @param lang - The language the names are written in, to tell how wide each is. English when left out.
+ * @param keepClear - Boxes on the screen that names must avoid: other bodies' dots, craft, other names. May be left out.
+ * @param lang - The language the names are written in, used to measure how wide each is. English when left out.
  * @returns The marks.
  *
  * @example
@@ -361,8 +361,8 @@ export function marksToShow(places: readonly Place[], layers: readonly PlaceLaye
 }
 
 /**
- * The turn of a body that brings a place to the middle of the disc, for a view that is turned by a yaw about the body's pole and then a tilt about the screen's x axis, looking along -z (the `<wakusei-body>` view):
- * the yaw and the tilt in degrees. Where the pole is tipped so far that no yaw puts the place in the plane the tilt turns, it comes as near as it can.
+ * The rotation of a body that brings a place to the middle of the disc, for a view that is turned by a yaw about the body's pole and then a tilt about the screen's x axis, looking along -z (the `<wakusei-body>` view):
+ * the yaw and the tilt in degrees. If the pole is tipped so far that no yaw puts the place in the plane of the tilt, the place is brought as close as possible.
  *
  * @param pole - The body's north pole in the view before the turn.
  * @param meridian - Its longitude 0 on the equator.
@@ -447,7 +447,7 @@ export interface SpotView {
 }
 
 /**
- * A body as a view draws it, made into a picture places can be laid on: for each longitude and latitude, where it falls, which way is up from the ground there and whether it faces the reader. Works with the
+ * A body as a view draws it, turned into a picture that places can be laid out on: for each longitude and latitude, where it falls, which way is up from the ground there and whether it faces the reader. Works with the
  * perspective of the camera (`eye`) or without it (`toward`), on the body's own ellipsoid, so a tipped, turned or flattened body is right. A point the projection cannot place gives `false`.
  *
  * @param view - The body as drawn.

@@ -260,7 +260,7 @@ function plain(text: string): string {
 }
 
 /**
- * Finds a body by its id, minor-planet number, designation or name (English, Japanese or French, ignoring case, accents and spaces). Nothing matches a string that is not one of them.
+ * Finds a body by its id, minor-planet number, designation or name (English, Japanese or French, ignoring case, accents and spaces). Any other string matches nothing.
  *
  * @param query - "itokawa", "25143", 25143, "1998 SF36", "2024 YR4", "Šteins", "イトカワ" or "Junon".
  * @returns The record, or `undefined`.
@@ -318,7 +318,7 @@ export type AsteroidRef = string | number | Pick<AsteroidRecord, "elements"> & P
 function resolve(body: AsteroidRef): Pick<AsteroidRecord, "elements"> & Partial<AsteroidRecord> {
   if (typeof body === "string" || typeof body === "number") {
     const found = findAsteroid(body);
-    if (found === undefined) throw new RangeError(`unknown asteroid ${JSON.stringify(body)}; look one up with findAsteroid, or hand in a record made with asteroidFromElements`);
+    if (found === undefined) throw new RangeError(`unknown asteroid ${JSON.stringify(body)}; look one up with findAsteroid, or pass a record made with asteroidFromElements`);
     return found;
   }
   if (typeof body !== "object" || body === null || typeof body.elements?.a !== "number") throw new TypeError("an asteroid must be an id, a number or a record with elements");
@@ -343,7 +343,7 @@ const jdOf = (ms: number): number => toTerrestrialTime(ms) / DAY_MS + UNIX_JD;
 
 /**
  * Where a body is at a moment, in astronomical units from the Sun, in the J2000 ecliptic frame (the axes and unit of `heliocentric`), from its elements by Kepler's equation. The motion is two-body: no planet pulls on it, so the
- * answer drifts from the real position the further the date is from the elements' epoch (see `ASTEROID_ACCURACY`).
+ * result drifts from the real position the further the date is from the elements' epoch (see `ASTEROID_ACCURACY`).
  *
  * @param body - A body: its id, number, designation or name, or a record.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
@@ -428,7 +428,7 @@ export function asteroidDistances(body: AsteroidRef, when: When): AsteroidDistan
 }
 
 /**
- * Points round a body's whole orbit, to draw its line: the ellipse of its elements, at equal steps of the eccentric anomaly (so the bends of a long orbit get more points), in astronomical units, in the J2000 ecliptic frame.
+ * Points around a body's whole orbit, to draw its line: the ellipse of its elements, at equal steps of the eccentric anomaly (so the bends of a long orbit get more points), in astronomical units, in the J2000 ecliptic frame.
  * The first point is repeated at the end so the line closes.
  *
  * @param body - A body: its id, number, designation or name, or a record.
@@ -463,7 +463,7 @@ export function asteroidOrbitPoints(body: AsteroidRef, count = 180): Vec3[] {
 }
 
 /**
- * A body's period round the Sun, in days, from its mean motion.
+ * A body's period around the Sun, in days, from its mean motion.
  *
  * @param body - A body: its id, number, designation or name, or a record.
  * @returns The period in days.
@@ -480,11 +480,11 @@ export function asteroidPeriodDays(body: AsteroidRef): number {
 }
 
 /**
- * The record of a body that is not in the set, made from its elements (the door for a body of your own): its kind and near-Earth group are worked out from the orbit by JPL's own rules for the classes (an asteroid is
+ * The record of a body that is not in the set, built from its elements. Use it for a body of your own: its kind and near-Earth group are calculated from the orbit by JPL's own rules for the classes (an asteroid is
  * `near-earth` when its perihelion is under 1.3 au, `main-belt` under 4.6 au, a `trojan` at 4.6 to 5.5 au with an eccentricity under 0.3, a `centaur` to 30.1 au and `trans-neptunian` beyond). Every function of this entry point takes the record.
  *
  * @param name - The name, or the designation.
- * @param elements - The orbit: `epochJd`, `a`, `e` (under 1), `i`, `node`, `peri`, `ma` and `n` (the mean motion in degrees a day; worked out from `a` when left out), with `q` worked out from `a` and `e`.
+ * @param elements - The orbit: `epochJd`, `a`, `e` (under 1), `i`, `node`, `peri`, `ma` and `n` (the mean motion in degrees a day; calculated from `a` when left out), with `q` calculated from `a` and `e`.
  * @returns The record, with `source` set to "elements given by the caller".
  *
  * @example
@@ -528,10 +528,10 @@ export function asteroidFromElements(name: string, elements: Omit<AsteroidElemen
 }
 
 /**
- * A body as the data door's small-body record, to draw it with the other points of `<wakusei-space>` (`readSmallBodies` and `smallBodyAt` of `/door` take it): the same orbit, in the door's field names.
+ * A body as the data door's small-body record, to draw it with the other points of `<wakusei-space>` (`readSmallBodies` and `smallBodyAt` of `/door` accept it): the same orbit, in the door's field names.
  *
  * @param body - A body: its id, number, designation or name, or a record.
- * @returns A `SmallBody` (without `H` where the source has none, 99 stands for "unknown").
+ * @returns A `SmallBody`. Where the source has no `H`, it is 99, which means "unknown".
  *
  * @example
  * ```ts
@@ -572,8 +572,8 @@ export const ASTEROID_ACCURACY = {
 } as const;
 
 /**
- * The bodies as a record source of the data door, the way the view draws them as points beside the belts: every body of the set as a `SmallBody`, in the order of `asteroidList()`. `<wakusei-space>` adds it for
- * its attribute `asteroids`; a page can hand it to a view's `sources` too.
+ * The bodies as a record source of the data door, which is how the view draws them as points beside the belts: every body of the set as a `SmallBody`, in the order of `asteroidList()`. `<wakusei-space>` adds it for
+ * its attribute `asteroids`; a page can also add it to a view's `sources`.
  *
  * @returns The source.
  *

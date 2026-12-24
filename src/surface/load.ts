@@ -107,7 +107,7 @@ export interface LoadJob {
 }
 
 /**
- * The order a site's files are fetched in: the first view first (the coarse level whole, the finest level's 4 x 4 tiles round the site, the pictures of the same two and the finest horizon map), then every
+ * The order a site's files are fetched in: the files for the first view come first (the whole coarse level, the finest level's 4 x 4 tiles around the site, the pictures of the same two and the finest horizon map), then every
  * other height and picture tile nearest the site first, then the other horizon maps, then the levels beyond the coarse one (the far terrain, which only the farthest mountains need).
  *
  * @param manifest - The site's manifest.
@@ -172,13 +172,13 @@ export function loadPlan(manifest: TerrainManifest): LoadJob[] {
 }
 
 /**
- * Load a site's terrain in rings: the manifest, then the first view, then the rest in the background. The promise settles when the first view is in and the levels are whole (the tiles still to come hold what
- * the coarser level makes of them); the rest arrives in place, `onChange` says what, and `complete` settles at the end.
+ * Load a site's terrain in rings: the manifest, then the first view, then the rest in the background. The promise settles when the first view is loaded and the levels are complete (the tiles still to come are filled from
+ * the coarser level); the rest is written in as it arrives, `onChange` reports what, and `complete` settles at the end.
  *
  * @param base - The folder the tiles are served from, with the body and the site under it (`<base>moon/apollo-17/manifest.json`).
  * @param body - The body, `moon`.
  * @param site - The site's name, `apollo-17`.
- * @param options - A fetch, a concurrency, a signal, a progress line and a line for changes.
+ * @param options - A fetch, a concurrency, a signal, a progress callback and a change callback.
  * @returns The manifest and the levels, finest first.
  *
  * @example

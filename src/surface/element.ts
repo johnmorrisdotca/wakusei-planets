@@ -1,4 +1,4 @@
-// <wakusei-surface>: a person standing on the Moon or Mars, at a site. The ground is drawn from measured heights where the site has them (Apollo 17) and is a flat stand-in where it has none yet, lit by the Sun where it really is and shadowed by the ground itself, under
+// <wakusei-surface>: a person standing on the Moon or Mars, at a site. The ground is drawn from measured heights where the site has them (Apollo 17) and is a flat placeholder where it has none yet, lit by the Sun where it really is and shadowed by the ground itself, under
 // a black sky with the Earth where it really is (on the Moon) or Mars's dust-hazed sky (on Mars). It draws through kazoku-ui's shared renderer (one WebGL context for the page), only when something changes (a look, a step, a new time) and at most
 // thirty times a second while a key is held, and nothing at rest or out of sight. The heights come from tiles (`tiles`), not from the package: see the surface guide.
 import type { SharedRenderer, View } from "@johnmorrisdotca/kazoku-ui/renderer";
@@ -75,9 +75,9 @@ const num = (value: string | null, fallback: number): number => {
 };
 
 /**
- * The `<wakusei-surface>` custom element: standing on a body.
+ * The `<wakusei-surface>` custom element: a view from standing on a body.
  *
- * Attributes: `body` (`moon`; the site's own body is the one used), `site` (a name from `SURFACE_SITES`: `apollo-17`, `apollo-15`, `apollo-16`, `chang-e-3`, `chang-e-4`, `perseverance`, `curiosity`; all but `apollo-17` stand on a flat stand-in ground until a height model is added), `time` (an ISO date and time, or milliseconds since 1970; the site's own landing moment when left out; `now` for the real time),
+ * Attributes: `body` (`moon`; the site's own body is the one used), `site` (a name from `SURFACE_SITES`: `apollo-17`, `apollo-15`, `apollo-16`, `chang-e-3`, `chang-e-4`, `perseverance`, `curiosity`; all but `apollo-17` stand on a flat placeholder ground until a height model is added), `time` (an ISO date and time, or milliseconds since 1970; the site's own landing moment when left out; `now` for the real time),
  * `heading` (degrees clockwise from north to look toward), `pitch` (degrees up), `fov` (the view's height in degrees: zoom), `tiles` (the folder the height tiles are served from; the demo site's `tiles/` by default),
  * `lang` (`en`, `ja` or `fr`: the words on the picture; any tag that starts with `fr` is French).
  *
@@ -365,7 +365,7 @@ export class WakuseiSurface extends HTMLElement {
     return this.#site()?.gravity ?? 1.62;
   }
 
-  /** True where no made detail is drawn: the page said `detail="off"`, or the site's ground is a flat stand-in, which has no relief to make detail on (made craters and rocks would be relief that is not there). */
+  /** True where no made detail is drawn: the page said `detail="off"`, or the site's ground is a flat placeholder, which has no relief to make detail on (made craters and rocks would be relief that is not there). */
   #noDetail(): boolean {
     return this.getAttribute("detail") === "off" || this.#site()?.ground === "flat";
   }
@@ -461,7 +461,7 @@ export class WakuseiSurface extends HTMLElement {
     this.#abort = new AbortController();
     try {
       if (this.#site()?.ground === "flat") {
-        // a flat stand-in: nothing to fetch, the ground is whole at once
+        // a flat placeholder: nothing to fetch, the ground is whole at once
         this.#terrain = flatTerrain(this.#site()!);
         this.setAttribute("data-loading", "done");
         return;
@@ -509,7 +509,7 @@ export class WakuseiSurface extends HTMLElement {
   #noteText(): string {
     const m = this.#terrain?.manifest;
     if (m === undefined) return "";
-    if (this.#site()?.ground === "flat") return this.#say("ここの地面は、高さのデータが追加されるまでの平らな代用です。実測した起伏はありません。", "The ground here is a flat stand-in until height data is added. Nothing on it is measured.", "Le sol, ici, est un simple plan plat en attendant des données d'altitude. Rien n'y est mesuré.");
+    if (this.#site()?.ground === "flat") return this.#say("ここの地面は、高さのデータが追加されるまでの平らな代用です。実測した起伏はありません。", "The ground here is a flat placeholder until height data is added. Nothing on it is measured.", "Le sol, ici, est un simple plan plat en attendant des données d'altitude. Rien n'y est mesuré.");
     const made = this.#noDetail() ? "" : this.#say("5 m より細かい地形（小さなクレーター、砂塵、岩）は計算で作ったもので、実測ではありません。", "Detail finer than the 5 m grid (small craters, dust, rocks) is made, not measured.", "Les détails plus fins que la grille de 5 m (petits cratères, poussière, roches) sont générés, non mesurés.");
     const things = this.#objects.length === 0 ? "" : " " + this.#say("地面の物は、公表された座標の位置にこのパッケージが置いたもので、形は簡単な絵です。", "The things on the ground are placed by this package at published positions, as plain drawings.", "Les objets au sol sont placés par ce paquet à leur position publiée, sous forme de dessins simples.");
     const credit = joinCredits(m.credit, m.picture?.credit);

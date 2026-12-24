@@ -55,7 +55,7 @@ export function rows(tiles: Record<string, number>): Row[] {
 }
 
 const WORDS = {
-  en: { head: ["Body", "Widest map (texels round)", "It is", "Alone", "Moons picture reaches", "Moons picture"], from: { tiles: "tiles", map: "map", shader: "shader", unchanged: "unchanged" }, times: "x", radii: "radii" },
+  en: { head: ["Body", "Widest map (texels round)", "Detail from", "Alone", "Moons picture reaches", "Moons picture"], from: { tiles: "tiles", map: "map", shader: "shader", unchanged: "unchanged" }, times: "x", radii: "radii" },
   ja: { head: ["天体", "いちばん細かい地図 (一周のテクセル数)", "細かさの出どころ", "単独", "衛星の絵が届く範囲", "衛星の絵"], from: { tiles: "タイル", map: "地図", shader: "シェーダー", unchanged: "従来どおり" }, times: "倍", radii: "天体半径" },
 } as const;
 

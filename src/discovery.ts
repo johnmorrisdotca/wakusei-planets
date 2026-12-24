@@ -78,7 +78,7 @@ export interface Discovery {
 }
 
 /**
- * The bodies that have a discovery record: the eight planets, nine dwarf planets, the eight minor bodies the package draws, and the Moon and 28 other moons the package draws in full, in the order of the Sun outward.
+ * The bodies that have a discovery record: the eight planets, nine dwarf planets, the eight minor bodies the package draws, and the Moon and 28 other moons the package draws in full, ordered from the Sun outward.
  *
  * @example
  * ```ts

@@ -96,7 +96,7 @@ const SEGMENTS = 4;
  * The mesh of a list of rocks standing on the ground, and a shadow for each.
  *
  * @param rocks - The rocks, from `rocksAround`.
- * @param ground - The ground's height at a point (metres east and north of the site), the made craters on it and the Moon's curve taken off.
+ * @param ground - The ground's height at a point (metres east and north of the site), including the generated craters, with the Moon's curvature subtracted.
  * @param sun - The Sun's azimuth (degrees clockwise from north) and altitude (degrees).
  * @returns The arrays.
  *

@@ -97,7 +97,7 @@ export const SYSTEM_MAX_ZOOM = MAX_ZOOM;
 export const SYSTEM_INNER = 0.1;
 
 /**
- * The reach of the map, the distance at its edge in astronomical units: the smallest of 50, 100, 200, 500, 1,000 and 2,000 that holds `farthest`, or `fixed` where one is asked for.
+ * The reach of the map, the distance at its edge in astronomical units: the smallest of 50, 100, 200, 500, 1,000 and 2,000 that contains `farthest`, or `fixed` if one is requested.
  *
  * @param farthest - The distance in the plane of the farthest thing that must be inside, in au.
  * @param fixed - A reach the page asked for, in au; used when it is above zero and finite.
@@ -113,10 +113,10 @@ export const SYSTEM_INNER = 0.1;
 export const systemExtent = (farthest: number, fixed?: number): number => (fixed !== undefined && Number.isFinite(fixed) && fixed > 0 ? fixed : planSunExtent(farthest));
 
 /**
- * Where a place in the ecliptic plane falls on the map's disc: its direction kept, its distance squeezed (`ln(1 + d / 0.1) / ln(1 + edge / 0.1)`, the plan's `planRadius`) or true (`d / edge`). The edge is 1.
+ * Where a point in the ecliptic plane falls on the map's disc. Its direction is kept, and its distance is either compressed (`ln(1 + d / 0.1) / ln(1 + edge / 0.1)`, the plan's `planRadius`) or to scale (`d / edge`). The edge is 1.
  *
  * @param x - Astronomical units toward the March equinox.
- * @param y - Astronomical units a quarter turn on.
+ * @param y - Astronomical units a quarter turn further on.
  * @param extent - The distance at the edge, in au.
  * @param spacing - `squeezed` or `true`.
  * @returns `x` and `y` in the unit disc, and `r`, the distance from the middle (above 1 beyond the edge).
@@ -137,7 +137,7 @@ export function squeezeAu(x: number, y: number, extent: number, spacing: PlanSpa
 }
 
 /**
- * The distance in astronomical units that a radius of the disc stands for: the opposite of the squeeze, so a point pressed on the map can be read as a distance.
+ * The distance in astronomical units that a radius on the disc represents: the inverse of the compression, so a point clicked on the map can be converted to a distance.
  *
  * @param r - The distance from the middle in the unit disc.
  * @param extent - The distance at the edge, in au.
@@ -154,7 +154,7 @@ export function squeezeAu(x: number, y: number, extent: number, spacing: PlanSpa
 export const radiusAu = (r: number, extent: number, spacing: PlanSpacing): number => (spacing === "true" ? r * extent : SYSTEM_INNER * Math.expm1(r * Math.log1p(extent / SYSTEM_INNER)));
 
 /**
- * Pixels for one unit of the disc: the whole disc fills the box's shorter side at zoom 1.
+ * Pixels per unit of the disc: the whole disc fills the box's shorter side at zoom 1.
  *
  * @param view - The view.
  * @returns Pixels to the disc's edge from its middle.
@@ -169,7 +169,7 @@ export const radiusAu = (r: number, extent: number, spacing: PlanSpacing): numbe
 export const systemScale = (view: SystemView): number => (Math.min(view.width, view.height) / 2) * view.zoom * 0.96;
 
 /**
- * Where a place of the disc falls in the box, in pixels from its top left (y goes up on the map and down on the screen).
+ * Where a point of the disc falls in the box, in pixels from its top left (y goes up on the map and down on the screen).
  *
  * @param view - The view.
  * @param x - Across the unit disc.
@@ -189,7 +189,7 @@ export function projectSystem(view: SystemView, x: number, y: number): { x: numb
 }
 
 /**
- * The place of the disc at a point of the box: the opposite of `projectSystem`.
+ * The point of the disc at a point of the box: the inverse of `projectSystem`.
  *
  * @param view - The view.
  * @param px - Pixels from the left.
@@ -234,7 +234,7 @@ export function clampSystemView(view: SystemView): SystemView {
 }
 
 /**
- * Zoom by a factor about a point of the box, so the place under that point stays under it (as far as the clamp allows).
+ * Zooms by a factor around a point of the box, so the place under that point stays under it (as far as the clamp allows).
  *
  * @param view - The view.
  * @param factor - Above 1 zooms in.
@@ -275,7 +275,7 @@ const PLANET_COLOURS: Readonly<Record<string, string>> = { mercury: "#b8b2a8", v
 const CRAFT_COLOURS = ["#ffd23f", "#4cc9f0", "#6ee7a0", "#a78bfa", "#ff9ecb", "#f4a261", "#b8e986", "#5eead4", "#7aa2ff", "#e879f9", "#fde68a"] as const;
 
 /**
- * The colour of a mark: a planet's own, a pale grey for the dwarf planets and small bodies, ice blue for a comet and one of a set for each craft; the Tesla Roadster is red.
+ * The colour of a mark: a planet's own, a pale grey for the dwarf planets and small bodies, ice blue for a comet, and a colour from a set for each craft; the Tesla Roadster is red.
  *
  * @param id - A planet, dwarf planet, small body, comet or craft id, or `sun`.
  * @param layer - Its layer.
@@ -370,11 +370,11 @@ export interface SystemOptions {
 }
 
 /**
- * The craft's place at a moment in astronomical units, or `undefined` while its path is not loaded (`loadSpacecraft`) or the moment is outside the record of its path (a craft that has not launched, or whose record has ended).
+ * The craft's position at a moment in astronomical units, or `undefined` while its path is not loaded (`loadSpacecraft`) or the moment is outside the record of its path (a craft that has not launched, or whose record has ended).
  *
  * @param id - The craft.
  * @param ms - Milliseconds since 1970 (UTC).
- * @returns The place, or `undefined`.
+ * @returns The position, or `undefined`.
  *
  * @example
  * ```ts
@@ -429,8 +429,8 @@ export function systemName(id: string, lang: FlatLang): string {
 }
 
 /**
- * What every drawn thing is at a moment, with its place on the disc. The planets come from VSOP87B and the fitted tables, the dwarf planets and small bodies from their fitted tables or one epoch's elements, the comets by two-body motion on JPL's elements,
- * and the craft from the Horizons paths, which must be loaded first (`loadSpacecraft`); a craft with no path at that moment is left out. A thing further out than the reach is marked `beyond` and not worth drawing.
+ * Everything that is drawn at a moment, with its position on the disc. The planets come from VSOP87B and the fitted tables, the dwarf planets and small bodies from their fitted tables or one epoch's elements, the comets by two-body motion on JPL's elements,
+ * and the craft from the Horizons paths, which must be loaded first (`loadSpacecraft`); a craft with no path at that moment is left out. A thing further out than the reach is marked `beyond` and need not be drawn.
  *
  * @param ms - Milliseconds since 1970 (UTC).
  * @param options - The layers, the craft and comets wanted, the reach and the spacing.
@@ -480,7 +480,7 @@ export function systemMarks(ms: number, options: SystemOptions = {}): SystemMark
 }
 
 /**
- * The reach the map stands at for what is drawn: what `systemMarks` used. Worked out the same way, from the planets, the dwarf planets and the craft shown, so the map's scale can be had without placing the marks again.
+ * The reach of the map for what is drawn, as used by `systemMarks`. It is calculated the same way, from the planets, the dwarf planets and the craft shown, so you can get the map's scale without placing the marks again.
  *
  * @param marks - The marks from `systemMarks`.
  * @param fixed - A reach the page asked for, in au.
@@ -525,11 +525,11 @@ const orbitCache = new Map<string, readonly (readonly [number, number])[]>();
 const YEAR = 365.25 * DAY;
 
 /**
- * The orbit line of a planet, dwarf planet or small body, as points in the ecliptic plane in au: one trip round the Sun from the start of the year the moment is in (a planet's path changes by less than a pixel in a year), kept for that year.
+ * The orbit line of a planet, dwarf planet or small body, as points in the ecliptic plane in au: one orbit of the Sun from the start of the year the moment is in (a planet's path changes by less than a pixel in a year), cached for that year.
  *
  * @param id - A planet, dwarf planet or small body of the map.
  * @param ms - Milliseconds since 1970 (UTC).
- * @param points - How many steps round it.
+ * @param points - How many steps around it.
  * @returns The points; the last is the first again.
  *
  * @example

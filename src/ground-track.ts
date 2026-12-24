@@ -24,7 +24,7 @@ export interface GroundPoint {
  *
  * @param heightKm - Height above the surface, in kilometres.
  * @param radiusKm - The body's radius, in kilometres.
- * @param elevationDeg - The elevation that still counts, in degrees. 10 when left out.
+ * @param elevationDeg - The lowest elevation that counts, in degrees. 10 when left out.
  * @returns The angle, in radians.
  *
  * @example
@@ -92,7 +92,7 @@ export function trackSteps(a: GroundPoint, b: GroundPoint, stepDeg: number): Gro
 }
 
 /**
- * One segment, or two when the short way from `a` to `b` crosses the date line, so an equirectangular line does not cross the whole map.
+ * One segment, or two when the shorter way from `a` to `b` crosses the date line, so an equirectangular line does not cross the whole map.
  * Longitude is degrees, −180 to 180. This is the same split chikyu-earth uses for a satellite over the Earth.
  *
  * @param a - The start.
@@ -125,7 +125,7 @@ export function splitDateLine(a: GroundPoint, b: GroundPoint): [GroundPoint, Gro
 }
 
 /**
- * `splitDateLine`, and a split at a pole when the short way between two high-latitude points would cross the pole.
+ * `splitDateLine`, and a split at a pole when the shorter way between two high-latitude points would cross the pole.
  * Each piece is safe to draw as a straight line on an equirectangular map.
  *
  * @param a - The start.

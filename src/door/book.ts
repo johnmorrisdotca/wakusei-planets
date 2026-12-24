@@ -98,7 +98,7 @@ export interface SourceBook {
 const owners = new WeakMap<object, number>();
 let ownerCount = 0;
 
-/** The name a source's tiles are held under in the store for one body and one drawing of it (`owner`): `<id>/<body>#<n>`, so two drawings of the same body never share, or drop, each other's tiles. */
+/** The name a source's tiles are stored under for one body and one drawing of it (`owner`): `<id>/<body>#<n>`, so two drawings of the same body never share, or drop, each other's tiles. */
 export const accountOf = (source: { info: { id: string } }, body: string, owner: object): string => {
   let n = owners.get(owner);
   if (n === undefined) owners.set(owner, (n = ownerCount += 1));
@@ -265,7 +265,7 @@ export function createSourceBook(options: SourceBookOptions = {}): SourceBook {
         async load(key, signal) {
           onRequest?.();
           const tile = await source.load(key, signal);
-          if (!isTile(tile)) throw new TypeError(`Source "${source.info.id}" gave a tile "${key}" that is not a picture`);
+          if (!isTile(tile)) throw new TypeError(`Source "${source.info.id}" returned a tile "${key}" that is not a picture`);
           return tile;
         },
         bytes: (tile) => source.bytes(tile),

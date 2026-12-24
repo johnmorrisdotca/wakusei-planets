@@ -5,7 +5,7 @@ order: 3
 description: Import the element in a bundled app, pick only the bodies you need, and keep three.js out of a page of line drawings.
 ---
 
-The package is plain ES modules with types, so a bundler needs no plugin. Both examples below were built and opened in a browser by the package's tests.
+The package is plain ES modules with types, so bundlers need no plugin. The package's tests build both examples below and open them in a browser.
 
 ## Vite
 
@@ -60,13 +60,13 @@ export default {
 };
 ```
 
-## Only the bodies you need
+## Import only the bodies you need
 
-Each body's shaded look is its own entry point, `@johnmorrisdotca/wakusei-planets/jupiter` and so on, and `/all` loads every one. A bundler keeps what you import. A page of line drawings imports none of them, and never loads three.js: the element asks for it only when a shaded body first needs to be drawn.
+Each body's shaded look is its own entry point (`@johnmorrisdotca/wakusei-planets/jupiter` and so on), and `/all` loads them all. A bundler includes only what you import. A page of line drawings imports none of them and never loads three.js, which the element requests only when a shaded body first needs drawing.
 
 ## A smaller three.js
 
-The element loads the whole of `three` by default. A page can hand over a module that re-exports only what the bodies use, which is a few hundred kilobytes instead of the whole library (the demo's `demo/three-subset.ts` is the list):
+By default, the element loads all of `three`. You can instead give it a module that re-exports only what the bodies use, a few hundred kilobytes instead of the whole library (the demo's `demo/three-subset.ts` lists it):
 
 ```ts no-check
 import { setThreeLoader } from "@johnmorrisdotca/wakusei-planets/element";

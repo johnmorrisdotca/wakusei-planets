@@ -73,7 +73,7 @@ test("with the option off, goTo and ride of an asteroid's id throw an error that
   for (const [method, args] of [["goTo", ["itokawa"]], ["ride", ["itokawa"]], ["goTo", ["Itokawa", { smooth: false }]], ["goTo", ["asteroid:itokawa"]]] as const) {
     const error = await thrownBy(page, method, ...args);
     expect(error?.name, `${method}(${String(args[0])}) throws a RangeError`).toBe("RangeError");
-    expect(error?.message, "and says which option to turn on").toMatch(/asteroid of \/asteroids.*option asteroids on/);
+    expect(error?.message, "and says which option to turn on").toMatch(/asteroid of \/asteroids.*asteroids option is on/);
     expect(error?.message).toContain(`${method}(`);
   }
   // nothing moved, nothing was loaded for it

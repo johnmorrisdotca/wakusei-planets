@@ -612,8 +612,8 @@ function placed(a: number, e: number, i: number, nodeDeg: number, wDeg: number, 
 }
 
 /**
- * Where a moon is at a moment, from its planet's centre, in kilometres, in the J2000 ecliptic frame (the axes of `moonVector`): its mean orbit, turned for the precession of its periapsis and node, solved by Kepler's
- * equation. How close that is to the moon's real place near 2026 is the moon's `accuracy` and `grade`; decades away it drifts much further (`accuracy.farDegrees`). A moon the package draws in full is placed far better
+ * Where a moon is at a moment, from its planet's centre, in kilometres, in the J2000 ecliptic frame (the axes of `moonVector`): its mean orbit, rotated for the precession of its periapsis and node, solved by Kepler's
+ * equation. How close that is to the moon's real position near 2026 is the moon's `accuracy` and `grade`; decades away it drifts much further (`accuracy.farDegrees`). A moon the package draws in full is positioned far more accurately
  * by the main entry point's `moonVector`.
  *
  * @param moon - A moon of the catalogue, or its id, name, designation or code.
@@ -646,13 +646,13 @@ export function catalogueMoonPosition(moon: CatalogueMoon | string | number, whe
 }
 
 /**
- * The orbit a moon follows at a moment, as a closed line from its planet's centre, in kilometres, in the same frame as `catalogueMoonPosition`: the one that function places the moon on (its osculating orbit within
- * `MOON_OSCULATING_DAYS` of `MOON_OSCULATING_EPOCH_JD`, else its mean orbit turned for the precession of its periapsis and node), sampled evenly in eccentric anomaly so a long ellipse keeps its sharp end. The line
+ * The orbit a moon follows at a moment, as a closed line from its planet's centre, in kilometres, in the same frame as `catalogueMoonPosition`: the one that function uses for the moon (its osculating orbit within
+ * `MOON_OSCULATING_DAYS` of `MOON_OSCULATING_EPOCH_JD`, else its mean orbit rotated for the precession of its periapsis and node), sampled evenly in eccentric anomaly so a long ellipse keeps its sharp end. The line
  * closes: its last point is its first. It is the shape at that moment; an irregular moon's orbit turns over years, so draw it again after a month or two of game time, not every frame.
  *
  * @param moon - A moon of the catalogue, or its id, name, designation or code.
  * @param when - A `Date` or milliseconds since 1970 (UTC).
- * @param points - How many points round the orbit, 8 to 720 (default 72). The line has one more, the first again.
+ * @param points - How many points around the orbit, 8 to 720 (default 72). The line has one more, the first again.
  * @returns The points, or `undefined` for a moon with no orbit.
  *
  * @example
@@ -879,7 +879,7 @@ export function moonFamilies(host: HostId): readonly MoonFamily[] {
 export type MoonColorBy = "group" | "direction";
 
 /**
- * One line of a key: what a colour means, in the three languages, and how many moons wear it.
+ * One line of a key: what a colour means, in the three languages, and how many moons use it.
  *
  * @example
  * ```ts
@@ -908,7 +908,7 @@ const DIRECTION_KEY: Readonly<Record<"prograde" | "retrograde", { names: MoonNam
  * The colour an orbit is drawn in, `#rrggbb`: by `group` the moon's family colour, by `direction` blue for prograde and red for retrograde. A moon with no orbit has none to draw; it gets the neutral grey.
  *
  * @param moon - A moon of the catalogue.
- * @param by - What the colour says.
+ * @param by - What the colour indicates.
  * @returns `#rrggbb`.
  *
  * @example
@@ -924,7 +924,7 @@ export function moonOrbitColor(moon: CatalogueMoon, by: MoonColorBy): string {
 }
 
 /**
- * The key to the colours of the orbits drawn for some hosts, as data: one entry per colour in use, with its names (English, Japanese and French), its `#rrggbb` and how many moons wear it. A page draws it beside the view
+ * The key to the colours of the orbits drawn for some hosts, as data: one entry per colour in use, with its names (English, Japanese and French), its `#rrggbb` and how many moons use it. A page draws it beside the view
  * (the element's `moonKey` gives the key of what it is drawing).
  *
  * @param by - Coloured by `group` (the families) or `direction`.

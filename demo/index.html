@@ -35,7 +35,7 @@
 
       <div class="fam-panels">
         <div class="fam-panel controls">
-          <div class="fam-row" data-help-en="Draw the body as a clean line drawing, or shaded from its real colours and features. The shaded look needs WebGL and draws only while you hover or tap it." data-help-ja="線画にするか、実際の色と地形で陰影をつけた絵にします。陰影つきには WebGL が必要で、カーソルを合わせるかタップしている間だけ描きます。">
+          <div class="fam-row" data-help-en="Draw the body as a clean line drawing, or shaded, with a surface map. The shaded look needs WebGL and draws only while you hover over it or tap it." data-help-ja="線画にするか、表面の地図を貼って陰影をつけた絵にします。陰影つきには WebGL が必要で、カーソルを合わせるかタップしている間だけ描きます。">
             <span class="fam-label" data-say="look">Look</span>
             <div class="group fam-seg" id="looks" role="group" aria-label="Look" data-say-label="look">
               <button type="button" data-look="line" aria-pressed="false" data-say="look_line">Line</button>
@@ -56,7 +56,7 @@
             </div>
           </div>
 
-          <div class="fam-row" data-help-en="Name on the body writes each body's name on its globe, like a title laid over the thing it names: it turns with the body (or faces you), once or on both sides, at the equator or near a pole, in four looks and three strengths. Nothing is drawn on a body too small on the screen." data-help-ja="「天体に名前」は、天体の名前をその球面に書きます。映画のタイトルのように天体に重なり、天体とともに回ります (「こちらを向く」なら見る人のほうを向いたまま)。一つか両側か、赤道か極の近くか、四つの見た目と三つの強さを選べます。画面上で小さい天体には描きません。">
+          <div class="fam-row" data-help-en="Name on the body writes each body's name on its globe. The name turns with the body or faces you, appears once, on both sides or all round, and sits at the equator or near a pole, in four styles and three strengths. It is left off bodies that are too small on screen." data-help-ja="「天体に名前」は、天体の名前をその球面に書きます。映画のタイトルのように天体に重なり、天体とともに回ります (「こちらを向く」なら見る人のほうを向いたまま)。一つか両側か、赤道か極の近くか、四つの見た目と三つの強さを選べます。画面上で小さい天体には描きません。">
             <span class="fam-label" data-say="bl">Name on the body</span>
             <div class="group fam-seg" id="body-labels" role="group" aria-label="Name on the body" data-say-label="bl">
               <button type="button" data-bl="" aria-pressed="true" data-say="bl_off">Off</button>
@@ -82,7 +82,7 @@
             </div>
             <button type="button" class="fam-button" id="body-label-facing" aria-pressed="false" data-say="bl_facing">Facing you</button>
           </div>
-          <div class="fam-row" data-help-en="Places marks where craft landed, drove, crashed or are planned to land, and the named features, on the Moon, Mars and 31 more bodies. Each layer goes on and off by itself. Hover or touch a mark for its name; the marks turn with the body and hide on the far side." data-help-ja="「場所」は、探査機が着陸した場所や墜落した場所、探査車が走った場所、着陸する予定の場所、名前のある地形に印をつけます。月、火星など33の天体で使えます。種類ごとにオンとオフを切り替えられます。印にカーソルを合わせるかタッチすると名前が出ます。印は天体といっしょに回り、裏側では隠れます。">
+          <div class="fam-row" data-help-en="Places marks where spacecraft have landed, driven or crashed, or plan to land, along with named features, on the Moon, Mars and 31 more bodies. Each layer can be switched on or off. Hover over or touch a mark to see its name. Marks turn with the body and are hidden on the far side." data-help-ja="「場所」は、探査機が着陸した場所や墜落した場所、探査車が走った場所、着陸する予定の場所、名前のある地形に印をつけます。月、火星など33の天体で使えます。種類ごとにオンとオフを切り替えられます。印にカーソルを合わせるかタッチすると名前が出ます。印は天体といっしょに回り、裏側では隠れます。">
             <span class="fam-label" data-say="pl">Places</span>
             <div class="group fam-seg" id="place-layers" role="group" aria-label="Places" data-say-label="pl">
               <button type="button" data-layer="landing" aria-pressed="false" data-say="pl_landing">Landings</button>
@@ -95,7 +95,7 @@
             </div>
             <span class="fam-fine" id="place-picked" role="status"></span>
           </div>
-          <div class="fam-row" data-help-en="Show the body as the Earth sees it at a date and time (its real tilt, its rings, how much is lit), or as a portrait. With moons on, the planet is drawn with its moons where they are then." data-help-ja="ある日時に地球から見える姿 (実際の傾き、輪、光の当たり方) か、飾りのない肖像のどちらかで描きます。衛星をオンにすると、その時刻の衛星の位置も描きます。">
+          <div class="fam-row" data-help-en="Show the body as the Earth sees it at a date and time (its real tilt, its rings, how much is lit), or as a portrait. With moons on, the planet is drawn with its moons in their positions on that date." data-help-ja="ある日時に地球から見える姿 (実際の傾き、輪、光の当たり方) か、飾りのない肖像のどちらかで描きます。衛星をオンにすると、その時刻の衛星の位置も描きます。">
             <span class="fam-label" data-say="sky">Sky</span>
             <div class="group fam-seg" id="skies" role="group" aria-label="Sky" data-say-label="sky">
               <button type="button" data-sky="portrait" aria-pressed="true" data-say="sky_portrait">Portrait</button>
@@ -110,7 +110,7 @@
             </div>
           </div>
 
-          <div class="fam-row" id="time-row" hidden data-help-en="Choose the date and time, or go back to now. Play runs the clock from the date shown and the date follows it; the speeds are multiples of real time (3600 is an hour a second, 86400 a day a second)." data-help-ja="日付と時刻を選びます。「今」に戻すこともできます。「再生」で表示している日時から時計が進み、日付もいっしょに進みます。速さは実際の時間の何倍かです（3600は1秒で1時間、86400は1秒で1日）。">
+          <div class="fam-row" id="time-row" hidden data-help-en="Choose the date and time, or go back to now. Play runs the clock from the date shown and the date follows it; the speeds are multiples of real time (3600 is an hour per second, 86400 a day per second)." data-help-ja="日付と時刻を選びます。「今」に戻すこともできます。「再生」で表示している日時から時計が進み、日付もいっしょに進みます。速さは実際の時間の何倍かです（3600は1秒で1時間、86400は1秒で1日）。">
             <label class="field">
               <span data-say="when">Date and time</span>
               <input type="datetime-local" id="when" class="fam-field" />
@@ -132,13 +132,13 @@
 
       <section class="fam-panel bodies" aria-labelledby="bodies-h">
         <h2 id="bodies-h" data-say="bodiesTitle">Every body</h2>
-        <p class="fam-fine" data-say="bodiesText">Pick a body. If it has moons, they come up on the row below it. Only the one in the big view moves; the others are still pictures.</p>
+        <p class="fam-fine" data-say="bodiesText">Pick a body. If it has moons, they appear in the row below. Only the body in the big view moves; the others are still pictures.</p>
         <div id="picker" class="picker"></div>
       </section>
 
       <section class="fam-panel bodies" id="lineup-section" aria-labelledby="lineup-h" hidden>
         <h2 id="lineup-h" data-say="lineupTitle">To scale</h2>
-        <p class="fam-fine" data-say="lineupText">Every body at the same scale, so the sizes can be compared. A body too small to see has a magnified picture beside it, joined by a line. The Sun is far larger than the page: only the edge of it fits.</p>
+        <p class="fam-fine" data-say="lineupText">Every body at the same scale, so the sizes can be compared. A body too small to see has a magnified inset beside it, joined by a line. The Sun is far larger than the page: only the edge of it fits.</p>
         <div class="lineup" id="lineup" role="list"></div>
       </section>
 
@@ -157,14 +157,14 @@
       <section class="more giants" id="giants" aria-labelledby="giants-h" data-testid="giants">
         <h2 id="giants-h" data-say="gi_title">Giant planets and their moons</h2>
         <p><a href="moon-card.html" data-say="mc_title">The Moon on a date</a></p>
-        <p data-say="gi_text">A page for each giant planet: every known moon's orbit, a map from above and a family portrait, the moons drawn in full, and every moon in a table to sort.</p>
+        <p data-say="gi_text">A page for each giant planet: every known moon's orbit, a map from above, a family portrait with the moons drawn in full, and a sortable table of every moon.</p>
         <ul><!--moons:index--></ul>
         <p><a class="fam-button" href="groups.html" data-say="pageGroups">Moon groups</a> <a class="fam-button" href="all.html" data-say="pageAll">All the moons</a> <a class="fam-button" href="counts.html" data-say="pageCounts">Moon counts</a></p>
         <p><a class="fam-button" href="facts.html" data-say="pageFacts">Fact sheets</a></p>
         <p><a class="fam-button" href="dots.html" data-say="pageDots">Moon dots</a> <a class="fam-button" href="chart.html" data-say="pageChart">Jupiter's moons chart</a></p>
       </section>
 
-      <p class="fam-fine credits"><span data-say="credits">Sizes, tilt and rotation: the IAU and NASA fact sheets. Positions: published theories (VSOP87B, ELP2000-82B and others) and fits to JPL Horizons. The realistic look is drawn from these numbers, with no pictures; the painted look uses NASA, USGS and JPL maps and a few CC BY 4.0 maps. Globe labels use Microma JP (OFL-Michroma.txt and OFL-M-PLUS-2.txt). Details in</span> <a href="https://github.com/johnmorrisdotca/wakusei-planets/blob/main/NOTICE.md">NOTICE.md</a></p>
+      <p class="fam-fine credits"><span data-say="credits">Sizes, tilt and rotation: the IAU and NASA fact sheets. Positions: published theories (VSOP87B, ELP2000-82B and others) and fits to JPL Horizons. The realistic look uses NASA, USGS and JPL maps and a few CC BY 4.0 maps. Globe labels use Microma JP (OFL-Michroma.txt and OFL-M-PLUS-2.txt). Details in</span> <a href="https://github.com/johnmorrisdotca/wakusei-planets/blob/main/NOTICE.md">NOTICE.md</a></p>
       <p class="fam-fine credits" id="place-credit" hidden></p>
       <p class="fam-fine credits" id="door-credit" data-testid="door-credit"></p>
 

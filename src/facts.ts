@@ -27,7 +27,7 @@ export const PLANET_IDS = ["mercury", "venus", "earth", "mars", "jupiter", "satu
  */
 export const DWARF_IDS = ["ceres", "orcus", "haumea", "quaoar", "makemake", "gonggong", "eris", "sedna"] as const;
 /**
- * The minor bodies beyond the dwarf planets that the package knows by name: the asteroids Vesta and Pallas, the centaurs Chiron and Pholus and Halley's comet, nearest the Sun first by the size of their orbits (Halley's, a long ellipse, last).
+ * The minor bodies beyond the dwarf planets that the package knows by name: the asteroids Bennu, Eros, Vesta and Pallas, the centaurs Chiron and Pholus, Halley's comet and Arrokoth, listed nearest the Sun first by the size of their orbits (except Halley, a long ellipse, which comes after the centaurs).
  *
  * @example
  * ```ts
@@ -251,7 +251,7 @@ const dots = (list: readonly (readonly [number, number, number])[]): Feature[] =
 
 // The IAU north poles and prime meridians (J2000) are Archinal et al. 2018 (Celestial Mechanics and Dynamical Astronomy 130:22). A moon that keeps one face to its planet is oriented from the geometry, so its own pole is its planet's.
 /**
- * The share of light a ring band stops when it is seen from above, from its normal optical depth: 1 − exp(−tau). This is the opacity a band is drawn with, before the drawing's floor (`ringStrip` keeps a whole system just visible).
+ * The fraction of light a ring band blocks when it is seen from above, from its normal optical depth: 1 − exp(−tau). This is the opacity a band is drawn with, before the drawing's minimum (`ringStrip` keeps a whole system just visible).
  *
  * @param tau - The band's normal optical depth.
  * @returns The opacity, from 0 to 1.

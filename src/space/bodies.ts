@@ -22,7 +22,7 @@ export type SpaceKind = "star" | "planet" | "dwarf-planet" | "moon" | "asteroid"
 const SUN_ORDER: readonly (HostId | MinorId)[] = ["mercury", "venus", "earth", "bennu", "eros", "mars", "vesta", "ceres", "pallas", "jupiter", "saturn", "chiron", "halley", "uranus", "pholus", "neptune", "pluto", "orcus", "haumea", "quaoar", "arrokoth", "makemake", "gonggong", "eris", "sedna"];
 
 /**
- * Every body the package knows, in the order a hopper goes: the Sun, then each planet, dwarf planet and minor body from the Sun outwards, each followed by its moons nearest first (Mercury, Venus, the Earth and the
+ * Every body the package knows, in hop order: the Sun, then each planet, dwarf planet and minor body from the Sun outwards, each followed by its moons nearest first (Mercury, Venus, the Earth and the
  * Moon, Mars, Phobos and Deimos, Vesta, Ceres, Pallas, Jupiter and its four large moons, and on to Sedna).
  *
  * @example
@@ -52,7 +52,7 @@ export function bodyKindOf(id: BodyId): SpaceKind {
 }
 
 /**
- * The planet or dwarf planet a moon goes round, or `undefined` for a body that is not a moon.
+ * The planet or dwarf planet a moon orbits, or `undefined` for a body that is not a moon.
  *
  * @param id - A body's name.
  * @returns The host's name for a moon, `undefined` for any other body.
@@ -69,7 +69,7 @@ export function hostOf(id: BodyId): HostId | undefined {
 }
 
 /**
- * Read a body from what a reader or a page might write: its name in the package's lower case, in English, in Japanese or in French, in any case.
+ * Finds a body from what a reader or a page might write: its name in the package's lower case, in English, in Japanese or in French, in any case.
  *
  * @param text - `saturn`, `Saturn`, `土星`, `Saturne`.
  * @returns The body's name, or `undefined` when no body has it.
@@ -107,7 +107,7 @@ export function findBodies(text = "", options: { tag?: TagSelection; host?: Host
 }
 
 /**
- * Whether a body is a stop of a hop that stays among one kind. With no kind, every body is. `planet` is the eight planets and the Sun, the inner end. `dwarf-planet` is Pluto and the other dwarf planets. `moon` is the moons of the host the hop is at (the body itself when it is not a moon).
+ * Whether a hop that stays within one kind of body may stop at a body. With no kind, every body is. `planet` is the eight planets, with the Sun as the inner end. `dwarf-planet` is Pluto and the other dwarf planets. `moon` is the moons of the host the hop is at (the body itself when it is not a moon).
  *
  * @param id - The body being considered.
  * @param here - Where the hop is now.
@@ -130,7 +130,7 @@ export function inHopKind(id: BodyId, here: BodyId, kind: "planet" | "moon" | "d
 }
 
 /**
- * The body after `id` in the hopper's order (or before it with a negative `step`), among those `can` accepts, going round from the last to the first.
+ * The body after `id` in the hopper's order (or before it with a negative `step`), among those `can` accepts, wrapping from the last to the first.
  *
  * @param id - Where the hopper is.
  * @param step - `1` for the next body, `-1` for the previous one.
@@ -155,10 +155,10 @@ export function hopFrom(id: BodyId, step: 1 | -1, can: (id: BodyId) => boolean =
 }
 
 /**
- * The system a body belongs to: the body a moon goes round (or the body itself), and that body's moons, nearest first. The Sun's system is the Sun alone, and a body with no moons is a system of one.
+ * The system a body belongs to: the body a moon orbits (or the body itself), and that body's moons, nearest first. The Sun's system is the Sun alone, and a body with no moons is a system of one.
  *
  * @param id - A body's name.
- * @returns `host`, the middle of the system, and `moons`, the moons that go round it.
+ * @returns `host`, the middle of the system, and `moons`, the moons that orbit it.
  *
  * @example
  * ```ts

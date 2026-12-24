@@ -23,9 +23,9 @@ export interface GameClock {
 }
 
 /**
- * A game clock that advances by the time that really passed between two looks, never by a frame's step: at 86,400 times real time it moves a day for every real second on any machine, however
- * slowly it draws. It has no cap of its own: a page that was out of sight, or a machine that slept, finds the moment where the speed would have taken it. Time that does not pass is not counted:
- * a hold (`speed` 0) keeps the moment it had, and `set` starts the count again from the moment it is given.
+ * A game clock that advances by the time that actually passed between two readings, never by a fixed step per frame: at 86,400 times real time it moves a day for every real second on any machine, however
+ * slowly it draws. It has no cap of its own: after a page has been out of sight, or a machine has slept, it is at the moment the speed would have reached. Paused time is not counted:
+ * a pause (`speed` 0) keeps the current moment, and `set` restarts the count from the moment it is given.
  *
  * @param start - The moment to start from, in milliseconds since 1970, or `"now"` to follow the wall clock.
  * @param speed - Game seconds for each real second.

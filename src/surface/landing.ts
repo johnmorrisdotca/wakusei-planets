@@ -169,9 +169,9 @@ const BACK = (() => {
 
 /**
  * The lunar module at a moment of the descent. The altitude passes through the altitudes the report names, the speed starts at the report's and covers the real distance to the touchdown point, and the rest is a
- * smooth curve of ours: `east` and `north` are on a straight line back from the touchdown point toward where the descent began, in metres on the site's plane (the curve of the Moon is the ground's to take off).
+ * smooth curve of the package's own: `east` and `north` are on a straight line back from the touchdown point toward where the descent began, in metres on the site's plane (the Moon's curvature is left for the ground to subtract).
  *
- * @param t - Seconds from ignition (held between 0 and the length of the descent).
+ * @param t - Seconds from ignition (limited to between 0 and the length of the descent).
  * @returns The pose.
  *
  * @example
@@ -260,7 +260,7 @@ export const CALLOUTS: readonly Callout[] = [
 ];
 
 /**
- * The events that have passed by a moment, the latest last.
+ * The events that have happened by a given moment, the latest last.
  *
  * @param t - Seconds from ignition.
  * @returns The events with a time at or before `t`.
@@ -306,8 +306,8 @@ export interface WatchTurn {
 export const WATCH_PITCH_LIMIT = 60;
 
 /**
- * A drag turns the watched view (MODULES-1546): the camera follows the descent and points itself at each frame, so a drag cannot set where the view looks (the next frame would put it back); it adds to a turn kept
- * beside it, which every frame adds to where the camera points by itself. Dragging right turns the view right, and dragging down tips it up, as in the standing view.
+ * A drag turns the watched view (MODULES-1546): the camera follows the descent and points itself at each frame, so a drag cannot set where the view looks directly (the next frame would undo it); instead it adds to a stored turn,
+ * which every frame adds to the camera's own direction. Dragging right turns the view right, and dragging down tips it up, as in the standing view.
  *
  * @param turn - The turn so far.
  * @param dx - How far the pointer moved across, in pixels, to the right positive.
@@ -320,8 +320,8 @@ export function turnedBy(turn: WatchTurn, dx: number, dy: number, degreesPerPixe
 }
 
 /**
- * Where the watched view looks at a frame: where its camera points by itself (towards the descending stage from the ground, along the lunar module's heading and pitch from its window) turned by what the viewer has dragged.
- * Pure, and the same at every frame for the same turn, so the turn survives the frames that follow it.
+ * Where the watched view looks at a frame: where its camera points by itself (towards the descending stage from the ground, along the lunar module's heading and pitch from its window) rotated by the amount the viewer has dragged.
+ * A pure function, giving the same result at every frame for the same turn, so the turn survives the frames that follow it.
  *
  * @param camera - Where the camera points by itself: azimuth clockwise from north and pitch up from the horizon, in degrees.
  * @param turn - The viewer's turn.

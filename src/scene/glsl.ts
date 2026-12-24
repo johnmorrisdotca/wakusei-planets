@@ -101,7 +101,7 @@ float microDetail(vec3 p) {
 
 /**
  * The fragment shader of a body: the surface code goes between the prelude and `main`. `limbTint` is the colour the edge of a glowing body shifts to (default the Sun's orange). `detail` adds the generic fine
- * detail (`MICRO_DETAIL`) that carries a body past the sharpness of its map; a body that glows never takes it, and without it the shader is the same program as before it existed.
+ * detail (`MICRO_DETAIL`) that adds detail beyond the resolution of a body's map; a body that glows never takes it, and without it the shader is the same program as before it existed.
  */
 export function bodyFragment(surface: string, painted: boolean, world = false, limbTint?: readonly [number, number, number], detail = false, moonPolar = false): string {
   const tint = limbTint === undefined ? "vec3(1.0, 0.55, 0.25)" : `vec3(${limbTint.map((v) => v.toFixed(4)).join(", ")})`;

@@ -5,7 +5,7 @@ order: 12
 description: Pure coordinate rotations in degrees, with named frames and AU components.
 ---
 
-Import `/coordinates` in Node or a browser. It imports only clock and frame mathematics, never rendering, body data, textures or browser globals. There are no new dependencies. The test bundles the whole sub-path and enforces a **4 KiB minified gzip budget**, including its imports.
+Import `/coordinates` in Node or a browser. It imports only clock and reference frame maths: no rendering, body data, textures or browser globals, and no new dependencies. A test bundles the whole sub-path, imports included, and enforces a **4 KiB budget, minified and gzipped**.
 
 ```ts
 import { sphericalToCartesian, cartesianToSpherical, eclipticToEquatorial } from "@johnmorrisdotca/wakusei-planets/coordinates";
@@ -17,9 +17,9 @@ console.log(cartesianToSpherical(vector));
 console.log(eclipticToEquatorial({ ...context, eclipticLongitude: 113.215630, eclipticLatitude: 6.684170 }));
 ```
 
-## Meaning and units
+## Conventions and units
 
-All angles, including right ascension, are **degrees**. Longitude and right ascension return in [0, 360); latitude and declination in [-90, 90]. Components are `xAu`, `yAu`, `zAu`; radius is `distanceAu`. Cartesian axes are right-handed: x points to longitude zero, y to longitude 90°, z to the north pole. Radius must be positive. A zero vector has no direction and throws. At a spherical pole, returned longitude is conventionally zero.
+All angles, including right ascension, are in **degrees**. Longitude and right ascension are returned in [0, 360), and latitude and declination in [-90, 90]. Components are `xAu`, `yAu`, `zAu`, and the radius is `distanceAu`. Cartesian axes are right-handed: x points to longitude zero, y to longitude 90° and z to the north pole. The radius must be positive; a zero vector has no direction and throws. At a spherical pole, the returned longitude is zero by convention.
 
 Every input and output carries `origin`, `frame`, `epoch`, and `corrections`. Origins are `heliocentric`, `geocentric`, or `topocentric`. Rotations preserve the origin and accept only `corrections: "geometric"`. They do not calculate a body position or add light-time, aberration, parallax or refraction.
 
@@ -31,7 +31,7 @@ Every input and output carries `origin`, `frame`, `epoch`, and `corrections`. Or
 | `equatorialOfDate` | Unix UTC milliseconds | Mean equator and equinox at that instant |
 | `horizontal` (output only) | Unix UTC milliseconds | Observer's local horizon at that instant |
 
-`eclipticToEquatorial` and `equatorialToEcliptic` rotate by the matching mean obliquity. They **do not precess a J2000 direction to another epoch**. Use the same origin and epoch when combining results. They return directions, without a distance; a rotation does not change the input distance.
+`eclipticToEquatorial` and `equatorialToEcliptic` rotate by the matching mean obliquity. They **do not precess a J2000 direction to another epoch**. Use the same origin and epoch when combining results. They return directions without a distance, since rotation does not change distance.
 
 ## An observer's horizon
 
@@ -47,14 +47,14 @@ console.log(equatorialToHorizontal({
 
 `equatorialToHorizontal(direction, when, { observer })` requires **mean equatorial-of-date** coordinates with an epoch equal to `when`. A J2000 direction is rejected. `when` accepts a `Date` or Unix milliseconds; a supplied Date is never mutated. No machine time zone is used.
 
-Observer latitude is degrees north, [-90, 90]; longitude is degrees east, [-180, 180], west negative. `heightM` defaults to zero, metres above the WGS 84 ellipsoid. Height is validated but does not affect this direction-only rotation. There is no horizon dip or atmospheric model. Azimuth is clockwise from north (east 90°), altitude is [-90, 90]. At zenith or nadir, undefined azimuth is conventionally zero. At a geographic pole, longitude selects the reference meridian.
+Observer latitude is in degrees north, [-90, 90], and longitude in degrees east, [-180, 180] (negative for west). `heightM` is in metres above the WGS 84 ellipsoid and defaults to zero; it is validated but does not affect this direction-only rotation. There is no horizon dip or atmosphere model. Azimuth is clockwise from north (east is 90°) and altitude is [-90, 90]. At the zenith or nadir, where azimuth is undefined, it is zero by convention. At a geographic pole, longitude selects the reference meridian.
 
-A geocentric input remains labelled geocentric: the result is an orientation relative to the observer's horizon, **without topocentric parallax**. For a nearby body, supply an already topocentric direction for its geometric observed altitude.
+A geocentric input stays labelled geocentric: the result is its direction relative to the observer's horizon, **without topocentric parallax**. For a nearby body, pass a topocentric direction to get its geometric observed altitude.
 
 ## Models, limits and errors
 
-The formulas are independently implemented from Jean Meeus, *Astronomical Algorithms*, second edition, chapters 12, 13 and 22: spherical rotations, IAU 1980 mean obliquity (22.2), and Greenwich mean sidereal time (12.4). Nutation is excluded. `/time` converts UTC to TT for obliquity; sidereal time approximates UT1 by UTC. This is a geometric conversion utility, not an apparent-place or precision pointing model.
+The formulas are implemented independently from Jean Meeus, *Astronomical Algorithms*, second edition, chapters 12, 13 and 22: spherical rotations, IAU 1980 mean obliquity (22.2) and Greenwich mean sidereal time (12.4). Nutation is not included. `/time` converts UTC to TT for obliquity, and sidereal time treats UTC as UT1. This is a geometric conversion utility, not an apparent-place or precision pointing model.
 
-Known-answer tests cover Meeus examples 13.a, 13.b and 22.a, with the mean/apparent sidereal distinction stated in the horizontal test. Obliquity is tested across 1800–2050; outside that interval it extrapolates the same polynomial without an accuracy guarantee. A representable JavaScript Date is required for time-dependent calculations. Invalid/nonfinite values, wrong frames or epochs, out-of-range latitude/observer longitude, zero radius and vector overflow throw `RangeError`; they never produce `NaN`. Angles supplied as longitude or right ascension are wrapped.
+Known-answer tests cover Meeus examples 13.a, 13.b and 22.a, and the horizontal test notes the difference between mean and apparent sidereal time. Obliquity is tested from 1800 to 2050; outside that range the same polynomial is extrapolated with no accuracy guarantee. Time-dependent calculations need a representable JavaScript Date. Invalid or non-finite values, wrong frames or epochs, out-of-range latitude or observer longitude, a zero radius and vector overflow throw `RangeError` rather than returning `NaN`. Longitude and right ascension inputs are wrapped.
 
 The feature checklist in [IoannisNasios/solarsystem's README](https://github.com/IoannisNasios/solarsystem/blob/master/README.md) informed the scope only. No implementation code was consulted or copied.

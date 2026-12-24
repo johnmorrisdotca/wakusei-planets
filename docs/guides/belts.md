@@ -2,12 +2,12 @@
 title: The asteroid belts and the Kuiper belt
 section: how-to
 order: 17
-description: Seven belts of real small bodies (the main belt, the Hildas, the Jupiter Trojans, the Centaurs and the Kuiper belt) drawn in the space view, one draw for each, with a flight into the main belt, and the same data for a server.
+description: Seven belts of real small bodies (including the main belt, Hildas, Jupiter Trojans, Centaurs and Kuiper belt) in the space view, one draw call each, with a flight into the main belt and the same data for server use.
 ---
 
 [日本語](ja/belts.md)
 
-`<wakusei-space>` draws the belts by default: a few thousand numbered small bodies from NASA/JPL's Small-Body Database, each on its real orbit for the date shown, in seven belts and seven colours. Zoom out to the whole solar system and the main belt shows as a band between Mars and Jupiter, the Trojans as two swarms on Jupiter's orbit, and the Kuiper belt beyond Neptune. `@johnmorrisdotca/wakusei-planets/belts` is the same data without the view.
+`<wakusei-space>` draws the belts by default: a few thousand numbered small bodies from NASA/JPL's Small-Body Database, each on its real orbit for the date shown, in seven belts with seven colours. Zoom out to the whole solar system and the main belt appears as a band between Mars and Jupiter, the Trojans as two swarms on Jupiter's orbit and the Kuiper belt beyond Neptune. `@johnmorrisdotca/wakusei-planets/belts` provides the same data without the view.
 
 | Belt | What it is | Known | Drawn |
 |---|---|---|---|
@@ -15,11 +15,11 @@ description: Seven belts of real small bodies (the main belt, the Hildas, the Ju
 | `hilda` | locked to Jupiter, 3.9 to 4.1 au out | 7,929 | 220 |
 | `trojan` | two swarms on Jupiter's orbit, 5.2 au from the Sun, 60 degrees ahead and behind | 16,472 | 520 |
 | `centaur` | icy bodies on orbits that cross the giant planets, 5 to 30 au | 1,087 | 200 |
-| `classical` | the Kuiper belt on nearly round orbits, 39 to 48 au | 3,000 | 300 |
-| `resonant` | in step with Neptune, 36.4 to 62.6 au (the plutinos are 3:2) | 2,306 | 500 |
-| `scattered` | long, tilted orbits thrown outwards by Neptune, orbits 30 to 2687 au in size | 2,266 | 300 |
+| `classical` | Kuiper belt objects on nearly circular orbits, 39 to 48 au | 3,000 | 300 |
+| `resonant` | in resonance with Neptune, 36.4 to 62.6 au (the plutinos are 3:2) | 2,306 | 500 |
+| `scattered` | long, tilted orbits flung outwards by Neptune, with semi-major axes from 30 to 2687 au | 2,266 | 300 |
 
-*Known* is what the database held on 2026-11-10 (1,580,096 asteroids in all, 895,910 of them numbered); *drawn* are the brightest numbered bodies of each belt, which is what a few thousand dots can honestly be. The Hildas and the three kinds of the Kuiper belt are cut by their orbits' elements (a true resonance is a matter of libration, which a number cannot say), and Ceres, Vesta, Pallas, Chiron, Pholus, Pluto and the other dwarf planets are bodies of their own, so they are not in a belt as well. The Oort cloud has no orbits to draw: in the squeezed scale the view draws its inner edge, about 2,000 au out, as a shell of three circles with a label.
+*Known* is the database's count on 2026-11-10 (1,580,096 asteroids in total, 895,910 of them numbered). *Drawn* is the number of brightest numbered bodies shown from each belt, which is about as much as a few thousand dots can represent. The Hildas and the three Kuiper belt groups are selected by their orbital elements (a true resonance depends on libration, which the elements alone cannot show). Ceres, Vesta, Pallas, Chiron, Pholus, Pluto and the other dwarf planets are drawn as separate bodies, so they are not repeated in a belt. The Oort cloud has no orbits to draw; on the compressed scale the view shows its inner edge, about 2,000 au out, as a shell of three labelled circles.
 
 ## In the view
 
@@ -32,11 +32,11 @@ description: Seven belts of real small bodies (the main belt, the Hildas, the Ju
 </script>
 ```
 
-Each belt is one instanced draw: the graphics card works out where every body is from its elements and the date, so running time costs no work on the processor, and a view at rest draws nothing. The elements come in a chunk of their own (about 70 kB gzipped) that the view fetches when it first draws them; the page and the element do not carry it. The belts are the package's own source in the data door (`wakusei-belts`), credited with the pictures and the positions ("NASA/JPL Small-Body Database", public domain), kept by `data="own"`, and not among `space.sources`. The attribute `belts` says the same as the property: `belts="off"`, or names separated by spaces.
+Each belt is one instanced draw call: the graphics card computes every body's position from its elements and the date, so advancing the clock costs no CPU, and a view at rest draws nothing. The elements are a separate chunk (about 70 kB gzipped) that the view fetches the first time it draws the belts, so the page and element do not include it. The belts are the package's own source in the data door (`wakusei-belts`), credited along with the pictures and positions ("NASA/JPL Small-Body Database", public domain). They are still drawn with `data="own"` and are not listed in `space.sources`. The `belts` attribute matches the property: `belts="off"`, or names separated by spaces.
 
-## Through the belt
+## Flying through a belt
 
-`enterBelt()` flies the camera into a belt. It goes to a point in the middle of the belt on a circle round the Sun, tilted six degrees to the ecliptic so that it passes through the belt's thickness, looking the way it goes with the ecliptic's north at the top, and a drag looks about. The scale is true: the squeezed scale does not map a camera that moves among the bodies. It flies at 0.3 au a day of game time, about thirty times faster than the bodies themselves, so they drift past; at the demo's hour a second a lap of the main belt takes about twenty minutes.
+`enterBelt()` flies the camera into a belt. The camera moves to a point in the middle of the belt on a circle around the Sun, tilted six degrees to the ecliptic so that it passes through the belt's thickness. It faces the direction of travel with ecliptic north up, and dragging looks around. The flight uses true scale, because the compressed scale cannot map a camera moving among the bodies. It moves at 0.3 au per simulated day, about thirty times faster than the bodies, so they drift past; at the demo's speed of an hour a second, a lap of the main belt takes about twenty minutes.
 
 ```js no-run
 const space = document.querySelector("wakusei-space");
@@ -45,11 +45,11 @@ space.addEventListener("wakusei-ride", () => console.log(space.flyingThrough)); 
 space.leaveBelt();
 ```
 
-A line on the view says what it is, in the element's `lang`: how many bodies are known, that neighbours are typically a few million kilometres apart (about ten Moon distances in the main belt: the Moon is 384,400 km from the Earth), that space here is almost all empty, and that the dots drawn are only the brightest few, made large enough to see. Honest spacing is the point: the belt is not a field of rocks.
+A line of text on the view, in the element's `lang`, says how many bodies are known, that neighbours are typically a few million kilometres apart (about ten Moon distances in the main belt; the Moon is 384,400 km from the Earth), that the space is almost entirely empty, and that the dots are only the brightest few, enlarged so you can see them. The point is to show the real spacing: the belt is not a crowded field of rocks.
 
-## For a server or a script
+## Server and script use
 
-The belts entry is pure: no page, no three.js.
+The belts entry point is pure, with no page or three.js needed.
 
 ```ts
 import { beltDensity, beltNote, beltPositions, beltSpacing, loadBeltBodies } from "@johnmorrisdotca/wakusei-planets/belts";
@@ -68,4 +68,4 @@ console.log(Math.round(spacing.known / 1e6), "million km apart if only the known
 console.log(beltNote("main", spacing, "en"));
 ```
 
-`BELTS` has each belt's names, colour, counts and edges (`innerAu` and `outerAu`, semi-major axes, the same numbers as the sentences above; the Trojans are 5.2 au at both edges, and the scattered belt's 2687 au is 2014 FE72, the farthest body carried, an orbit size and not a sharp edge). `BELT_TOTALS` is what the database held. `all` counts every asteroid, not the sum of the seven belts. `parseBeltRows` reads the data's text, `beltsSource()` is the belts as a source of the data door for another view, and `beltFlight(belt)` is the flight's point (the `RidePoint` that `space.ride(point, { around: "sun", look: "ahead" })` takes). The orbits are two-body ellipses from each body's elements at JD 2461200.5 (2026-06-09), so a planet's pull is not in them: good to a degree or so for years either side, worse far from the epoch (the Trojans and the Hildas, in resonance with Jupiter, drift first). The data is made by `scripts/make-belts-data.py` from a few queries of the Small-Body Database; NOTICE.md says what was asked.
+`BELTS` has each belt's names, colour, counts and edges (`innerAu` and `outerAu`, semi-major axes, matching the figures above; the Trojans have 5.2 au for both edges, and the scattered belt's 2687 au is the semi-major axis of 2014 FE72, the most distant body included, not a sharp edge). `BELT_TOTALS` holds the database's counts, where `all` counts every asteroid rather than summing the seven belts. `parseBeltRows` reads the data text, `beltsSource()` provides the belts as a data door source for another view, and `beltFlight(belt)` returns the point the flight follows (the `RidePoint` that `space.ride(point, { around: "sun", look: "ahead" })` accepts). Orbits are two-body ellipses from each body's elements at JD 2461200.5 (2026-06-09), without planetary perturbations. They are good to about a degree for a few years either side and worse further from the epoch (the Trojans and Hildas, in resonance with Jupiter, drift first). The data is generated by `scripts/make-belts-data.py` from a few Small-Body Database queries, listed in NOTICE.md.

@@ -70,7 +70,7 @@ const GAP = 0.25;
 const FRAME = 1.45;
 
 /**
- * Where each body sits. `bodies` is sorted by radius, smallest first, as `lineupBodies` gives it: the first is at the origin and each next one is a quarter of its own radius beyond the edge of the one before,
+ * Where each body sits. `bodies` is sorted by radius, smallest first, as `lineupBodies` gives it: the first is at the origin and each one after it is placed a quarter of its own radius beyond the edge of the one before,
  * to the right in a `row` and downward in a `stack`.
  *
  * @param bodies - The bodies, smallest first.
@@ -103,7 +103,7 @@ const LARGEST = (places: readonly LineupPlace[]): number => Math.log(places[plac
  * The camera at a zoom from 0 to 1: the size it frames grows from the smallest body's radius to the largest's on a logarithmic scale, and its centre glides from one body to the next, easing in and out, so it rests on each body as the framed size reaches that body's radius. A tall, narrow picture (`aspect` under 1) is zoomed out so the framed body still fits across.
  *
  * @param places - The places, smallest first.
- * @param zoom - 0 (the smallest body fills the picture) to 1 (the largest does). Held to that range.
+ * @param zoom - 0 (the smallest body fills the picture) to 1 (the largest does). Limited to that range.
  * @param aspect - The picture's width over its height, 1.78 by default.
  * @returns The camera.
  *
@@ -155,7 +155,7 @@ export function lineupZoomOf(places: readonly LineupPlace[], id: string): number
 }
 
 /**
- * The zoom at which the camera frames a size: a radius in Suns, held to the line-up's smallest and largest.
+ * The zoom at which the camera frames a size: a radius in Suns, limited to the line-up's smallest and largest.
  *
  * @param places - The places, smallest first.
  * @param radius - A radius in Suns.
@@ -175,7 +175,7 @@ export function lineupZoomFor(places: readonly LineupPlace[], radius: number): n
 }
 
 /**
- * The body whose size the camera frames at a zoom: the nearest in the logarithmic scale of radius.
+ * The body whose size the camera frames at a zoom: the nearest on a logarithmic scale of radius.
  *
  * @param places - The places, smallest first.
  * @param zoom - 0 to 1.

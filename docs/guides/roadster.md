@@ -2,10 +2,10 @@
 title: Starman and the Tesla Roadster
 section: how-to
 order: 18
-description: "Where the Tesla Roadster launched on the first Falcon Heavy is on any date from 2018 to the start of 2036, and its distances, speeds, orbit and moments worth looking at, from a 20 kB table of JPL Horizons state vectors."
+description: "Where the Tesla Roadster launched on the first Falcon Heavy is on any date from 2018 to the start of 2036, with its distances, speeds, orbit and notable events, from a 20 kB table of JPL Horizons state vectors."
 ---
 
-`/roadster` answers where the Tesla Roadster, with Starman at the wheel, is on a date, and what its numbers are. It is the car SpaceX launched on the first Falcon Heavy on 6 February 2018 into an orbit round the Sun. The path is a table of state vectors (position and velocity) from JPL Horizons, target `-143205`, which the module joins with cubic Hermite interpolation on position and velocity. It runs anywhere, with no DOM and no three.js, needs no loading step, and the table (about 20 kB gzipped) is part of this entry point only: a page that does not import `/roadster` does not carry it. The same car is `roadster` in `/spacecraft` (`findSpacecraft("tesla")` and `findSpacecraft("スターマン")`). There the 20 kB table loads only with `loadSpacecraft("roadster")`, and `spacecraftPosition("roadster", date)` is `roadsterPosition(date)`.
+`/roadster` tells you where the Tesla Roadster, with Starman at the wheel, is on a given date, along with its orbital numbers. SpaceX launched the car on the first Falcon Heavy on 6 February 2018, into orbit around the Sun. The path is a table of JPL Horizons state vectors (position and velocity, target `-143205`), interpolated with cubic Hermite splines. It runs anywhere, without a DOM, three.js or a loading step, and the table (about 20 kB gzipped) belongs to this entry point only, so a page that does not import `/roadster` does not download it. The same car is `roadster` in `/spacecraft` (`findSpacecraft("tesla")` or `findSpacecraft("スターマン")`), where the 20 kB table loads only with `loadSpacecraft("roadster")` and `spacecraftPosition("roadster", date)` matches `roadsterPosition(date)`.
 
 ```ts
 import { ROADSTER, roadsterPosition, roadsterStats } from "@johnmorrisdotca/wakusei-planets/roadster";
@@ -17,9 +17,9 @@ console.log("it moves at", stats.speed.sun.toFixed(1), "km/s, has made", stats.o
 console.log("x, y, z in km:", roadsterPosition(day).map((km) => Math.round(km)).join(", "));
 ```
 
-## The span and how exact it is
+## Time span and accuracy
 
-The table covers 2018-02-07 02:58:50 UTC (about six hours after the launch, where Horizons' record starts) to 2036-01-01 02:58:50 UTC; `ROADSTER.record` holds both ends in milliseconds since 1970. A date outside it throws a `RangeError` that names the date and the span, like the spacecraft's. `ROADSTER_ACCURACY` states the numbers: the span, the 10 days between rows, and the worst error of the interpolation.
+The table runs from 2018-02-07 02:58:50 UTC (about six hours after launch, where Horizons' record starts) to 2036-01-01 02:58:50 UTC. `ROADSTER.record` holds both ends in milliseconds since 1970. As with the spacecraft, a date outside this range throws a `RangeError` naming the date and the range. `ROADSTER_ACCURACY` gives the figures: the range, the 10 days between rows and the worst interpolation error.
 
 | Where | Rows | Worst error against Horizons' own record |
 |---|---|---|
@@ -27,11 +27,11 @@ The table covers 2018-02-07 02:58:50 UTC (about six hours after the launch, wher
 | Day 1 to day 10 | a day apart | 62 km |
 | Day 10 to the end | 10 days apart | 645 km |
 
-The step is the largest, tried from 5 days up, that keeps the worst error under 80 per cent of 1,000 km. It was measured against every day of the span, every hour of the first 13 days and every hour round the Mars passes of October 2020 and April 2035. On 15 dates that are on no row (from `test/data/roadster-horizons.json`) the position was within 629 km of Horizons and the velocity within 2 metres a second. Over the whole record the velocity (the slope of the interpolation) is within 2.3 metres a second of Horizons' after the first day and within 115 metres a second in it.
+The 10-day step is the largest, of those tried from 5 days upwards, that keeps the worst error under 80 per cent of 1,000 km. It was checked against every day of the range, every hour of the first 13 days and every hour around the Mars passes of October 2020 and April 2035. On 15 dates that fall between rows (from `test/data/roadster-horizons.json`), the position was within 629 km of Horizons and the velocity within 2 metres a second. Over the whole record, the velocity (the slope of the interpolation) is within 2.3 metres a second of Horizons' after the first day, and within 115 metres a second during it.
 
-That is the error of the interpolation, and it is small beside the other one. **The path itself is a prediction.** Horizons' solution (s11) is a fit to 374 telescope observations made in February and March 2018, with the push of sunlight on the car estimated as one number from them; the car has not been tracked since. The real car drifts from the predicted path, and the further from 2018 the more. A close approach in 2035 is a prediction, not a promise.
+That is only the interpolation error, which is small compared with the other one: **the path itself is a prediction.** Horizons' solution (s11) is a fit to 374 telescope observations from February and March 2018, with the push of sunlight on the car estimated from them as a single number. The car has not been tracked since. The real car drifts from the predicted path, more the further you are from 2018. A close approach in 2035 is a prediction, not a certainty.
 
-## What you can ask
+## Functions
 
 | Function | Gives |
 |---|---|
@@ -44,11 +44,11 @@ That is the error of the interpolation, and it is small beside the other one. **
 | `roadsterEvents()` | the launch, the approaches, each perihelion and each aphelion, in date order, named in English and Japanese |
 | `roadsterSeries(from, to, stepMs)` | the distances from the Sun, the Earth and Mars and the speed at equal steps, for a chart |
 
-The Earth and Mars are the package's own positions (`heliocentric`), and no distance allows for the time the light takes. On the 15 test dates the distances from the Earth and Mars were within 2,000 km of Horizons' own vectors from those bodies, and the speeds relative to them within 1 metre a second. The orbit's period and shape come from the state vector and the Sun's gravitational parameter, and match Horizons' own osculating elements to 0.03 days in the period and 0.02 degrees in the angles.
+The Earth and Mars positions come from the package (`heliocentric`), and no distance is corrected for light travel time. On the 15 test dates, the distances from the Earth and Mars were within 2,000 km of Horizons' vectors from those bodies, and the relative speeds within 1 metre a second. The orbit's period and shape are derived from the state vector and the Sun's gravitational parameter, and match Horizons' osculating elements to 0.03 days in period and 0.02 degrees in the angles.
 
-The orbits made are the angle swept round the Sun since the launch over a full turn, so the first six hours (before the table starts) are counted at the rate of the first row, under a thousandth of an orbit. The osculating period is about 557 days and changes a little from day to day as the planets pull.
+The number of orbits is the angle swept around the Sun since launch divided by a full turn, with the first six hours (before the table starts) counted at the first row's rate (under a thousandth of an orbit). The osculating period is about 557 days and varies slightly from day to day as the planets pull on the car.
 
-## The moments worth looking at
+## Notable events
 
 ```ts
 import { roadsterApproaches, roadsterEvents } from "@johnmorrisdotca/wakusei-planets/roadster";
@@ -61,7 +61,7 @@ const mars = roadsterApproaches("mars").find((a) => new Date(a.date).getUTCFullY
 console.log("Mars, 2020:", new Date(mars.date).toISOString(), (mars.distanceKm / 149597870.7).toFixed(4), "au");
 ```
 
-The close approach to Mars on 7 October 2020 is at 06:28 UTC, 0.0495 au, which is Horizons' own: its table of the object's encounters gives 2020 Oct 07.268 and 0.049505 au. An approach is a least value of the distance between the centres that is under one astronomical unit; the launch and the last days of the span are not counted. Perihelion and aphelion are where the distance from the Sun is least and greatest. The pass of 22 April 2035, the closest of all, is also Horizons' own: the table puts it at 08:31 UTC at 0.01600 au, and Horizons' table gives 2035 Apr 22.355 and 0.015980 au (the date within 3 minutes). It is 17 years after the observations the path was fitted to, so it is a prediction.
+The close approach to Mars on 7 October 2020 is at 06:28 UTC, 0.0495 au, matching Horizons: its table of the object's encounters gives 2020 Oct 07.268 and 0.049505 au. An approach is a minimum in the centre-to-centre distance that is under one astronomical unit; the launch and the last days of the range are not counted. Perihelion and aphelion are where the distance from the Sun is smallest and largest. The closest pass of all, on 22 April 2035, also matches Horizons: the package gives 08:31 UTC at 0.01600 au, and Horizons' table 2035 Apr 22.355 and 0.015980 au (the dates agree within 3 minutes). That is 17 years after the observations the path was fitted to, so it is a prediction.
 
 Each event has `kind`, `date`, `name` (`en` and `ja`) and, for an approach, a perihelion or an aphelion, `distanceKm`. A page can list them and jump to `date`.
 
@@ -78,10 +78,10 @@ console.log("fastest", Math.max(...speed).toFixed(1), "km/s, furthest from the S
 
 A series holds at most 100,000 moments; a larger one throws a `RangeError` that asks for a larger step.
 
-## Where the numbers come from
+## Data sources
 
-The path is from JPL Horizons (target `-143205`, the Sun as the centre, ecliptic and equinox J2000), fetched on 2026-11-11 by `scripts/make-roadster-data.py`, which also measures the error and writes `src/data/roadster.ts`. NASA's data is a US government work and in the public domain; [NOTICE.md](../../NOTICE.md) says so. The launch time and the names are from Horizons' own notes on the object.
+The path comes from JPL Horizons (target `-143205`, Sun-centred, ecliptic J2000), fetched on 2026-11-11 by `scripts/make-roadster-data.py`, which also measures the error and writes `src/data/roadster.ts`. NASA data is a US government work in the public domain, as [NOTICE.md](../../NOTICE.md) notes. The launch time and names come from Horizons' notes on the object.
 
 ## In the space view
 
-`<wakusei-space roadster>` (and `space.roadster = true`) draws the car in the solar-system view: a small marked body where the table puts it on the date shown, in the same mapping as the planets in both scales, on its orbit line (about one trip round the Sun, from the table itself), with its name beside it in the page's language (`Starman`, `スターマン`). It is off by default, and the table is fetched the first time it is shown, never before. Outside the record (before the launch, after 2035) nothing is drawn. The view draws only when something changes, as always; `stats.roadster` says whether the car was drawn, where (Earth radii from the Earth's centre) and how big on the screen. A press on its name fires `wakusei-body-click` with `{ id: "roadster" }` and goes nowhere, since the view cannot look at a car.
+`<wakusei-space roadster>` (or `space.roadster = true`) draws the car in the solar system view: a small marker at its tabulated position for the date shown, mapped like the planets in both scales, on its orbit line (about one orbit of the Sun, from the table), labelled in the page's language (`Starman`, `スターマン`). It is off by default, and the table is fetched only the first time the car is shown. Outside the record (before launch or after 2035) nothing is drawn. As always, the view redraws only when something changes. `stats.roadster` reports whether the car was drawn, its position (in Earth radii from the Earth's centre) and its size on screen. Clicking its name fires `wakusei-body-click` with `{ id: "roadster" }`, but the view does not move, since it cannot focus on the car.

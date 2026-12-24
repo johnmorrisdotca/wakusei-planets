@@ -126,10 +126,10 @@ export const times: Array<[number, string, string]> = [
 ];
 
 /**
- * Add a time to the ones `getTimes` gives: when the Sun reaches an altitude in degrees, going up under the morning name and going down under the evening name.
+ * Add a time to the ones `getTimes` returns: when the Sun reaches an altitude in degrees, going up under the morning name and going down under the evening name.
  *
  * @param angle - The altitude in degrees.
- * @param riseName - The name of the time when the Sun goes up through it.
+ * @param riseName - The name of the time when the Sun rises through it.
  * @param setName - The name of the time when the Sun goes down through it.
  *
  * @example
@@ -145,7 +145,7 @@ export function addTime(angle: number, riseName: string, setName: string): void 
 }
 
 /**
- * The Sun's place in the sky from a place on the Earth.
+ * The Sun's position in the sky seen from a place on the Earth.
  *
  * @param date - The moment, as a `Date` (or milliseconds since 1970).
  * @param lat - Degrees north, -90 to 90.
@@ -167,7 +167,7 @@ export function getPosition(date: Date | number, lat: number, lng: number): Posi
 }
 
 /**
- * The Moon's place in the sky from a place on the Earth.
+ * The Moon's position in the sky seen from a place on the Earth.
  *
  * @param date - The moment, as a `Date` (or milliseconds since 1970).
  * @param lat - Degrees north, -90 to 90.
@@ -190,7 +190,7 @@ export function getMoonPosition(date: Date | number, lat: number, lng: number): 
 }
 
 /**
- * The equation of time: how far a sundial is ahead of a clock keeping mean solar time, in minutes. It is the same everywhere on the Earth on a given moment, between about -14.2 (early February) and +16.4 (early November).
+ * The equation of time: how far a sundial is ahead of a clock keeping mean solar time, in minutes. It is the same everywhere on the Earth at a given moment, between about -14.2 (early February) and +16.4 (early November).
  *
  * @param date - The moment, as a `Date` (or milliseconds since 1970).
  * @returns Minutes, positive when the Sun crosses the meridian before mean noon.
@@ -231,7 +231,7 @@ export function getMoonIllumination(date: Date | number = new Date()): MoonIllum
  * @param lat - Degrees north, -90 to 90.
  * @param lng - Degrees east (west negative).
  * @param height - The observer's height above the horizon in metres (default 0): it lowers the sunrise and sunset altitudes by the dip of the horizon.
- * @param utcOffset - Minutes east of UTC: when given the day is the local calendar day holding `date`; when left out it is the solar day (from one solar midnight to the next) holding `date`.
+ * @param utcOffset - Minutes east of UTC: when given, the day is the local calendar day containing `date`; when left out, it is the solar day (from one solar midnight to the next) containing `date`.
  * @returns The times as `Date`s, `null` for one that does not happen that day, and `alwaysUp` or `alwaysDown` at the poles.
  *
  * @example
@@ -260,7 +260,7 @@ export function getTimes(date: Date | number, lat: number, lng: number, height =
  * @param date - Any moment of the day, as a `Date` (or milliseconds since 1970).
  * @param lat - Degrees north, -90 to 90.
  * @param lng - Degrees east (west negative).
- * @param utcOffset - Minutes east of UTC: when given the day is the local calendar day holding `date`; when left out it is the solar day holding `date`.
+ * @param utcOffset - Minutes east of UTC: when given, the day is the local calendar day containing `date`; when left out, it is the solar day containing `date`.
  * @returns `rise`, `set`, `transit` (the Moon highest) and `lowerTransit` (lowest) as `Date`s, each absent on a day without it, with `alwaysUp` or `alwaysDown` when the Moon never crosses the horizon.
  *
  * @example

@@ -3,7 +3,7 @@ import type { Vec3 } from "./vec.ts";
 
 const AU_KM = 149_597_870.7;
 
-/** The heliocentric place in au, when the craft's path covers the date and has been loaded. */
+/** The heliocentric position in au, when the craft's path covers the date and has been loaded. */
 export function craftPositionAu(id: SpacecraftId, ms: number): Vec3 | undefined {
   const { start, end } = SPACECRAFT[id].record;
   if (end === 0 || ms < start || ms > end) return undefined;

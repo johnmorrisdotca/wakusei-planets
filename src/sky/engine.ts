@@ -55,7 +55,7 @@ export function sunEquatorial(ms: number): Equatorial {
   return toEquatorial(eclipticJ2000ToTrueEquatorialOfDate(aberrated, T), distanceAu * AU_KM);
 }
 
-/** The equation of time in minutes (Meeus ch. 28): the Sun's mean longitude less its apparent right ascension, with the nutation put back. Positive when a sundial is ahead of a clock. */
+/** The equation of time in minutes (Meeus ch. 28): the Sun's mean longitude less its apparent right ascension, with the nutation added back. Positive when a sundial is ahead of a clock. */
 export function equationOfTime(ms: number): number {
   const T = julianCenturies(ms);
   const n = nutation(T);
@@ -81,7 +81,7 @@ export function moonMagnitude(phaseAngle: number, distanceKm: number): number {
 /** The apparent sidereal time at Greenwich in degrees, from the UTC instant taken as UT1. */
 export { greenwichSiderealTime };
 
-/** The observer's place from the Earth's centre in the true equator of date, in kilometres, with the turn of the Earth (Meeus ch. 11). */
+/** The observer's position relative to the Earth's centre in the true equator of date, in kilometres, including the Earth's rotation (Meeus ch. 11). */
 export function observerVector(observer: Observer, ms: number): Vec {
   const lat = observer.latitude * RAD;
   const height = (observer.heightM ?? 0) / 1000;
@@ -93,8 +93,8 @@ export function observerVector(observer: Observer, ms: number): Vec {
 }
 
 /**
- * Altitude, azimuth, hour angle and parallactic angle of a body for an observer: topocentric (parallax taken out of the Earth's centre to the place) and geometric, with no refraction.
- * `ms` is the instant the observer's sky turns for; the body's place `equatorial` is its apparent place at that instant.
+ * Altitude, azimuth, hour angle and parallactic angle of a body for an observer: topocentric (corrected for parallax from the Earth's centre to the observer's position) and geometric, with no refraction.
+ * `ms` is the instant used for the Earth's rotation; `equatorial` is the body's apparent place at that instant.
  */
 export function horizontalOf(equatorial: Equatorial, ms: number, observer: Observer): Horizontal {
   const body = fromEquatorial(equatorial);

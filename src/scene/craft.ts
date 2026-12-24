@@ -27,7 +27,7 @@ export function craftArrays(mesh: CraftMesh): { positions: Float32Array; normals
   return { positions, normals, uvs, indices };
 }
 
-/** The globe's geometry replaced by the mesh. */
+/** Replaces the globe's geometry with the mesh. */
 export function craftGeometry(T: Pick<typeof THREE, "BufferGeometry" | "BufferAttribute">, mesh: CraftMesh): THREE.BufferGeometry {
   const { positions, normals, uvs, indices } = craftArrays(mesh);
   const geometry = new T.BufferGeometry();

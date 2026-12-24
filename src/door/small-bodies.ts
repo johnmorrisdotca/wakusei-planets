@@ -111,7 +111,7 @@ export function isSmallBody(value: unknown): value is SmallBody {
 export type SmallBodiesRead = RecordsRead<SmallBody>;
 
 /**
- * Reads a small-body source once: the list is frozen, a record that cannot be drawn (see `SmallBody`) is left out and counted, and a list of more than 200,000 is refused whole. It never throws: a source that fails is a
+ * Reads a small-body source once: the list is frozen, a record that cannot be drawn (see `SmallBody`) is left out and counted, and a list of more than 200,000 is rejected entirely. It never throws: a source that fails is a
  * failed read, and one the signal aborted is `aborted`.
  *
  * @param source - The source.
@@ -136,7 +136,7 @@ export async function readSmallBodies(source: SmallBodySource, signal: AbortSign
 }
 
 /**
- * Where a small body is on a date: heliocentric ecliptic coordinates of J2000, in astronomical units, from its elements by Kepler's equation (the orbit is two-body: no planet moves it).
+ * Where a small body is on a date: heliocentric ecliptic coordinates of J2000, in astronomical units, from its elements by Kepler's equation (the orbit is two-body: no planet perturbs it).
  *
  * @param body - The body.
  * @param jd - The date, as a Julian date (TT).

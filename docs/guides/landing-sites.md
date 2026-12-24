@@ -2,12 +2,12 @@
 title: Landing sites, with their flags
 section: how-to
 order: 22
-description: "Every landing on the Moon and Mars that touched down softly and was heard from, 39 in all, as one small plain list: names in English and Japanese, the day, the point, who flew it, the country as a flag code, and the page each coordinate comes from. On the 3D Moon and Mars, the sites are named beside their dots with their country's flag."
+description: "All 39 soft landings on the Moon and Mars that were heard from after touchdown, as a small plain list: names in English and Japanese, date, coordinates, operator, country code for the flag and the source of each coordinate. The 3D Moon and Mars can label each site with its country's flag."
 ---
 
 [日本語](ja/landing-sites.md)
 
-`/landing-sites` is the short list of landings that worked: **28 on the Moon** and **11 on Mars**, each with what a card or a flat map needs and nothing else. It is plain data (no DOM, no three.js, about 5 kB gzipped) and it is not a second set of places: every site's point is the point the place tables (`/places/moon`, `/places/mars`) hold, and a test pins the two together, so a site on a card is the site on the globe.
+`/landing-sites` lists the successful landings, **28 on the Moon** and **11 on Mars**, each with just what an info card or flat map needs. It is plain data (no DOM or three.js, about 5 kB gzipped), not a second set of places: every site's coordinates match those in the place tables (`/places/moon`, `/places/mars`), enforced by a test, so a site on a card is the same site on the globe.
 
 ```ts
 import { findLandingSite, flagCodeOf, landingSitesOf } from "@johnmorrisdotca/wakusei-planets/landing-sites";
@@ -18,7 +18,7 @@ console.log(eagle.source.name, eagle.source.url);
 console.log(landingSitesOf("mars").map((site) => `${site.name.en} (${site.country})`).join(", "));
 ```
 
-## What is in it
+## Which sites are included
 
 | | Sites |
 |---|---|
@@ -28,9 +28,9 @@ console.log(landingSitesOf("mars").map((site) => `${site.name.en} (${site.countr
 | Moon, Chinese, Indian, Japanese | Chang'e 3, 4, 5, 6; Chandrayaan-3; SLIM |
 | Mars | Mars 3 (it landed, then fell silent after about 20 seconds), Viking 1 and 2, Mars Pathfinder, Spirit, Opportunity, Phoenix, Curiosity, InSight, Perseverance, Zhurong |
 
-A site is in the list when a source says the craft touched down on the surface and was heard from after it. Craft that crashed or were lost on the way down (Luna 5, 7 and 8, Mars 2, Mars Polar Lander, Beagle 2, Schiaparelli, Hakuto-R, the Vikram of Chandrayaan-2) are not here; the place tables hold them as crashes. Mars 6, which sent data on the way down and went silent as it reached the surface, is in the place tables as a landing at an approximate point and is left out here: no source says it was heard from after touchdown. A rover is not a site of its own: it is `alsoAt` the lander's. Landers still to fly are in the place tables as `planned`, not here. The Moon's newest are Blue Ghost 1 and IM-2 (March 2025); NASA's table of the Moon's landings has no later soft landing.
+A site is listed when a source says the craft touched down and was heard from afterwards. Craft that crashed or were lost during descent (Luna 5, 7 and 8, Mars 2, Mars Polar Lander, Beagle 2, Schiaparelli, Hakuto-R and Chandrayaan-2's Vikram) are omitted; the place tables list them as crashes. Mars 6, which sent data during descent and went silent on reaching the surface, is in the place tables as a landing at an approximate point but omitted here, because no source says it was heard from after touchdown. A rover does not get its own site: it appears in the lander's `alsoAt`. Planned landers are in the place tables as `planned`, not here. The most recent Moon landings are Blue Ghost 1 and IM-2 (March 2025); NASA's table lists no later soft landing.
 
-## One record
+## Record format
 
 ```ts
 import type { LandingSite } from "@johnmorrisdotca/wakusei-planets/landing-sites";
@@ -52,19 +52,26 @@ const site: LandingSite = {
 console.log(site.id);
 ```
 
-`source` is where the numbers were read, and every record has one. `checkedAgainst` is a second NASA page that gives the same place (where the record's own source is GCAT, it is the NASA page that agrees to the 0.01 degree it prints). `page` is the mission's NSSDCA page, where one loads. `approximate` is on where the source says "about" (Luna 9, whose position comes from the first Soviet report and is probably at least 10 km from the real one; Mars 3). A `note` says how a landing ended where a source does.
+`source` is where the numbers were read, and every record has one. `checkedAgainst` is a second NASA page giving the same location (when the record's source is GCAT, it is the NASA page that agrees to the 0.01 degree it shows). `page` is the mission's NSSDCA page, where one loads. `approximate` is set where the source says "about" (Mars 3, and Luna 9, whose position comes from the first Soviet report and is probably at least 10 km out). Where a source says how a landing ended, a `note` records it.
 
-**Where the Moon's numbers come from.** NASA NSSDCA's "Table of Anthropogenic Impacts and Spacecraft on the Moon", read on 2026-11-17 and compared row by row with every Moon record here (28 of 28 agree). **Mars:** the Mars Orbital Data Explorer's list of landing sites for Pathfinder, Spirit, Opportunity and Phoenix; NASA NSSDCA's Viking pages for the Vikings; NASA GISS's Mars24 lander list for InSight; and GCAT (J. McDowell, CC BY 4.0) for Mars 3, Curiosity, Perseverance and Zhurong, each checked against NASA's Mars24 or ODE pages. A Mars latitude is planetocentric; where a source prints a planetographic one (Phoenix's 68.22 N) the record says so in its `note`.
+**Sources of the coordinates.** For the Moon: NASA NSSDCA's "Table of Anthropogenic Impacts and Spacecraft on the Moon", read on 2026-11-17 and compared row by row with every Moon record (28 of 28 agree). For Mars:
+
+- Pathfinder, Spirit, Opportunity and Phoenix: the Mars Orbital Data Explorer's list of landing sites.
+- The Vikings: NASA NSSDCA's Viking pages.
+- InSight: NASA GISS's Mars24 lander list.
+- Mars 3, Curiosity, Perseverance and Zhurong: GCAT (J. McDowell, CC BY 4.0), each checked against NASA's Mars24 or ODE pages.
+
+Mars latitudes are planetocentric; where a source prints a planetographic latitude (Phoenix's 68.22 N), the record's `note` says so.
 
 ## Countries and flags
 
-`country` is the two capital letters of ISO 3166-1, and `SU` for the Soviet Union (the code ISO 3166-3 kept for it). `flagCodeOf(country)` gives the code a flag element takes (`J`, the one-letter code GCAT uses for Japan, becomes `JP`), or `undefined` where there is no flag to show.
+`country` is the two-letter ISO 3166-1 code, or `SU` for the Soviet Union (the code ISO 3166-3 keeps for it). `flagCodeOf(country)` returns the code a flag element accepts (`J`, the one-letter code GCAT uses for Japan, becomes `JP`), or `undefined` where there is no flag.
 
-The flags are `@johnmorrisdotca/hata`'s, drawn by its `<hata-flag>` element: real flags as SVG, not emoji, which Windows does not draw. **This package has no dependency on hata.** The marks it lays are DOM, and where a place has a country and flags are on, a mark carries `<hata-flag code="US" border>`; a page that imports `@johnmorrisdotca/hata/element/define` gets the flag, and any other page gets the name alone, because an element nobody has defined draws nothing. The Soviet Union's flag is hata's (`SU`). There is no flag for an agency of several countries (ESA); such a site shows its name only.
+The flags come from `@johnmorrisdotca/hata` and its `<hata-flag>` element, which draws real flags in SVG rather than emoji (Windows does not draw flag emoji). **This package does not depend on hata.** Markers are DOM elements, and for a place with a country and flags turned on, the marker contains `<hata-flag code="US" border>`. A page that imports `@johnmorrisdotca/hata/element/define` shows the flag; otherwise only the name appears, because an unregistered element draws nothing. hata includes the Soviet flag (`SU`). Multinational agencies (ESA) have no flag, so their sites show only the name.
 
 ## Flags on the 3D Moon and Mars
 
-`site-flags` on `<wakusei-body>` and `<wakusei-space>` (the property `siteFlags`), with `places` on:
+Add `site-flags` to `<wakusei-body>` or `<wakusei-space>` (property `siteFlags`), with `places` on:
 
 ```html
 <script type="module">
@@ -78,10 +85,10 @@ The flags are `@johnmorrisdotca/hata`'s, drawn by its `<hata-flag>` element: rea
 <wakusei-body body="moon" look="painted" places="landing" site-flags style="width: 480px; height: 480px"></wakusei-body>
 ```
 
-- The tip of any place with a country (the tip a hover, focus or touch shows) carries the country's flag before the name.
-- On a body close enough (110 CSS pixels of radius on the screen), each landing site is named beside its dot with its flag, on the right of the dot or, where that has no room, the left. A name that would sit on a dot or on another name is left out; closer in, more of them find room. Names come in the view's `lang`.
-- Nothing is drawn faster or more often: the labels move with the dots they belong to.
-- A press on a mark sends the same `wakusei-place` event as before, and its `detail` now has `site`: the landing site, or `undefined` for a place that is not one (a crash, a rover, a feature). The page can show a card from it: the names, the day, the agency, the flag code and the source.
+- A place with a country shows its flag before the name in the tooltip (on hover, focus or touch).
+- When a body is large enough (110 CSS pixels of radius on screen), each landing site is labelled with its flag beside its dot, on the right or, if there is no room, the left. Labels that would overlap a dot or another label are omitted; zooming in makes room for more. Names follow the view's `lang`.
+- There is no extra redrawing: labels move with their dots.
+- Clicking a marker fires the same `wakusei-place` event as before, and its `detail` now includes `site`: the landing site, or `undefined` for other places (a crash, rover or feature). A page can build a card from it: names, date, agency, flag code and source.
 
 ```ts no-run
 const body = document.querySelector("wakusei-body")!;
@@ -91,8 +98,8 @@ body.addEventListener("wakusei-place", (event) => {
 });
 ```
 
-Seven sites are also places to stand: Apollo 15, 16 and 17, Chang'e 3 and 4, Curiosity and Perseverance have `stand` set (`stand: "apollo-17"`, `"perseverance"`, and so on), the id `<wakusei-surface site>` and `land(space, "perseverance")` (`/surface/land`) take. The marker and the standing view are the same site, at the same point and landing moment (a test pins them). Only Apollo 17's ground is measured; the other six stand on a flat stand-in until a height model is added (see Standing on the Moon and Mars).
+Seven sites are also standing locations: Apollo 15, 16 and 17, Chang'e 3 and 4, Curiosity and Perseverance have `stand` set (`stand: "apollo-17"`, `"perseverance"` and so on), the id that `<wakusei-surface site>` and `land(space, "perseverance")` (`/surface/land`) accept. The marker and the standing view are the same site, at the same coordinates and landing time (enforced by a test). Only Apollo 17 has measured terrain; the other six use flat ground until an elevation model is added (see Standing on the Moon and Mars).
 
-## What it costs
+## Performance
 
-`/landing-sites` is one table of about 5 kB gzipped and no code beyond three lookups. The marks cost what they did: with `site-flags` off nothing changes; with it on, a mark's name and flag are two small elements, laid in the draw the marks are laid in already.
+`/landing-sites` is a single table of about 5 kB gzipped with three lookup functions. Marker costs are unchanged: with `site-flags` off nothing changes, and with it on each marker's name and flag are two small elements, laid out in the same pass as the markers.

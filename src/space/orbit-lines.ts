@@ -11,7 +11,7 @@ export const FAR_RADII = 30_000;
 export const FAR_LOSS = 0.5;
 
 /**
- * How far out the view is: 0 within `NEAR_RADII` of the body it looks at, 1 from `FAR_RADII`, and the log of the distance between.
+ * How far out the view is: 0 within `NEAR_RADII` of the body it looks at, 1 from `FAR_RADII` outward, and scaled by the logarithm of the distance in between.
  *
  * @param radii - The camera's distance from the body looked at, in that body's radii.
  * @returns A number from 0 to 1.
@@ -22,7 +22,7 @@ export function outnessOf(radii: number): number {
 }
 
 /**
- * The share of its opacity an orbit line keeps: all of it while few lines are drawn and the view is near, less as more are drawn (by the square root of how many times over `FEW_LINES` they are) and as the view goes out, never under `LEAST_KEEP`.
+ * The share of its opacity an orbit line keeps: all of it while few lines are drawn and the view is near, less as more are drawn (by the square root of how many times over `FEW_LINES` they are) and as the view zooms out, never under `LEAST_KEEP`.
  *
  * @param input - `crowd`, how many lines are drawn, and `outness`, from `outnessOf`.
  * @returns The share, from `LEAST_KEEP` to 1.
@@ -51,7 +51,7 @@ export interface ScreenLine {
 }
 
 /**
- * How many lines have some of their length in the picture: a line counts when one of its segments has the box it lies in over the picture (a long segment that only crosses a corner counts too).
+ * How many lines have some of their length in the picture: a line counts when the bounding box of one of its segments overlaps the picture (a long segment that only crosses a corner counts too).
  *
  * @param lines - The lines, in CSS pixels.
  * @param width - The picture's width, in CSS pixels.
@@ -78,7 +78,7 @@ export function linesInView(lines: readonly ScreenLine[], width: number, height:
 }
 
 /**
- * The line nearest a point of the screen, within a distance. Each line is first measured by the box its points lie in (the box grown by the distance), and only a line the point is in the box of has its segments measured.
+ * The line nearest a point of the screen, within a distance. Each line is first checked against the bounding box of its points (grown by the distance), and segments are measured only for lines whose box contains the point.
  *
  * @param lines - The lines on the screen.
  * @param pointer - The point, in CSS pixels.

@@ -24,7 +24,7 @@ export interface SpinAxis {
 
 /**
  * The axis a body spins about at `ms`, in the scene's axes (J2000 equatorial, y north), from how its prime meridian moves over ten minutes, so it is right for a body that turns backwards (Venus, Uranus, Pluto), one
- * that is tipped on its side (Uranus) and a moon that keeps one face to its planet (it turns once an orbit, the way it goes round).
+ * that is tipped on its side (Uranus) and a moon that keeps one face to its planet (it turns once per orbit, in the direction it orbits).
  *
  * @param id - The body's name.
  * @param ms - The moment, in milliseconds since the Unix epoch.

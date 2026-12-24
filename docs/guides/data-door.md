@@ -1,26 +1,26 @@
 ---
-title: Outside data, the data door
+title: External data sources (the data door)
 section: how-to
 order: 32
-description: How to hand the package your own maps of a body or your own small bodies as a source with its own licence and credit, how to switch one off, and how a page shows whose data is on the screen. Non-commercial and share-alike sources are allowed from a caller, with the licence printed beside the credit.
+description: How to give the package your own maps of a body or your own small bodies as a source with its own licence and credit, switch one off, and show whose data is on screen. Your sources may be non-commercial or share-alike, and the licence is printed beside the credit.
 ---
 
 [日本語](ja/data-door.md)
 
-The package draws, and you bring the data. `@johnmorrisdotca/wakusei-planets/door` is the one way to hand it a finer map of a body or a list of small bodies, and the same door shows whose data is on the screen. With no source the package draws what it always drew, from its own data: the surface pictures, the finer map tiles cut from them and the series the positions come from (`OWN_SOURCES`, written from `NOTICE.md`). The package bundles only data that is clear to pass on; a source of yours may be non-commercial or share-alike, and the credit line prints that beside the licence.
+The package does the drawing and you can supply data. `@johnmorrisdotca/wakusei-planets/door` is how you give it a more detailed map of a body or a list of small bodies, and it also reports whose data is on screen. Without sources, the package draws from its own data as before: the surface pictures, the finer map tiles cut from them and the series that positions come from (`OWN_SOURCES`, generated from `NOTICE.md`). The package bundles only data that can clearly be redistributed. Your sources may be non-commercial or share-alike, and the credit line prints that beside the licence.
 
-The shapes (`SourceInfo`, `Licence`, `RecordSource`, `TileSource`, `Credit`, `MapPlace`, `ImageTile`) and four small functions (`validateSource`, `creditLine`, `loadRecords`, `createTileStore`) are the family's data door, one file copied unchanged into each package (`src/data-door.ts`, from kazoku-ui's `templates/data-door.ts`). The door re-exports them, so one import is enough.
+The types (`SourceInfo`, `Licence`, `RecordSource`, `TileSource`, `Credit`, `MapPlace`, `ImageTile`) and four small functions (`validateSource`, `creditLine`, `loadRecords`, `createTileStore`) are the data door shared by the family of packages: one file copied unchanged into each (`src/data-door.ts`, from kazoku-ui's `templates/data-door.ts`). The door module re-exports them, so one import is enough.
 
 ## Small bodies
 
-A source of small bodies is a list that fits in memory, at most 200,000 records (`MAX_RECORDS`), read once when the source is added. Each record is a `SmallBody`: its `name`, and the elements of its orbit at an epoch: `a` (astronomical units), `e`, `i`, `node`, `peri` and `M0` (degrees), `epoch` (a Julian date) and `H`, the absolute magnitude. `<wakusei-space>` draws them as points, all in one instanced draw: the graphics card works out where each one is from its elements and the date, so a change of date costs no work on the processor, and a brighter body (a lower `H`) is a larger point. The orbits are two-body ellipses, so a body is where its elements put it; no planet pulls it. A record with a number that is not finite, a name that is not text or an orbit that is not an ellipse is left out and counted. A page that hands the element its own subset of three.js (`setThreeLoader`) must include `InstancedBufferGeometry` and `InstancedBufferAttribute` for the points; without them the points are not drawn.
+A small-body source is a list that fits in memory, at most 200,000 records (`MAX_RECORDS`), read once when the source is added. Each record is a `SmallBody` with a `name`, the orbital elements at an epoch (`a` in astronomical units; `e`; `i`, `node`, `peri` and `M0` in degrees; `epoch` as a Julian date) and the absolute magnitude `H`. `<wakusei-space>` draws them all as points in one instanced draw call. The graphics card computes each position from the elements and date, so changing the date costs no CPU time, and brighter bodies (lower `H`) are drawn as larger points. The orbits are two-body ellipses, with no planetary perturbations. A record with a non-finite number, a name that is not text or a non-elliptical orbit is skipped and counted. If your page gives the element its own subset of three.js (`setThreeLoader`), include `InstancedBufferGeometry` and `InstancedBufferAttribute`, or the points are not drawn.
 
-`info` says who the source is: an `id` (lower-case letters, digits and hyphens, unique in the view), a `name` and a `credit` in English and Japanese (never empty), the `licence` (a name and a link, with `nonCommercial` or `shareAlike` where it is so), the source's page and the day it was retrieved.
+`info` identifies the source: an `id` (lower-case letters, digits and hyphens, unique in the view), a `name` and `credit` in English and Japanese (neither may be empty), the `licence` (name and link, with `nonCommercial` or `shareAlike` where it applies), the source's page and the date it was retrieved.
 
 ```js
 import { createSourceBook, creditLine, smallBodyAt } from "@johnmorrisdotca/wakusei-planets/door";
 
-// A source of your own: here two small bodies held in memory (the second has a number that is not one, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
+// A source of your own: here two small bodies held in memory (the second contains NaN, so it is left out). A real one would read a catalogue, and says whose it is and under what licence.
 const mine = {
   kind: "records",
   info: {
@@ -52,17 +52,17 @@ book.enableSource("my-rocks", false);
 console.log(`${book.smallBodies().length} small bodies with the source off`);
 ```
 
-`createSourceBook` is the part of an element that keeps the sources; the element's `addSource` is the book's. A source is checked with `validateSource` when it is added, so an empty credit, no licence, a clashing id or a missing function is a `TypeError` at once, not at the first draw. `readSmallBodies(source, signal)` reads one source the way the book does, and `smallBodyAt(body, julianDate)` is where a body is on a date (heliocentric ecliptic coordinates of J2000, in astronomical units), the same orbit the point's shader solves.
+`createSourceBook` is the part of an element that manages sources, and the element's `addSource` calls it. A source is checked with `validateSource` when added, so an empty credit, a missing licence, a duplicate id or a missing function throws a `TypeError` immediately, not at first draw. `readSmallBodies(source, signal)` reads a source the same way, and `smallBodyAt(body, julianDate)` gives a body's position on a date (heliocentric J2000 ecliptic coordinates, in astronomical units), using the same orbit calculation as the point shader.
 
 ## A map of a body
 
-A map source is a source of tiles: `need(place, detail)` names the keys of the tiles a place needs, `load(key, signal)` fetches one as an `ImageTile` (a width, a height and a picture), and `bytes(tile)` says what it holds, for the budget. It also says which `body` it is for (`"mars"`, or `"*"` for a folder of several) and which `layer`: `colour` is the picture of the surface, which the package draws, and `height` is its relief, which it does not draw yet. The place is the family's `MapPlace` (longitude and latitude in degrees), and the detail is the pixels across the whole circumference, not a level number. The pyramid is the package's own: level L is `2048 * 2^L` pixels round in 512 pixel tiles, column 0 at longitude -180 and row 0 at latitude 90, and a tile's key ends in `level/column/row`. `mapKeys(place, detail, levels)` gives those keys, so a source of your own can build its `need` on it. A map source for a body takes the place of the package's folder of tiles for that body, and the window of tiles in view is laid over the body's own 2048 pixel picture as before.
+A map source provides tiles: `need(place, detail)` returns the keys of the tiles needed for a place, `load(key, signal)` fetches one as an `ImageTile` (width, height and picture) and `bytes(tile)` gives its size, for the memory budget. It also declares which `body` it is for (`"mars"`, or `"*"` for a folder covering several) and which `layer`: `colour` is the surface picture, which the package draws; `height` is relief, which it does not draw yet. The place is the family's `MapPlace` (longitude and latitude in degrees), and the detail is the number of pixels around the full circumference, not a level number. The package uses its own tile pyramid: level L is `2048 * 2^L` pixels around in 512-pixel tiles, with column 0 at longitude -180 and row 0 at latitude 90, and a tile's key ends in `level/column/row`. `mapKeys(place, detail, levels)` returns those keys, so your source can build its `need` on it. A map source for a body replaces the package's tile folder for that body, and the tiles in view are laid over the body's own 2048-pixel picture as before.
 
-`tilesSource(base)` is the package's own folder as a source: a `manifest.json` and a tile for each body, level and place at `<body>/<level>/<column>/<row>.webp`. It is what the `tiles` attribute means, and the attribute stays as the short way to say it: `tiles="/my-tiles/"` and `addSource(tilesSource("/my-tiles/"))` are the same.
+`tilesSource(base)` wraps a tile folder in the package's layout as a source: a `manifest.json` and tiles at `<body>/<level>/<column>/<row>.webp`. The `tiles` attribute is shorthand for it: `tiles="/my-tiles/"` and `addSource(tilesSource("/my-tiles/"))` are the same.
 
 ## On an element
 
-`<wakusei-body>` takes map sources and `<wakusei-space>` takes map sources and small bodies. Both have the same calls:
+`<wakusei-body>` accepts map sources, and `<wakusei-space>` accepts map sources and small bodies. Both have the same methods:
 
 ```js no-run
 import { creditLine } from "@johnmorrisdotca/wakusei-planets/door";
@@ -74,23 +74,23 @@ space.addEventListener("wakusei-creditschange", () => (credit.textContent = cred
 space.enableSource("my-rocks", false); // a layers panel's switch
 ```
 
-`sources` is a property (never an attribute: data is not text): assign a list to replace the sources, and if one is refused nothing changes. `removeSource(id)` and the `remove()` that `addSource` returns take a source away; `enableSource(id, false)` switches it off and keeps it in the view; the attribute `data="own"` ignores every source that is not the package's own, at once.
+`sources` is a property only (never an attribute, since data is not text). Assigning a list replaces the sources; if any is rejected, nothing changes. `removeSource(id)`, or the `remove()` returned by `addSource`, removes a source. `enableSource(id, false)` turns it off but keeps it in the view. The `data="own"` attribute immediately ignores every source other than the package's own.
 
-## Whose data is on the screen
+## Credits for the data on screen
 
-`credits()` lists the sources that gave at least one mark or tile to the last drawn frame, the package's own first: the surface picture of a painted body, the finer map tiles when a window of them is on the body, the positions in the space view, and each source of yours that gave points or tiles. `creditLine(credits, "en" | "ja")` writes them as a line with the licence beside each: "Surface pictures: ... (CC BY 4.0); My rocks, A. Person (2026) (CC BY-NC 4.0; non-commercial)." The element sends `wakusei-creditschange` with `detail: { credits }` when the set changes, not at each frame. The demo's main page and space page put the line under the view, in the page's language, and read `?data=own` from the address.
+`credits()` lists the sources that contributed at least one point or tile to the last frame drawn, the package's own first: the surface picture of a painted body, finer map tiles when they are on the body, positions in the space view, and each of your sources that provided points or tiles. `creditLine(credits, "en" | "ja")` formats them as a line with each licence: "Surface pictures: ... (CC BY 4.0); My rocks, A. Person (2026) (CC BY-NC 4.0; non-commercial)." The element fires `wakusei-creditschange`, with `detail: { credits }`, when the set changes, not every frame. The demo's main page and space page show this line under the view in the page's language, and read `?data=own` from the URL.
 
-## Off
+## Turning sources off
 
-`remove()`, `removeSource(id)`, `enableSource(id, false)` and `data="own"` do the same: they abort that source's loads (their `AbortSignal`), free its tiles and records, take its window or points off the picture, draw again, and drop its credit. The picture is the first one again, and a source that is switched on again is read again.
+`remove()`, `removeSource(id)`, `enableSource(id, false)` and `data="own"` all abort the source's loads (through their `AbortSignal`), free its tiles and records, remove its tiles or points from the picture, redraw and drop its credit. The original picture returns, and a source that is turned back on is read again.
 
-## The limits
+## Limits
 
-- **Memory.** One budget for all the tiles of a view, `TILE_BUDGET_BYTES`: 48 MB of decoded tiles (a picture counts with its mipmaps, 4/3 of its bytes), the least recently used out first, and never a tile the window in view needs. A window that does not fit is not drawn half made, and the body keeps the picture it has. The tiles of every body in the view share the budget.
-- **Requests.** At most six loads in flight for a source (`MAX_IN_FLIGHT`), and a load starts only because the view changed: at rest the door sends nothing. A window that failed is asked for again only when the view has changed, not on a timer.
-- **Bad data.** A tile that throws, comes back empty, is not a picture or has a size that is not a number is counted in the source book's `stats().failed` and never drawn. A small body with a number that is not finite is left out and counted.
-- **Terms.** The package's own sources are never non-commercial or share-alike, and a test holds that. A caller's may be either, and the credit line says so.
+- **Memory.** All tiles in a view share one budget, `TILE_BUDGET_BYTES`: 48 MB of decoded tiles (counting mipmaps, at 4/3 of the picture's bytes). The least recently used tiles are evicted first, but never one the current view needs. A set of tiles that does not fit is not drawn partially; the body keeps its current picture. All bodies in the view share the budget.
+- **Requests.** At most six loads are in flight per source (`MAX_IN_FLIGHT`), and loads start only when the view changes, so nothing is requested at rest. Failed tiles are retried only after the view changes, never on a timer.
+- **Bad data.** A tile that throws, returns nothing, is not a picture or has a non-numeric size is counted in the source book's `stats().failed` and never drawn. A small body with a non-finite number is skipped and counted.
+- **Terms.** The package's own sources are never non-commercial or share-alike, and a test enforces this. Yours may be either, and the credit line says so.
 
-## What stays as it was
+## Behaviour without sources
 
-Every attribute and function is as it was. With no source the picture is the same one, drawn from the same tiles, and `credits()` names the package's own sources only. `tiles`, `texture-base` and `texture-far-base` mean what they meant. One thing is different: a window of tiles that could not be made is no longer tried again after 30 seconds; it is tried again when the view changes.
+All attributes and functions work as before. Without sources you get the same picture from the same tiles, and `credits()` lists only the package's own sources. `tiles`, `texture-base` and `texture-far-base` are unchanged in meaning. One thing has changed: tiles that failed to load are now retried only when the view changes, not after 30 seconds.

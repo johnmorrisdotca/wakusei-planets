@@ -142,7 +142,7 @@ const DEFINITIONS: Record<SolarSystemTerm, Omit<SolarSystemDefinition, "term">> 
 };
 
 /**
- * Look up an original definition in English, Japanese and French, and its sources.
+ * Looks up an original definition in English, Japanese and French, and its sources.
  *
  * @param term - One of `SOLAR_SYSTEM_TERMS`.
  * @returns A new definition, including copies of its source entries.
@@ -358,7 +358,7 @@ const DESCRIPTION: Record<FactSheetId, { en: string; ja: string; fr: string }> =
  * ```
  */
 export function factSheet(id: FactSheetId): FactSheet {
-  if (!FACT_SHEET_IDS.includes(id)) throw new RangeError(`There is no fact sheet for "${String(id)}"; it has one for ${FACT_SHEET_IDS.join(", ")}.`);
+  if (!FACT_SHEET_IDS.includes(id)) throw new RangeError(`There is no fact sheet for "${String(id)}"; there are fact sheets for ${FACT_SHEET_IDS.join(", ")}.`);
   const facts = BODIES[id];
   const au = id === "sun" ? 0 : journeyStop(id).sunAu;
   const km = (value: number): Length => ({ km: value, miles: value / KM_PER_MILE });
@@ -445,7 +445,7 @@ export interface MinorFact {
  * ```
  */
 export function minorFact(id: MinorFactId): MinorFact {
-  if (!(MINOR_FACT_IDS as readonly string[]).includes(id)) throw new RangeError(`There is no orbit fact for "${String(id)}"; it has one for ${MINOR_FACT_IDS.join(", ")}.`);
+  if (!(MINOR_FACT_IDS as readonly string[]).includes(id)) throw new RangeError(`There is no orbit fact for "${String(id)}"; there are orbit facts for ${MINOR_FACT_IDS.join(", ")}.`);
   const elements = (DWARF_IDS as readonly string[]).includes(id) ? DWARF_ELEMENTS[id as (typeof DWARF_IDS)[number]] : MINOR_ELEMENTS[id as (typeof MINOR_IDS)[number]];
   const facts = BODIES[id];
   const kind = facts.kind;
@@ -499,7 +499,7 @@ export function weightOn(id: WorldId, kilograms: number): number {
  *
  * @param id - A fact-sheet body or drawn moon.
  * @param born - The birthday, a `Date` or milliseconds.
- * @param on - The day the age is asked, a `Date` or milliseconds, not before `born`.
+ * @param on - The date to calculate the age for, a `Date` or milliseconds, not before `born`.
  * @returns The age in that world's years and the next whole year, or `null` for the Sun.
  * @throws {RangeError} For an unknown id, or an `on` before `born`.
  * @example
@@ -538,5 +538,5 @@ function yearOf(id: WorldId): number | null {
   if (id === "sun") return null;
   if (Object.hasOwn(YEAR_DAYS, id)) return YEAR_DAYS[id as Exclude<FactSheetId, "sun">];
   if (Object.hasOwn(ORBITS, id)) return 360 / Math.abs(ORBITS[id]!.sid);
-  throw new RangeError(`There is no world for "${String(id)}".`);
+  throw new RangeError(`There is no world called "${String(id)}".`);
 }
