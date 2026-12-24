@@ -49,14 +49,14 @@ BODIES.pluto.kind; // "dwarf-planet"
 - `realistic` and `painted` both use the photo maps (`painted` is kept so older pages still work). `illustrated` is the shaded drawing computed from numbers and is never the default. Saturn, Neptune and the Sun use Solar System Scope's maps (CC BY 4.0). Venus uses NASA/JPL's Magellan radar composite. Mercury uses the natural grey 8K map (Shady Tex and Solar System Scope, CC BY 4.0). Mars uses the Viking mosaic, graded toward a butterscotch ochre, with the frost in Hellas toned to the basin and the polar ice kept. Jupiter uses NASA's Cassini cylindrical map (public domain). Uranus uses Nestaeric's map (CC BY 4.0), and Saturn's poles use Nestaeric's caps (CC BY 4.0). The Earth and Moon keep their NASA maps until alternatives have been compared. The rest are the public-domain maps listed in `NOTICE.md`.
 - Shaded looks need WebGL. Without it, the line drawing is shown.
 - Jupiter, Saturn, Uranus and Neptune are drawn with rings, each band's opacity based on its sourced optical depth (`BodyFacts.rings[].tau`, NASA NSSDCA), so Jupiter's is a faint line and Saturn's is bold. [Looks and bodies](looks-and-bodies.md) explains the rule and its minimum.
-- A portrait with no `turn` turns at 12 degrees a second, backwards when the body turns backwards. A picture with a date keeps that orientation and adds the same turn. `turn="0"` stays still.
-- Pictures for the realistic and painted looks are 2.36 MB in the package (66 pictures); a sharper picture is fetched when you zoom in.
+- A portrait with no `turn` rotates at 12 degrees a second, backwards for a body with retrograde rotation. A dated picture keeps its orientation and adds the same rotation. `turn="0"` keeps it still.
+- The pictures for the realistic and painted looks take 2.36 MB in the package (66 pictures). A sharper picture is fetched when you zoom in.
 
 ## Accessibility
 
-- Every `<wakusei-body>` is an image with an accessible name from its body and look, such as "Saturn, line drawing", or the Japanese name with `lang="ja"`.
-- A reader who prefers reduced motion gets a quarter of the turn. `turn="0"` is the only stop.
-- A body can be turned, tipped, zoomed and panned with the keyboard, and the view controls are at least 48 pixels.
+- Every `<wakusei-body>` is exposed as an image with an accessible name based on its body and look, such as "Saturn, line drawing", or the Japanese name with `lang="ja"`.
+- With reduced motion turned on, rotation slows to a quarter speed. Only `turn="0"` stops it.
+- Bodies can be rotated, tilted, zoomed and panned with the keyboard, and the view controls are at least 48 pixels.
 - Names and labels are in English, Japanese and French (`lang="ja"`, `lang="fr"`).
 
 ```html
@@ -67,11 +67,11 @@ BODIES.pluto.kind; // "dwarf-planet"
 
 - The package needs Node 24 or later. The pure side runs in Node and in any current browser; the element needs a current browser.
 - The shaded looks need WebGL and `three` `>=0.160.0` (an optional peer).
-- The tests run the demo in Chromium and WebKit, at a phone's width and a desk's, and draw WebGL in software.
+- The tests run the demo in Chromium and WebKit, at phone and desktop widths, with software WebGL.
 
 ## Languages
 
-The names and labels in the element are in English, Japanese and French (`lang`), and the demo's words and every guide are in English and Japanese: each guide in [docs/guides](.) has a twin in [docs/guides/ja](ja/getting-started.md), one language to a page.
+Element names and labels are available in English, Japanese and French (`lang`). The demo and every guide are in English and Japanese: each guide in [docs/guides](.) has a Japanese version in [docs/guides/ja](ja/getting-started.md).
 
 ```ts
 import { lineSvg } from "@johnmorrisdotca/wakusei-planets";
@@ -79,11 +79,11 @@ import { lineSvg } from "@johnmorrisdotca/wakusei-planets";
 console.log(lineSvg("saturn", { size: 160, lang: "ja" }).includes("土星"));
 ```
 
-Japanese and French names and labels need only the `lang` attribute (`fr` and `fr-CA` both give French); the SVG string takes the same option. A moon, comet, asteroid or place with no French name of its own keeps its English name in French.
+Japanese and French names and labels only need the `lang` attribute (both `fr` and `fr-CA` give French), and the SVG string takes the same option. A moon, comet, asteroid or place without its own French name keeps its English name in French.
 
 ## Architecture
 
-The lowest layers are pure and import with no browser: the facts, the positions, the pose and the line drawing. The shaded looks are one entry point for each body, registered by name, and every `<wakusei-body>` shares one WebGL context through kazoku-ui. [Architecture](architecture.md) has the layers.
+The lowest layers (facts, positions, pose and line drawing) are pure and can be imported without a browser. Each body's shaded look is a separate entry point, registered by name, and every `<wakusei-body>` shares one WebGL context through kazoku-ui. [Architecture](architecture.md) describes the layers.
 
 ```ts
 import { portrait } from "@johnmorrisdotca/wakusei-planets";
