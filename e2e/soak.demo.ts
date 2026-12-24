@@ -79,6 +79,8 @@ test(`${MINUTES} minutes in the space view, going from the Earth to the planets 
   for (let k = 0; k < 24; k += 1) await step();
   // A body's shader is compiled the first time it is drawn and kept until the look changes: a bounded cache (the bodies and moons of the page). So the count is taken from a state that is the same every time:
   // first scale and light, riding nothing, the Earth reached (the glide over), then the look changed to painted and back so every body is made again with only the Earth's view in sight, and the sky held at the date the page opened on.
+  // where the view was each time the look was changed: a walk that keeps too much says here what was in sight
+  let swaps: unknown[] = [];
   const rest = async () => {
     for (const [group, name] of [["Ride along", "Off"], ["Scale", "Compressed"], ["Light", "The Sun's"], ["Go to", "Earth"]] as const) {
       const before = await sky.evaluate((el) => Reflect.get(el, "stats").draws as number);
@@ -87,7 +89,9 @@ test(`${MINUTES} minutes in the space view, going from the Earth to the planets 
     }
     await expect.poll(() => sky.evaluate((el) => Reflect.get(el, "stats").ride.gliding), { timeout: 60_000 }).toBe(false);
     // a look is remade only by a draw made with it: wait for that draw, not a clock, or on a slow machine the two looks go by with no draw between and the bodies a walk made are kept (CI counted 104, 100 and 143 in three walks)
+    swaps = [];
     for (const name of ["Painted", "Realistic"]) {
+      swaps.push(await sky.evaluate((el) => { const s = Reflect.get(el, "stats"); return { camera: s.camera.position.map((n: number) => Math.round(n * 100) / 100), ride: s.ride, travelling: s.travelling, ...s.bodies }; }));
       const before = await sky.evaluate((el) => Reflect.get(el, "stats").draws as number);
       await page.getByRole("group", { name: "Look" }).getByRole("button", { name, exact: true }).dispatchEvent("click");
       await expect.poll(() => sky.evaluate((el) => Reflect.get(el, "stats").draws as number), { timeout: 60_000 }).toBeGreaterThan(before);
@@ -120,7 +124,7 @@ test(`${MINUTES} minutes in the space view, going from the Earth to the planets 
     await rest();
     let counts = await readCounts(page);
     const held = await sky.evaluate((el) => { const s = Reflect.get(el, "stats"); return { ...s.bodies, camera: s.camera.position.map((n: number) => Math.round(n * 100) / 100) }; });
-    console.log(`space soak walk ${walks}: ${gpuObjects(counts)} (start ${gpuObjects(start.counts)}), ${kinds(counts)}, ${JSON.stringify(held)}`);
+    console.log(`space soak walk ${walks}: ${gpuObjects(counts)} (start ${gpuObjects(start.counts)}), ${kinds(counts)}, ${JSON.stringify(held)}, look changed at ${JSON.stringify(swaps)}`);
     // A bounded cache of the view (the pictures and shaders of the places a ride came to) can still hold a few objects when the count first holds still (CI counted 163 against 146 once, and the same source counted 146 the run before; a
     // ten-minute soak is flat at 146 with some walks 2 to 4 over): what must not happen is that they are never let go. So the count has up to 45 seconds to come back to the start's, and a leak, which never comes back, still fails with its kinds.
     if (gpuObjects(counts) > gpuObjects(start.counts) + 4) {

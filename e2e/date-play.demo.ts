@@ -251,6 +251,9 @@ for (const [route, readout, control] of [
     await expect.poll(() => clock.textContent(), { timeout: 15_000 }).not.toBe(initial);
     await page.locator(control).click();
     await expect.poll(() => new URL(page.url()).searchParams.get("t") ?? new URL(page.url()).searchParams.get("scene")).not.toBeNull();
+    // the portrait page writes its scene a quarter of a second after a change: reload once the address holds still
+    let last = "";
+    await expect.poll(() => { const same = page.url() === last; last = page.url(); return same; }, { intervals: [500] }).toBe(true);
     const held = await clock.textContent();
     await page.reload();
     await expect(clock).toHaveText(held ?? "", { timeout: 30_000 });
