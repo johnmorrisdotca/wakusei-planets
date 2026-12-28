@@ -40,8 +40,8 @@ test("nothing the builder had before the shared panel is gone: its rows, seven t
   const panel = page.locator("#embed-panel");
   await expect(page.locator("#groups button")).toHaveCount(13);
   await expect(page.locator("#bodies button")).toHaveCount(10);
-  await expect(page.locator("#looks button")).toHaveText(["line", "realistic", "painted"]);
-  await expect(page.locator("#skies button")).toHaveText(["A portrait", "The sky right now"]);
+  await expect(page.locator("#looks button")).toHaveText(["Line", "Realistic", "Painted"]);
+  await expect(page.locator("#skies button")).toHaveText(["Portrait", "The sky right now"]);
   await expect(page.locator("#turns button")).toHaveText(["Still", "Slow", "Fast"]);
   await expect(panel.locator('[role="tab"]')).toHaveText(["HTML", "ES module", "React", "Vue", "Angular", "Svelte", "iframe"]);
   await expect(panel.locator('[part="size-button"]')).toHaveText(["160", "240", "320", "480"]);

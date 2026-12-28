@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.17.1
-        version: 1.17.1(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
+        specifier: ^2.1.0
+        version: 2.1.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.186.1)(typescript@5.9.3)
     devDependencies:
       '@angular/common':
         specifier: ^22.2.4
@@ -508,9 +508,45 @@ packages:
       typescript:
         optional: true
 
+  '@johnmorrisdotca/kazoku-ui@2.1.0':
+    resolution: {integrity: sha512-9AwGB5HaDMk/atwtu2oyKV5HO9sJmYwAXxAulfrR/NZ5JbB9v/Xn5Dpyekbrxil8qaxB20D0y1G5wa7xuk+HQA==}
+    engines: {node: '>=22'}
+    hasBin: true
+    peerDependencies:
+      esbuild: '>=0.25.0'
+      marked: '>=15.0.0'
+      pagefind: '>=1.0.0'
+      radix-ui: '>=1.6.0'
+      react: '>=19.0.0'
+      react-dom: '>=19.0.0'
+      three: '>=0.160.0'
+      typescript: '>=5.0.0'
+    peerDependenciesMeta:
+      esbuild:
+        optional: true
+      marked:
+        optional: true
+      pagefind:
+        optional: true
+      radix-ui:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      three:
+        optional: true
+      typescript:
+        optional: true
+
   '@johnmorrisdotca/kuni@1.23.0':
     resolution: {integrity: sha512-LIVCHHW4L8sUrZTSLY1XTSxNV/RR0XTk2y31s+NiTxA83MIbDNjmTckls2zjHgX4/+4CeJNeY+OgYISkDjRjNA==}
     engines: {node: '>=24'}
+
+  '@johnmorrisdotca/ludishtein@1.1.0':
+    resolution: {integrity: sha512-04gMenfg+TUe57aZ/xSxdxA72fAz2/khF0RYcoI18vtWjK4oLMp4WyaG06zDQXsfyz1Huap2FJoHQe/BG7YHVA==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1783,7 +1819,21 @@ snapshots:
       three: 0.186.1
       typescript: 5.9.3
 
+  '@johnmorrisdotca/kazoku-ui@2.1.0(esbuild@0.25.12)(marked@18.1.2)(pagefind@1.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.186.1)(typescript@5.9.3)':
+    dependencies:
+      '@johnmorrisdotca/ludishtein': 1.1.0
+    optionalDependencies:
+      esbuild: 0.25.12
+      marked: 18.1.2
+      pagefind: 1.6.0
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      three: 0.186.1
+      typescript: 5.9.3
+
   '@johnmorrisdotca/kuni@1.23.0': {}
+
+  '@johnmorrisdotca/ludishtein@1.1.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

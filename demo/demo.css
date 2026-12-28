@@ -1,6 +1,8 @@
 /* Wakusei's own part of the demo: the stage, the tiles and the embed frame. family.css is the shared look. */
+html { touch-action: manipulation; }
+header .intro .slogan { text-wrap: balance; }
 .space-stage { display: grid; justify-items: center; padding: 18px 12px 10px; margin-bottom: 8px; background: #06080d; }
-.body-view { width: 100%; aspect-ratio: 1; max-height: 560px; position: relative; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; border-radius: 12px; }
+.body-view { width: 100%; aspect-ratio: 1; max-height: min(560px, 60vh); position: relative; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; border-radius: 12px; }
 .body-view :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 /* laid on the view with the four edges, not with a percentage height: WebKit does not resolve a child's 100% against a height that comes from aspect-ratio and max-height, and the body came out as tall as it is wide */
 .body-view wakusei-body, .body-view wakusei-space { --wakusei-size: 100%; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; }
@@ -39,9 +41,7 @@ kazoku-view-controls, kazoku-speed-buttons, kazoku-replay-bar { --kazoku-ink: va
 .moon-group h3 { margin: 0 0 6px; font-size: .95rem; font-weight: 600; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 0; }
 .chips:empty { display: none; }
-.chips button { min-height: 48px; min-width: 48px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 999px; background: #06080d; color: #c9d4e3; font: inherit; font-size: .9rem; cursor: pointer; }
-.chips button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.chips button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.chips .fam-chip { min-height: 48px; min-width: 48px; padding: 0 16px; }
 .lineup { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
 .lineup .cell { display: grid; justify-items: center; gap: 6px; padding: 8px; border: 1px solid var(--rule); border-radius: 12px; background: #06080d; color: #c9d4e3; font-size: .85rem; text-align: center; }
 .lineup .cell[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
@@ -65,7 +65,7 @@ kazoku-embed-panel { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface);
 .embed-picker .tiles { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
 .embed-picker .pick { padding: 6px 4px; font-size: .78rem; }
 .embed-picker .pick wakusei-body { --wakusei-size: 56px; width: 56px; }
-.chips button[aria-disabled="true"] { cursor: default; }
+.chips .fam-chip[aria-disabled="true"] { cursor: default; }
 .together { display: grid; justify-items: center; gap: 10px; margin: 12px 0 0; width: min(560px, 100%); }
 .together-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .together-cell { display: grid; justify-items: center; gap: 4px; padding: 8px; border: 1px solid var(--rule); border-radius: 12px; background: #06080d; color: #c9d4e3; font-size: .85rem; }
@@ -76,6 +76,7 @@ kazoku-embed-panel { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface);
 /* the portrait builder */
 .portrait-stage { gap: 8px; }
 .portrait-title { margin: 0; font-size: 1.5rem; color: #e7eefc; }
+.portrait-title span { margin: 0; color: inherit; font-size: inherit; font-weight: inherit; }
 .portrait-lede { margin: 0 0 4px; max-width: 70ch; text-align: center; color: #9fb0c6; }
 .portrait-top { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
 .portrait-top .fam-seg, .portrait-top .fam-button { background: #0d1320; color: #c9d4e3; }
@@ -256,12 +257,13 @@ kazoku-embed-panel { --kazoku-ink: var(--ink); --kazoku-surface: var(--surface);
   .moons-page header .intro p, .moons-page header nav > :not(kazoku-language-picker) { display: none !important; }
   .moons-page header nav { flex-wrap: nowrap; flex: none; }
 }
-.giants ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 362px), 1fr)); gap: 12px; list-style: none; margin: 12px 0 0; padding: 0; }
+.giants ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 12px; list-style: none; margin: 12px 0 0; padding: 0; }
 .giants ul li > a.giant { width: 100%; min-height: 44px; text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 8px 12px; display: grid; gap: 2px; }
 .giants ul li > a.giant:hover { border-color: var(--ink); }
 .giants ul li > a.giant > span { color: var(--muted); font-size: .85rem; }
 .giant-pics { display: flex; align-items: end; gap: 8px; height: 96px; color: inherit; font-size: 1rem; }
-.giant-pics wakusei-body { display: block; height: 72px; width: 72px; --wakusei-size: 72px; pointer-events: none; }
+.giant-pics wakusei-body { display: block; height: 60px; width: 60px; --wakusei-size: 60px; pointer-events: none; }
+.giant-pics wakusei-body[body="sun"] { border-radius: 50%; overflow: hidden; }
 .giant-pics wakusei-body:first-child { height: 96px; width: 96px; --wakusei-size: 96px; }
 @media (max-width: 600px) {
   .giant-pics { height: 72px; }
@@ -345,3 +347,5 @@ a.count[data-most="true"] { box-shadow: inset 0 0 0 2px #f2d48a; }
 #chart text { fill: #f4efe4; font-family: system-ui, sans-serif; }
 #chart .craft-label text { font-size: 3px; paint-order: stroke; stroke: #070b14; stroke-width: .72px; stroke-linejoin: round; }
 #whole-path[hidden] { display: none; }
+/* On a phone the stage goes to the edges of the tab, so a body is large enough for its names. */
+@media (max-width: 600px) { .fam-page > .space-stage { margin-inline: -14px; padding-inline: 2px; border-radius: 0; } }

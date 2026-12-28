@@ -6,24 +6,32 @@ import { pageCreditsHtml, pageHeaderHtml, type PageTexts } from "@johnmorrisdotc
 import { WORDS } from "../demo/words.ts";
 import { BODIES, MOONS_OF } from "../src/facts.ts";
 import { MOON_PAGE_HOSTS, moonPage, type MoonPageHost } from "../src/moon-pages/data.ts";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 const id = "wakusei-planets";
 /** Where every data credit is written in full. */
 const NOTICE = "https://github.com/johnmorrisdotca/wakusei-planets/blob/main/NOTICE.md";
 
-/** The family's footer without its credit line: the page's own credit line, just above it, already says it. */
-const footer = (): string => familyFooter({ id }).replace('<span data-say="foot"></span>', "");
+const said = WORDS as { en: Record<string, string>; ja: Record<string, string> };
+/** Where the family's picture cards are, when not on the web: for a look at a build on this computer. */
+const cards = process.env.FAMILY_CARDS;
+const footer = familyFooter({ id, credits: said.en.credits, creditsJa: said.ja.credits, creditsHref: NOTICE, cards });
 const TITLE = "Wakusei Planets 惑星: the Sun, planets and moons for the web";
 const DESCRIPTION = "The Sun, planets and moons as clean line art, realistic surface maps or painted views, with real sizes, axial tilt and rotation, and moon positions for any date and time. A web component and SVG strings.";
-// No header link to the moon pages (the groups, all, counts, dots and chart pages are linked from the home page's moons section): a header of more rows on a phone pushes the first picture below the first screen.
-const LINKS = [{ href: "surface.html", say: "pageSurface" }, { href: "portrait.html", say: "pagePortrait" }, { href: "kids.html", say: "pageKids" }, { href: "space.html", say: "pageSpace" }, { href: "star.html", say: "pageStar" }, { href: "craft.html", say: "pageCraft" }, { href: "lineup.html", say: "pageLineup" }, { href: "plan.html", say: "pagePlan" }, { href: "flat.html", say: "pageFlat" }, { href: "system.html", say: "pageSystem" }, { href: "docs/index.html", say: "pageDocs" }, { href: "embed.html", say: "pageEmbed" }];
+/** The front page's links, and those of every other page. */
+const LINKS = [{ href: "docs/index.html", say: "pageDocs" }];
+const BACK = [{ href: "./", say: "pagePlanets" }, { href: "./#explore", say: "pageExplore" }, ...LINKS];
+
+/** The Explore tab: every page of the site, by kind, with the bodies drawn on its card. A page's name is its `page…` word, and its line the `ex_…` word of the same end. */
+const EXPLORE: readonly { say: string; pages: readonly (readonly [file: string, word: string, bodies: readonly string[]])[] }[] = [
+  { say: "ex_around", pages: [["space", "Space", ["earth", "moon"]], ["system", "System", ["sun", "mercury", "venus", "earth"]], ["surface", "Surface", ["moon"]], ["flat", "Flat", ["mars"]], ["craft", "Craft", ["pluto", "charon"]], ["plan", "Plan", ["neptune", "triton"]], ["kepler", "Kepler", ["mercury", "venus", "mars"]]] },
+  { say: "gi_title", pages: [["moon-card", "MoonDate", ["moon"]], ["groups", "Groups", ["io", "europa", "ganymede", "callisto"]], ["all", "All", ["titan", "triton", "moon"]], ["counts", "Counts", ["saturn", "jupiter"]], ["dots", "Dots", ["uranus", "titania", "oberon"]], ["chart", "Chart", ["jupiter", "io"]]] },
+  { say: "ex_make", pages: [["portrait", "Portrait", ["jupiter", "saturn", "neptune"]], ["lineup", "Lineup", ["sun"]], ["star", "Star", ["sun"]], ["facts", "Facts", ["pluto", "earth", "venus"]], ["kids", "Kids", ["saturn"]], ["builder", "Builder", ["mars"]]] },
+];
 
 /** The family's scripts and the language chooser, then the page's own module. */
 const scripts = (script: string): string =>
   `<script>${FAMILY_SCRIPT}</script>\n<script>window.wakuseiLanguage = familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(WORDS)}, onChange: function (lang) { window.dispatchEvent(new CustomEvent('wakusei-language', { detail: { lang: lang } })); } });</script>\n<script type="module" src="kazoku-parts.js"></script>\n<script type="module" src="${script}"></script>`;
-
-const said = WORDS as { en: Record<string, string>; ja: Record<string, string> };
 
 /** The family's page frame: what the page is and where its data comes from, in place of `<!--frame:header-->` and `<!--frame:credits-->`. */
 function frame(html: string, title: string, description: string, embed = false, jaWhat?: string): string {
@@ -37,16 +45,17 @@ function frame(html: string, title: string, description: string, embed = false, 
 }
 
 /** Each page's Japanese header line, from the words the page already has. */
-const JA_HEADINGS: Record<string, string> = { "portrait.html": "pt_title", "kids.html": "kd_title", "space.html": "pageSpace", "space-full.html": "sf_title", "craft.html": "pageCraft", "moon-card.html": "mc_title", "star.html": "pageStar", "lineup.html": "pageLineup", "plan.html": "pagePlan", "kepler.html": "kp_title", "flat.html": "pageFlat", "system.html": "pageSystem", "groups.html": "gp_title", "all.html": "am_title", "counts.html": "ct_title", "facts.html": "fs_title", "dots.html": "dt_title", "chart.html": "jc_title", "surface.html": "pageSurface" };
+const JA_HEADINGS: Record<string, string> = { "portrait.html": "pt_title", "kids.html": "kd_title", "space.html": "pageSpace", "space-full.html": "sf_title", "craft.html": "pageCraft", "moon-card.html": "mc_title", "star.html": "pageStar", "lineup.html": "pageLineup", "plan.html": "pagePlan", "kepler.html": "kp_title", "flat.html": "pageFlat", "system.html": "pageSystem", "groups.html": "gp_title", "all.html": "am_title", "counts.html": "ct_title", "facts.html": "fs_title", "dots.html": "dt_title", "chart.html": "jc_title", "builder.html": "pageBuilder", "surface.html": "pageSurface" };
 
 /** A page of the demo with the family's blocks put in where its comments say. */
 function render(file: string, title: string, description: string, jaWhat = said.ja[JA_HEADINGS[file]!]): string {
   const html = readFileSync(new URL(`../demo/${file}`, import.meta.url), "utf8");
-  return frame(html, title, description, false, jaWhat)
+  // The footer has the credits, so the page does not say them twice.
+  return frame(html.includes("<!--family:footer-->") ? html.replace("<!--frame:credits-->", "") : html, title, description, false, jaWhat)
     .replace("<!--family:head-->", familyHead({ id, title, description }))
-    .replace("<!--family:header-->", familyHeader({ id, links: LINKS }))
+    .replace("<!--family:header-->", familyHeader({ id, links: file === "index.html" ? LINKS : BACK }))
     .replace("<!--family:unreviewed-->", familyUnreviewed({ id }))
-    .replace("<!--family:footer-->", footer())
+    .replace("<!--family:footer-->", () => footer)
     .replace(/<!--family:scripts ([\w.-]+)-->/, (_, script: string) => scripts(script));
 }
 
@@ -57,11 +66,26 @@ const cardMoons = (host: MoonPageHost): readonly string[] =>
 /** A still of a body for a card: the package draws it, and a click belongs to the card's link. */
 const cardBody = (id: string): string => `<wakusei-body body="${id}" live="off" fit="tight"></wakusei-body>`;
 
-/** The demo's page, with a card for each giant planet's moon page: the planet and three moons drawn, and the count of moons from the moon list. */
+const card = (href: string, attributes: string, bodies: readonly string[], name: string, line: string): string =>
+  `<li><a class="giant" href="${href}"${attributes}><div class="giant-pics">${bodies.map(cardBody).join("")}</div>${name}<span>${line}</span></a></li>`;
+const say = (key: string): string => ` data-say="${key}">${said.en[key]}`;
+
+/** Every page of the site as a card. The giant planets' cards have the planet, its three largest moons and the count from the moon list. */
+const explore = (): string =>
+  EXPLORE.map((group) => {
+    const giants = group.say !== "gi_title" ? [] : MOON_PAGE_HOSTS.map((host) =>
+      card(`${host}.html`, ` data-host="${host}"`, [host, ...cardMoons(host)], `<b${say(`gi_${host}`)}</b>`, `<span>${moonPage(host).counts.total}</span><span${say("gi_count")}</span>`));
+    const pages = group.pages.map(([file, word, bodies]) => card(`${file}.html`, "", bodies, `<b${say(`page${word}`)}</b>`, `<span${say(`ex_${word}`)}</span>`));
+    return `<section class="giants"${group.say === "gi_title" ? ` id="giants" data-testid="giants"` : ""}><h2${say(group.say)}</h2><ul>${[...giants, ...pages].join("")}</ul></section>`;
+  }).join("\n");
+
+/** The demo's page: the planets, the site's other pages, the rest of Space Program X, and how to use the package. */
 export const renderIndex = (): string =>
-  render("index.html", TITLE, DESCRIPTION, "ウェブ用の太陽・惑星・衛星").replace("<!--moons:index-->", () =>
-    MOON_PAGE_HOSTS.map((host) => `<li><a class="giant" href="${host}.html" data-host="${host}"><div class="giant-pics">${cardBody(host)}${cardMoons(host).map(cardBody).join("")}</div><b data-say="gi_${host}">${BODIES[host].name.en}</b><span><span>${moonPage(host).counts.total}</span><span data-say="gi_count"></span></span></a></li>`).join(""),
-  );
+  withFamilyTabs(render("index.html", TITLE, DESCRIPTION).replace("<!--explore-->", explore), {
+    id,
+    own: [{ id: "planets", en: said.en.pagePlanets!, ja: said.ja.pagePlanets! }, { id: "explore", en: said.en.pageExplore!, ja: said.ja.pageExplore! }],
+    cards,
+  });
 
 /** The portrait builder's page. */
 export const renderPortrait = (): string =>
@@ -153,8 +177,5 @@ export function renderEmbed(): string {
   return frame(html, "Wakusei Planets 惑星: embed", "A body in a frame for another page.", true);
 }
 
-/** The code builder, which is its own page and still gets the family's page frame. */
-export function renderBuilder(): string {
-  const html = readFileSync(new URL("../demo/builder.html", import.meta.url), "utf8");
-  return frame(html, "Wakusei Planets 惑星: code builder", "Choose a body, how it is drawn and its size, and copy the code that puts exactly that in your page.");
-}
+/** The code builder. */
+export const renderBuilder = (): string => render("builder.html", "Wakusei Planets 惑星: code builder", "Choose a body, how it is drawn and its size, and copy the code that puts exactly that in your page.");

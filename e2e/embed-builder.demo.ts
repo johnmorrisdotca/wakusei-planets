@@ -1,8 +1,9 @@
 // "Put it in your page" is the family's <kazoku-embed-panel>: the code follows what is set up above, for every way a page is made, and the picture beside it is made from the same choices.
 import "./load.ts";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const URL = "/wakusei-planets/";
+const tab = (page: Page, name: "use") => page.locator(`#tab-${name}`).click();
 
 test("the code follows the body, the look, the date, the moons and the size, for each kind of page", async ({ page }) => {
   await page.goto(`${URL}?look=line&body=jupiter`);
@@ -15,6 +16,7 @@ test("the code follows the body, the look, the date, the moons and the size, for
   await page.locator("#moons").click();
   await expect(code).toContainText("moons");
   await expect(code).toContainText('time="now"');
+  await tab(page, "use");
   await page.locator('#embed-panel button[data-size="480"]').click();
   await expect(code).toContainText('size="480"');
   for (const [kind, needle] of [["module", 'planet.setAttribute("body", "jupiter")'], ["react", "<wakusei-body body="], ["vue", "<script setup"], ["angular", "CUSTOM_ELEMENTS_SCHEMA"], ["svelte", "onMount"], ["iframe", "embed.html?body=jupiter"]] as const) {
@@ -29,6 +31,7 @@ test("the code follows the body, the look, the date, the moons and the size, for
 
 test("the picture beside the code is made from the same choices, and the iframe tab shows the iframe", async ({ page }) => {
   await page.goto(`${URL}?look=line&body=mars&size=240`);
+  await tab(page, "use");
   const preview = page.locator('#embed-panel [part="preview"] wakusei-body');
   await expect(preview).toHaveAttribute("body", "mars");
   await expect(preview).toHaveAttribute("look", "line");
@@ -43,6 +46,7 @@ test("copy puts the code on the clipboard, and the tabs answer the arrow keys", 
   test.skip(testInfo.project.name.startsWith("webkit"), "the clipboard is Chromium's to grant here");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(`${URL}?look=line&body=saturn`);
+  await tab(page, "use");
   await page.locator('#embed-panel [part="copy"]').click();
   await expect(page.locator("#embed-panel .status")).toContainText("Copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('<wakusei-body body="saturn" look="line"');
@@ -53,6 +57,7 @@ test("copy puts the code on the clipboard, and the tabs answer the arrow keys", 
 
 test("every control in the section is a finger wide", async ({ page }) => {
   await page.goto(`${URL}?look=line`);
+  await tab(page, "use");
   const bad = await page.evaluate(() => {
     const out: string[] = [];
     const inside = document.querySelector("#embed-panel")!.shadowRoot!;
@@ -68,6 +73,7 @@ test("every control in the section is a finger wide", async ({ page }) => {
 
 test("the panel has its own picker: a planet, then its moon, changes the code and the picture, and Copy has its word", async ({ page }) => {
   await page.goto(`${URL}?look=line&body=jupiter`);
+  await tab(page, "use");
   const code = page.locator('#embed-panel [part="code"]');
   await expect(page.locator('#embed-picker [data-row="bodies"] .pick')).toHaveCount(10);
   await page.locator('#embed-picker .pick[data-body="mars"]').click();
@@ -85,6 +91,7 @@ test("the panel has its own picker: a planet, then its moon, changes the code an
 
 test("nothing the panel had before the shared one is gone: seven tabs, four sizes, the body picker, a picture, Copy, the two links and the credit", async ({ page }) => {
   await page.goto(`${URL}?look=line&body=jupiter`);
+  await tab(page, "use");
   const panel = page.locator("#embed-panel");
   await expect(panel.locator('[role="tab"]')).toHaveText(["HTML", "ES module", "React", "Vue", "Angular", "Svelte", "iframe"]);
   await expect(panel.locator('[part="size-button"]')).toHaveText(["160", "240", "320", "480"]);
@@ -101,6 +108,7 @@ test("nothing the panel had before the shared one is gone: seven tabs, four size
 
 test("the picture fits its box at every size, on a phone and on a desk", async ({ page }) => {
   await page.goto(`${URL}?look=line&body=venus`);
+  await tab(page, "use");
   for (const size of [160, 240, 320, 480]) {
     await page.locator(`#embed-panel button[data-size="${size}"]`).click();
     // The panel lays the picture out and scales it to its box on the next animation frame after a choice, so how soon it fits depends on the machine: wait for that, then it must fit exactly.

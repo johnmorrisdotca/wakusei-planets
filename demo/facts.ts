@@ -98,7 +98,8 @@ function show(id: FactSheetId): void {
 for (const id of FACT_SHEET_IDS) {
   const button = document.createElement("button");
   button.type = "button";
-    button.dataset["body"] = id;
+  button.className = "fam-chip";
+  button.dataset["body"] = id;
   button.addEventListener("click", () => show(id));
   pick.append(button);
 }

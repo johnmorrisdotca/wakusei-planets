@@ -63,7 +63,7 @@ test("on the full-screen page the scale line overlaps nothing, at a desk and on 
     const crossing = await page.evaluate(() => {
       const scale = document.querySelector("wakusei-space")!.shadowRoot!.querySelector(".sp-scale")!.getBoundingClientRect();
       const out: string[] = [];
-      for (const other of document.querySelectorAll<HTMLElement>(".top h1, .top time, .top a, .strip .group, kazoku-view-controls")) {
+      for (const other of document.querySelectorAll<HTMLElement>(".top h1, .top time, .top a, .strip .fam-seg, kazoku-view-controls")) {
         const r = other.getBoundingClientRect();
         if (r.width > 0 && scale.left < r.right && r.left < scale.right && scale.top < r.bottom && r.top < scale.bottom) out.push(other.className || other.tagName);
       }

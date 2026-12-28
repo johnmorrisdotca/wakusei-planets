@@ -471,6 +471,7 @@ if (main && controls && pickerBox) {
       for (const id of system.length > 1 ? system : []) {
         const button = document.createElement("button");
         button.type = "button";
+        button.className = "fam-chip";
         button.dataset["chip"] = id;
         button.textContent = BODIES[id].name[lang()];
         button.addEventListener("click", () => {
@@ -638,7 +639,7 @@ if (main && controls && pickerBox) {
     renderBodyLabelRow(bodyLabel, main!, address);
     renderPlacesRow(places, main!, address);
     for (const picker of pickers) picker.sync();
-    for (const picture of document.querySelectorAll<WakuseiBody>("#giants wakusei-body")) {
+    for (const picture of document.querySelectorAll<WakuseiBody>(".giants wakusei-body")) {
       setAttr(picture, "look", state.look);
       setAttr(picture, "texture-base", "textures/");
       setAttr(picture, "lang", lang());
