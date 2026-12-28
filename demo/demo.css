@@ -347,3 +347,5 @@ a.count[data-most="true"] { box-shadow: inset 0 0 0 2px #f2d48a; }
 #chart text { fill: #f4efe4; font-family: system-ui, sans-serif; }
 #chart .craft-label text { font-size: 3px; paint-order: stroke; stroke: #070b14; stroke-width: .72px; stroke-linejoin: round; }
 #whole-path[hidden] { display: none; }
+/* On a phone the stage goes to the edges of the tab, so a body is large enough for its names. */
+@media (max-width: 600px) { .fam-page > .space-stage { margin-inline: -14px; padding-inline: 2px; border-radius: 0; } }
