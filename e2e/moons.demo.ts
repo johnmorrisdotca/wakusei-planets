@@ -172,8 +172,8 @@ test("on a phone the family header is one line, the tabs start in the first scre
 });
 
 test("the ways in: a card on the demo's first page and a link on each giant planet's name on the plan page", async ({ page }) => {
-  await page.goto("/wakusei-planets/");
-  const cards = page.locator("#giants a.giant");
+  await page.goto("/wakusei-planets/#explore");
+  const cards = page.locator("#giants a.giant[data-host]");
   await expect(cards).toHaveCount(4);
   for (const host of HOSTS) {
     await expect(page.locator(`#giants a[data-host="${host}"]`)).toHaveAttribute("href", `${host}.html`);

@@ -14,14 +14,16 @@ import { WORDS } from "./words.ts";
 
 setThreeLoader(() => import("./three-subset.ts"));
 
-const GROUPS: readonly { id: string; label: string; bodies: readonly BodyId[] }[] = [
-  { id: "sun", label: "The Sun and the planets", bodies: ["sun", ...PLANET_IDS] },
-  { id: "dwarfs", label: "Dwarf planets", bodies: DWARF_IDS },
-  { id: "minor", label: "Small bodies", bodies: MINOR_IDS },
-  ...Object.entries(MOONS_OF).map(([planet, moons]) => ({ id: planet, label: `Moons of ${BODIES[planet as keyof typeof MOONS_OF].name.en}`, bodies: moons as readonly BodyId[] })),
+const pageLang = (): "en" | "ja" => ((Reflect.get(globalThis, "wakuseiLanguage") as { lang?: string } | undefined)?.lang === "ja" ? "ja" : "en");
+const word = (key: string): string => (WORDS[pageLang()] as Record<string, string>)[key] ?? key;
+
+const GROUPS: readonly { id: string; label: () => string; bodies: readonly BodyId[] }[] = [
+  { id: "sun", label: () => word("grp_planets"), bodies: ["sun", ...PLANET_IDS] },
+  { id: "dwarfs", label: () => word("grp_dwarfs"), bodies: DWARF_IDS },
+  { id: "minor", label: () => word("grp_minor"), bodies: MINOR_IDS },
+  ...Object.entries(MOONS_OF).map(([planet, moons]) => ({ id: planet, label: () => word("moonsOf").replace("{planet}", BODIES[planet as keyof typeof MOONS_OF].name[pageLang()]), bodies: moons as readonly BodyId[] })),
 ];
 const byId = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
-const pageLang = (): "en" | "ja" => ((Reflect.get(globalThis, "wakuseiLanguage") as { lang?: string } | undefined)?.lang === "ja" ? "ja" : "en");
 const state = { group: "sun", body: "saturn" as BodyId, look: "line" as Look, sky: "portrait", turn: 0, zoom: 1, moons: "off" as "off" | "major" | "all", moonFilter: {} as MoonFilter, moonOrbits: true };
 const panel = byId<EmbedPanelElement>("embed-panel");
 const moonOrbits = byId<HTMLButtonElement>("builder-moon-orbits");
@@ -43,6 +45,7 @@ function fill(id: string, choices: readonly { id: string; label: string }[], cho
     ...choices.map((choice) => {
       const button = document.createElement("button");
       button.type = "button";
+      button.className = "fam-chip";
       button.textContent = choice.label;
       button.dataset["testid"] = `${prefix}-${choice.id}`;
       button.setAttribute("aria-pressed", String(choice.id === chosen));
@@ -71,26 +74,26 @@ const openHref = (): string => {
 
 function draw(): void {
   const group = GROUPS.find((one) => one.id === state.group) ?? GROUPS[0]!;
-  fill("groups", GROUPS.map((one) => ({ id: one.id, label: one.label })), state.group, "group", (id) => {
+  fill("groups", GROUPS.map((one) => ({ id: one.id, label: one.label() })), state.group, "group", (id) => {
     state.group = id;
     state.body = (GROUPS.find((one) => one.id === id)?.bodies[0] ?? "saturn") as BodyId;
     draw();
   });
-  fill("bodies", group.bodies.map((id) => ({ id, label: BODIES[id].name.en })), state.body, "body", (id) => {
+  fill("bodies", group.bodies.map((id) => ({ id, label: BODIES[id].name[pageLang()] })), state.body, "body", (id) => {
     state.body = id as BodyId;
     state.zoom = 1;
     draw();
   });
-  fill("looks", (["line", "realistic", "painted"] as const).map((id) => ({ id, label: id })), state.look, "look", (id) => {
+  fill("looks", (["line", "realistic", "painted"] as const).map((id) => ({ id, label: word(`look_${id}`) })), state.look, "look", (id) => {
     state.look = id as Look;
     state.zoom = 1;
     draw();
   });
-  fill("skies", [{ id: "portrait", label: "A portrait" }, { id: "now", label: "The sky right now" }], state.sky, "sky", (id) => {
+  fill("skies", [{ id: "portrait", label: word("sky_portrait") }, { id: "now", label: word("bl_now") }], state.sky, "sky", (id) => {
     state.sky = id;
     draw();
   });
-  fill("turns", [{ id: "0", label: "Still" }, { id: "12", label: "Slow" }, { id: "30", label: "Fast" }], String(state.turn), "turn", (id) => {
+  fill("turns", [{ id: "0", label: word("bl_still") }, { id: "12", label: word("bl_slow") }, { id: "30", label: word("bl_fast") }], String(state.turn), "turn", (id) => {
     state.turn = Number(id);
     draw();
   });

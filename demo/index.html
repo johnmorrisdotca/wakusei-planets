@@ -8,13 +8,15 @@
   </head>
   <body>
     <main>
-      <!--family:header--><!--frame:header-->
+      <!--family:header-->
 
+      <!--family:tabs-->
+      <!--tab:planets-->
       <section class="fam-felt space-stage" aria-labelledby="stage-h">
         <h2 id="stage-h" class="fam-sr" data-say="stage">Body view</h2>
         <button type="button" class="fam-button stage-flow" id="cutaway-flow" aria-pressed="false" hidden>Play flow</button>
         <div id="view" class="body-view" role="group" aria-label="Body view" data-say-label="stage">
-          <wakusei-body id="main" body="jupiter" look="realistic" live="hover" tabindex="0"></wakusei-body>
+          <wakusei-body id="main" body="jupiter" look="realistic" live="hover" still-size="960" tabindex="0"></wakusei-body>
           <svg id="scale-leader" class="scale-leader" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><line x1="50" y1="50" x2="77" y2="77" /></svg>
           <div id="scale-inset" class="scale-inset" hidden>
             <wakusei-body id="inset" live="off" size="160"></wakusei-body>
@@ -142,9 +144,16 @@
         <div class="lineup" id="lineup" role="list"></div>
       </section>
 
+      <p class="fam-fine credits" id="place-credit" hidden></p>
+      <p class="fam-fine credits" id="door-credit" data-testid="door-credit"></p>
+
+      <!--tab:explore-->
+      <!--explore-->
+
+      <!--tab:use-->
       <section class="more" id="embed" aria-labelledby="embed-h">
         <h2 id="embed-h" data-say="embedTitle">Put it in your page</h2>
-        <p data-say="embedText">Set up the body above (which body, its look, the sky and date, the moons, turning), choose a size, then pick how your page is made and copy the code. The picture beside the code is made from the same choices.</p>
+        <p data-say="embedText">Set up the body in the Planets tab (which body, its look, the sky and date, the moons, turning), choose a size, then pick how your page is made and copy the code. The picture beside the code is made from the same choices.</p>
         <div class="fam-panels">
           <div class="fam-panel">
             <kazoku-embed-panel id="embed-panel" sizes="160 240 320 480" docs-href="docs/" data-testid="embed-panel">
@@ -153,22 +162,9 @@
           </div>
         </div>
       </section>
-
-      <section class="more giants" id="giants" aria-labelledby="giants-h" data-testid="giants">
-        <h2 id="giants-h" data-say="gi_title">Giant planets and their moons</h2>
-        <p><a href="moon-card.html" data-say="mc_title">The Moon on a date</a></p>
-        <p data-say="gi_text">A page for each giant planet: every known moon's orbit, a map from above, a family portrait with the moons drawn in full, and a sortable table of every moon.</p>
-        <ul><!--moons:index--></ul>
-        <p><a class="fam-button" href="groups.html" data-say="pageGroups">Moon groups</a> <a class="fam-button" href="all.html" data-say="pageAll">All the moons</a> <a class="fam-button" href="counts.html" data-say="pageCounts">Moon counts</a></p>
-        <p><a class="fam-button" href="facts.html" data-say="pageFacts">Fact sheets</a></p>
-        <p><a class="fam-button" href="dots.html" data-say="pageDots">Moon dots</a> <a class="fam-button" href="chart.html" data-say="pageChart">Jupiter's moons chart</a></p>
-      </section>
-
-      <p class="fam-fine credits" id="place-credit" hidden></p>
-      <p class="fam-fine credits" id="door-credit" data-testid="door-credit"></p>
+      <!--/family:tabs-->
 
       <!--family:unreviewed-->
-      <!--frame:credits-->
       <!--family:footer-->
     </main>
     <!--family:scripts demo.js-->

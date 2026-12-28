@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-28
+
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+
 ## [1.5.2] - 2026-12-24
 
 - Sky events (`/sky`) are no longer marked experimental: they follow the same version rules as the rest of the package. / 空の出来事 (`/sky`) の「実験的」という表示を外しました。パッケージのほかの部分と同じバージョンの決まりに従います。

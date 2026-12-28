@@ -12,10 +12,10 @@ for (const lang of ["en", "ja"] as const) {
     test(`${path || "the home page"} in ${lang} writes its credits once, with a link to every credit`, async ({ page }) => {
       await page.goto(`/wakusei-planets/${path}${path.includes("?") ? "&" : "?"}lang=${lang}`);
       const line = lang === "ja" ? "大きさ・傾き・自転は" : "Sizes, tilt and rotation: the IAU";
-      await expect(page.locator("p, footer").filter({ hasText: line, visible: true })).toHaveCount(1);
+      await expect(page.locator("p").filter({ hasText: line, visible: true })).toHaveCount(1);
       const all = page.locator(`a[href="${NOTICE}"]`).filter({ visible: true });
       await expect(all).toHaveCount(1);
-      await expect(all).toContainText(lang === "ja" ? "出典" : "credits");
+      await expect(all).toContainText(lang === "ja" ? "クレジット" : "credits");
     });
   }
   for (const path of FRAMES) {
@@ -41,16 +41,17 @@ for (const lang of ["en", "ja"] as const) {
 
 test("the code builder links to every credit once, and back to the demo", async ({ page }) => {
   await page.goto("/wakusei-planets/builder.html");
-  const footer = page.locator("main > footer");
   await expect(page.locator(`a[href="${NOTICE}"]`).filter({ visible: true })).toHaveCount(1);
-  await expect(footer.locator('a[href="./"]')).toBeVisible();
+  // On a phone the page links are in the Menu.
+  if ((page.viewportSize()?.width ?? 0) < 700) await page.locator('header kazoku-menu[which="menu"] .opener').click();
+  await expect(page.locator('header a[href="./"]').filter({ visible: true }).first()).toBeVisible();
 });
 
 // MODULES-1827: a quick double tap on a button zooms an iPhone's page unless the page asks for presses only; the page frame (kazoku-ui 0.54.5) sets `touch-action: manipulation` on the document.
 for (const path of PAGES) {
   test(`${path || "the home page"} asks for presses, not zooms, on a double tap`, async ({ page }) => {
     await page.goto(`/wakusei-planets/${path}`);
-    await expect(page.locator("kazoku-page-credits, kazoku-page-header").first()).toBeVisible();
+    await expect(page.locator("footer.fam-foot")).toBeVisible();
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).touchAction)).toBe("manipulation");
   });
 }

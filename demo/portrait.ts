@@ -189,6 +189,7 @@ starForm.addEventListener("submit", (event) => {
 function chip(text: string, on: boolean, click: () => void, testid?: string): HTMLButtonElement {
   const b = document.createElement("button");
   b.type = "button";
+  b.className = "fam-chip";
   b.textContent = text;
   b.setAttribute("aria-pressed", String(on));
   if (testid !== undefined) b.dataset["testid"] = testid;
