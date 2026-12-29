@@ -26,7 +26,8 @@ function drawing(id: string, r: number, lang: Lang): string {
   const rock = estimatedRock(id);
   const pose = isGiant(id) ? HERO_POSE[id] : undefined;
   const body = id as BodyId;
-  const fill = rock ? 0.72 : 0.94 / reachOf(body);
+  const facts = BODIES[body];
+  const fill = rock ? 0.72 : 0.94 / Math.max(reachOf(body), ...(facts.axesKm ?? []).map((axis) => axis / facts.radiusKm));
   const size = 2 * r / fill;
   const svg = rock ? estimatedRockLine(rock, 320) : lineSvg(body, { lang, size: 320, fill, spin: pose?.meridian, pitch: pose?.pitch, tilt: pose?.tilt });
   // The rocks use the enclosing SVG's size unless given a viewport of their own.
@@ -81,12 +82,14 @@ export function posterSvg(p: Poster, lang: Lang, interactive = false): string {
     const hit = interactive ? `<circle r="${Math.max(12, r)}" fill="transparent"/>` : "";
     const attrs = interactive ? `data-body="${id}" role="button" tabindex="0" aria-label="${hint}"` : "";
     const beside = list && moon;
-    const tx = beside ? r + 8 : Math.min(WIDTH - 100, Math.max(100, x)) - x;
+    const maxWidth = beside ? 1150 / columns - 50 : p.layout === "row" ? WIDTH / p.spots.length : 190;
+    const left = beside && x + r + 8 + Math.min(label.length * font, maxWidth) > WIDTH;
+    const tx = beside ? (left ? -r - 8 : r + 8) : Math.min(WIDTH - 100, Math.max(100, x)) - x;
     const dy = y + r + 2 * font > HEIGHT - 38 ? -r - 8 : r + font + 4;
     const ty = Math.max(font - y, Math.min(840 - y, beside ? font / 3 : dy));
-    const maxWidth = beside ? 1150 / columns - 50 : p.layout === "row" ? WIDTH / p.spots.length : 190;
     const fit = label.length * font > maxWidth ? `textLength="${maxWidth}" lengthAdjust="spacingAndGlyphs"` : "";
-    const text = label ? `<text ${style} ${fit} x="${tx}" y="${ty}" text-anchor="${beside ? "start" : "middle"}" font-size="${font}">${escape(label)}</text>` : "";
+    const anchor = beside ? (left ? "end" : "start") : "middle";
+    const text = label ? `<text ${style} ${fit} x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${font}">${escape(label)}</text>` : "";
     art.push(`<g ${attrs} transform="translate(${x} ${y})"><title>${hint}</title>${drawing(id, r, lang)}${hit}${text}</g>`);
   }
   if (notes.length) art.push(`<text ${style} x="800" y="875" font-size="20" text-anchor="middle">${escape(notes.join(" · "))}</text>`);

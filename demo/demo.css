@@ -365,7 +365,7 @@ a.count[data-most="true"] { box-shadow: inset 0 0 0 2px #f2d48a; }
 #poster-moons label { padding: 6px 2px; min-height: 36px; cursor: pointer; }
 #poster-moons label:hover { background: var(--surface); }
 #poster-art { background: #e5e9ee; border-radius: 8px; overflow: hidden; }
-#poster-art svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+#poster-art > svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
 #poster-art [data-body] { cursor: grab; }
 #poster-art [data-body]:active { cursor: grabbing; }
 #poster-art [data-body]:focus-visible { outline: 3px solid #60c6ff; outline-offset: 2px; }

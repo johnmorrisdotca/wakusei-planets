@@ -4,6 +4,7 @@ import { nameOf, posterSvg } from "../demo/poster-art.ts";
 import { arrange, decodePoster, encodePoster, hosts, layouts, start } from "../demo/poster-model.ts";
 import { allMoonPoster } from "../src/all-moons.ts";
 import { BODIES } from "../src/facts.ts";
+import { lineSvg } from "../src/line.ts";
 import { catalogueMoonsOf, MOON_CATALOGUE } from "../src/moon-catalogue.ts";
 import { moonCountGrid } from "../src/moon-counts.ts";
 import { moonDotColumn } from "../src/moon-dots.ts";
@@ -23,6 +24,14 @@ describe("moon posters", () => {
       assert.deepEqual(decodePoster(encodePoster(p)), p, layout);
       assert.equal(new Set(ids(layout)).size, p.spots.length, layout);
     }
+  });
+
+  it("keeps each moon with its parent in the frame after arranging the table by distance", () => {
+    const table = start("jupiter", "table");
+    const ids = table.spots.map((s) => s.id);
+    const list = arrange({ ...table, layout: "distance" }, ids);
+    assert.deepEqual(list.spots.map((s) => s.id), ids);
+    assert.deepEqual(decodePoster(encodePoster(list)), list);
   });
 
   it("includes every catalogue moon, even on worlds with more than 40", () => {
@@ -45,6 +54,30 @@ describe("moon posters", () => {
       assert.ok(Math.abs(moon.r / earth.r - ratio) < 1e-10, layout);
       assert.ok(p.spots[1].r / p.spots[0].r > ratio, layout);
     }
+  });
+
+  it("uses the body table for true sizes missing from the catalogue", () => {
+    for (const host of ["orcus", "haumea", "eris"] as const) {
+      const grid = start(host, "grid");
+      const [world, ...satellites] = arrange({ ...grid, trueSize: true }, grid.spots.map((s) => s.id)).spots;
+      for (const moon of satellites) {
+        const facts = BODIES[moon.id as keyof typeof BODIES];
+        assert.ok(Math.abs(moon.r / world.r - facts.radiusKm / BODIES[host].radiusKm) < 1e-10, moon.id);
+      }
+    }
+  });
+
+  it("fits Haumea's long axis inside its drawing", () => {
+    const svg = posterSvg(start("haumea", "grid"), "en");
+    assert.ok(svg.includes(lineSvg("haumea", { lang: "en", size: 320 })));
+  });
+
+  it("moves the distance label to the left at the right edge", () => {
+    const p = start("earth", "distance");
+    const moon = p.spots[1];
+    moon.x = 1600;
+    const svg = posterSvg(p, "en");
+    assert.ok(svg.includes(`x="${-moon.r - 8}" y="8" text-anchor="end" font-size="24">Moon · `));
   });
 
   it("shows estimated rocks and the key in both languages even with names off", () => {

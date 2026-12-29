@@ -1,5 +1,5 @@
 import { allMoonPoster } from "../src/all-moons.ts";
-import { BODIES, DWARF_IDS, PLANET_IDS, type HostId } from "../src/facts.ts";
+import { BODIES, DWARF_IDS, PLANET_IDS, type BodyId, type HostId } from "../src/facts.ts";
 import { jupiterMoonChart } from "../src/jupiter-chart.ts";
 import { catalogueMoonsOf, MOON_CATALOGUE, moonCounts, type CatalogueMoon } from "../src/moon-catalogue.ts";
 import { moonCountGrid } from "../src/moon-counts.ts";
@@ -51,10 +51,7 @@ export function initialIds(host: HostId, layout: Layout): string[] {
   return [host, ...own.filter((moon) => layout !== "edge" || moon.full).map((moon) => moon.id)];
 }
 
-const radius = (id: string): number => {
-  const moon = moons.get(id);
-  return moon ? moon.radiusKm ?? 1 : BODIES[id as HostId].radiusKm;
-};
+const radius = (id: string): number => moons.get(id)?.radiusKm ?? BODIES[id as BodyId]?.radiusKm ?? 1;
 const reach = (id: string): number => moons.has(id) ? 1 : reachOf(id as HostId);
 const distance = (moon: CatalogueMoon | undefined): number => moon?.orbit?.a ?? Infinity;
 
@@ -124,7 +121,6 @@ export function arrange(p: Poster, ids: string[]): Poster {
     }
   } else if ((layout === "distance" || layout === "dots") && planet) {
     const list = spots.filter((s) => s !== planet).sort((a, b) => distance(moons.get(a.id)) - distance(moons.get(b.id)));
-    spots.splice(0, n, planet, ...list);
     const cols = Math.max(1, Math.ceil(Math.sqrt(list.length / 13)));
     const rows = Math.max(1, Math.ceil(list.length / cols));
     const dx = 1150 / cols;
@@ -147,7 +143,7 @@ export function arrange(p: Poster, ids: string[]): Poster {
       const t = arc.length === 1 ? 0.5 : i / (arc.length - 1);
       s.x = 300 + 650 * t ** 1.6;
       s.y = 120 + 590 * t;
-      s.r = p.trueSize ? planet.r * s.r / maximum : Math.min(95, 280 / arc.length) * Math.max(0.45, s.r / largest);
+      s.r = p.trueSize ? planet.r * s.r / maximum : Math.min(100, 280 / arc.length) * Math.max(0.45, s.r / largest);
     }
   } else if (layout === "chart" && host === "jupiter") {
     const chart = jupiterMoonChart();
