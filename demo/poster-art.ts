@@ -13,7 +13,7 @@ import { WORDS } from "./words.ts";
 type Lang = "en" | "ja";
 const counts = moonCounts();
 const sky = starfield().map((s) => `<circle cx="${s.x * WIDTH}" cy="${s.y * HEIGHT}" r="${s.r * HEIGHT}" fill="white" opacity="${s.a}"/>`).join("");
-const escape = (text: string): string => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const escaped = (text: string): string => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
 export function nameOf(id: string, lang: Lang): string {
   const moon = moons.get(id);
@@ -49,7 +49,7 @@ export function posterSvg(p: Poster, lang: Lang, interactive = false): string {
   const ids = new Set(p.spots.map((s) => s.id));
   if (p.layout === "groups" && isGiant(p.host) && p.labels) {
     for (const band of groupBands(p.host, ids)) {
-      art.push(`<text ${style} x="220" y="${band.top + 18}" font-size="17">${escape(band.name[lang])} · ${band.ids.length}</text>`);
+      art.push(`<text ${style} x="220" y="${band.top + 18}" font-size="17">${escaped(band.name[lang])} · ${band.ids.length}</text>`);
     }
   }
   if (isOrbit && isGiant(p.host)) {
@@ -78,7 +78,7 @@ export function posterSvg(p: Poster, lang: Lang, interactive = false): string {
     const suffix = (p.layout === "counts" || p.layout === "table") && !moon ? ` · ${total}` : "";
     const distance = list && moon ? ` · ${moon.orbit ? `${moon.orbit.a.toLocaleString(lang)} km` : names.sp_group_none}` : "";
     const label = p.labels ? name + suffix + distance : moon && !moon.full ? "*" : "";
-    const hint = escape(`${name}${moon && !moon.full ? ` ${estimatedRock(id)!.note[lang]}` : ""}`);
+    const hint = escaped(`${name}${moon && !moon.full ? ` ${estimatedRock(id)!.note[lang]}` : ""}`);
     const hit = interactive ? `<circle r="${Math.max(12, r)}" fill="transparent"/>` : "";
     const attrs = interactive ? `data-body="${id}" role="button" tabindex="0" aria-label="${hint}"` : "";
     const beside = list && moon;
@@ -89,9 +89,9 @@ export function posterSvg(p: Poster, lang: Lang, interactive = false): string {
     const ty = Math.max(font - y, Math.min(840 - y, beside ? font / 3 : dy));
     const fit = label.length * font > maxWidth ? `textLength="${maxWidth}" lengthAdjust="spacingAndGlyphs"` : "";
     const anchor = beside ? (left ? "end" : "start") : "middle";
-    const text = label ? `<text ${style} ${fit} x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${font}">${escape(label)}</text>` : "";
+    const text = label ? `<text ${style} ${fit} x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${font}">${escaped(label)}</text>` : "";
     art.push(`<g ${attrs} transform="translate(${x} ${y})"><title>${hint}</title>${drawing(id, r, lang)}${hit}${text}</g>`);
   }
-  if (notes.length) art.push(`<text ${style} x="800" y="875" font-size="20" text-anchor="middle">${escape(notes.join(" · "))}</text>`);
+  if (notes.length) art.push(`<text ${style} x="800" y="875" font-size="20" text-anchor="middle">${escaped(notes.join(" · "))}</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" font-family="system-ui,sans-serif">${art.join("")}</svg>`;
 }
