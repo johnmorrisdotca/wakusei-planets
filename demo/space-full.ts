@@ -3,9 +3,9 @@
 import "@johnmorrisdotca/kazoku-ui/view-controls/define";
 import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
-import { setThreeLoader, type SpacePreset, type WakuseiSpace } from "../src/space/element.ts";
-import { WORDS } from "./words.ts";
+import { type SpacePreset, setThreeLoader, type WakuseiSpace } from "../src/space/element.ts";
 import { bindSpaceCamera } from "./space-camera.ts";
+import { WORDS } from "./words.ts";
 
 const chooser = (): { lang: "en" | "ja"; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: "en" | "ja"; word(key: string): string | undefined } | undefined;
 

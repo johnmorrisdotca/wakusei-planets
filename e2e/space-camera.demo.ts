@@ -1,10 +1,10 @@
 import "./load.ts";
 import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import type { WakuseiSpace } from "../src/space/element.ts";
 import { advance, holdClock, takeClock } from "./clock.ts";
 import { pinch } from "./pinch.ts";
-import { drawnAfter, openSpace, quiet, setCounted, settle, SPACE, statsOf } from "./space-ui.ts";
+import { drawnAfter, openSpace, quiet, SPACE, setCounted, settle, statsOf } from "./space-ui.ts";
 
 test.use({ reducedMotion: "no-preference" });
 test.beforeEach(({ page }, info) => {

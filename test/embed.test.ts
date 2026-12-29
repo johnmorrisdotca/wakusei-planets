@@ -1,14 +1,14 @@
 // Every snippet the "Put it in your page" configurator writes is built, parsed or run here, for every kind and for the choices that change them (a shaded look loads the body's own entry; a time and moons add attributes).
 import assert from "node:assert/strict";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { test } from "vitest";
 import { parseTemplate } from "@angular/compiler";
 import { build } from "esbuild";
 import { compile } from "svelte/compiler";
 import ts from "typescript";
+import { test } from "vitest";
 import { compileScript, compileTemplate, parse } from "vue/compiler-sfc";
-import { addStar, BODY_IDS, decodeScene, defaultPortrait, embedCode, encodeScene, embedCredit, EMBED_KINDS, PICTURE_CREDITS, picturesCredit, portraitCode, type EmbedOptions } from "../src/index.ts";
 import { entryOf } from "../src/embed.ts";
+import { addStar, BODY_IDS, decodeScene, defaultPortrait, EMBED_KINDS, type EmbedOptions, embedCode, embedCredit, encodeScene, PICTURE_CREDITS, picturesCredit, portraitCode } from "../src/index.ts";
 import { stellarExample } from "../src/stellar-interiors.ts";
 
 const CHOICES: EmbedOptions[] = [

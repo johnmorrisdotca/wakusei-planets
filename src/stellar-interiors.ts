@@ -1,5 +1,5 @@
 import { STELLAR_INTERIOR_DATA as data } from "./data/stellar-interior.ts";
-import { interiorOf, type InteriorLayer } from "./interior.ts";
+import { type InteriorLayer, interiorOf } from "./interior.ts";
 import type { InteriorProfile } from "./interior-profile.ts";
 import { STAR_SUN, type StarNumbers } from "./star.ts";
 import { STELLAR_MODEL_IDS } from "./stellar-model-ids.ts";

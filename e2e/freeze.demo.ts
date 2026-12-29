@@ -4,10 +4,10 @@
 import "./load.ts";
 import { COUNT_SCRIPT, canvasSize, gpuObjects, readCounts, withinPixelBudget } from "@johnmorrisdotca/kazoku-ui/testing";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { addRocks } from "./door-fixture.ts";
-import { routeTiles } from "./tiles-fixture.ts";
 import { advance, holdClock, takeClock } from "./clock.ts";
+import { addRocks } from "./door-fixture.ts";
 import { drawn } from "./space-ui.ts";
+import { routeTiles } from "./tiles-fixture.ts";
 
 const URL = "/wakusei-planets/";
 const main = (page: Page) => page.locator("#main");

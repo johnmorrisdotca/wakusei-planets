@@ -1,15 +1,15 @@
 // The text to put a body in a page, for each way a page is made: a script tag from a CDN, an ES module, React, Vue, Angular, Svelte, or an iframe of `embed.html`. The demo's "Put it in your page"
 // section shows these as the reader changes a choice, and the tests build or parse every one. Pure: no DOM.
 import { embedSnippet } from "@johnmorrisdotca/kazoku-ui/embed-panel";
-import { BODIES, DWARF_IDS, MINOR_IDS, type BodyId, type Look } from "./facts.ts";
-import { picturesCredit } from "./picture-credits.ts";
-import { decodeScene } from "./portrait/model.ts";
+import { BODIES, type BodyId, DWARF_IDS, type Look, MINOR_IDS } from "./facts.ts";
 import type { LineupSet } from "./lineup/data.ts";
 import type { LineupLayout } from "./lineup/layout.ts";
+import { type MoonFilter, moonFilterAttributes } from "./moon-filters.ts";
+import { picturesCredit } from "./picture-credits.ts";
+import { decodeScene } from "./portrait/model.ts";
 import type { StarNumbers } from "./star.ts";
 import { isSolarPreset, isStellarModelId } from "./stellar-model-ids.ts";
 import { VERSION } from "./version.ts";
-import { moonFilterAttributes, type MoonFilter } from "./moon-filters.ts";
 
 /**
  * The ways `embedCode` writes a body into a page.

@@ -2,7 +2,7 @@
 // The bare element is tried on the demo's page (it registers them all), the demo and the space view with the family's bar over them, the embed page with its + and - buttons and its address, and the code builder.
 // A wheel with Ctrl is sent as an event, so every browser sees the same one; the plain wheel is the browser's own, and so is a touch pinch (Chromium's input, on a phone).
 import "./load.ts";
-import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import { expect, type Page, type TestInfo, test } from "@playwright/test";
 import { pinch } from "./pinch.ts";
 import { routeNoTiles } from "./tiles-fixture.ts";
 

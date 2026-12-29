@@ -6,18 +6,18 @@ import "@johnmorrisdotca/kazoku-ui/view-controls/define";
 import "@johnmorrisdotca/kazoku-ui/replay-bar/define";
 import type { ReplayBarElement, ReplayDetail } from "@johnmorrisdotca/kazoku-ui/replay-bar/element";
 import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
-import { setThreeLoader, type BodyInfo, type SpacePreset, type WakuseiSpace } from "../src/space/element.ts";
-import { BODIES, type BodyId, type HostId } from "../src/facts.ts";
-import { findBodies, findBody } from "../src/space/bodies.ts";
 import { creditLine } from "../src/door/index.ts";
-import { WORDS } from "./words.ts";
-import { opensPlaying } from "./opens-playing.ts";
-import { bindBodyLabelRow, readBodyLabelState, renderBodyLabelRow } from "./body-label-row.ts";
-import { bindPlacesRow, readPlacesState, renderPlacesRow } from "./places-row.ts";
-import { bindSpaceNearby } from "./space-nearby.ts";
-import { bindSpaceCamera } from "./space-camera.ts";
+import { BODIES, type BodyId, type HostId } from "../src/facts.ts";
 import { MOON_FILTER_ATTRIBUTES, moonFilterAttributes, readMoonFilter } from "../src/moon-filters.ts";
+import { findBodies, findBody } from "../src/space/bodies.ts";
+import { type BodyInfo, type SpacePreset, setThreeLoader, type WakuseiSpace } from "../src/space/element.ts";
+import { bindBodyLabelRow, readBodyLabelState, renderBodyLabelRow } from "./body-label-row.ts";
 import { createMoonControls, moonWord, showMoonCard } from "./moon-controls.ts";
+import { opensPlaying } from "./opens-playing.ts";
+import { bindPlacesRow, readPlacesState, renderPlacesRow } from "./places-row.ts";
+import { bindSpaceCamera } from "./space-camera.ts";
+import { bindSpaceNearby } from "./space-nearby.ts";
+import { WORDS } from "./words.ts";
 // chikyu-earth is an optional peer: the demo carries its places layout so a page can lay places on the Earth (`earth-places`)
 import "../src/earth-places.ts";
 import type * as Orbiters from "../src/orbiters.ts";
@@ -768,7 +768,9 @@ space.addEventListener("wakusei-hop", renderPicker);
 window.addEventListener("wakusei-language", () => queueMicrotask(renderPicker));
 space.addEventListener("wakusei-ready", renderPicker);
 renderPicker();
+
 export type { BodyId };
+
 window.addEventListener("wakusei-language", () => {
   space.setAttribute("lang", chooser()?.lang ?? "en");
   nearby.languageChanged();

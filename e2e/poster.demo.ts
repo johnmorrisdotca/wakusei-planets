@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import "./load.ts";
 import { decodePoster } from "../demo/poster-model.ts";
 import { catalogueMoonsOf } from "../src/moon-catalogue.ts";

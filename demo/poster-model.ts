@@ -1,13 +1,13 @@
 import { allMoonPoster } from "../src/all-moons.ts";
-import { BODIES, DWARF_IDS, PLANET_IDS, type BodyId, type HostId } from "../src/facts.ts";
+import { BODIES, type BodyId, DWARF_IDS, type HostId, PLANET_IDS } from "../src/facts.ts";
 import { jupiterMoonChart } from "../src/jupiter-chart.ts";
-import { catalogueMoonsOf, MOON_CATALOGUE, moonCounts, type CatalogueMoon } from "../src/moon-catalogue.ts";
+import { type CatalogueMoon, catalogueMoonsOf, MOON_CATALOGUE, moonCounts } from "../src/moon-catalogue.ts";
 import { moonCountGrid } from "../src/moon-counts.ts";
 import { moonDotColumn } from "../src/moon-dots.ts";
 import { moonGroupPoster } from "../src/moon-groups.ts";
-import { MOON_PAGE_HOSTS, moonPage, type MoonPageHost } from "../src/moon-pages/data.ts";
+import { MOON_PAGE_HOSTS, type MoonPageHost, moonPage } from "../src/moon-pages/data.ts";
 import { HERO_ARC } from "../src/moon-pages/hero.ts";
-import { PRESETS, reachOf, type Background } from "../src/portrait/model.ts";
+import { type Background, PRESETS, reachOf } from "../src/portrait/model.ts";
 
 export const WIDTH = 1600;
 export const HEIGHT = 900;

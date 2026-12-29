@@ -19,8 +19,8 @@ import "../src/bodies/all.ts";
 import "@johnmorrisdotca/chikyu-earth/element";
 import "../src/bodies/earth.ts";
 import { setThreeLoader, type WakuseiBody } from "../src/element.ts";
-import { frameCredit } from "./frame-credit.ts";
 import { MOON_FILTER_ATTRIBUTES } from "../src/moon-filters.ts";
+import { frameCredit } from "./frame-credit.ts";
 
 setThreeLoader(() => import("./three-subset.ts"));
 const query = new URLSearchParams(location.search);

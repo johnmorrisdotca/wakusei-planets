@@ -1,12 +1,13 @@
 // Build the demo into site/ for GitHub Pages, served at /wakusei-planets/: the page and the embed frame (made by page.ts from the family's shared header and footer), their scripts
 // (split, so three.js is its own file fetched only when a 3D look is chosen), the stylesheets, the surface pictures, and the kazoku-ui parts the header uses.
-import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+
 import { existsSync, readFileSync } from "node:fs";
+import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 import { MOON_PAGE_HOSTS } from "../src/moon-pages/data.ts";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
+import { renderAll, renderBuilder, renderChart, renderCounts, renderCraft, renderDots, renderEmbed, renderFacts, renderFlat, renderGroups, renderIndex, renderKepler, renderKids, renderLineup, renderMoonCard, renderMoons, renderPlan, renderPortrait, renderSpace, renderSpaceFull, renderStar, renderSurface, renderSystem } from "./page.ts";
 import { stampSite } from "./site-stamp.ts";
-import { renderAll, renderBuilder, renderChart, renderCounts, renderCraft, renderFacts, renderEmbed, renderFlat, renderGroups, renderIndex, renderKepler, renderKids, renderLineup, renderMoonCard, renderMoons, renderPlan, renderPortrait, renderSpace, renderSystem, renderSpaceFull, renderStar, renderSurface, renderDots } from "./page.ts";
 
 const at = (path: string) => new URL(`../${path}`, import.meta.url).pathname;
 

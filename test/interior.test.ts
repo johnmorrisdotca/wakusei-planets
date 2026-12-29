@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { test } from "vitest";
 import * as THREE from "three";
+import { test } from "vitest";
+import { cutOpening, inCutOpening, interiorDepthHeading, interiorLegend, interiorOf } from "../src/interior.ts";
 import { lineSvg } from "../src/line.ts";
 import { createCutaway } from "../src/scene/cutaway.ts";
-import { cutOpening, inCutOpening, interiorDepthHeading, interiorLegend, interiorOf } from "../src/interior.ts";
-import { stellarExample, STELLAR_EXAMPLES } from "../src/stellar-interiors.ts";
+import { STELLAR_EXAMPLES, stellarExample } from "../src/stellar-interiors.ts";
 import { stellarReadings } from "../src/stellar-readings.ts";
 
 test("the Sun preset uses the same radii as the Sun body and reports local temperatures", () => {
