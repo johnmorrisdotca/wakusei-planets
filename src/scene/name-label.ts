@@ -480,9 +480,9 @@ export function nameWindow(layout: BodyLabel["layout"], eye: Pick<THREE.Vector3,
   const across = (offset + shift) / layout.stretch;
   const along = Math.sin(latitude * radians - tilt);
   const limitY = Math.max(0, Math.sqrt(0.96 ** 2 - (width / 2) ** 2) - stripHeight / 2);
-  const y = Math.max(-limitY, Math.min(limitY, upX * across + upY * along));
+  const y = Math.max(-limitY, Math.min(limitY, upY * along - upX * across));
   const limitX = Math.max(0, Math.sqrt(0.96 ** 2 - (Math.abs(y) + stripHeight / 2) ** 2) - width / 2);
-  const x = Math.max(-limitX, Math.min(limitX, upY * across - upX * along));
+  const x = Math.max(-limitX, Math.min(limitX, upY * across + upX * along));
   return { centre: 0.5 + (nearest + shift) / (2 * Math.PI), x, y, textureWidth, width, height: stripHeight };
 }
 
