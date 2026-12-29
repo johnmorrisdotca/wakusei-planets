@@ -95,12 +95,13 @@ if (view !== null && Math.min(window.innerWidth, window.innerHeight) >= 240) {
   queueMicrotask(() => {
     const bar = document.createElement("kazoku-view-controls") as ViewControlsElement;
     if (!view.hasAttribute("data-stellar-cut")) bar.setAttribute("overlay", "");
+    // the bar reports as it starts, which is not a zoom anyone chose: a page that holds this one in a frame keeps its own until this one changes
+    let told = Number(query.get("zoom") ?? 1);
     for (const [name, value] of Object.entries({ for: "view", address: "", layout: "compact", speed: "0", "address-keys": "tilt:vtilt", ...(query.has("scene") ? { flat: "" } : {}), ...(query.has("lang") ? { lang: query.get("lang")! } : {}) })) bar.setAttribute(name, value);
     bar.addEventListener("kazoku-viewchange", (event) => {
       const detail = (event as CustomEvent<ViewChangeDetail>).detail;
       view.setView(detail);
-      // the bar's first report is how the frame started, not a zoom anyone chose: a page that holds this one in a frame keeps its own
-      if (window.parent !== window && detail.reason !== "init") window.parent.postMessage({ wakusei: "view", zoom: detail.zoom }, location.origin);
+      if (window.parent !== window && detail.zoom !== told) window.parent.postMessage({ wakusei: "view", zoom: (told = detail.zoom) }, location.origin);
     });
     frame.append(bar);
   });
