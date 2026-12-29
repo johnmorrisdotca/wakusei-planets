@@ -3,29 +3,31 @@ import "@johnmorrisdotca/kazoku-ui/speed-buttons/define";
 import "@johnmorrisdotca/kazoku-ui/replay-bar/define";
 import type { ReplayBarElement, ReplayDetail } from "@johnmorrisdotca/kazoku-ui/replay-bar/element";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
+import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import type { EmbedChangeDetail, EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
 import type { SpeedButtonsElement } from "@johnmorrisdotca/kazoku-ui/speed-buttons/element";
-import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import type { ViewChangeDetail } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
-import { apparent, BODIES, DWARF_IDS, MINOR_IDS, MOONS_OF, type BodyId, type HostId } from "../src/index.ts";
-import { embedCode, embedCredit, EMBED_KINDS, type EmbedKind, type EmbedOptions } from "../src/embed.ts";
+import { EMBED_KINDS, type EmbedKind, type EmbedOptions, embedCode, embedCredit } from "../src/embed.ts";
+import { apparent, BODIES, type BodyId, DWARF_IDS, type HostId, MINOR_IDS, MOONS_OF } from "../src/index.ts";
 import { interiorOf } from "../src/interior.ts";
 import { lookOf } from "../src/scene/look.ts";
 import "../src/element.ts";
 import "../src/bodies/all.ts";
 import "@johnmorrisdotca/chikyu-earth/element";
 import "../src/bodies/earth.ts";
+
 // `earth-from=chikyu` in the address asks for chikyu-earth's realistic Earth in the shaded looks: its element is loaded only then (its own chunk), the way a page that wants it imports it
 if (new URLSearchParams(location.search).get("earth-from") === "chikyu") void import("@johnmorrisdotca/chikyu-earth/realistic/element");
-import { setThreeLoader, type WakuseiBody, type WakuseiMoonSelection } from "../src/element.ts";
+
 import { creditLine } from "../src/door/index.ts";
+import { setThreeLoader, type WakuseiBody, type WakuseiMoonSelection } from "../src/element.ts";
 import { turnRate } from "../src/live.ts";
-import { WORDS } from "./words.ts";
-import { opensPlaying } from "./opens-playing.ts";
-import { bindBodyLabelRow, readBodyLabelState, renderBodyLabelRow } from "./body-label-row.ts";
-import { bindPlacesRow, readPlacesState, renderPlacesRow } from "./places-row.ts";
 import { MOON_FILTER_ATTRIBUTES, moonFilterAttributes, readMoonFilter } from "../src/moon-filters.ts";
+import { bindBodyLabelRow, readBodyLabelState, renderBodyLabelRow } from "./body-label-row.ts";
 import { createMoonControls, moonWord, showMoonCard } from "./moon-controls.ts";
+import { opensPlaying } from "./opens-playing.ts";
+import { bindPlacesRow, readPlacesState, renderPlacesRow } from "./places-row.ts";
+import { WORDS } from "./words.ts";
 
 type Look = "line" | "realistic" | "painted" | "illustrated";
 const TILES: readonly BodyId[] = ["sun", "mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"];
@@ -726,6 +728,7 @@ if (main && controls && pickerBox) {
     const options = embedOptions();
     panel.setAttribute("lang", lang());
     const params = new URLSearchParams({ body: options.body, look: options.look ?? "realistic", ...(options.cutaway === undefined ? {} : { cutaway: options.cutaway }), ...(options.time !== undefined ? { time: options.time } : {}), ...(options.turn !== undefined ? { turn: String(options.turn) } : {}) });
+    if (options.body === "sun" && options.cutaway !== undefined && options.lang !== "en") params.set("lang", lang());
     if (options.moons) {
       params.set("moons", options.moons === true ? "1" : options.moons);
       if (options.moonOrbits === false) params.set("moon-orbits", "off");

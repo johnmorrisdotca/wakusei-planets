@@ -98,10 +98,11 @@ Use `interiorOf("earth")` to read the same layers the legend uses. [NOTICE.md](.
 
 ## Named stellar models
 
-On the Star page, pick an **Interior model**, then choose **¼ cutaway** or **½ cutaway**. The legend gives radii from the centre, mass, age, initial composition and a link to the saved profile. Each example represents one stage of the model's evolution. A star made with custom numbers keeps its whole view.
+On the Star page, pick **Sun** or an **Interior model**, then choose **¼ cutaway** or **½ cutaway**. Choose **Off** to see the whole star again. The named models show radius from the centre, depth below the surface and effective temperature at the photosphere. Each model represents one stage of a star's life. The legend links to the saved profile. Custom stars stay whole.
 
 | `star` value | Model |
 | --- | --- |
+| `Sun` | The Sun, with the same layers as `body="sun"` |
 | `mesa-red-dwarf` | A fully convective 0.20-solar-mass red dwarf at the start of the main sequence |
 | `mesa-massive-zams` | A 20-solar-mass main-sequence star with a convective core |
 | `mesa-giant-tip` | A red giant at helium ignition. Beside it, an inset uses its own scale to show the core and burning shell from 0 to about 22,100 km, the inner 0.018% of the full radius. |
@@ -155,7 +156,15 @@ The volumetric mean radius is 2439.7 km (NASA Mercury Fact Sheet). NASA Science'
 
 ## The Sun
 
+Use `star="Sun"` on the Star page or `body="sun"` for the Sun's own surface look. The cut is off by default. For example, use this view to follow energy from the core through the radiative and convection zones to the visible surface.
+
+```html
+<wakusei-body star="Sun" cutaway="quarter" look="realistic"></wakusei-body>
+```
+
 NASA gives the volumetric mean radius as 695,700 km and a core about 138,000 km thick. The base of convection is at 0.7127 of the radius in the corrected Model S. The cutaway places that fraction on the NASA radius, with the radiative zone between the core and the convection zone. [NASA Sun Fact Sheet][sun-sheet], [NASA Science Sun Facts][sun-facts], [Model S author data][sun-model].
+
+The atmosphere has its own enlarged scale. The photosphere is about 400 km thick and the chromosphere about 2,000 km. The strip leaves out the thin transition region. The fading end shows that the corona extends far beyond the strip. The temperature labels give approximate values at the centre, in the radiative zone and at the base of convection. [NASA Solar Physics](https://solarscience.msfc.nasa.gov/interior.shtml), [OpenStax Astronomy 2e, section 15.1](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun).
 
 | Layer | Depth from the surface | Made of |
 |---|---|---|

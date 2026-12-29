@@ -5,11 +5,11 @@ import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import type { EmbedChangeDetail, EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
 import type { ViewChangeDetail, ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
-import { embedCode, embedCredit, EMBED_KINDS, type EmbedKind, type EmbedOptions } from "../src/embed.ts";
-import { LINEUP_STARS } from "../src/lineup/data.ts";
+import { EMBED_KINDS, type EmbedKind, type EmbedOptions, embedCode, embedCredit } from "../src/embed.ts";
 import type { CutSize } from "../src/interior.ts";
+import { LINEUP_STARS } from "../src/lineup/data.ts";
 import { registerStarLook } from "../src/scene/look.ts";
-import { LUMINOSITY_CLASSES, starLook, STAR_SUN, type LuminosityClass, type StarNumbers } from "../src/star.ts";
+import { LUMINOSITY_CLASSES, type LuminosityClass, STAR_SUN, type StarNumbers, starLook } from "../src/star.ts";
 import { STELLAR_EXAMPLES, stellarExample } from "../src/stellar-interiors.ts";
 import "../src/element.ts";
 import { setThreeLoader, type WakuseiBody } from "../src/element.ts";
@@ -76,11 +76,12 @@ const asCut = (value: string | null): CutSize | undefined => value === "quarter"
 const KEYS = { temperatureK: "temperature-k", radiusSun: "radius-sun", luminosityClass: "luminosity-class", rotationDays: "rotation-days", oblateness: "oblateness", activity: "activity" } as const;
 
 const fromAddress = (): { preset: string | null; numbers: StarNumbers } => {
-  const id = address.get("star") ?? "sun";
-  const example = stellarExample(id);
-  if (example !== undefined) return { preset: example.id, numbers: example.numbers };
+  const requested = address.get("star");
+  const id = requested === "Sun" ? "sun" : requested ?? "sun";
   const preset = PRESETS.find((one) => one.id === id);
   if (preset !== undefined) return { preset: preset.id, numbers: preset.numbers };
+  const example = stellarExample(id);
+  if (example !== undefined) return { preset: example.id, numbers: example.numbers };
   const read = (key: string): number | undefined => (address.get(key) === null ? undefined : Number(address.get(key)));
   const numbers: StarNumbers = { name: "Custom", temperatureK: read(KEYS.temperatureK) ?? 5772, radiusSun: read(KEYS.radiusSun) ?? 1 };
   const cls = address.get(KEYS.luminosityClass);
