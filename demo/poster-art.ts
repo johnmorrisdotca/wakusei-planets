@@ -82,16 +82,18 @@ export function posterSvg(p: Poster, lang: Lang, interactive = false): string {
     const hit = interactive ? `<circle r="${Math.max(12, r)}" fill="transparent"/>` : "";
     const attrs = interactive ? `data-body="${id}" role="button" tabindex="0" aria-label="${hint}"` : "";
     const beside = list && moon;
-    const maxWidth = beside ? 1150 / columns - 50 : p.layout === "row" ? WIDTH / p.spots.length : 190;
+    const next = Math.min(...p.spots.filter((s) => s.id !== id && Math.abs(s.y - y) < 2 * font).map((s) => Math.abs(s.x - x)));
+    const maxWidth = beside ? 1150 / columns - 50 : Math.min(190, Math.max(24, next - 6));
     // Latin letters are about 0.6 of the font size wide, Japanese ones a full size.
     const long = [...label].reduce((sum, c) => sum + (c < "\u2000" ? 0.6 : 1), 0) * font;
-    const left = beside && x + r + 8 + Math.min(long, maxWidth) > WIDTH;
-    const tx = beside ? (left ? -r - 8 : r + 8) : Math.min(WIDTH - 100, Math.max(100, x)) - x;
+    const width = Math.min(long, maxWidth);
+    const size = long > maxWidth ? Number(((font * maxWidth) / long).toFixed(2)) : font;
+    const left = beside && x + r + 8 + width > WIDTH;
+    const tx = beside ? (left ? -r - 8 : r + 8) : Math.min(WIDTH - width / 2 - 4, Math.max(width / 2 + 4, x)) - x;
     const dy = y + r + 2 * font > HEIGHT - 38 ? -r - 8 : r + font + 4;
     const ty = Math.max(font - y, Math.min(840 - y, beside ? font / 3 : dy));
-    const fit = long > maxWidth ? `textLength="${maxWidth}" lengthAdjust="spacingAndGlyphs"` : "";
     const anchor = beside ? (left ? "end" : "start") : "middle";
-    const text = label ? `<text ${style} ${fit} x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${font}">${escaped(label)}</text>` : "";
+    const text = label ? `<text ${style} x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${size}">${escaped(label)}</text>` : "";
     art.push(`<g ${attrs} transform="translate(${x} ${y})"><title>${hint}</title>${drawing(id, r, lang)}${hit}${text}</g>`);
   }
   if (notes.length) art.push(`<text ${style} x="800" y="875" font-size="20" text-anchor="middle">${escaped(notes.join(" · "))}</text>`);

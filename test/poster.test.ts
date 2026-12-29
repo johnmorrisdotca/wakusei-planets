@@ -72,13 +72,13 @@ describe("moon posters", () => {
     assert.ok(svg.includes(lineSvg("haumea", { lang: "en", size: 320 })));
   });
 
-  it("never stretches a name that already fits", () => {
-    const svg = posterSvg(start("jupiter", "edge"), "en");
-    for (const name of ["Callisto", "Ganymede", "Europa", "Io"]) {
-      const text = svg.match(new RegExp(`<text[^>]*>${name}</text>`))?.[0];
-      assert.ok(text, name);
-      assert.ok(!text.includes("textLength"), name);
-    }
+  it("keeps names at their own shape, and makes only the crowded ones smaller", () => {
+    const few = posterSvg(start("jupiter", "edge"), "en");
+    for (const name of ["Callisto", "Ganymede", "Europa", "Io"]) assert.match(few, new RegExp(`font-size="24">${name}</text>`));
+    const many = posterSvg(start("saturn", "grid"), "en");
+    assert.ok(!many.includes("textLength"));
+    const sizes = [...many.matchAll(/font-size="([\d.]+)">S\//g)].map((m) => Number(m[1]));
+    assert.ok(sizes.length > 100 && Math.min(...sizes) > 6 && Math.max(...sizes) < 12);
   });
 
   it("moves the distance label to the left at the right edge", () => {
