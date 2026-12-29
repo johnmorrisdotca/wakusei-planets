@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Open the Sun on the Star page or the main demo to see layer depths and temperatures, with a magnified view of the atmosphere. The other stellar cutaways now show depths and the photosphere’s effective temperature. / 星のページやメインのデモで太陽の断面を開くと、各層の深さと温度、太陽の大気の拡大図を見られます。ほかの恒星の断面には、各層の深さと光球の有効温度も表示します (MODULES-1559)。
+
 ## [1.5.3] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

@@ -17,7 +17,8 @@ test("each named stellar model opens a sourced cut in the star demo", async ({ p
   const star = page.locator("#star");
   const controls = page.locator("#stellar-cutaway-row");
   const legend = star.locator("#cutaway");
-  await expect(controls).toBeHidden();
+  await expect(controls).toBeVisible();
+  await expect(star.locator("#cutaway-panel")).toBeHidden();
   for (const [id, layerCount, layer] of models) {
     await page.locator(`#interior-models [data-preset="${id}"]`).click();
     await controls.locator('[data-cut="quarter"]').click();
@@ -25,6 +26,8 @@ test("each named stellar model opens a sourced cut in the star demo", async ({ p
     await expect(star).toHaveAttribute("data-shells", String(layerCount), { timeout: 60_000 });
     await expect(legend.locator("li[data-layer]")).toHaveCount(layerCount);
     await expect(legend).toContainText(layer);
+    await expect(legend).toContainText("Photosphere (depth 0 km), effective temperature");
+    await expect(legend.locator("li[data-layer]").first()).toContainText("depth 0 km");
     await expect(legend.getByRole("link", { name: "Source model" })).toHaveAttribute("href", /MESAHub\/mesa\/blob\/24\.08\.1/);
     await expect(star.locator("#cutaway-heading")).toHaveText("Radius from the centre");
     const body = (await star.boundingBox())!;
@@ -54,6 +57,70 @@ test("each named stellar model opens a sourced cut in the star demo", async ({ p
   await expect(controls).toBeHidden();
   await expect(star.locator("#cutaway-panel")).toBeHidden();
   expect(errors).toEqual([]);
+});
+
+test("the Sun opens from the star page and a custom star loses the cut", async ({ page }) => {
+  await page.goto("/wakusei-planets/star.html?look=line&lang=ja");
+  const star = page.locator("#star");
+  const cuts = page.locator("#stellar-cutaway");
+  await expect(cuts.locator('[data-cut="off"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(star.locator("#cutaway-panel")).toBeHidden();
+  await cuts.locator('[data-cut="quarter"]').click();
+  await expect(star.locator("#stage svg [data-layer]")).toHaveCount(3);
+  await expect(star.locator("#cutaway [data-temperature]")).toHaveCount(3);
+  await expect(star.locator("#cutaway")).toContainText("中心は約1500万 K");
+  await expect(star.locator("[data-atmosphere-layer] b")).toHaveText(["光球", "彩層", "コロナ"]);
+  await expect(star.locator("[data-atmosphere-layer=photosphere]")).toContainText("4,400–6,600 K");
+  await expect(star.locator("[data-atmosphere-layer=corona]")).toContainText(">2,400 km");
+  const ratio = await star.locator("[data-atmosphere]").evaluate((strip) => {
+    const width = (id: string) => strip.querySelector(`[data-band="${id}"]`)!.getBoundingClientRect().width;
+    return width("chromosphere") / width("photosphere");
+  });
+  expect(ratio).toBeCloseTo(5, 2);
+  await expect(page).toHaveURL(/cutaway=quarter/);
+  await expect(page.locator("#embed-panel a[href^='embed.html']")).toHaveAttribute("href", /[?&]cutaway=quarter/);
+  await cuts.locator('[data-cut="off"]').click();
+  await expect(star.locator("#cutaway-panel")).toBeHidden();
+  await cuts.locator('[data-cut="half"]').click();
+  await page.locator("#n-radius").fill("2");
+  await page.locator("#n-radius").blur();
+  await expect(cuts).toBeHidden();
+  await expect(star.locator("#cutaway-panel")).toBeHidden();
+});
+
+test("the Sun body keeps the legend below its section and restores the whole view", async ({ page }) => {
+  await page.goto("/wakusei-planets/?body=sun&look=line");
+  const sun = page.locator("#main");
+  const cuts = page.locator("#cutaway-options");
+  await expect(sun.locator("#cutaway-panel")).toBeHidden();
+  await cuts.locator('[data-cutaway="quarter"]').click();
+  await expect(sun.locator("#stage svg [data-layer]")).toHaveCount(3);
+  await expect(sun.locator("#cutaway")).toContainText("Chromosphere");
+  await expect(sun.locator("#cutaway")).toContainText("Centre about 15 million K");
+  await expect.poll(async () => {
+    const picture = await sun.locator("#stage").boundingBox();
+    const legend = await sun.locator("#cutaway-panel").boundingBox();
+    const body = await sun.boundingBox();
+    return picture !== null && legend !== null && body !== null && picture.y + picture.height <= legend.y + 1 && legend.y + legend.height <= body.y + body.height + 1;
+  }).toBe(true);
+  await cuts.locator('[data-cutaway="off"]').click();
+  await expect(sun.locator("#cutaway-panel")).toBeHidden();
+  await expect(sun.locator("#stage svg [data-layer]")).toHaveCount(0);
+});
+
+test("a solar preset passed as numbers opens a cut only while the model matches", async ({ page }) => {
+  await page.goto("/wakusei-planets/embed.html?star=Sun&look=line&cutaway=quarter");
+  const star = page.locator("wakusei-body");
+  await expect(star.locator("#stage svg [data-layer]")).toHaveCount(3);
+  await star.evaluate((element) => element.setAttribute("star", JSON.stringify({ name: "Custom", temperatureK: 5772, radiusSun: 1, luminosityClass: "V", rotationDays: 25.38 })));
+  await expect(star.locator("#cutaway [data-empty]")).toBeVisible();
+  await star.evaluate((element) => {
+    element.setAttribute("star", JSON.stringify({ name: "Sun", temperatureK: 5772, radiusSun: 1, luminosityClass: "V", rotationDays: 25.38 }));
+  });
+  await expect(star.locator("#cutaway")).toContainText("Photosphere");
+  await star.evaluate((element) => element.setAttribute("temperature-k", "6000"));
+  await expect(star.locator("#stage svg [data-layer]")).toHaveCount(0);
+  await expect(star.locator("#cutaway [data-empty]")).toBeVisible();
 });
 
 test("a named stellar model keeps its cutaway in a line embed with a Japanese legend", async ({ page }, testInfo) => {

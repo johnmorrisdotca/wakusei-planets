@@ -4,6 +4,41 @@ import * as THREE from "three";
 import { lineSvg } from "../src/line.ts";
 import { createCutaway } from "../src/scene/cutaway.ts";
 import { cutOpening, inCutOpening, interiorDepthHeading, interiorLegend, interiorOf } from "../src/interior.ts";
+import { stellarExample, STELLAR_EXAMPLES } from "../src/stellar-interiors.ts";
+import { stellarReadings } from "../src/stellar-readings.ts";
+
+test("the Sun preset uses the same radii as the Sun body and reports local temperatures", () => {
+  const sun = stellarExample("Sun")!;
+  assert.equal(stellarExample("sun"), sun);
+  assert.equal(sun.interior, interiorOf("sun"));
+  assert.deepEqual(stellarReadings(sun, "en").map((row) => row.temperature), [
+    "Base about 2 million K", "About 2–7 million K", "Centre about 15 million K",
+  ]);
+  assert.equal(stellarReadings(sun, "ja")[2]!.temperature, "中心は約1500万 K");
+  assert.equal(stellarExample("Custom"), undefined);
+});
+
+test("stellar readings pair the outermost layer with the last temperature range and the shallowest depth", () => {
+  const massive = stellarExample("mesa-massive-zams")!;
+  const sample = { ...massive, layerTemperaturesK: [[1000000, 2000000], [30000, 1000000]] as const };
+  const [outer, inner] = stellarReadings(sample, "en");
+  assert.equal(outer!.temperature, "30,000–1,000,000 K");
+  assert.equal(inner!.temperature, "1,000,000–2,000,000 K");
+  assert.match(outer!.below!, /^\(depth 0 km to about /);
+  assert.match(stellarReadings(sample, "ja")[0]!.below!, /深さ 0 km/);
+  assert.match(stellarReadings(sample, "fr")[0]!.below!, /profondeur 0 km/);
+  for (const model of STELLAR_EXAMPLES) {
+    const readings = stellarReadings(model, "en");
+    assert.equal(readings.length, model.interior.layers.length);
+    if (model.layerTemperaturesK === undefined) {
+      assert.ok(readings.every((row) => row.temperature === undefined));
+      continue;
+    }
+    assert.equal(model.layerTemperaturesK.length, readings.length);
+    for (const [low, high] of model.layerTemperaturesK) assert.ok(low > 0 && high >= low);
+    assert.ok(readings.every((row) => row.temperature?.endsWith(" K")));
+  }
+});
 
 test("the Earth and Mars use the figures read from NASA, and a body with none is left out", () => {
   const earth = interiorOf("earth");

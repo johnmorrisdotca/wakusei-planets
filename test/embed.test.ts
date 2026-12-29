@@ -119,6 +119,23 @@ test("the iframe points at the demo's embed page with the same names the page re
   assert.match(code, /width="400"/);
 });
 
+test("both ways of drawing the Sun keep a requested cut and its language in the embed", () => {
+  const sun = stellarExample("Sun")!.numbers;
+  const options: EmbedOptions = { body: "sun", look: "line", lang: "ja" };
+  for (const choice of [options, { ...options, star: sun }]) {
+    assert.doesNotMatch(embedCode(choice), /cutaway|lang="ja"/);
+    const cut = { ...choice, cutaway: "quarter" } as const;
+    const html = embedCode(cut);
+    assert.match(html, /cutaway="quarter" lang="ja"/);
+    const iframe = embedCode(cut, "iframe");
+    const params = new URL(/src="([^"]+)"/.exec(iframe)![1]!.replace(/&amp;/g, "&")).searchParams;
+    assert.equal(params.get("cutaway"), "quarter");
+    assert.equal(params.get("lang"), "ja");
+    assert.match(iframe, /width="320"\s+height="760"/);
+  }
+  assert.doesNotMatch(embedCode({ ...options, star: { ...sun, radiusSun: 2 }, cutaway: "quarter" }), /cutaway|lang="ja"/);
+});
+
 test("stellar cutaway snippets carry the model, cut size and legend language", () => {
   const example = stellarExample("mesa-giant-tip")!;
   const options: EmbedOptions = { body: "sun", star: { ...example.numbers, name: example.id }, look: "line", cutaway: "half", lang: "ja" };

@@ -726,6 +726,7 @@ if (main && controls && pickerBox) {
     const options = embedOptions();
     panel.setAttribute("lang", lang());
     const params = new URLSearchParams({ body: options.body, look: options.look ?? "realistic", ...(options.cutaway === undefined ? {} : { cutaway: options.cutaway }), ...(options.time !== undefined ? { time: options.time } : {}), ...(options.turn !== undefined ? { turn: String(options.turn) } : {}) });
+    if (options.body === "sun" && options.cutaway !== undefined && options.lang !== "en") params.set("lang", lang());
     if (options.moons) {
       params.set("moons", options.moons === true ? "1" : options.moons);
       if (options.moonOrbits === false) params.set("moon-orbits", "off");

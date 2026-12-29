@@ -27,7 +27,7 @@ In the realistic and painted looks the Earth uses NASA's Blue Marble, and its li
 
 ## Cutaways
 
-Show an interior in 2D with `look="line" cutaway="quarter"`, or cut away half or a quarter of the 3D globe with `cutaway="half"` or `cutaway="quarter"`. Add `cutaway-flow` to animate the liquid outer core of the Earth or Moon, or Jupiter's metallic hydrogen. Ten Solar System bodies have interiors based on published sources, and the star page offers four named stellar models. [A cutaway of the interior](cutaway.md)
+Show an interior in 2D with `look="line" cutaway="quarter"`, or cut away half or a quarter of the 3D globe with `cutaway="half"` or `cutaway="quarter"`. Add `cutaway-flow` to animate the liquid outer core of the Earth or Moon, or Jupiter's metallic hydrogen. Ten Solar System bodies have interiors based on published sources. The Star page offers the Sun and named stellar models. [A cutaway of the interior](cutaway.md)
 
 ![Earth in a 3D quarter cutaway](https://johnmorrisdotca.github.io/wakusei-planets/docs/images/cutaway/earth-quarter.webp)
 

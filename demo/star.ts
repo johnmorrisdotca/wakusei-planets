@@ -77,10 +77,10 @@ const KEYS = { temperatureK: "temperature-k", radiusSun: "radius-sun", luminosit
 
 const fromAddress = (): { preset: string | null; numbers: StarNumbers } => {
   const id = address.get("star") ?? "sun";
-  const example = stellarExample(id);
-  if (example !== undefined) return { preset: example.id, numbers: example.numbers };
   const preset = PRESETS.find((one) => one.id === id);
   if (preset !== undefined) return { preset: preset.id, numbers: preset.numbers };
+  const example = stellarExample(id);
+  if (example !== undefined) return { preset: example.id, numbers: example.numbers };
   const read = (key: string): number | undefined => (address.get(key) === null ? undefined : Number(address.get(key)));
   const numbers: StarNumbers = { name: "Custom", temperatureK: read(KEYS.temperatureK) ?? 5772, radiusSun: read(KEYS.radiusSun) ?? 1 };
   const cls = address.get(KEYS.luminosityClass);
@@ -238,7 +238,7 @@ panel.preview = ({ kind }) => {
   if (kind === "iframe") return undefined;
   const options = embedOptions();
   const element = document.createElement("wakusei-body") as WakuseiBody;
-  const example = stellarExample(options.star?.name);
+  const example = options.cutaway === undefined ? undefined : stellarExample(options.star?.name);
   element.setAttribute("star", example?.id ?? JSON.stringify(options.star));
   if (options.cutaway !== undefined) element.setAttribute("cutaway", options.cutaway);
   for (const [name, value] of Object.entries({ look: options.look ?? "realistic", size: String(panel.size), lang: lang(), live: "off" })) element.setAttribute(name, value);

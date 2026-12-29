@@ -236,7 +236,7 @@ Every star has `parts`, and the element's `starLook` property and label say the 
 - **derived**: calculated from those numbers by a stated rule (colour from temperature, limb darkening, the hot poles of a flattened star);
 - **illustrative**: invented to look right (the pattern of cells, the positions of spots, prominences and flares, the glow). Their number and coarseness follow the numbers, but they are not observations.
 
-The Star page also shows the interiors of four named evolutionary models. [Stellar cutaways](cutaway.md#named-stellar-models)
+The Star page also shows the interiors of the Sun and named evolutionary models. [Stellar cutaways](cutaway.md#named-stellar-models)
 
 ## Quality and speed
 
