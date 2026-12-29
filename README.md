@@ -28,7 +28,7 @@ Wakusei Planets は、スマートフォン、タブレット、パソコンの�
 
 <p align="center"><img alt="The demo on a desktop: Saturn in the painted look, turning in the large view, with links to the portrait builder, colouring sheets, space view, star page and size line-up above, and the body and moon choices below" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/main/docs/images/home-desk.webp" width="620"> <img alt="The same page on a phone, with the links in rows and painted Saturn below" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/main/docs/images/home-phone.webp" width="200"></p>
 
-<p align="center"><img alt="Every body at the same scale, including the Earth. Each small body has a magnified inset joined to it by a line, and only the edge of the Sun fits" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.6.0/docs/images/lineup-desk.png" width="640"></p>
+<p align="center"><img alt="Every body at the same scale, including the Earth. Each small body has a magnified inset joined to it by a line, and only the edge of the Sun fits" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.7.0/docs/images/lineup-desk.png" width="640"></p>
 
 
 
@@ -59,7 +59,7 @@ Wakusei Planets は、スマートフォン、タブレット、パソコンの�
 
 **作る**　**[集合写真ビルダー](https://johnmorrisdotca.github.io/wakusei-planets/portrait.html)** · **[コード作成ツール](https://johnmorrisdotca.github.io/wakusei-planets/builder.html)**
 
-<p align="center"><img alt="The Sun and the planets in an arc, painted, with their names, in the portrait builder" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.6.0/docs/images/portrait-family.png" width="640"></p>
+<p align="center"><img alt="The Sun and the planets in an arc, painted, with their names, in the portrait builder" src="https://raw.githubusercontent.com/johnmorrisdotca/wakusei-planets/v1.7.0/docs/images/portrait-family.png" width="640"></p>
 
 **Language:** **[日本語](https://johnmorrisdotca.github.io/wakusei-planets/?lang=ja)** · **[English](https://johnmorrisdotca.github.io/wakusei-planets/?lang=en)**
 
