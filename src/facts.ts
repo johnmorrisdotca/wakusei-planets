@@ -351,7 +351,7 @@ export const BODIES: Readonly<Record<BodyId, Tagged<BodyFacts> & { revision: num
   jupiter: f("jupiter", "planet", "Jupiter", "木星", "Jupiter", 71492, 0.06487, 3.13, 268.056595, 64.495303, 284.95, 870.536, 9.925, "#d9b48a", {
     showLon: -48,
     rings: JUPITER_RINGS,
-    features: [...bandsAt([62, 48, 35, 22, 8, -8, -22, -34, -48, -62]), { kind: "oval", lon: 20, lat: -22, rx: 12, ry: 6 }, { kind: "oval", lon: -70, lat: -33, rx: 3, ry: 2 }],
+    features: [...bandsAt([62, 48, 35, 22, 8, -8, -22, -34, -48, -62]), { kind: "oval", lon: -48, lat: -22, rx: 12, ry: 6 }, { kind: "oval", lon: -70, lat: -33, rx: 3, ry: 2 }],
   }),
   saturn: f("saturn", "planet", "Saturn", "土星", "Saturne", 60268, 0.09796, 26.73, 40.589, 83.537, 38.9, 810.7939024, 10.656, "#e4d09c", {
     rings: SATURN_RINGS,
