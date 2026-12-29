@@ -72,6 +72,15 @@ describe("moon posters", () => {
     assert.ok(svg.includes(lineSvg("haumea", { lang: "en", size: 320 })));
   });
 
+  it("never stretches a name that already fits", () => {
+    const svg = posterSvg(start("jupiter", "edge"), "en");
+    for (const name of ["Callisto", "Ganymede", "Europa", "Io"]) {
+      const text = svg.match(new RegExp(`<text[^>]*>${name}</text>`))?.[0];
+      assert.ok(text, name);
+      assert.ok(!text.includes("textLength"), name);
+    }
+  });
+
   it("moves the distance label to the left at the right edge", () => {
     const p = start("earth", "distance");
     const moon = p.spots[1];
