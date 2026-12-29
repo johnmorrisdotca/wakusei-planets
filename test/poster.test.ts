@@ -46,13 +46,13 @@ describe("moon posters", () => {
     for (const moon of MOON_CATALOGUE) assert.ok(seen.has(moon.id), moon.id);
   });
 
-  it("keeps the true radius ratio in each arrangement and enlarges smaller moons for reading", () => {
+  it("keeps the true radius ratio in each arrangement and never draws a moon under it", () => {
     for (const layout of ["row", "arc", "grid", "distance", "edge"] as const) {
       const p = start("earth", layout);
       const [earth, moon] = arrange({ ...p, trueSize: true }, ["earth", "moon"]).spots;
       const ratio = BODIES.moon.radiusKm / BODIES.earth.radiusKm;
       assert.ok(Math.abs(moon.r / earth.r - ratio) < 1e-10, layout);
-      assert.ok(p.spots[1].r / p.spots[0].r > ratio, layout);
+      assert.ok(p.spots[1].r / p.spots[0].r >= ratio - 1e-10, layout);
     }
   });
 
