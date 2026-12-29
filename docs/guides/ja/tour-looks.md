@@ -20,7 +20,7 @@ description: 見た目、断面、数字から描く恒星、大きさくらべ�
 
 ## 断面
 
-`look="line" cutaway="quarter"` で内部を 2D で見せるか、`cutaway="half"` や `cutaway="quarter"` で 3D の球を半分または4分の1開きます。`cutaway-flow` を付けると、地球や月の液体の外核や、木星の金属水素が動きます。太陽系の10の天体には出典つきの内部構造があり、恒星のページでは名前つきの恒星モデル4つを選べます。[内部の断面](cutaway.md)
+`look="line" cutaway="quarter"` で内部を 2D で見せるか、`cutaway="half"` や `cutaway="quarter"` で 3D の球を半分または4分の1開きます。`cutaway-flow` を付けると、地球や月の液体の外核や、木星の金属水素が動きます。太陽系の10の天体には出典つきの内部構造があり、恒星のページでは太陽や恒星のモデルを選べます。[内部の断面](cutaway.md)
 
 ![Earth in a 3D quarter cutaway](https://johnmorrisdotca.github.io/wakusei-planets/docs/images/cutaway/earth-quarter.webp)
 

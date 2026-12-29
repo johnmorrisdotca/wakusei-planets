@@ -1,15 +1,15 @@
 // The text to put a body in a page, for each way a page is made: a script tag from a CDN, an ES module, React, Vue, Angular, Svelte, or an iframe of `embed.html`. The demo's "Put it in your page"
 // section shows these as the reader changes a choice, and the tests build or parse every one. Pure: no DOM.
 import { embedSnippet } from "@johnmorrisdotca/kazoku-ui/embed-panel";
-import { BODIES, DWARF_IDS, MINOR_IDS, type BodyId, type Look } from "./facts.ts";
-import { picturesCredit } from "./picture-credits.ts";
-import { decodeScene } from "./portrait/model.ts";
+import { BODIES, type BodyId, DWARF_IDS, type Look, MINOR_IDS } from "./facts.ts";
 import type { LineupSet } from "./lineup/data.ts";
 import type { LineupLayout } from "./lineup/layout.ts";
+import { type MoonFilter, moonFilterAttributes } from "./moon-filters.ts";
+import { picturesCredit } from "./picture-credits.ts";
+import { decodeScene } from "./portrait/model.ts";
 import type { StarNumbers } from "./star.ts";
-import { isStellarModelId } from "./stellar-model-ids.ts";
+import { isSolarPreset, isStellarModelId } from "./stellar-model-ids.ts";
 import { VERSION } from "./version.ts";
-import { moonFilterAttributes, type MoonFilter } from "./moon-filters.ts";
 
 /**
  * The ways `embedCode` writes a body into a page.
@@ -174,7 +174,8 @@ export function embedCode(options: EmbedOptions, kind: EmbedKind = "html", setti
   const site = settings.site ?? SITE;
   const size = options.size ?? 320;
   const body = options.body;
-  const stellarCut = options.cutaway !== undefined && isStellarModelId(options.star?.name?.trim());
+  const solarCut = options.cutaway !== undefined && (options.star === undefined ? body === "sun" : isSolarPreset(options.star));
+  const stellarCut = solarCut || (options.cutaway !== undefined && isStellarModelId(options.star?.name?.trim()));
   const query = new URLSearchParams(options.star !== undefined ? { ...(options.star.name !== undefined ? { star: options.star.name } : { star: "" }), look: options.look ?? "realistic", ...Object.fromEntries(starAttributes(options.star)) } : { body, look: options.look ?? "realistic" });
   if (options.time !== undefined && options.star === undefined) query.set("time", options.time);
   if (options.cutaway !== undefined && (options.star === undefined || stellarCut)) query.set("cutaway", options.cutaway);
@@ -190,7 +191,7 @@ export function embedCode(options: EmbedOptions, kind: EmbedKind = "html", setti
       entries: needsShading(options) && options.star === undefined ? [entryOf(body)] : [],
       attrs: attributesOf(options, stellarCut),
       name: "planet",
-      iframe: { src: `${site}embed.html?${query.toString()}`, title: options.star !== undefined ? (options.star.name ?? "Star") : BODIES[body].name.en, width: size, height: stellarCut ? size + 320 : size },
+      iframe: { src: `${site}embed.html?${query.toString()}`, title: options.star !== undefined ? (options.star.name ?? "Star") : BODIES[body].name.en, width: size, height: solarCut ? size + 440 : stellarCut ? size + 320 : size },
     },
     cdn,
   );

@@ -19,8 +19,8 @@ import "../src/bodies/all.ts";
 import "@johnmorrisdotca/chikyu-earth/element";
 import "../src/bodies/earth.ts";
 import { setThreeLoader, type WakuseiBody } from "../src/element.ts";
-import { frameCredit } from "./frame-credit.ts";
 import { MOON_FILTER_ATTRIBUTES } from "../src/moon-filters.ts";
+import { frameCredit } from "./frame-credit.ts";
 
 setThreeLoader(() => import("./three-subset.ts"));
 const query = new URLSearchParams(location.search);
@@ -79,6 +79,9 @@ function lineup(): void {
 
 if (query.has("lineup")) lineup();
 else if (query.has("scene")) portrait();
+else if (query.has("poster")) {
+  void import("./poster-frame.ts").then(({ showPoster }) => showPoster(frame, query, japanese ? "ja" : "en"));
+}
 else body();
 
 // the element carries the drag, pinch, wheel and keys; the bar adds the + and - buttons and keeps the view in the address, and takes the hands over while it is there. A frame under 240 pixels has no room for the bar: the hands alone.

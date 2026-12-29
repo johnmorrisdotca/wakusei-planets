@@ -5,45 +5,49 @@ import type { SharedRenderer, View } from "@johnmorrisdotca/kazoku-ui/renderer";
 import { carryControls, type ElementControls } from "@johnmorrisdotca/kazoku-ui/view-controls";
 import "./tables/ceres.ts";
 import "./tables/dwarfs.ts";
-import { loadMinorTables, loadMoonTheory } from "./tables/lazy.ts";
-import { orbitPath, type Apparent } from "./ephemeris.ts";
-import { BODIES, MINOR_IDS, type BodyFacts, type BodyId, type Look, type MoonId } from "./facts.ts";
-import { extentOf, ROOM } from "./scene/extent.ts";
-import { createGate, frameCap, type Gate } from "./gate.ts";
-import { lineSvg, type LineOptions } from "./line.ts";
-import { inCutOpening, interiorDepthHeading, interiorOf, type CutSize } from "./interior.ts";
-import { rowsForInterior } from "./interior-profile.ts";
-import { interiorSectionSvg } from "./interior-line.ts";
-import { stellarExample } from "./stellar-interiors.ts";
-import { starLook, type StarLook, type StarNumbers } from "./star.ts";
-import { starLineSvg } from "./star-line.ts";
-import { detailOf, lookOf, starLookOf } from "./scene/look.ts";
-import { createLive, defaultTurn, REDUCED_TURN, type LiveFrame, type LiveRequest } from "./live.ts";
-import { mapSourceFor, texturePaths, tilesBase } from "./scene/textures.ts";
 import type { Credit, DataSource } from "./data-door.ts";
 import { createDoorHost, type DoorHost } from "./door/host.ts";
 import { ownCredit } from "./door/own.ts";
-export { TEXTURE_BASE, TEXTURE_FAR_BASE, TILES_BASE } from "./scene/textures.ts";
-import { mapWidthOf, ringWidthOf, zoomLimit } from "./scene/reach.ts";
-import { viewPose } from "./scene/tumble.ts";
-import type { DetailStats } from "./scene/detail.ts";
-import type { TileLevel } from "./scene/tiles.ts";
-import { createBodyItem, type BodyScene, type MoonDraw, type SceneState, type ThreeParts } from "./scene/body.ts";
-import { estimatedRock, estimatedRockLine } from "./scene/estimated-rock.ts";
-import { NAME_LABEL_ATTRIBUTES, nameLabelKey, nameLabelText, readNameLabel, type NameLabelOptions } from "./scene/name-label.ts";
-import { bodyHandsOn, passLineView } from "./body-hands.ts";
-import { delegates, onRegister } from "./scene/store.ts";
-import { setThreeLoader, takeRenderer, type ContextState } from "./scene/shared.ts";
-import { cross, RAD, turn as turnVec, type Vec3 } from "./vec.ts";
-import { findPlace, PLACE_BODIES, type Place, type PlaceBody } from "./places.ts";
-import { marksToShow, readPlaceLayers, readSurfaceNames, surfacePoint, turnToPlace, type PlaceLayer } from "./place-marks.ts";
-import { createPlaceLayer, onPlacesLoader, placesLoader, type PlaceLayerView } from "./scene/place-layer.ts";
-import { MOON_FILTER_ATTRIBUTES, normalizeMoonFilter, readMoonFilter, type MoonFilter } from "./moon-filters.ts";
-import type { MoonsChoice } from "./space/moon-settings.ts";
+import { type Apparent, orbitPath } from "./ephemeris.ts";
+import { BODIES, type BodyFacts, type BodyId, type Look, MINOR_IDS, type MoonId } from "./facts.ts";
+import { createGate, frameCap, type Gate } from "./gate.ts";
+import { type CutSize, inCutOpening, interiorDepthHeading, interiorOf } from "./interior.ts";
+import { interiorSectionSvg } from "./interior-line.ts";
+import { rowsForInterior } from "./interior-profile.ts";
+import { type LineOptions, lineSvg } from "./line.ts";
+import { createLive, defaultTurn, type LiveFrame, type LiveRequest, REDUCED_TURN } from "./live.ts";
+import { extentOf, ROOM } from "./scene/extent.ts";
+import { detailOf, lookOf, starLookOf } from "./scene/look.ts";
+import { mapSourceFor, texturePaths, tilesBase } from "./scene/textures.ts";
+import { type StarLook, type StarNumbers, starLook } from "./star.ts";
+import { starLineSvg } from "./star-line.ts";
+import { stellarExample } from "./stellar-interiors.ts";
+import { isSolarPreset } from "./stellar-model-ids.ts";
+import { solarAtmosphere, stellarReadings } from "./stellar-readings.ts";
+import { loadMinorTables, loadMoonTheory } from "./tables/lazy.ts";
 
-export { setThreeLoader };
+export { TEXTURE_BASE, TEXTURE_FAR_BASE, TILES_BASE } from "./scene/textures.ts";
+
+import { bodyHandsOn, passLineView } from "./body-hands.ts";
+import { MOON_FILTER_ATTRIBUTES, type MoonFilter, normalizeMoonFilter, readMoonFilter } from "./moon-filters.ts";
+import { marksToShow, type PlaceLayer, readPlaceLayers, readSurfaceNames, surfacePoint, turnToPlace } from "./place-marks.ts";
+import { findPlace, PLACE_BODIES, type Place, type PlaceBody } from "./places.ts";
+import { type BodyScene, createBodyItem, type MoonDraw, type SceneState, type ThreeParts } from "./scene/body.ts";
+import type { DetailStats } from "./scene/detail.ts";
+import { estimatedRock, estimatedRockLine } from "./scene/estimated-rock.ts";
+import { NAME_LABEL_ATTRIBUTES, type NameLabelOptions, nameLabelKey, nameLabelText, readNameLabel } from "./scene/name-label.ts";
+import { createPlaceLayer, onPlacesLoader, type PlaceLayerView, placesLoader } from "./scene/place-layer.ts";
+import { mapWidthOf, ringWidthOf, zoomLimit } from "./scene/reach.ts";
+import { type ContextState, setThreeLoader, takeRenderer } from "./scene/shared.ts";
+import { delegates, onRegister } from "./scene/store.ts";
+import type { TileLevel } from "./scene/tiles.ts";
+import { viewPose } from "./scene/tumble.ts";
+import type { MoonsChoice } from "./space/moon-settings.ts";
+import { cross, RAD, turn as turnVec, type Vec3 } from "./vec.ts";
+
+export type { MoonDirection, MoonDiscoveryRange, MoonFilter, MoonSizeClass, MoonStatus } from "./moon-filters.ts";
 export { placeLine, setPlacesLoader } from "./scene/place-layer.ts";
-export type { MoonDiscoveryRange, MoonDirection, MoonFilter, MoonSizeClass, MoonStatus } from "./moon-filters.ts";
+export { setThreeLoader };
 
 /**
  * The moon clicked in a planet view, from the `wakusei-moon-select` event.
@@ -135,6 +139,10 @@ const TEMPLATE = `<style>
 #cutaway li { display: grid; grid-template-columns: 12px 1fr; gap: 2px 8px; align-items: baseline; }
 #cutaway li[data-empty], #cutaway li[data-note] { display: block; }
 #cutaway li[data-note] { margin-top: 4px; }
+#cutaway [data-temperature] { font-weight: 600; }
+#cutaway [data-atmosphere] { display: flex; height: 10px; margin: 5px 0; }
+#cutaway [data-atmosphere] span { flex: 1; }
+#cutaway [data-atmosphere-layer] [data-swatch] { display: inline-block; }
 :host([data-stellar-cut]) [data-name] { font-weight: 600; }
 :host([data-stellar-cut]) [data-depth] { font-variant-numeric: tabular-nums; }
 #cutaway [data-swatch] { width: 12px; height: 12px; }
@@ -909,17 +917,23 @@ export class WakuseiBody extends HTMLElement {
   #star(): StarLook | undefined {
     if (!this.hasAttribute("star")) return undefined;
     const quality = this.getAttribute("quality") === "low" || (this.getAttribute("quality") !== "full" && weakDevice()) ? "low" : "full";
-    const key = JSON.stringify([quality, this.getAttribute("star"), ...STAR_ATTRS.map((name) => this.getAttribute(name)), starLookOf(this.getAttribute("star") ?? "")?.key]);
+    const value = (this.getAttribute("star") ?? "").trim();
+    const solar = value === "Sun" || value === "sun";
+    const json = value.startsWith("{");
+    const registered = starLookOf(value);
+    const key = JSON.stringify([quality, this.getAttribute("star"), ...STAR_ATTRS.map((name) => this.getAttribute(name)), registered?.key, (solar || json) && this.#cutawayOn()]);
     if (key === this.#starKey) return this.#starMade;
     this.#starKey = key;
     this.#starMade = undefined;
     this.removeAttribute("data-error");
     try {
-      const value = (this.getAttribute("star") ?? "").trim();
       const example = stellarExample(value);
       let base: Partial<StarNumbers> = {};
-      if (value.startsWith("{")) base = JSON.parse(value) as Partial<StarNumbers>;
-      else if (value !== "") base = example?.numbers ?? starLookOf(value)?.numbers ?? { name: value };
+      const explicitSolar = solar && this.hasAttribute("temperature-k") && this.hasAttribute("radius-sun");
+      if (json) base = JSON.parse(value) as Partial<StarNumbers>;
+      else if (solar && registered !== undefined && !(explicitSolar && this.#cutawayOn())) base = registered.numbers;
+      else if (explicitSolar) base = { name: value };
+      else if (value !== "") base = example?.numbers ?? registered?.numbers ?? { name: value };
       const pick = (name: (typeof STAR_ATTRS)[number]): string | null => this.getAttribute(name);
       const number = (name: (typeof STAR_ATTRS)[number]): number | undefined => (pick(name) === null ? undefined : Number(pick(name)));
       const numbers = {
@@ -938,7 +952,8 @@ export class WakuseiBody extends HTMLElement {
         ...(pick("estimated") !== null ? { estimated: pick("estimated")!.split(",").map((part) => part.trim()).filter((part) => part !== "") as StarNumbers["estimated"] } : {}),
       } as StarNumbers;
       const made = starLook(numbers, { quality });
-      this.#starMade = example === undefined ? made : { ...made, facts: { ...made.facts, name: example.name } };
+      const named = json && this.#cutawayOn() && isSolarPreset(numbers) ? stellarExample("Sun") : example;
+      this.#starMade = named === undefined || (solar && !this.#cutawayOn()) ? made : { ...made, facts: { ...made.facts, name: named.name } };
     } catch (error) {
       this.setAttribute("data-error", `star: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -1199,7 +1214,12 @@ export class WakuseiBody extends HTMLElement {
   }
 
   #stellarExample() {
-    const example = stellarExample(this.getAttribute("star")?.trim());
+    const value = this.getAttribute("star")?.trim();
+    if (value?.startsWith("{")) {
+      const numbers = this.#star()?.numbers;
+      return numbers !== undefined && isSolarPreset(numbers) ? stellarExample("Sun") : undefined;
+    }
+    const example = stellarExample(value);
     if (example === undefined) return undefined;
     const numbers = this.#star()?.numbers;
     const source = example.numbers;
@@ -1257,7 +1277,8 @@ export class WakuseiBody extends HTMLElement {
     const heading = this.shadowRoot?.querySelector("#cutaway-heading");
     const detail = this.shadowRoot?.querySelector("#stellar-detail");
     if (!(list instanceof HTMLOListElement) || !(panel instanceof HTMLElement) || !(heading instanceof HTMLElement) || !(detail instanceof HTMLElement)) return;
-    const example = this.#cutawayOn() ? this.#stellarExample() : undefined;
+    const solar = !this.hasAttribute("star") && this.body === "sun";
+    const example = this.#cutawayOn() ? (solar ? stellarExample("Sun") : this.#stellarExample()) : undefined;
     this.toggleAttribute("data-stellar-cut", example !== undefined);
     detail.hidden = example?.detail === undefined;
     detail.replaceChildren();
@@ -1284,8 +1305,10 @@ export class WakuseiBody extends HTMLElement {
       return;
     }
     heading.hidden = false;
-    heading.textContent = example === undefined ? interiorDepthHeading(lang) : (lang === "ja" ? "中心からの半径" : lang === "fr" ? "Rayon à partir du centre" : "Radius from the centre");
-    for (const row of rowsForInterior(interior, lang, example !== undefined)) {
+    const fromCentre = example !== undefined && interior.body !== "sun";
+    heading.textContent = fromCentre ? (lang === "ja" ? "中心からの半径" : lang === "fr" ? "Rayon à partir du centre" : "Radius from the centre") : interiorDepthHeading(lang);
+    const readings = example === undefined ? undefined : stellarReadings(example, lang);
+    for (const [index, row] of rowsForInterior(interior, lang, fromCentre).entries()) {
       const item = document.createElement("li");
       item.dataset.layer = row.id;
       const swatch = document.createElement("span");
@@ -1302,8 +1325,28 @@ export class WakuseiBody extends HTMLElement {
       made.dataset.made = "";
       made.textContent = row.madeOf;
       text.append(name, " ", depth, " ", made);
+      const reading = readings?.[index];
+      if (reading?.below !== undefined) text.append(" ", reading.below);
+      if (reading?.temperature !== undefined) {
+        const temperature = document.createElement("span");
+        temperature.dataset.temperature = "";
+        temperature.textContent = reading.temperature;
+        text.append(" ", temperature);
+      }
       item.append(swatch, text);
       list.append(item);
+    }
+    if (example !== undefined) {
+      const surface = document.createElement("li");
+      surface.dataset.note = "";
+      if (interior.body === "sun") {
+        solarAtmosphere(surface, lang);
+        list.append(surface);
+      } else {
+        const effective = example.numbers.temperatureK.toLocaleString(lang);
+        surface.textContent = lang === "ja" ? `光球（深さ 0 km）の有効温度は ${effective} K です。モデルは光球までです。` : lang === "fr" ? `Photosphère (profondeur 0 km), température effective de ${effective} K. Le modèle s’arrête à la photosphère.` : `Photosphere (depth 0 km), effective temperature ${effective} K. The model ends here.`;
+        list.prepend(surface);
+      }
     }
     if (example?.detail !== undefined) {
       const layers = interior.layers.slice(0, example.detail);

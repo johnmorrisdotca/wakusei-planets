@@ -10,6 +10,62 @@
     <main>
       <!--family:header--><!--frame:header-->
 
+      <section id="poster" class="fam-panel" aria-labelledby="poster-title" hidden>
+        <div class="fam-row poster-head">
+          <h1 id="poster-title" data-say="mp_title">Moon poster</h1>
+          <a class="fam-button" href="portrait.html" data-say="pt_title">Portrait builder</a>
+          <button type="button" class="fam-button" id="poster-undo" data-say="pt_undo">Undo</button>
+          <button type="button" class="fam-button" id="poster-full">Full screen</button>
+          <button type="button" class="fam-button" id="poster-save" data-say="pt_png">Save PNG</button>
+        </div>
+        <div class="poster-work">
+          <div class="poster-picture">
+            <div id="poster-art"></div>
+            <div class="fam-row">
+              <label><span data-say="pt_sel">Chosen body</span><select class="fam-field" id="poster-body"></select></label>
+              <label><span data-say="pt_size">Size</span><input type="range" class="fam-range" id="poster-size" min="-6" max="2.90309" step="0.01" /></label>
+              <span class="fam-fine" id="poster-note"></span>
+            </div>
+            <div class="fam-row">
+              <div class="group fam-seg" role="group" aria-label="Arrangement" data-say-label="pt_arrange">
+                <button type="button" data-arrange="arc" data-say="pt_arc">Arc</button>
+                <button type="button" data-arrange="row" data-say="pt_row">Row</button>
+                <button type="button" data-arrange="grid" data-say="pt_grid">Grid</button>
+                <button type="button" data-arrange="distance" data-say="mp_distance">By distance</button>
+              </div>
+              <label><span data-say="pt_scale">Sizes</span><select class="fam-field" id="poster-scale">
+                <option value="readable" data-say="pt_readable">Readable</option>
+                <option value="true" data-say="pt_true">True scale</option>
+              </select></label>
+              <label><span data-say="pt_bg">Background</span><select class="fam-field" id="poster-bg">
+                <option value="stars" data-say="pt_bg_stars">Stars</option>
+                <option value="black" data-say="pt_bg_black">Black</option>
+                <option value="gradient" data-say="pt_bg_gradient">Gradient</option>
+                <option value="transparent" data-say="pt_bg_transparent">Clear</option>
+              </select></label>
+              <label><input type="checkbox" id="poster-labels" /><span data-say="pt_labels">Names</span></label>
+            </div>
+          </div>
+          <div class="poster-picks">
+            <label><span data-say="mn_planets">Planet</span><select class="fam-field" id="poster-host"></select></label>
+            <label><span data-say="pt_start">Start from</span><select class="fam-field" id="poster-layout"></select></label>
+            <label><span data-say="mp_search">Find a moon</span><input type="search" class="fam-field" id="poster-search" /></label>
+            <div class="fam-row">
+              <button type="button" class="fam-button" id="poster-all" data-say="sp_all_moons">All moons</button>
+              <button type="button" class="fam-button" id="poster-none" data-say="sp_olines_none">None</button>
+              <span id="poster-count" class="fam-fine" role="status"></span>
+            </div>
+            <div id="poster-moons"></div>
+            <p class="fam-fine" id="poster-key"></p>
+          </div>
+        </div>
+        <div class="fam-row poster-share">
+          <label><span data-say="pt_code">Code for this picture</span><textarea id="poster-code" class="fam-field" rows="2" readonly></textarea></label>
+          <button type="button" class="fam-button" id="poster-copy" data-say="copy">Copy</button>
+          <span id="poster-status" class="fam-fine" role="status"></span>
+        </div>
+      </section>
+
       <section class="fam-felt space-stage portrait-stage" aria-labelledby="stage-h">
         <h1 id="stage-h" class="portrait-title"><span data-say="pt_title">Portrait builder</span></h1>
         <p class="fam-fine portrait-lede" data-say="pt_lede">Arrange solar system bodies and stars in one picture. Drag them, size them, turn them, then copy the code or save the picture.</p>
@@ -23,6 +79,7 @@
           <button type="button" class="fam-button" id="centre" data-say="pt_centre">Centre</button>
           <button type="button" class="fam-button" id="fit" data-say="pt_fit">Fit all</button>
           <button type="button" class="fam-button" id="portrait-play" aria-pressed="false">Play</button>
+          <a class="fam-button" href="portrait.html?poster=edge" data-say="mp_title">Moon poster</a>
           <time id="portrait-clock" class="fam-fine" aria-live="off"></time>
         </div>
         <div id="wrap" class="portrait-wrap" tabindex="0" role="group" aria-label="Portrait" data-testid="portrait-wrap">
@@ -174,6 +231,6 @@
       <!--frame:credits-->
       <!--family:footer-->
     </main>
-    <!--family:scripts portrait.js-->
+    <!--family:scripts portrait-page.js-->
   </body>
 </html>

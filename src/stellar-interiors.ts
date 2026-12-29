@@ -1,28 +1,30 @@
 import { STELLAR_INTERIOR_DATA as data } from "./data/stellar-interior.ts";
-import type { InteriorLayer } from "./interior.ts";
+import { type InteriorLayer, interiorOf } from "./interior.ts";
 import type { InteriorProfile } from "./interior-profile.ts";
-import type { StarNumbers } from "./star.ts";
+import { STAR_SUN, type StarNumbers } from "./star.ts";
 import { STELLAR_MODEL_IDS } from "./stellar-model-ids.ts";
 
 type Localized = { en: string; ja: string; fr: string };
 
-interface StellarExample {
+export interface StellarExample {
   id: string;
   name: Localized;
   numbers: StarNumbers;
   interior: InteriorProfile;
+  layerTemperaturesK?: readonly (readonly [number, number])[];
   /** The number of inner layers shown in a separate magnified detail. */
   detail?: number;
 }
 
 const MESA = "https://github.com/MESAHub/mesa/blob/24.08.1/";
 
-function example(id: string, name: Localized, model: { radiusKm: number; temperatureK: number }, luminosityClass: StarNumbers["luminosityClass"], path: string, layers: readonly InteriorLayer[], note: Localized, detail?: number): StellarExample {
+function example(id: string, name: Localized, model: { radiusKm: number; temperatureK: number; layerTemperaturesK?: StellarExample["layerTemperaturesK"] }, luminosityClass: StarNumbers["luminosityClass"], path: string, layers: readonly InteriorLayer[], note: Localized, detail?: number): StellarExample {
   return {
     id,
     name,
     numbers: { name: name.en, temperatureK: model.temperatureK, radiusSun: model.radiusKm / 695700, luminosityClass },
     interior: { radiusKm: model.radiusKm, radiusAbout: true, layers, source: { page: MESA + path, read: "2026-11-27" }, note },
+    ...(model.layerTemperaturesK === undefined ? {} : { layerTemperaturesK: model.layerTemperaturesK }),
     ...(detail === undefined ? {} : { detail }),
   };
 }
@@ -66,9 +68,39 @@ const whiteDwarf = example(STELLAR_MODEL_IDS.whiteDwarf, { en: "0.61 M☉ hot wh
   fr: "MESA f3de5e0, modèle 1406. Masse de 0,61132 M☉, âge de 433 millions d'années depuis le calcul du progéniteur, Z initial = 0,02. Cet instantané marque le début du test de refroidissement.",
 });
 
-export const STELLAR_EXAMPLES = [dwarf, massive, giant, whiteDwarf] as const;
+const sun: StellarExample = {
+  id: "Sun",
+  name: { en: "Sun", ja: "太陽", fr: "Soleil" },
+  numbers: STAR_SUN,
+  interior: interiorOf("sun")!,
+};
+
+type SolarMassProfile = {
+  radiusKm: number;
+  temperatureK: number;
+  coreKm: number;
+  envelopeBaseKm: number;
+  layerTemperaturesK: NonNullable<StellarExample["layerTemperaturesK"]>;
+};
+
+function solarMassExample(model: SolarMassProfile): StellarExample {
+  const layers = sun.interior.layers;
+  return example(STELLAR_MODEL_IDS.solarMass, { en: "1 M☉ Sun-like star", ja: "太陽に似た星（1 太陽質量）", fr: "Étoile de type solaire de 1 M☉" }, model, "V", "data/star_data/zams_models/zams_z2m2_y28.data", [
+    { ...layers[0]!, outerKm: model.coreKm },
+    { ...layers[1]!, outerKm: model.envelopeBaseKm },
+    { ...layers[2]!, outerKm: model.radiusKm },
+  ], {
+    en: "MESA, start of the main sequence. Initial helium Y = 0.28, heavy elements Z = 0.02. The core extends to where the luminosity reaches 95% of its surface value.",
+    ja: "MESA の主系列の始まりのモデルです。初期ヘリウム質量分率 Y = 0.28、初期重元素質量分率 Z = 0.02。中心から外へ向かって、光度が表面の値の95%に達する位置までを中心核としています。",
+    fr: "MESA, début de la séquence principale. Hélium initial Y = 0,28, éléments lourds Z = 0,02. Le noyau s'étend jusqu'à 95 % de la luminosité de surface.",
+  });
+}
+
+const { solarMass } = data as typeof data & { solarMass?: SolarMassProfile };
+export const STELLAR_EXAMPLES = [dwarf, ...(solarMass === undefined ? [] : [solarMassExample(solarMass)]), giant, massive, whiteDwarf] as const;
 
 /** A model is selected by an explicit name. Spectral class alone does not select an interior. */
 export function stellarExample(id: string | null | undefined): StellarExample | undefined {
+  if (id === "Sun" || id === "sun") return sun;
   return STELLAR_EXAMPLES.find((model) => model.id === id);
 }

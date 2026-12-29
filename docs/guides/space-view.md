@@ -73,6 +73,14 @@ The space and body demos start at the present time and run at one simulated hour
 
 `light="lit"` lights every body from the camera's side, as if by daylight (the Sun is still its own light source), so that a view of a night side is never completely black. The bodies stay where they are.
 
+## Camera move
+
+On the first visit to the space demo or its full-screen view, the camera circles the Earth for up to a minute. The distance stays fixed. The stars and the line between day and night sweep past. The clock keeps its own pace, so you can also watch the far side come into view with time paused.
+
+Choose **Camera move** on the view controls to turn around the body in the middle. The angle setting moves at six degrees a second at the usual pace. Tap, drag, pinch, use the wheel or press a key to stop. Hiding the tab also stops the turn. Choose **Camera move** again to start from where you stopped.
+
+Links with a saved view or date skip the opening turn. With reduced motion, the camera stays still.
+
 ## Nearby bodies and close approaches
 
 The [space demo](https://johnmorrisdotca.github.io/wakusei-planets/space.html) has two tabs below the view. **Nearby** lists the five bodies closest to a body you choose, on the displayed date. Distances in space are measured from centre to centre, in kilometres. Angles in the Earth's sky are measured in degrees as seen from the Earth's centre.
