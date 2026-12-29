@@ -99,7 +99,8 @@ if (view !== null && Math.min(window.innerWidth, window.innerHeight) >= 240) {
     bar.addEventListener("kazoku-viewchange", (event) => {
       const detail = (event as CustomEvent<ViewChangeDetail>).detail;
       view.setView(detail);
-      if (window.parent !== window) window.parent.postMessage({ wakusei: "view", zoom: detail.zoom }, location.origin);
+      // the bar's first report is how the frame started, not a zoom anyone chose: a page that holds this one in a frame keeps its own
+      if (window.parent !== window && detail.reason !== "init") window.parent.postMessage({ wakusei: "view", zoom: detail.zoom }, location.origin);
     });
     frame.append(bar);
   });
