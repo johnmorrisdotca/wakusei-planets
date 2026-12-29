@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - On your first visit to the space view, the camera slowly circles the Earth. Tap or drag to stop. Use Camera move to circle any body at the same distance while the clock keeps its own pace. / 宇宙ビューを初めて開くと、カメラが地球の周りをゆっくり回ります。タップやドラッグで止まります。「カメラを回す」で、どの天体の周りでも距離を保って回れます。時計の速さは変わりません。
+- Make a moon poster in the portrait builder. Pick any moons, move and resize them, then save a PNG or copy the code to embed it. / 集合写真ビルダーで衛星のポスターを作れます。好きな衛星を選んで位置や大きさを変え、PNG で保存したり、埋め込み用のコードをコピーしたりできます。
 
 ## [1.5.3] - 2026-12-28
 

@@ -20,6 +20,11 @@
       wakusei-body:focus-visible, wakusei-portrait:focus-visible { outline: 3px solid #6cd0ff; outline-offset: -3px; }
       #frame.portrait { width: 100vw; height: auto; max-height: 100vh; }
       #frame.lineup { width: 100vw; height: auto; max-height: 100vh; }
+      #frame.poster { width: 100vw; height: 100vh; }
+      #frame.poster > svg { width: 100%; height: 100%; }
+      #frame.poster [data-body] { cursor: pointer; }
+      #frame.poster [data-body]:focus-visible { outline: 3px solid #6cd0ff; }
+      #frame.poster output { position: absolute; bottom: 0; left: 0; right: 0; padding: 6px; text-align: center; color: #fff; background: #0b1424; font: 14px system-ui, sans-serif; pointer-events: none; }
       wakusei-lineup { --wakusei-size: 100%; --wakusei-radius: 0px; width: 100%; max-width: none; }
       wakusei-lineup:focus-visible { outline: 3px solid #6cd0ff; outline-offset: -3px; }
       wakusei-portrait { --wakusei-size: 100%; width: 100%; max-width: none; }
