@@ -210,19 +210,22 @@ void main() {
   float radius = length(modelViewMatrix[1].xyz);
   vec2 scale = radius * vec2(projectionMatrix[0][0], projectionMatrix[1][1]) / centre.w;
   vec2 at = centre.xy / centre.w;
-  if (any(greaterThan(abs(at), 1.0 + scale))) {
+  if (radius <= 0.0 || any(greaterThan(abs(at), 1.0 + scale))) {
     gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
     return;
   }
-  // Fit the whole strip before moving it inside the frame. All vertices share one depth.
+  // Clear the body's own surface while letting nearer bodies hide the strip.
+  float reach = length(vec3(modelViewMatrix[0].z, modelViewMatrix[1].z, modelViewMatrix[2].z));
+  vec4 front = centre + projectionMatrix[2] * (1.004 * reach);
+  float depth = front.w > 0.0 ? max(-1.0, front.z / front.w) : -1.0;
   vec2 halfSize = 0.5 * uSize * scale;
   float fit = min(1.0, 0.96 / max(halfSize.x, halfSize.y));
   vec2 room = 0.98 - halfSize * fit;
   vec2 middle = clamp(at + uWindow.yz * scale, -room, room);
   vec2 offset = (uv - 0.5) * uSize;
-  gl_Position = vec4(middle + offset * scale * fit, 0.0, 1.0);
+  gl_Position = vec4(middle + offset * scale * fit, depth, 1.0);
   vUv = vec2(uWindow.x + (uv.x - 0.5) * uWidth, uv.y);
-  vPoint = uWindow.yz + offset;
+  vPoint = (gl_Position.xy - at) / scale;
   vLight = mat3(viewMatrix) * uLight;
 }`;
 
@@ -265,7 +268,7 @@ function litThree(T: ThreeParts & LabelParts, emissive: boolean): BodyLabelThree
       (map as THREE.Texture).wrapS = T.RepeatWrapping;
       super({
         ...rest,
-        depthTest: false,
+        depthTest: true,
         vertexShader: LABEL_VERTEX,
         fragmentShader: LABEL_FRAGMENT,
         uniforms: {
@@ -353,6 +356,7 @@ export function createNameLabel(T: ThreeParts, text: string, options: NameLabelO
   let ready = false;
   const light = new T.Vector3(0, 0, 1);
   const eye = new T.Vector3();
+  const pole = new T.Vector3();
   const able = hasLabelParts(T) && canDraw();
   if (!able && !warned && canDraw()) {
     warned = true;
@@ -392,8 +396,10 @@ export function createNameLabel(T: ThreeParts, text: string, options: NameLabelO
       const mesh = label.object as unknown as THREE.Object3D;
       const parent = mesh.parent;
       if (!mesh.visible || parent === null) return changed;
-      if (camera === undefined) eye.set(1, 0, 0);
-      else {
+      if (camera === undefined) {
+        eye.set(1, 0, 0);
+        parent.updateWorldMatrix(true, false);
+      } else {
         camera.getWorldPosition(eye);
         parent.worldToLocal(eye);
       }
@@ -401,15 +407,15 @@ export function createNameLabel(T: ThreeParts, text: string, options: NameLabelO
       const yaw = wanted.options.facing || camera === undefined ? mesh.rotation.y : nameClearYaw(eye.x, eye.y, eye.z, latitude, height, spans);
       const turned = Math.abs(mesh.rotation.y - yaw) > 1e-4;
       if (turned) mesh.rotation.y = yaw;
-      const strip = nameWindow(label.layout, eye, mesh.rotation.y);
-      // Keep the letters legible on small bodies. The texture still covers the same longitudes.
-      const magnification = Math.max(1, 16 / Math.max(1, strip.height * radiusPx));
+      pole.setFromMatrixColumn(parent.matrixWorld, 1);
+      if (camera !== undefined) pole.transformDirection(camera.matrixWorldInverse);
+      const strip = nameWindow(label.layout, eye, mesh.rotation.y, radiusPx, pole);
       light.set(toLight[0], toLight[1], toLight[2]);
       for (const m of materials) {
         const u = m.uniforms as unknown as LitUniforms;
         u.uWindow.value.set(strip.centre, strip.x, strip.y);
-        u.uSize.value.set(strip.width * magnification, strip.height * magnification);
-        u.uWidth.value = strip.width / (2 * Math.PI);
+        u.uSize.value.set(strip.width, strip.height);
+        u.uWidth.value = strip.textureWidth / (2 * Math.PI);
         u.uLight.value.copy(light);
         u.uOpacity.value = m.opacity;
       }
@@ -446,14 +452,14 @@ function withoutUndefined<T extends object>(value: T): Partial<T> {
 }
 
 /** Pick whole copies from the circular texture. The strip's centre is in texture units, its size and position in body radii. */
-export function nameWindow(layout: BodyLabel["layout"], eye: Pick<THREE.Vector3, "x" | "y" | "z">, yaw: number) {
+export function nameWindow(layout: BodyLabel["layout"], eye: Pick<THREE.Vector3, "x" | "y" | "z">, yaw: number, radiusPx: number, pole: Pick<THREE.Vector3, "x" | "y">) {
   const radians = Math.PI / 180;
   const { latitude, height, spans } = layout;
   const longitude = Math.atan2(-eye.z, eye.x) - yaw;
   const tilt = Math.atan2(eye.y, Math.hypot(eye.x, eye.z));
   const spacing = (2 * Math.PI) / Math.max(1, spans.length);
   const nearest = Math.round(longitude / spacing) * spacing;
-  const offset = (nearest - longitude) * Math.cos(latitude * radians);
+  const offset = nearest - longitude;
   // Leave room for the outline and the font's overhang, without taking part of the next copy.
   const half = Math.min(spacing / 2, ((spans[0]?.width ?? 0) / 2 + 2) * radians);
   // The texture includes space above and below the letters.
@@ -461,12 +467,23 @@ export function nameWindow(layout: BodyLabel["layout"], eye: Pick<THREE.Vector3,
   const left = Math.max(0, Math.floor((0.9 + offset - half) / spacing));
   const right = Math.max(0, Math.floor((0.9 - offset - half) / spacing));
   const shift = ((right - left) * spacing) / 2;
-  const width = 2 * half + (left + right) * spacing;
-  const limitY = Math.sqrt(0.96 ** 2 - (width / 2) ** 2) - band / 2;
-  const y = Math.max(-limitY, Math.min(limitY, Math.sin(latitude * radians - tilt)));
-  const limitX = Math.max(0, Math.sqrt(0.96 ** 2 - (Math.abs(y) + band / 2) ** 2) - width / 2);
-  const x = Math.max(-limitX, Math.min(limitX, offset + shift));
-  return { centre: 0.5 + (nearest + shift) / (2 * Math.PI), x, y, width, height: band };
+  // The texture stretches longitude to keep the letters in proportion on a curved band.
+  const textureWidth = 2 * half + (left + right) * spacing;
+  const arc = textureWidth / layout.stretch;
+  const magnification = Math.min(Math.max(1, 16 / Math.max(1, band * radiusPx)), 1.92 / Math.hypot(arc, band));
+  const width = arc * magnification;
+  const stripHeight = band * magnification;
+  // Turn the anchor with the pole, keeping the letters upright. A pole straight on has no screen direction.
+  const length = Math.hypot(pole.x, pole.y);
+  const upX = length > 1e-6 ? pole.x / length : 0;
+  const upY = length > 1e-6 ? pole.y / length : 1;
+  const across = (offset + shift) / layout.stretch;
+  const along = Math.sin(latitude * radians - tilt);
+  const limitY = Math.max(0, Math.sqrt(0.96 ** 2 - (width / 2) ** 2) - stripHeight / 2);
+  const y = Math.max(-limitY, Math.min(limitY, upX * across + upY * along));
+  const limitX = Math.max(0, Math.sqrt(0.96 ** 2 - (Math.abs(y) + stripHeight / 2) ** 2) - width / 2);
+  const x = Math.max(-limitX, Math.min(limitX, upY * across - upX * along));
+  return { centre: 0.5 + (nearest + shift) / (2 * Math.PI), x, y, textureWidth, width, height: stripHeight };
 }
 
 /** How far inside the limb a letter must stay, as a dot with the direction to the camera: about 56 degrees from the centre of the disc, so a letter is read face-on and not shaved off at the edge. */

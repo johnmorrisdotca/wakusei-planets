@@ -104,27 +104,52 @@ test("a name already on the front is left where the body put it, and one running
   assert.equal(nameClearYaw(0, 0, 0, band.latitude, band.height, narrow), 0);
 });
 
+const north = { x: 0, y: 1 };
+const front = { x: 1, y: 0, z: 0 };
+
 test("the whole name fits on the disc even when the camera looks down from the opposite pole", () => {
   for (const latitude of [-55, 55]) {
     const layout = { latitude, height: 9, stretch: 1 / Math.cos(latitude * Math.PI / 180), spans: [{ centre: 0, width: 64 }] };
     const eye = { x: 0, y: -Math.sign(latitude), z: 0 };
-    const strip = nameWindow(layout, eye, 0);
+    const strip = nameWindow(layout, eye, 0, 100, { x: 0, y: 0 });
     assert.equal(strip.centre, 0.5);
-    assert.ok(strip.width > 64 * Math.PI / 180);
+    assert.ok(strip.textureWidth > 64 * Math.PI / 180);
+    assert.ok(Math.abs(strip.width * layout.stretch - strip.textureWidth) < 1e-10);
     assert.ok(Math.hypot(Math.abs(strip.x) + strip.width / 2, Math.abs(strip.y) + strip.height / 2) <= 0.961);
   }
 });
 
+test("at the smallest visible radius the enlarged strip keeps all four corners inside the disc", () => {
+  const layout = { latitude: 0, height: 14, stretch: 1, spans: [{ centre: 0, width: 64 }] };
+  const strip = nameWindow(layout, front, 0, 24, north);
+  assert.ok(strip.height > 14 * 1.4 * Math.PI / 180);
+  assert.ok(Math.hypot(strip.width, strip.height) <= 1.92 + 1e-10);
+  assert.equal(strip.textureWidth, nameWindow(layout, front, 0, 100, north).textureWidth);
+});
+
+test("a northern name follows the pole when the picture rolls", () => {
+  const layout = { latitude: 55, height: 9, stretch: 1 / Math.cos(55 * Math.PI / 180), spans: [{ centre: 0, width: 64 }] };
+  const up = nameWindow(layout, front, 0, 100, north);
+  const down = nameWindow(layout, front, 0, 100, { x: 0, y: -1 });
+  const right = nameWindow(layout, front, 0, 100, { x: 1, y: 0 });
+  assert.ok(up.y > 0);
+  assert.equal(down.y, -up.y);
+  assert.ok(right.x > 0);
+  assert.equal(right.y, 0);
+});
+
 test("the strip takes the whole word across the seam and stops between copies when repeated", () => {
-  const eye = { x: -1, y: 0, z: 0 };
-  const both = nameWindow({ latitude: 0, height: 14, stretch: 1, spans: [{ centre: 0, width: 30 }, { centre: 180, width: 30 }] }, eye, 0);
-  assert.equal(both.centre, 1);
-  assert.ok(both.width > 30 * Math.PI / 180 && both.width < Math.PI);
   const spans = Array.from({ length: 12 }, (_, i) => ({ centre: i * 30, width: 10 }));
-  const around = nameWindow({ latitude: 0, height: 9, stretch: 1, spans }, eye, 0);
-  assert.equal(around.centre, 1);
-  assert.ok(around.width > 70 * Math.PI / 180 && around.width < 90 * Math.PI / 180);
-  assert.ok(Math.hypot(around.width / 2, around.height / 2) <= 0.96);
+  for (const z of [-0.01, 0.01]) {
+    const eye = { x: -1, y: 0, z };
+    const both = nameWindow({ latitude: 0, height: 14, stretch: 1, spans: [{ centre: 0, width: 30 }, { centre: 180, width: 30 }] }, eye, 0, 100, north);
+    assert.equal(both.centre, z < 0 ? 1 : 0);
+    assert.ok(both.width > 30 * Math.PI / 180 && both.width < Math.PI);
+    const around = nameWindow({ latitude: 0, height: 9, stretch: 1, spans }, eye, 0, 100, north);
+    assert.equal(around.centre, both.centre);
+    assert.ok(around.width > 70 * Math.PI / 180 && around.width < 90 * Math.PI / 180);
+    assert.ok(Math.hypot(around.width / 2, around.height / 2) <= 0.96);
+  }
 });
 
 test("body-label-tone is read as auto, light or dark, and anything else is left out; the key changes with it", () => {
