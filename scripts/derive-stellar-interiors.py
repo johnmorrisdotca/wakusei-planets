@@ -12,7 +12,6 @@ import json
 import math
 from pathlib import Path
 import re
-import sys
 
 
 SOURCES = {
@@ -151,9 +150,11 @@ def solar_mass_data(path):
     velocity = next((key for key in ('mlt_vc', 'conv_vel') if key in rows[0]), None)
     if velocity is None:
         raise ValueError('The solar-mass grid needs a saved convection velocity')
-    base = max(i for i, row in enumerate(rows) if row[velocity] > 0)
-    if base == len(rows) - 1:
-        raise ValueError('Expected a radiative region below the solar-mass envelope')
+    # A deeper convective zone can lie below the first radiative gap.
+    base = next((i for i, (outer, inner) in enumerate(zip(rows, rows[1:]))
+                 if outer[velocity] > 0 and inner[velocity] <= 0), None)
+    if base is None:
+        raise ValueError('Expected a convective envelope above a radiative region')
     envelope = between(rows, base, 0.5)
     outward = rows[base:][::-1]
     i, fraction = crossing(outward, lambda row: row['L'], 0.95 * rows[0]['L'])
@@ -237,7 +238,7 @@ def main():
     try:
         data['solarMass'] = solar_mass_data(args.sources / SOURCES['dwarf'][0])
     except ValueError as error:
-        print(f'Skipping the solar-mass star: {error}', file=sys.stderr)
+        parser.error(str(error))
     print('// Derived model values. Rebuild with scripts/derive-stellar-interiors.py.')
     print('export const STELLAR_INTERIOR_DATA = ' + json.dumps(data, indent=2) + ' as const;')
 

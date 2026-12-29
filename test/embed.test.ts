@@ -154,6 +154,24 @@ test("stellar cutaway snippets carry the model, cut size and legend language", (
   assert.doesNotMatch(embedCode({ ...french, lang: "en" }, "html"), /lang=/);
 });
 
+test("a solar-mass embed reserves space for a cut only when its profile is available", () => {
+  const name = "mesa-solar-zams";
+  const profile = stellarExample(name);
+  const star = { ...(profile?.numbers ?? { temperatureK: 5772, radiusSun: 1 }), name };
+  const options: EmbedOptions = { body: "sun", star, look: "line", cutaway: "quarter", lang: "ja" };
+  const html = embedCode(options);
+  const iframe = embedCode(options, "iframe");
+  if (profile === undefined) {
+    assert.doesNotMatch(html, /cutaway|lang="ja"/);
+    assert.doesNotMatch(iframe, /cutaway|lang=ja/);
+    assert.match(iframe, /width="320"\s+height="320"/);
+  } else {
+    assert.match(html, /cutaway="quarter"/);
+    assert.match(iframe, /cutaway=quarter/);
+    assert.match(iframe, /width="320"\s+height="640"/);
+  }
+});
+
 test("there is a snippet for every kind, and the credit names what is used", () => {
   for (const kind of EMBED_KINDS) assert.ok(embedCode({ body: "mars", look: "painted" }, kind).includes("mars"), kind);
   assert.match(embedCredit({ body: "mars", look: "painted" }), /public domain/);

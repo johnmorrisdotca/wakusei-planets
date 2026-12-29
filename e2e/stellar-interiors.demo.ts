@@ -1,5 +1,7 @@
 import "./load.ts";
 import { expect, test } from "@playwright/test";
+import { embedCode } from "../src/embed.ts";
+import { STAR_SUN, starLook } from "../src/star.ts";
 
 const models = [
   ["mesa-red-dwarf", 1, "Convective interior"],
@@ -59,10 +61,17 @@ test("each named stellar model opens a sourced cut in the star demo", async ({ p
   expect(errors).toEqual([]);
 });
 
+test("the whole-star preview uses the model's display name", async ({ page }) => {
+  await page.goto("/wakusei-planets/star.html?star=mesa-giant-tip&look=line");
+  const preview = page.locator('#embed-panel [part="preview"] wakusei-body');
+  await expect(preview).toHaveAttribute("aria-label", /^Red giant at helium ignition, line drawing/);
+});
+
 test("the Sun opens from the star page and a custom star loses the cut", async ({ page }) => {
-  await page.goto("/wakusei-planets/star.html?look=line&lang=ja");
+  await page.goto("/wakusei-planets/star.html?star=Sun&look=line&lang=ja");
   const star = page.locator("#star");
   const cuts = page.locator("#stellar-cutaway");
+  await expect(page.locator("#presets [data-preset=sun]")).toHaveAttribute("aria-pressed", "true");
   await expect(cuts.locator('[data-cut="off"]')).toHaveAttribute("aria-pressed", "true");
   await expect(star.locator("#cutaway-panel")).toBeHidden();
   await cuts.locator('[data-cut="quarter"]').click();
@@ -108,16 +117,30 @@ test("the Sun body keeps the legend below its section and restores the whole vie
   await expect(sun.locator("#stage svg [data-layer]")).toHaveCount(0);
 });
 
+test("a solar embed takes precedence over a different star registered as Sun", async ({ page }) => {
+  await page.goto("/wakusei-planets/embed.html?star=Sun&look=line");
+  const star = page.locator("wakusei-body");
+  const { key, numbers } = starLook({ name: "Sun", temperatureK: 6000, radiusSun: 2, oblateness: 0.2 });
+  const html = embedCode({ body: "sun", star: STAR_SUN, look: "line", cutaway: "quarter" });
+  await star.evaluate((element, { key, numbers, html }) => {
+    const registry = Reflect.get(globalThis, Symbol.for("johnmorrisdotca.wakusei-planets.looks"));
+    registry.stars.set("sun", { key, numbers });
+    element.outerHTML = html;
+  }, { key, numbers, html });
+  await expect(star.locator("#stage svg [data-layer]")).toHaveCount(3);
+});
+
 test("a solar preset passed as numbers opens a cut only while the model matches", async ({ page }) => {
   await page.goto("/wakusei-planets/embed.html?star=Sun&look=line&cutaway=quarter");
   const star = page.locator("wakusei-body");
   await expect(star.locator("#stage svg [data-layer]")).toHaveCount(3);
   await star.evaluate((element) => element.setAttribute("star", JSON.stringify({ name: "Custom", temperatureK: 5772, radiusSun: 1, luminosityClass: "V", rotationDays: 25.38 })));
   await expect(star.locator("#cutaway [data-empty]")).toBeVisible();
-  await star.evaluate((element) => {
-    element.setAttribute("star", JSON.stringify({ name: "Sun", temperatureK: 5772, radiusSun: 1, luminosityClass: "V", rotationDays: 25.38 }));
-  });
+  await star.evaluate((element, numbers) => element.setAttribute("star", JSON.stringify(numbers)), STAR_SUN);
   await expect(star.locator("#cutaway")).toContainText("Photosphere");
+  await star.evaluate((element) => element.setAttribute("lang", "ja"));
+  await expect(star).toHaveAttribute("aria-label", "太陽の断面");
+  await expect(star.locator("#stage svg")).toHaveAttribute("aria-label", "太陽の断面");
   await star.evaluate((element) => element.setAttribute("temperature-k", "6000"));
   await expect(star.locator("#stage svg [data-layer]")).toHaveCount(0);
   await expect(star.locator("#cutaway [data-empty]")).toBeVisible();

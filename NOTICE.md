@@ -419,7 +419,7 @@ The saved profiles were read on 2026-11-27. The primary data come from the MESA 
 
 The extraction records the lowest and highest cell temperatures in each layer. It takes the exponential of `lnT` and assigns each cell by the midpoint of its two radial faces. The order runs from the centre outwards. The photosphere label gives the effective temperature separately. The profiles end at the surface.
 
-The same grid can supply a one-solar-mass example when it includes convection velocities. Its core ends where the outward luminosity reaches 95% of the surface value. The base of the envelope lies midway between the last convective cell and the next cell inward.
+The extraction requires a one-solar-mass example with convection velocities from the same grid. Its core ends where the outward luminosity reaches 95% of the surface value. The base of the envelope lies midway between the last cell of the outermost convective layer and the next cell inward.
 
 The massive star’s main convective core and the giant’s outer convective envelope end where the saved mixing-length velocity changes between positive and zero. The drawing uses the midpoint of the adjacent mesh radii. In the giant, the core boundary is where the hydrogen mass fraction reaches 0.01. The shell runs out to the point where 95% of the luminosity increase between there and the convection base has occurred. Its inset uses the same radii on a separate inner scale. The white-dwarf boundaries are the inward crossings of hydrogen and helium, then helium and carbon plus oxygen, in the saved mass fractions. The white-dwarf mass and age come from the saved header.
 

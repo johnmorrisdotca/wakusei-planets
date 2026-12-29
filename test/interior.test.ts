@@ -26,14 +26,30 @@ test("stellar readings pair the outermost layer with the last temperature range 
   assert.equal(inner!.temperature, "1,000,000–2,000,000 K");
   assert.match(outer!.below!, /^\(depth 0 km to about /);
   assert.match(stellarReadings(sample, "ja")[0]!.below!, /深さ 0 km/);
-  assert.match(stellarReadings(sample, "fr")[0]!.below!, /profondeur 0 km/);
+  assert.match(stellarReadings(sample, "fr")[0]!.below!, /profondeur de 0 km/);
+});
+
+test("the giant's hydrogen shell has two distinct depths", () => {
+  const giant = stellarExample("mesa-giant-tip")!;
+  const shell = stellarReadings(giant, "en")[3]!;
+  assert.equal(shell.below, "(depth about 122,888,000 km to about 122,891,000 km)");
+});
+
+test("the saved profiles have a temperature range for every layer after regeneration", () => {
+  // The original four profiles predate the extraction of cell temperatures.
+  const legacy = process.env.REQUIRE_STELLAR_PROFILES !== "1" && STELLAR_EXAMPLES.length === 4 &&
+    STELLAR_EXAMPLES.every((model) => model.layerTemperaturesK === undefined);
+  assert.deepEqual(STELLAR_EXAMPLES.map((model) => model.id), [
+    "mesa-red-dwarf", ...(legacy ? [] : ["mesa-solar-zams"]), "mesa-giant-tip", "mesa-massive-zams", "mesa-hot-white-dwarf",
+  ]);
   for (const model of STELLAR_EXAMPLES) {
     const readings = stellarReadings(model, "en");
     assert.equal(readings.length, model.interior.layers.length);
-    if (model.layerTemperaturesK === undefined) {
+    if (legacy) {
       assert.ok(readings.every((row) => row.temperature === undefined));
       continue;
     }
+    assert.ok(model.layerTemperaturesK, model.id);
     assert.equal(model.layerTemperaturesK.length, readings.length);
     for (const [low, high] of model.layerTemperaturesK) assert.ok(low > 0 && high >= low);
     assert.ok(readings.every((row) => row.temperature?.endsWith(" K")));

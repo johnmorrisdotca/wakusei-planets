@@ -917,8 +917,9 @@ export class WakuseiBody extends HTMLElement {
     const quality = this.getAttribute("quality") === "low" || (this.getAttribute("quality") !== "full" && weakDevice()) ? "low" : "full";
     const value = (this.getAttribute("star") ?? "").trim();
     const solar = value === "Sun" || value === "sun";
+    const json = value.startsWith("{");
     const registered = starLookOf(value);
-    const key = JSON.stringify([quality, this.getAttribute("star"), ...STAR_ATTRS.map((name) => this.getAttribute(name)), registered?.key, solar && this.#cutawayOn()]);
+    const key = JSON.stringify([quality, this.getAttribute("star"), ...STAR_ATTRS.map((name) => this.getAttribute(name)), registered?.key, (solar || json) && this.#cutawayOn()]);
     if (key === this.#starKey) return this.#starMade;
     this.#starKey = key;
     this.#starMade = undefined;
@@ -926,9 +927,10 @@ export class WakuseiBody extends HTMLElement {
     try {
       const example = stellarExample(value);
       let base: Partial<StarNumbers> = {};
-      if (value.startsWith("{")) base = JSON.parse(value) as Partial<StarNumbers>;
-      else if (solar && registered !== undefined) base = registered.numbers;
-      else if (solar && this.hasAttribute("temperature-k") && this.hasAttribute("radius-sun")) base = { name: value };
+      const explicitSolar = solar && this.hasAttribute("temperature-k") && this.hasAttribute("radius-sun");
+      if (json) base = JSON.parse(value) as Partial<StarNumbers>;
+      else if (solar && registered !== undefined && !(explicitSolar && this.#cutawayOn())) base = registered.numbers;
+      else if (explicitSolar) base = { name: value };
       else if (value !== "") base = example?.numbers ?? registered?.numbers ?? { name: value };
       const pick = (name: (typeof STAR_ATTRS)[number]): string | null => this.getAttribute(name);
       const number = (name: (typeof STAR_ATTRS)[number]): number | undefined => (pick(name) === null ? undefined : Number(pick(name)));
@@ -948,7 +950,8 @@ export class WakuseiBody extends HTMLElement {
         ...(pick("estimated") !== null ? { estimated: pick("estimated")!.split(",").map((part) => part.trim()).filter((part) => part !== "") as StarNumbers["estimated"] } : {}),
       } as StarNumbers;
       const made = starLook(numbers, { quality });
-      this.#starMade = example === undefined || (solar && !this.#cutawayOn()) ? made : { ...made, facts: { ...made.facts, name: example.name } };
+      const named = json && this.#cutawayOn() && isSolarPreset(numbers) ? stellarExample("Sun") : example;
+      this.#starMade = named === undefined || (solar && !this.#cutawayOn()) ? made : { ...made, facts: { ...made.facts, name: named.name } };
     } catch (error) {
       this.setAttribute("data-error", `star: ${error instanceof Error ? error.message : String(error)}`);
     }

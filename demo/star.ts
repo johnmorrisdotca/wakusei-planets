@@ -76,7 +76,8 @@ const asCut = (value: string | null): CutSize | undefined => value === "quarter"
 const KEYS = { temperatureK: "temperature-k", radiusSun: "radius-sun", luminosityClass: "luminosity-class", rotationDays: "rotation-days", oblateness: "oblateness", activity: "activity" } as const;
 
 const fromAddress = (): { preset: string | null; numbers: StarNumbers } => {
-  const id = address.get("star") ?? "sun";
+  const requested = address.get("star");
+  const id = requested === "Sun" ? "sun" : requested ?? "sun";
   const preset = PRESETS.find((one) => one.id === id);
   if (preset !== undefined) return { preset: preset.id, numbers: preset.numbers };
   const example = stellarExample(id);
@@ -238,7 +239,7 @@ panel.preview = ({ kind }) => {
   if (kind === "iframe") return undefined;
   const options = embedOptions();
   const element = document.createElement("wakusei-body") as WakuseiBody;
-  const example = options.cutaway === undefined ? undefined : stellarExample(options.star?.name);
+  const example = stellarExample(options.star?.name);
   element.setAttribute("star", example?.id ?? JSON.stringify(options.star));
   if (options.cutaway !== undefined) element.setAttribute("cutaway", options.cutaway);
   for (const [name, value] of Object.entries({ look: options.look ?? "realistic", size: String(panel.size), lang: lang(), live: "off" })) element.setAttribute(name, value);

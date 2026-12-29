@@ -1,3 +1,4 @@
+import { STELLAR_INTERIOR_DATA } from "./data/stellar-interior.ts";
 import { STAR_SUN, type StarNumbers } from "./star.ts";
 
 export const STELLAR_MODEL_IDS = {
@@ -8,7 +9,9 @@ export const STELLAR_MODEL_IDS = {
   whiteDwarf: "mesa-hot-white-dwarf",
 } as const;
 
-const ids: ReadonlySet<string> = new Set(Object.values(STELLAR_MODEL_IDS));
+const ids: ReadonlySet<string> = new Set(Object.entries(STELLAR_MODEL_IDS)
+  .filter(([key]) => key in STELLAR_INTERIOR_DATA)
+  .map(([, id]) => id));
 
 export function isStellarModelId(id: string | undefined): boolean {
   return id !== undefined && ids.has(id);
