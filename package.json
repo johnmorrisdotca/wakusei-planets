@@ -989,7 +989,7 @@
   },
   "packageManager": "pnpm@10.34.10",
   "dependencies": {
-    "@johnmorrisdotca/kazoku-ui": "^2.1.0"
+    "@johnmorrisdotca/kazoku-ui": "^2.1.3"
   },
   "peerDependencies": {
     "@johnmorrisdotca/chikyu-earth": ">=0.10.0",
