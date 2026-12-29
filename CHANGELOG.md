@@ -2,9 +2,6 @@
 
 ## [Unreleased]
 
-## [1.7.0] - 2026-12-29
-
-- Body names stay whole in the 3D view, even on uneven moons and when you zoom in or tilt the view. / 3D 表示で、でこぼこした衛星でも、拡大したり視点を傾けたりしても、天体の名前が途中で切れなくなりました。
 - In the code builder, opening the iframe tab keeps the zoom you chose. / 「コードを作る」のページで、iframeのタブを開いても、選んだ拡大率が残るようになりました。
 
 ## [1.6.0] - 2026-12-28
