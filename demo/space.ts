@@ -5,7 +5,7 @@ import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
 import "@johnmorrisdotca/kazoku-ui/view-controls/define";
 import "@johnmorrisdotca/kazoku-ui/replay-bar/define";
 import type { ReplayBarElement, ReplayDetail } from "@johnmorrisdotca/kazoku-ui/replay-bar/element";
-import type { ViewControlsElement, ViewChangeDetail } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
+import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
 import { setThreeLoader, type BodyInfo, type SpacePreset, type WakuseiSpace } from "../src/space/element.ts";
 import { BODIES, type BodyId, type HostId } from "../src/facts.ts";
 import { findBodies, findBody } from "../src/space/bodies.ts";
@@ -15,6 +15,7 @@ import { opensPlaying } from "./opens-playing.ts";
 import { bindBodyLabelRow, readBodyLabelState, renderBodyLabelRow } from "./body-label-row.ts";
 import { bindPlacesRow, readPlacesState, renderPlacesRow } from "./places-row.ts";
 import { bindSpaceNearby } from "./space-nearby.ts";
+import { bindSpaceCamera } from "./space-camera.ts";
 import { MOON_FILTER_ATTRIBUTES, moonFilterAttributes, readMoonFilter } from "../src/moon-filters.ts";
 import { createMoonControls, moonWord, showMoonCard } from "./moon-controls.ts";
 // chikyu-earth is an optional peer: the demo carries its places layout so a page can lay places on the Earth (`earth-places`)
@@ -623,10 +624,7 @@ addEventListener("pagehide", () => {
   address.set("t", isoSecond(space.time));
   address.flush();
 });
-controls.addEventListener("kazoku-viewchange", (event) => {
-  const detail = (event as CustomEvent<ViewChangeDetail>).detail;
-  space.setView(detail, detail.final);
-});
+bindSpaceCamera(space, controls, () => say("sp_camera"));
 space.addEventListener("wakusei-body-click", (event) => {
   const info = (event as CustomEvent<BodyInfo | { name: string; kind: "catalogue-moon" }>).detail;
   caption.textContent = "radiusKm" in info ? say("sp_picked", { name: info.name, radius: Math.round(info.radiusKm).toLocaleString("en-US"), distance: Math.round(info.distanceKm).toLocaleString("en-US") }) : info.name;

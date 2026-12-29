@@ -2,9 +2,10 @@
 // It opens moving, from now, an hour a second (the first speed at which the Earth's turn shows), with the date shown in the device's local time; a reader who asked for reduced motion gets it still.
 import "@johnmorrisdotca/kazoku-ui/view-controls/define";
 import { createAddressState } from "@johnmorrisdotca/kazoku-ui/address-state";
-import type { ViewChangeDetail, ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
+import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
 import { setThreeLoader, type SpacePreset, type WakuseiSpace } from "../src/space/element.ts";
 import { WORDS } from "./words.ts";
+import { bindSpaceCamera } from "./space-camera.ts";
 
 const chooser = (): { lang: "en" | "ja"; word(key: string): string | undefined } | undefined => Reflect.get(globalThis, "wakuseiLanguage") as { lang: "en" | "ja"; word(key: string): string | undefined } | undefined;
 
@@ -49,10 +50,7 @@ space.addEventListener("wakusei-timechange", (event) => show((event as CustomEve
 space.addEventListener("wakusei-ready", () => show(space.time));
 show(space.time);
 
-controls.addEventListener("kazoku-viewchange", (event) => {
-  const detail = (event as CustomEvent<ViewChangeDetail>).detail;
-  space.setView(detail, detail.final);
-});
+bindSpaceCamera(space, controls, () => WORDS[chooser()?.lang ?? "en"].sp_camera);
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-goto]")) {
   button.addEventListener("click", () => {
     const preset = button.dataset["goto"] as SpacePreset;

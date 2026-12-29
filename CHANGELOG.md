@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- On your first visit to the space view, the camera slowly circles the Earth. Tap or drag to stop. Use Camera move to circle any body at the same distance while the clock keeps its own pace. / 宇宙ビューを初めて開くと、カメラが地球の周りをゆっくり回ります。タップやドラッグで止まります。「カメラを回す」で、どの天体の周りでも距離を保って回れます。時計の速さは変わりません。
+
 ## [1.5.3] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
