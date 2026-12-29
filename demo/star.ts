@@ -76,11 +76,12 @@ const asCut = (value: string | null): CutSize | undefined => value === "quarter"
 const KEYS = { temperatureK: "temperature-k", radiusSun: "radius-sun", luminosityClass: "luminosity-class", rotationDays: "rotation-days", oblateness: "oblateness", activity: "activity" } as const;
 
 const fromAddress = (): { preset: string | null; numbers: StarNumbers } => {
-  const id = address.get("star") ?? "sun";
-  const example = stellarExample(id);
-  if (example !== undefined) return { preset: example.id, numbers: example.numbers };
+  const requested = address.get("star");
+  const id = requested === "Sun" ? "sun" : requested ?? "sun";
   const preset = PRESETS.find((one) => one.id === id);
   if (preset !== undefined) return { preset: preset.id, numbers: preset.numbers };
+  const example = stellarExample(id);
+  if (example !== undefined) return { preset: example.id, numbers: example.numbers };
   const read = (key: string): number | undefined => (address.get(key) === null ? undefined : Number(address.get(key)));
   const numbers: StarNumbers = { name: "Custom", temperatureK: read(KEYS.temperatureK) ?? 5772, radiusSun: read(KEYS.radiusSun) ?? 1 };
   const cls = address.get(KEYS.luminosityClass);

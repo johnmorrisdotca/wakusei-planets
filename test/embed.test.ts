@@ -119,6 +119,23 @@ test("the iframe points at the demo's embed page with the same names the page re
   assert.match(code, /width="400"/);
 });
 
+test("both ways of drawing the Sun keep a requested cut and its language in the embed", () => {
+  const sun = stellarExample("Sun")!.numbers;
+  const options: EmbedOptions = { body: "sun", look: "line", lang: "ja" };
+  for (const choice of [options, { ...options, star: sun }]) {
+    assert.doesNotMatch(embedCode(choice), /cutaway|lang="ja"/);
+    const cut = { ...choice, cutaway: "quarter" } as const;
+    const html = embedCode(cut);
+    assert.match(html, /cutaway="quarter" lang="ja"/);
+    const iframe = embedCode(cut, "iframe");
+    const params = new URL(/src="([^"]+)"/.exec(iframe)![1]!.replace(/&amp;/g, "&")).searchParams;
+    assert.equal(params.get("cutaway"), "quarter");
+    assert.equal(params.get("lang"), "ja");
+    assert.match(iframe, /width="320"\s+height="760"/);
+  }
+  assert.doesNotMatch(embedCode({ ...options, star: { ...sun, radiusSun: 2 }, cutaway: "quarter" }), /cutaway|lang="ja"/);
+});
+
 test("stellar cutaway snippets carry the model, cut size and legend language", () => {
   const example = stellarExample("mesa-giant-tip")!;
   const options: EmbedOptions = { body: "sun", star: { ...example.numbers, name: example.id }, look: "line", cutaway: "half", lang: "ja" };
@@ -135,6 +152,24 @@ test("stellar cutaway snippets carry the model, cut size and legend language", (
   assert.ok(embedCode(french, "html").includes('lang="fr"'));
   assert.equal(new URL(/src="([^"]+)"/.exec(embedCode(french, "iframe"))![1]!.replace(/&amp;/g, "&")).searchParams.get("lang"), "fr");
   assert.doesNotMatch(embedCode({ ...french, lang: "en" }, "html"), /lang=/);
+});
+
+test("a solar-mass embed reserves space for a cut only when its profile is available", () => {
+  const name = "mesa-solar-zams";
+  const profile = stellarExample(name);
+  const star = { ...(profile?.numbers ?? { temperatureK: 5772, radiusSun: 1 }), name };
+  const options: EmbedOptions = { body: "sun", star, look: "line", cutaway: "quarter", lang: "ja" };
+  const html = embedCode(options);
+  const iframe = embedCode(options, "iframe");
+  if (profile === undefined) {
+    assert.doesNotMatch(html, /cutaway|lang="ja"/);
+    assert.doesNotMatch(iframe, /cutaway|lang=ja/);
+    assert.match(iframe, /width="320"\s+height="320"/);
+  } else {
+    assert.match(html, /cutaway="quarter"/);
+    assert.match(iframe, /cutaway=quarter/);
+    assert.match(iframe, /width="320"\s+height="640"/);
+  }
 });
 
 test("there is a snippet for every kind, and the credit names what is used", () => {

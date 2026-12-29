@@ -4,6 +4,7 @@
 
 - On your first visit to the space view, the camera slowly circles the Earth. Tap or drag to stop. Use Camera move to circle any body at the same distance while the clock keeps its own pace. / 宇宙ビューを初めて開くと、カメラが地球の周りをゆっくり回ります。タップやドラッグで止まります。「カメラを回す」で、どの天体の周りでも距離を保って回れます。時計の速さは変わりません。
 - Make a moon poster in the portrait builder. Pick any moons, move and resize them, then save a PNG or copy the code to embed it. / 集合写真ビルダーで衛星のポスターを作れます。好きな衛星を選んで位置や大きさを変え、PNG で保存したり、埋め込み用のコードをコピーしたりできます。
+- Open the Sun on the Star page or the main demo to see layer depths and temperatures, with a magnified view of the atmosphere. The other stellar cutaways now show depths and the photosphere’s effective temperature. / 星のページやメインのデモで太陽の断面を開くと、各層の深さと温度、太陽の大気の拡大図を見られます。ほかの恒星の断面には、各層の深さと光球の有効温度も表示します。
 
 ## [1.5.3] - 2026-12-28
 
