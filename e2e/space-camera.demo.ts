@@ -1,7 +1,10 @@
 import "./load.ts";
+import type { ViewControlsElement } from "@johnmorrisdotca/kazoku-ui/view-controls/element";
 import { expect, test, type Page } from "@playwright/test";
 import type { WakuseiSpace } from "../src/space/element.ts";
-import { drawnAfter, openSpace, quiet, setCounted, SPACE, statsOf } from "./space-ui.ts";
+import { advance, holdClock, takeClock } from "./clock.ts";
+import { pinch } from "./pinch.ts";
+import { drawnAfter, openSpace, quiet, setCounted, settle, SPACE, statsOf } from "./space-ui.ts";
 
 test.use({ reducedMotion: "no-preference" });
 test.beforeEach(({ page }, info) => {
@@ -10,6 +13,7 @@ test.beforeEach(({ page }, info) => {
 });
 
 const turn = (page: Page) => page.locator('#controls [data-b="play"]');
+const viewState = (page: Page) => page.locator("#controls").evaluate((el) => (el as ViewControlsElement).state);
 const camera = (page: Page) => page.locator(SPACE).evaluate((el) => (el as WakuseiSpace).stats.camera);
 
 async function ready(page: Page): Promise<void> {
@@ -24,32 +28,84 @@ for (const view of ["space", "space-full"]) {
     await ready(page);
     await expect(turn(page)).toHaveAttribute("aria-pressed", "true");
     const start = await camera(page);
+    const distance = (await statsOf(page)).distance;
+    await expect.poll(async () => Math.abs((await viewState(page)).yaw)).toBeGreaterThanOrEqual(2);
     await expect.poll(async () => (await camera(page)).forward).not.toEqual(start.forward);
     const moved = await camera(page);
     expect(moved.position).not.toEqual(start.position);
-    expect(Math.hypot(...moved.position)).toBeCloseTo(Math.hypot(...start.position), 5);
+    expect((await statsOf(page)).distance).toBeCloseTo(distance, 5);
     const box = (await page.locator(SPACE).boundingBox())!;
     const x = box.x + box.width / 2;
     const y = box.y + box.height / 2;
     if (info.project.name.endsWith("phone")) await page.touchscreen.tap(x, y);
     else await page.mouse.click(x, y);
     await expect(turn(page)).toHaveAttribute("aria-pressed", "false");
+    await settle(page);
     expect(new URL(page.url()).searchParams.has("yaw")).toBe(false);
     await page.reload();
+    await ready(page);
+    await expect(turn(page)).toHaveAttribute("aria-pressed", "false");
+    await page.goto(`/wakusei-planets/${view === "space" ? "space-full" : "space"}.html`);
     await ready(page);
     await expect(turn(page)).toHaveAttribute("aria-pressed", "false");
   });
 }
 
-test("the camera travels at real time without changing the clock rate", async ({ page }) => {
-  await openSpace(page, "play=on&speed=1");
-  await page.locator(SPACE).scrollIntoViewIfNeeded();
-  await expect(turn(page)).toHaveAttribute("aria-pressed", "true");
-  const start = await camera(page);
-  await expect.poll(async () => (await camera(page)).forward).not.toEqual(start.forward);
-  await page.keyboard.press("Escape");
+test("speed=1 holds the panel still and gives full screen one minute of turning in real time", async ({ page }) => {
+  await openSpace(page, "speed=1");
   await expect(turn(page)).toHaveAttribute("aria-pressed", "false");
+  await takeClock(page);
+  await page.addInitScript(() => {
+    document.addEventListener("kazoku-viewchange", (event) => {
+      const { reason } = (event as CustomEvent<{ reason: string }>).detail;
+      if (reason === "play" || reason === "pause") document.documentElement.dataset[reason] = String(performance.now());
+    });
+  });
+  await page.goto("/wakusei-planets/space-full.html?speed=1");
+  await ready(page);
+  await expect(turn(page)).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(async () => (await viewState(page)).yaw).toBeGreaterThanOrEqual(2);
+  await holdClock(page);
+  const { yaw } = await viewState(page);
+  const { time } = await statsOf(page);
+  await advance(page, 1000);
+  expect(((await viewState(page)).yaw - yaw + 360) % 360).toBeCloseTo(6, 0);
+  expect((await statsOf(page)).time - time).toBe(1000);
+
+  // One frame per second counts towards the limit without drawing a minute of frames.
+  for (let second = 0; second < 60 && (await viewState(page)).turning; second += 1) {
+    await page.clock.fastForward(1000);
+  }
+  expect((await viewState(page)).turning).toBe(false);
+  const elapsed = await page.evaluate(() => Number(document.documentElement.dataset["pause"]) - Number(document.documentElement.dataset["play"]));
+  expect(elapsed).toBeGreaterThanOrEqual(60_000);
+  expect(elapsed).toBeLessThan(62_000);
   expect(await page.locator(SPACE).evaluate((el) => (el as WakuseiSpace).speed)).toBe(1);
+});
+
+test("the camera keeps the travel length in the address and on reload", async ({ page }) => {
+  await openSpace(page);
+  await page.locator('#paces [data-pace="2"]').dispatchEvent("click");
+  await expect.poll(() => new URL(page.url()).searchParams.get("pace")).toBe("2");
+  await turn(page).dispatchEvent("click");
+  await settle(page);
+  expect(new URL(page.url()).searchParams.get("pace")).toBe("2");
+  await turn(page).dispatchEvent("click");
+  const halfSpeed = page.locator('#controls kazoku-speed-buttons [data-v="0.5"]');
+  await halfSpeed.dispatchEvent("click");
+  await expect.poll(() => new URL(page.url()).searchParams.get("cameraPace")).toBe("0.5");
+  await page.reload();
+  await ready(page);
+  expect(await page.locator(SPACE).evaluate((el) => (el as WakuseiSpace).pace)).toBe(2);
+  await expect(halfSpeed).toHaveAttribute("aria-pressed", "true");
+});
+
+test("saved directions and camera pace keep the opening view still", async ({ page }) => {
+  for (const choice of ["rollDirection=left", "tiltDirection=left", "cameraPace=2"]) {
+    await page.goto(`/wakusei-planets/space.html?${choice}`);
+    await ready(page);
+    await expect(turn(page)).toHaveAttribute("aria-pressed", "false");
+  }
 });
 
 test("a camera move round Saturn changes the sky at a fixed distance with the clock held", async ({ page }) => {
@@ -74,9 +130,10 @@ test("a camera move round Saturn changes the sky at a fixed distance with the cl
   expect(await stars()).not.toBe(picture);
 });
 
-test("a press, pinch, wheel, key or hidden tab stops the turn until the reader starts it again", async ({ page }) => {
+test("a press, pinch, wheel, key or hidden tab stops the turn until the reader starts it again", async ({ page }, info) => {
   await openSpace(page);
   const space = page.locator(SPACE);
+  await space.scrollIntoViewIfNeeded();
   const start = async () => {
     await turn(page).dispatchEvent("click");
     await expect(turn(page)).toHaveAttribute("aria-pressed", "true");
@@ -94,11 +151,13 @@ test("a press, pinch, wheel, key or hidden tab stops the turn until the reader s
   await page.mouse.up();
   await stopped();
 
-  await start();
-  const touches = [{ identifier: 1, clientX: 50, clientY: 50 }, { identifier: 2, clientX: 80, clientY: 50 }];
-  await space.dispatchEvent("touchstart", { touches });
-  await space.dispatchEvent("touchend", { touches: [] });
-  await stopped();
+  if (info.project.name.endsWith("phone")) {
+    await start();
+    const { zoom } = await viewState(page);
+    await pinch(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 }, 60, 120);
+    await stopped();
+    expect((await viewState(page)).zoom).toBeGreaterThan(zoom);
+  }
 
   await start();
   await page.mouse.wheel(0, 80);
@@ -126,6 +185,7 @@ test("reduced motion keeps the camera still and stops a turn already under way",
   await ready(page);
   await expect(turn(page)).toBeDisabled();
   await expect(turn(page)).toHaveAttribute("aria-pressed", "false");
+  expect(await page.evaluate(() => localStorage.getItem("wakusei-camera-seen"))).toBeNull();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(turn(page)).toBeEnabled();
   await expect(turn(page)).toHaveAttribute("aria-pressed", "false");

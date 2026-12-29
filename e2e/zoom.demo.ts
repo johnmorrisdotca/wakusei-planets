@@ -3,6 +3,7 @@
 // A wheel with Ctrl is sent as an event, so every browser sees the same one; the plain wheel is the browser's own, and so is a touch pinch (Chromium's input, on a phone).
 import "./load.ts";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import { pinch } from "./pinch.ts";
 import { routeNoTiles } from "./tiles-fixture.ts";
 
 type View = { yaw?: number; tilt?: number; zoom: number; panX?: number; panY?: number };
@@ -44,17 +45,6 @@ const ctrlWheel = (page: Page, selector: string, deltaY: number, times = 1): Pro
     },
     [deltaY, times],
   );
-
-/** Two fingers that start `gap` pixels apart about a point and end `gap + spread` apart. */
-async function pinch(page: Page, at: { x: number; y: number }, gap: number, spread: number): Promise<void> {
-  const cdp = await page.context().newCDPSession(page);
-  const points = (d: number) => [{ x: at.x - d / 2, y: at.y, id: 0 }, { x: at.x + d / 2, y: at.y, id: 1 }];
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: points(gap) });
-  for (let i = 1; i <= 10; i += 1) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: points(gap + (spread * i) / 10) });
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  await cdp.detach();
-  await page.waitForTimeout(500);
-}
 
 async function drag(page: Page, from: { x: number; y: number }, dx: number, dy = 0): Promise<void> {
   await page.mouse.move(from.x, from.y);

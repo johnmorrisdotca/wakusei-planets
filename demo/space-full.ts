@@ -50,7 +50,7 @@ space.addEventListener("wakusei-timechange", (event) => show((event as CustomEve
 space.addEventListener("wakusei-ready", () => show(space.time));
 show(space.time);
 
-bindSpaceCamera(space, controls, () => WORDS[chooser()?.lang ?? "en"].sp_camera);
+bindSpaceCamera(space, controls, space.speed !== 0, () => WORDS[chooser()?.lang ?? "en"].sp_camera);
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-goto]")) {
   button.addEventListener("click", () => {
     const preset = button.dataset["goto"] as SpacePreset;

@@ -52,9 +52,6 @@ function showStars(space: WakuseiSpace): void {
 }
 
 function firstVisit(): boolean {
-  const link = new URLSearchParams(location.search);
-  if (["t", "yaw", "tilt", "roll", "zoom", "axis", "pace", "direction", "goto", "ride"].some((key) => link.has(key))) return false;
-  if (link.get("play") === "off" || link.get("speed") === "0" || (link.has("speed") && link.get("play") !== "on")) return false;
   try {
     const key = "wakusei-camera-seen";
     if (localStorage.getItem(key)) return false;
@@ -65,7 +62,7 @@ function firstVisit(): boolean {
   return true;
 }
 
-export function bindSpaceCamera(space: WakuseiSpace, controls: ViewControlsElement, label: () => string): void {
+export function bindSpaceCamera(space: WakuseiSpace, controls: ViewControlsElement, playing: boolean, label: () => string): void {
   showStars(space);
   const name = () => {
     controls.words = { autoTurn: label() };
@@ -75,8 +72,11 @@ export function bindSpaceCamera(space: WakuseiSpace, controls: ViewControlsEleme
 
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const button = controls.shadowRoot!.querySelector<HTMLButtonElement>('[data-b="play"]')!;
-  let opening = firstVisit() && !motion.matches && !document.hidden;
+  const link = new URLSearchParams(location.search);
+  const saved = ["t", "yaw", "tilt", "roll", "zoom", "axis", "pace", "cameraPace", "direction", "tiltDirection", "rollDirection", "goto", "ride"];
+  let opening = playing && !saved.some((key) => link.has(key)) && !motion.matches && !document.hidden;
   let restoreAddress = false;
+  let stoppedYaw: number | undefined;
   const stop = () => {
     opening = false;
     controls.pause();
@@ -108,9 +108,15 @@ export function bindSpaceCamera(space: WakuseiSpace, controls: ViewControlsEleme
 
   controls.addEventListener("kazoku-viewchange", (event) => {
     const detail = (event as CustomEvent<ViewChangeDetail>).detail;
+    // A tap ends with a final drag event even when the pointer never moved.
+    if (detail.reason === "drag" && detail.final && detail.yaw === stoppedYaw && controls.hasAttribute("address")) {
+      controls.removeAttribute("address");
+      restoreAddress = true;
+    }
+    stoppedYaw = restoreAddress && detail.reason === "pause" ? detail.yaw : undefined;
     if (restoreAddress && !detail.turning) {
       restoreAddress = false;
-      // The bar checks the address attribute after dispatching the pause.
+      // The bar checks the address attribute after dispatching the change.
       queueMicrotask(() => controls.setAttribute("address", ""));
     }
     if (detail.turning && (motion.matches || document.hidden)) {
@@ -120,9 +126,10 @@ export function bindSpaceCamera(space: WakuseiSpace, controls: ViewControlsEleme
     space.setView(detail, detail.final);
   });
   const start = () => {
-    if (!opening) return;
+    if (!opening || motion.matches || document.hidden) return;
     opening = false;
     // Keep the opening turn out of shared links. The bar saves on both play and pause.
+    if (!firstVisit()) return;
     restoreAddress = controls.hasAttribute("address");
     if (restoreAddress) controls.removeAttribute("address");
     controls.play(60);

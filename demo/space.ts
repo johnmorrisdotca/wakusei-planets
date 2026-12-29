@@ -624,7 +624,7 @@ addEventListener("pagehide", () => {
   address.set("t", isoSecond(space.time));
   address.flush();
 });
-bindSpaceCamera(space, controls, () => say("sp_camera"));
+bindSpaceCamera(space, controls, state.play, () => say("sp_camera"));
 space.addEventListener("wakusei-body-click", (event) => {
   const info = (event as CustomEvent<BodyInfo | { name: string; kind: "catalogue-moon" }>).detail;
   caption.textContent = "radiusKm" in info ? say("sp_picked", { name: info.name, radius: Math.round(info.radiusKm).toLocaleString("en-US"), distance: Math.round(info.distanceKm).toLocaleString("en-US") }) : info.name;
