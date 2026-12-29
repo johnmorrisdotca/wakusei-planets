@@ -38,8 +38,8 @@ test("dragging, resizing and undo feed the saved picture and the frame", async (
   const io = page.locator('#poster-art [data-body="io"]');
   await expect(io).toBeVisible();
   const viewport = io.locator("svg");
-  await expect(viewport).toHaveCSS("width", "320px");
-  await expect(viewport).toHaveCSS("height", "320px");
+  await expect(viewport).toHaveAttribute("width", "320");
+  await expect(viewport).toHaveAttribute("height", "320");
   const before = (await picture(page)).poster.spots.find((s) => s.id === "io")!;
   const area = (await page.locator("#poster-art svg").first().boundingBox())!;
   const x = area.x + (area.width * before.x) / 1600;
