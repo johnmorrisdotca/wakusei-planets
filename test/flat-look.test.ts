@@ -113,7 +113,7 @@ test("the projection the picture lies on: longitude -180 at the left edge, a deg
   assert.ok(Math.abs(at.x / 720 - (-133.8 + 180) / 360) < 1e-9 && Math.abs(at.y / 360 - (90 - 18.65) / 180) < 1e-9);
   const back = unprojectFlat(view, at.x, at.y);
   assert.ok(Math.abs(back.lon + 133.8) < 1e-9 && Math.abs(back.lat - 18.65) < 1e-9);
-  // another body, the same: Jupiter's Great Red Spot at 22 degrees south, and the map turned half round
+  // A half turn puts longitude 0 at the edge of the map.
   const turned = projectFlat({ ...view, centerLon: 180 }, 0, -22);
   assert.ok(Math.abs(turned.x - 720) < 1e-9 || Math.abs(turned.x) < 1e-9, "longitude 0 is at the edge when 180 is in the middle");
 });

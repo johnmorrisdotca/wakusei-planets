@@ -546,11 +546,11 @@ test.describe("on a phone", () => {
     expect(canvas.width).toBeGreaterThan(300);
     expect(canvas.x + canvas.width).toBeLessThanOrEqual(390);
     await listen(page);
-    await flat(page).evaluate((el) => (el as Flat).setMarks("a", [{ id: "grs", lat: -22, lon: 0, name: "Great Red Spot", shape: "ring", colour: "#ff8a65" }]));
+    await flat(page).evaluate((el) => (el as Flat).setMarks("a", [{ id: "mark", lat: -22, lon: 0, name: "Test mark", shape: "ring", colour: "#ff8a65" }]));
     await settled(page);
-    const spot = (await flat(page).evaluate((el) => (el as Flat).placeOf("grs")))!;
-    await page.touchscreen.tap(canvas.x + spot.x, canvas.y + spot.y);
-    expect((await picks(page)).at(-1)).toMatchObject({ kind: "mark", id: "grs", via: "tap", body: "jupiter" });
+    const mark = (await flat(page).evaluate((el) => (el as Flat).placeOf("mark")))!;
+    await page.touchscreen.tap(canvas.x + mark.x, canvas.y + mark.y);
+    expect((await picks(page)).at(-1)).toMatchObject({ kind: "mark", id: "mark", via: "tap", body: "jupiter" });
     const zoom = await flat(page).evaluate((el) => (el as Flat).zoom);
     await flat(page).evaluate((el) => {
       const dots = el.shadowRoot!.querySelector(".dots") as HTMLElement;
