@@ -84,6 +84,8 @@ async function serve(page) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  // The footer's pictures are on the web, and a run opens hundreds of pages: the host refuses that many requests at once.
+  await page.route("https://johnmorrisdotca.github.io/kazoku-ui/cards/**", (route) => route.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" />', contentType: "image/svg+xml" }));
   await page.route(`${origin}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
