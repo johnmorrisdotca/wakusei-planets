@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Make a moon poster in the portrait builder. Pick any moons, move and resize them, then save a PNG or copy the code to embed it. / 集合写真ビルダーで衛星のポスターを作れます。好きな衛星を選んで位置や大きさを変え、PNG で保存したり、埋め込み用のコードをコピーしたりできます。
+
 ## [1.5.3] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
