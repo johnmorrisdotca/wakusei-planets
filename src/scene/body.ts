@@ -604,7 +604,7 @@ export function createBodyItem(options: BodyItemOptions): Item3D<ThreeParts> {
         if (label === undefined) {
           label = createNameLabel(T, state.label.text, state.label, look.emissive === true, () => options.redraw(), nameLabelColour(options.id, facts.colour, wantPainted));
           mesh.add(label.object);
-          // a lumpy shape (Thebe, Amalthea, Phobos) stands out past the sphere the name is written on in places: the name is written on the shell that clears its highest point, so no letter is hidden inside the surface
+          // Size the name for the full reach of a lumpy moon.
           const reach = shapeReach(geometry);
           if (reach > 1.002) label.object.scale.setScalar(reach);
         } else {

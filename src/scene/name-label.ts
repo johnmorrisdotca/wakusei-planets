@@ -1,12 +1,9 @@
-// A body's name written on its own globe (kazoku-ui's shared body label), fitted to this package's bodies: the band is a child of the body's mesh, so it turns with the body, in the frame
-// the bodies' shaders use (longitude 0 along the mesh's +z, east along +x, the pole +y); and it is lit by the same direction the body is, through its own small shader, because the
-// bodies have no three.js lights (each is lit by the `uLight` of its own material). Nothing here draws: the host calls `update` before each draw and `set` when a setting changed.
+// The band turns with the body. Its texture is laid flat over the picture so even a pole-on view or an irregular moon can show a whole word.
 import { BODY_LABEL_FONT, createBodyLabel, loadBodyLabelFont, type BodyLabel, type BodyLabelLook, type BodyLabelRepeat, type BodyLabelSize, type BodyLabelThree } from "@johnmorrisdotca/kazoku-ui/body-label";
 import type * as THREE from "three";
 import type { BodyId } from "../facts.ts";
 import type { ThreeParts } from "./body.ts";
 import type { Vec3 } from "../vec.ts";
-import { ROUND_GLSL } from "./round.ts";
 
 /**
  * The name written on a body's globe: the family's `bodyLabel` property. `look` is the one setting with no default: `painted` (pale letters over the surface), `etched` (the letters lighten the surface), `outline`
@@ -197,40 +194,61 @@ let warned = false;
 const canDraw = (): boolean => typeof document !== "undefined" || typeof OffscreenCanvas !== "undefined";
 
 const LABEL_VERTEX = /* glsl */ `
-${ROUND_GLSL}
+uniform vec3 uWindow;
+uniform vec2 uSize;
+uniform float uWidth;
+uniform vec3 uLight;
 varying vec2 vUv;
-varying vec3 vN;
+varying vec2 vPoint;
+varying vec3 vLight;
 void main() {
-  vUv = uv;
-  vN = normalize(transpose(inverse(mat3(modelMatrix))) * normal);
-  gl_Position = projectionMatrix * viewMatrix * roundWorld(modelMatrix * vec4(position, 1.0));
+  vec4 centre = projectionMatrix * modelViewMatrix[3];
+  if (centre.w <= 0.0) {
+    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    return;
+  }
+  float radius = length(modelViewMatrix[1].xyz);
+  vec2 scale = radius * vec2(projectionMatrix[0][0], projectionMatrix[1][1]) / centre.w;
+  vec2 at = centre.xy / centre.w;
+  if (any(greaterThan(abs(at), 1.0 + scale))) {
+    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    return;
+  }
+  // Fit the whole strip before moving it inside the frame. All vertices share one depth.
+  vec2 halfSize = 0.5 * uSize * scale;
+  float fit = min(1.0, 0.96 / max(halfSize.x, halfSize.y));
+  vec2 room = 0.98 - halfSize * fit;
+  vec2 middle = clamp(at + uWindow.yz * scale, -room, room);
+  vec2 offset = (uv - 0.5) * uSize;
+  gl_Position = vec4(middle + offset * scale * fit, 0.0, 1.0);
+  vUv = vec2(uWindow.x + (uv.x - 0.5) * uWidth, uv.y);
+  vPoint = uWindow.yz + offset;
+  vLight = mat3(viewMatrix) * uLight;
 }`;
 
 // lit as the bodies are: the Sun's direction in the scene's axes, a little wrap past the terminator and a little ambient on the night side, so a name on the night side is dark too
 const LABEL_FRAGMENT = /* glsl */ `
 uniform sampler2D uMap;
-uniform vec3 uLight;
 uniform float uOpacity;
 uniform float uAmbient;
 uniform float uWrap;
 varying vec2 vUv;
-varying vec3 vN;
+varying vec2 vPoint;
+varying vec3 vLight;
 void main() {
   vec4 c = texture2D(uMap, vUv);
-  float d = dot(normalize(vN), uLight);
+  vec3 normal = vec3(vPoint, sqrt(max(0.0, 1.0 - dot(vPoint, vPoint))));
+  float d = dot(normal, vLight);
   float lit = uAmbient + (1.0 - uAmbient) * clamp((d + uWrap) / (1.0 + uWrap), 0.0, 1.0);
   gl_FragColor = vec4(c.rgb * lit, c.a * uOpacity);
   #include <colorspace_fragment>
 }`;
 
-/** The two uniforms of `ROUND_GLSL`, one object each, written by the body at each draw. */
-export interface RoundUniforms {
-  uRoundAxis: { value: THREE.Vector3 };
-  uRoundK: { value: number };
-}
-
 interface LitUniforms {
   uMap: { value: unknown };
+  uWindow: { value: THREE.Vector3 };
+  uSize: { value: THREE.Vector2 };
+  uWidth: { value: number };
   uLight: { value: THREE.Vector3 };
   uOpacity: { value: number };
   uAmbient: { value: number };
@@ -238,16 +256,28 @@ interface LitUniforms {
 }
 
 /** The three.js the shared label is handed: its own, but with a material lit by the bodies' light instead of three's Lambert (the scenes here have no three.js lights). */
-function litThree(T: ThreeParts & LabelParts, emissive: boolean, squeeze: RoundUniforms): BodyLabelThree & { made: THREE.ShaderMaterial[] } {
+function litThree(T: ThreeParts & LabelParts, emissive: boolean): BodyLabelThree & { made: THREE.ShaderMaterial[] } {
   const made: THREE.ShaderMaterial[] = [];
   class LitLabelMaterial extends T.ShaderMaterial {
     constructor(parameters: Record<string, unknown>) {
       const { map, ...rest } = parameters;
+      // A word centred on the texture seam needs both ends of the same strip.
+      (map as THREE.Texture).wrapS = T.RepeatWrapping;
       super({
         ...rest,
+        depthTest: false,
         vertexShader: LABEL_VERTEX,
         fragmentShader: LABEL_FRAGMENT,
-        uniforms: { ...squeeze, uMap: { value: map }, uLight: { value: new T.Vector3(0, 0, 1) }, uOpacity: { value: 1 }, uAmbient: { value: emissive ? 1 : 0.06 }, uWrap: { value: 0.08 } } satisfies LitUniforms,
+        uniforms: {
+          uMap: { value: map },
+          uWindow: { value: new T.Vector3() },
+          uSize: { value: new T.Vector2() },
+          uWidth: { value: 0 },
+          uLight: { value: new T.Vector3(0, 0, 1) },
+          uOpacity: { value: 1 },
+          uAmbient: { value: emissive ? 1 : 0.06 },
+          uWrap: { value: 0.08 },
+        } satisfies LitUniforms,
       });
       made.push(this);
     }
@@ -304,9 +334,8 @@ const ensureFont = (font: string): Promise<unknown> => (font === BODY_LABEL_FONT
  * @param emissive - The body glows (the Sun): the name is lit fully, from no direction.
  * @param onReady - Called when the name is drawn, and again when a new font has loaded.
  * @param colour - The body's mean colour, `#rrggbb`: with `tone: "auto"` the letters are dark on a light body and pale on a dark one. Left out, they are the look's own.
- * @param squeeze - The uniforms a body drawn round shares with its name (see `round.ts`), so the name is squeezed with the globe. Left out, the name is not squeezed.
  */
-export function createNameLabel(T: ThreeParts, text: string, options: NameLabelOptions, emissive: boolean, onReady: () => void, colour?: string, squeeze?: RoundUniforms): NameLabel {
+export function createNameLabel(T: ThreeParts, text: string, options: NameLabelOptions, emissive: boolean, onReady: () => void, colour?: string): NameLabel {
   const group = new T.Group();
   group.name = "name-label";
   // the shared label's frame has longitude 0 along +x and east towards -z; the bodies' has longitude 0 along +z and east along +x: a quarter turn about the pole maps one onto the other
@@ -332,10 +361,13 @@ export function createNameLabel(T: ThreeParts, text: string, options: NameLabelO
 
   const make = (): void => {
     if (disposed || label !== undefined || !able) return;
-    const lit = litThree(T as ThreeParts & LabelParts, emissive, squeeze ?? { uRoundAxis: { value: new T.Vector3(1, 0, 0) }, uRoundK: { value: 1 } });
+    const lit = litThree(T as ThreeParts & LabelParts, emissive);
     label = createBodyLabel(lit, { text: wanted.text, ...wanted.options, radius: 1 });
     materials = lit.made;
-    group.add(label.object as unknown as THREE.Object3D);
+    const mesh = label.object as unknown as THREE.Object3D;
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 5;
+    group.add(mesh);
     void label.ready.then(() => {
       if (disposed) return;
       ready = true;
@@ -356,25 +388,32 @@ export function createNameLabel(T: ThreeParts, text: string, options: NameLabelO
     },
     update(camera, radiusPx, toLight) {
       if (label === undefined) return false;
+      const changed = label.update((camera ?? FAR_EYE) as never, radiusPx);
+      const mesh = label.object as unknown as THREE.Object3D;
+      const parent = mesh.parent;
+      if (!mesh.visible || parent === null) return changed;
+      if (camera === undefined) eye.set(1, 0, 0);
+      else {
+        camera.getWorldPosition(eye);
+        parent.worldToLocal(eye);
+      }
+      const { latitude, height, spans } = label.layout;
+      const yaw = wanted.options.facing || camera === undefined ? mesh.rotation.y : nameClearYaw(eye.x, eye.y, eye.z, latitude, height, spans);
+      const turned = Math.abs(mesh.rotation.y - yaw) > 1e-4;
+      if (turned) mesh.rotation.y = yaw;
+      const strip = nameWindow(label.layout, eye, mesh.rotation.y);
+      // Keep the letters legible on small bodies. The texture still covers the same longitudes.
+      const magnification = Math.max(1, 16 / Math.max(1, strip.height * radiusPx));
       light.set(toLight[0], toLight[1], toLight[2]);
       for (const m of materials) {
         const u = m.uniforms as unknown as LitUniforms;
+        u.uWindow.value.set(strip.centre, strip.x, strip.y);
+        u.uSize.value.set(strip.width * magnification, strip.height * magnification);
+        u.uWidth.value = strip.width / (2 * Math.PI);
         u.uLight.value.copy(light);
         u.uOpacity.value = m.opacity;
       }
-      const changed = label.update((camera ?? FAR_EYE) as never, radiusPx);
-      // a name that turns with the body runs off the limb and the planet cuts the letters: slide it, only as far as it needs, so the whole word stays on the near side
-      if (wanted.options.facing || camera === undefined) return changed;
-      const mesh = label.object as unknown as THREE.Object3D;
-      const parent = mesh.parent;
-      if (parent === null) return changed;
-      camera.getWorldPosition(eye);
-      parent.updateWorldMatrix(true, false);
-      parent.worldToLocal(eye);
-      const yaw = nameClearYaw(eye.x, eye.y, eye.z, label.layout.latitude, label.layout.height, label.layout.spans);
-      if (Math.abs(mesh.rotation.y - yaw) <= 1e-4) return changed;
-      mesh.rotation.y = yaw;
-      return true;
+      return changed || turned;
     },
     set(nextText, next) {
       wanted = { text: nextText, options: shared(next) };
@@ -404,6 +443,30 @@ export function createNameLabel(T: ThreeParts, text: string, options: NameLabelO
 
 function withoutUndefined<T extends object>(value: T): Partial<T> {
   return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as Partial<T>;
+}
+
+/** Pick whole copies from the circular texture. The strip's centre is in texture units, its size and position in body radii. */
+export function nameWindow(layout: BodyLabel["layout"], eye: Pick<THREE.Vector3, "x" | "y" | "z">, yaw: number) {
+  const radians = Math.PI / 180;
+  const { latitude, height, spans } = layout;
+  const longitude = Math.atan2(-eye.z, eye.x) - yaw;
+  const tilt = Math.atan2(eye.y, Math.hypot(eye.x, eye.z));
+  const spacing = (2 * Math.PI) / Math.max(1, spans.length);
+  const nearest = Math.round(longitude / spacing) * spacing;
+  const offset = (nearest - longitude) * Math.cos(latitude * radians);
+  // Leave room for the outline and the font's overhang, without taking part of the next copy.
+  const half = Math.min(spacing / 2, ((spans[0]?.width ?? 0) / 2 + 2) * radians);
+  // The texture includes space above and below the letters.
+  const band = height * 1.4 * radians;
+  const left = Math.max(0, Math.floor((0.9 + offset - half) / spacing));
+  const right = Math.max(0, Math.floor((0.9 - offset - half) / spacing));
+  const shift = ((right - left) * spacing) / 2;
+  const width = 2 * half + (left + right) * spacing;
+  const limitY = Math.sqrt(0.96 ** 2 - (width / 2) ** 2) - band / 2;
+  const y = Math.max(-limitY, Math.min(limitY, Math.sin(latitude * radians - tilt)));
+  const limitX = Math.max(0, Math.sqrt(0.96 ** 2 - (Math.abs(y) + band / 2) ** 2) - width / 2);
+  const x = Math.max(-limitX, Math.min(limitX, offset + shift));
+  return { centre: 0.5 + (nearest + shift) / (2 * Math.PI), x, y, width, height: band };
 }
 
 /** How far inside the limb a letter must stay, as a dot with the direction to the camera: about 56 degrees from the centre of the disc, so a letter is read face-on and not shaved off at the edge. */

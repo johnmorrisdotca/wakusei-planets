@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vitest";
 import * as THREE from "three";
 import { BODIES } from "../src/index.ts";
-import { nameClearYaw, nameLabelKey, nameLabelLook, nameLabelText, nameTone, readNameLabel } from "../src/scene/name-label.ts";
+import { nameClearYaw, nameLabelKey, nameLabelLook, nameLabelText, nameTone, nameWindow, readNameLabel } from "../src/scene/name-label.ts";
 import { createPainter } from "../src/scene/painter.ts";
 
 /** An element as `readNameLabel` reads one: its attributes in a map. */
@@ -102,6 +102,29 @@ test("a name already on the front is left where the body put it, and one running
   // two copies: the one already facing the camera stays, even when the other is on the far side
   assert.equal(nameClearYaw(-1, 0, 0, band.latitude, band.height, [{ centre: 0, width: 30 }, { centre: 180, width: 30 }]), 0);
   assert.equal(nameClearYaw(0, 0, 0, band.latitude, band.height, narrow), 0);
+});
+
+test("the whole name fits on the disc even when the camera looks down from the opposite pole", () => {
+  for (const latitude of [-55, 55]) {
+    const layout = { latitude, height: 9, stretch: 1 / Math.cos(latitude * Math.PI / 180), spans: [{ centre: 0, width: 64 }] };
+    const eye = { x: 0, y: -Math.sign(latitude), z: 0 };
+    const strip = nameWindow(layout, eye, 0);
+    assert.equal(strip.centre, 0.5);
+    assert.ok(strip.width > 64 * Math.PI / 180);
+    assert.ok(Math.hypot(Math.abs(strip.x) + strip.width / 2, Math.abs(strip.y) + strip.height / 2) <= 0.961);
+  }
+});
+
+test("the strip takes the whole word across the seam and stops between copies when repeated", () => {
+  const eye = { x: -1, y: 0, z: 0 };
+  const both = nameWindow({ latitude: 0, height: 14, stretch: 1, spans: [{ centre: 0, width: 30 }, { centre: 180, width: 30 }] }, eye, 0);
+  assert.equal(both.centre, 1);
+  assert.ok(both.width > 30 * Math.PI / 180 && both.width < Math.PI);
+  const spans = Array.from({ length: 12 }, (_, i) => ({ centre: i * 30, width: 10 }));
+  const around = nameWindow({ latitude: 0, height: 9, stretch: 1, spans }, eye, 0);
+  assert.equal(around.centre, 1);
+  assert.ok(around.width > 70 * Math.PI / 180 && around.width < 90 * Math.PI / 180);
+  assert.ok(Math.hypot(around.width / 2, around.height / 2) <= 0.96);
 });
 
 test("body-label-tone is read as auto, light or dark, and anything else is left out; the key changes with it", () => {

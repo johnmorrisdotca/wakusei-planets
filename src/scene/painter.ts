@@ -179,7 +179,7 @@ export interface PaintInfo {
   view?: PaintView;
   /**
    * Draw the body round wherever it is in the picture. A perspective camera draws a sphere near the picture's edge as an ellipse (long along the line to the middle, by 1 / cos of the angle off the line of sight: a quarter
-   * as long again 37 degrees out, which is the edge of a wide window); with `view` given, a body is drawn as the ellipsoid that projects to a circle, its colours, light and map unchanged, a ring and a name squeezed with it. `false` leaves
+   * as long again 37 degrees out, which is the edge of a wide window); with `view` given, a body is drawn as the ellipsoid that projects to a circle, its colours, light and map unchanged, a ring squeezed with it. `false` leaves
    * the camera's own stretch. Default `true`; it takes effect only for a perspective camera given in `view`.
    */
   round?: boolean;
@@ -206,7 +206,7 @@ export interface Painting {
   readonly tiles?: DetailStats;
   /** Write the body's name on its globe, change how, or take it off (`null`). The name is drawn when the font is in, and `context.invalidate` is called then. */
   setLabel(label: PaintLabel | null): void;
-  /** The name on the globe now: whether one is drawn (made and big enough on the screen at the last `update`), the text, and the group's turn about the pole in radians (for `facing`), and `shell`, the radius of the shell the name is written on in the mesh's units (1 on a smooth globe, more on a lumpy moon). */
+  /** The name on the globe now: whether one is drawn (made and big enough on the screen at the last `update`), the text, the group's turn about the pole in radians (for `facing`), and `shell`, the radius used to size the name in the mesh's units (1 on a smooth globe, more on a lumpy moon). */
   readonly label: { shown: boolean; text: string; turn: number; look: string; shell: number } | null;
   dispose(): void;
 }
@@ -350,7 +350,7 @@ function paint(T: PainterThree, id: BodyId, context: PaintContext, bases: { near
   // a glowing body (the Sun) is drawn as it always was: no window of finer map and no generic detail
   const generic = look.emissive !== true;
   const fine = detailOf(look);
-  // the squeeze that makes the body look round (see `round.ts`), written at each draw and shared by the globe, the rings and the name: one object each, so that a material made later holds the same
+  // The globe and rings share the squeeze that makes the body look round (see `round.ts`).
   const squeeze = { uRoundAxis: { value: new T.Vector3(1, 0, 0) }, uRoundK: { value: 1 } };
   const uniforms = (painted: boolean): Record<string, THREE.IUniform> => {
     const a = look.atmosphere;
@@ -694,7 +694,7 @@ function paint(T: PainterThree, id: BodyId, context: PaintContext, bases: { near
     labelText = text ?? nameLabelText(facts.name, lang ?? "en");
     labelReport.text = labelText;
     if (label === undefined) {
-      label = createNameLabel(T, labelText, options, look.emissive === true, redraw, nameLabelColour(id, facts.colour, wantPainted), squeeze);
+      label = createNameLabel(T, labelText, options, look.emissive === true, redraw, nameLabelColour(id, facts.colour, wantPainted));
       labelReport.look = label.look;
       mesh.add(label.object);
     } else {
@@ -791,7 +791,7 @@ function paint(T: PainterThree, id: BodyId, context: PaintContext, bases: { near
       }
       keepSized(info.radiusPx);
       if (label !== undefined) {
-        // a lumpy shape stands out past the sphere the name is written on: the shell clears its highest point
+        // Size the name for the full reach of a lumpy moon.
         labelReport.shell = shapeReach((mesh as unknown as THREE.Mesh).geometry);
         if (labelReport.shell > 1.002 || label.object.scale.x !== 1) label.object.scale.setScalar(Math.max(1, labelReport.shell));
         label.update(info.view?.camera, info.radiusPx, info.toSun);

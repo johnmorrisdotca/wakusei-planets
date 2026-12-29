@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Body names stay whole in the 3D view, even on uneven moons and when you zoom in or tilt the view. / 3D 表示で、でこぼこした衛星でも、拡大したり視点を傾けたりしても、天体の名前が途中で切れなくなりました。
+
 ## [1.5.3] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

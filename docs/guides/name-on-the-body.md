@@ -5,7 +5,7 @@ order: 7
 description: Write a body's name on its globe, like a title laid over it, either turning with the body or facing you. Four looks, once or repeated, at the equator or near a pole, in the page's language and font.
 ---
 
-`body-label="painted"` on `<wakusei-body>` or `<wakusei-space>` writes the body's name across its globe in the shaded looks: large letters that lie on the surface, let it show through and turn with the body, like a title laid over its subject in a film. It is off by default (the floating name beside a body remains), and nothing is drawn on a body that is too small on screen. It uses the family's shared drawing code, `@johnmorrisdotca/kazoku-ui/body-label`, so a name looks the same on this package's Earth and on chikyu-earth's.
+`body-label="painted"` on `<wakusei-body>` or `<wakusei-space>` writes the body's name across its globe in the shaded looks. The letters let the surface show through, like a title laid over its subject in a film. It is off by default (the floating name beside a body remains), and nothing is drawn on a body that is too small on screen. The family's shared `@johnmorrisdotca/kazoku-ui/body-label` draws the letters.
 
 ```html
 <wakusei-body body="mars" look="realistic" body-label="painted"></wakusei-body>
@@ -13,7 +13,7 @@ description: Write a body's name on its globe, like a title laid over it, either
 <wakusei-space time="2026-11-02T14:00Z" body-label="etched" body-label-repeat="both" lang="ja"></wakusei-space>
 ```
 
-By default, the label uses **Microma JP** in the `painted` look at half strength, written once along the equator and turning with the body. A name that would run off the limb slides around the pole just far enough to keep every letter on the near side. On a lumpy moon, the band sits on a shell that clears the shape's highest point, so no letter is hidden inside the surface.
+By default, the label uses **Microma JP** in the `painted` look at half strength, written once along the equator and turning with the body. The name lies flat over the picture so even the highest point of an uneven moon leaves every letter visible. As you tilt or zoom, the name moves inside the edge of the body and shrinks if needed to fit the frame.
 
 ## Attributes
 
@@ -51,7 +51,7 @@ Microma JP (SIL Open Font License 1.1) is fetched once (46 kB, from kazoku-ui's 
 - The name is lit like the body, by the Sun, so a name on the night side is dark too (`light="lit"` on the space view lights it from your side, like the bodies).
 - A body drawn smaller than 24 CSS pixels in radius has no name (`minRadiusPx` in `bodyLabel`), so distant dwarf planets, small moons and the whole solar system view stay unlabelled until you zoom in. Saturn's rings are outside the band. The Sun's name is drawn on its disc, fully lit.
 - In the space view, a body with a painted name drops its floating name and dot: they fade out (instantly under reduced motion) and fade back when the body shrinks below the size above. `labels-always` keeps both.
-- A name written once is on the far side half the time. `body-label-repeat="both"` keeps one visible, and `body-label-facing` keeps it facing you.
+- With repeated names, the view shows the nearest copy and any other whole copies that fit. `body-label-facing` keeps the name facing you as the body turns.
 - Nothing is redrawn at rest, and changing a setting redraws only the one texture that holds the name. `pnpm test:freeze` covers this.
 - `stats.label` on `<wakusei-body>` and `stats.bodyLabels` on `<wakusei-space>` (the number drawn, and the one on the body in view) report what is drawn: the text and, when it faces you, its rotation around the pole.
 
