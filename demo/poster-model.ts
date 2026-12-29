@@ -131,7 +131,10 @@ export function arrange(p: Poster, ids: string[]): Poster {
     for (const [i, s] of list.entries()) {
       s.x = 55 + Math.floor(i / rows) * dx;
       s.y = 30 + (i % rows + 0.5) * dy;
+      const least = p.trueSize ? 0 : Math.min((planet.r * s.r) / maximum, dy * 0.42);
       size(s, Math.min(36, dy * 0.42));
+      s.r = Math.max(s.r, least);
+      s.x = Math.max(s.x, s.r + 15);
     }
   } else if (layout === "edge" && planet && n <= 12) {
     planet.x = 1580;
