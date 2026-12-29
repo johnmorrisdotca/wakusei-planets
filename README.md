@@ -315,7 +315,7 @@ If you use this package in a paper, talk or class, please cite it as software. G
 
 このパッケージが論文、発表、授業の役に立ったときは、ソフトウェアとして引用してください。GitHub の「Cite this repository」ボタンは [CITATION.cff](CITATION.cff) を読んで、BibTeX と APA の形式を出します。テキストで書く場合は次のとおりです。
 
-> Morris, J. (2026). *Wakusei Planets* (version 1.6.0) [Computer software]. https://github.com/johnmorrisdotca/wakusei-planets
+> Morris, J. (2026). *Wakusei Planets* (version 1.7.0) [Computer software]. https://github.com/johnmorrisdotca/wakusei-planets
 
 
 

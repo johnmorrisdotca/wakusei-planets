@@ -2,7 +2,10 @@
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-29
+
 - Body names stay whole in the 3D view, even on uneven moons and when you zoom in or tilt the view. / 3D 表示で、でこぼこした衛星でも、拡大したり視点を傾けたりしても、天体の名前が途中で切れなくなりました。
+
 ## [1.6.0] - 2026-12-28
 
 - On your first visit to the space view, the camera slowly circles the Earth. Tap or drag to stop. Use Camera move to circle any body at the same distance while the clock keeps its own pace. / 宇宙ビューを初めて開くと、カメラが地球の周りをゆっくり回ります。タップやドラッグで止まります。「周回カメラ」を使うと、どの天体でも、距離を保ったまま周りを回れます。時計の速さは変わりません。
