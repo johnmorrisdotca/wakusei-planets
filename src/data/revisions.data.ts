@@ -6,7 +6,7 @@ export const REVISIONS = {
   venus: [1, "0.1.0"],
   earth: [1, "0.1.0"],
   mars: [1, "0.1.0"],
-  jupiter: [2, "next"],
+  jupiter: [2, "1.6.1"],
   saturn: [1, "0.70.0"],
   uranus: [1, "0.70.0"],
   neptune: [1, "0.70.0"],
