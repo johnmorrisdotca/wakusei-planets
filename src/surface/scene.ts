@@ -301,7 +301,7 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
             earth.uniforms.uHasMap.value = 1;
             options.redraw();
           },
-          () => {},
+          () => undefined,
         );
       };
       loadEarthMap();
