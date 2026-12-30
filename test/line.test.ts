@@ -27,6 +27,14 @@ test("Saturn is drawn with its rings, the Sun with rays, a planet with its moons
   for (const name of ["Io", "Europa", "Ganymede", "Callisto"]) assert.ok(system.includes(name), name);
 });
 
+test("Jupiter's Great Red Spot sits on the meridian of the default portrait", () => {
+  const jupiter = BODIES.jupiter;
+  const spot = jupiter.features?.find((feature) => feature.kind === "oval" && feature.lat === -22);
+  assert.ok(spot?.kind === "oval");
+  assert.equal(spot.lon, -48);
+  assert.equal(spot.lon, jupiter.showLon);
+});
+
 test("the pose of a portrait leans the pole by the body's own tilt", () => {
   const p = portrait("uranus");
   assert.ok(p.pole[0] > 0.9, "Uranus's pole lies nearly sideways");

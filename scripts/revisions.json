@@ -30,7 +30,7 @@
   "iapetus": [{"revision":1,"version":"0.1.0","hash":"7fe2d3357cbc94dc"}],
   "io": [{"revision":1,"version":"0.1.0","hash":"dec074ef16176bb0"}],
   "janus": [{"revision":1,"version":"0.70.0","hash":"447dba57ab5a6b53"}],
-  "jupiter": [{"revision":1,"version":"0.70.0","hash":"3c60509723dca4ac"}],
+  "jupiter": [{"revision":1,"version":"0.70.0","hash":"3c60509723dca4ac"},{"revision":2,"version":"1.6.1","hash":"0ce05432a78824f7"}],
   "kerberos": [{"revision":1,"version":"0.75.1","hash":"e583541fc792e8f9"}],
   "larissa": [{"revision":1,"version":"0.70.0","hash":"007fe34ab88eb786"}],
   "makemake": [{"revision":1,"version":"0.11.0","hash":"96b4c602f28c60a1"}],

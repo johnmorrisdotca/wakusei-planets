@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-29
+
+- Jupiter's Great Red Spot now stays in place when you switch between the line drawing and the shaded view. / 木星の線画と陰影のある絵を切り替えても、大赤斑の位置がずれなくなりました。
+- In the code builder, opening the iframe tab keeps the zoom you chose. / 「コードを作る」のページで、iframeのタブを開いても、選んだ拡大率が残るようになりました。
+
 ## [1.6.0] - 2026-12-28
 
 - On your first visit to the space view, the camera slowly circles the Earth. Tap or drag to stop. Use Camera move to circle any body at the same distance while the clock keeps its own pace. / 宇宙ビューを初めて開くと、カメラが地球の周りをゆっくり回ります。タップやドラッグで止まります。「周回カメラ」を使うと、どの天体でも、距離を保ったまま周りを回れます。時計の速さは変わりません。
