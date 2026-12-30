@@ -82,6 +82,7 @@ export interface SurfaceItemOptions {
   groundY?(east: number, north: number): number;
   manifest: TerrainManifest;
   earthUrl(): string;
+  cloudsUrl(): string;
   redraw(): void;
   /** The things at the site, at their published places, and the rover's traverses as lines (east, north, east, north, ...). */
   objects?: readonly SiteObject[];
@@ -266,6 +267,8 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
           uEarthMeridian: { value: new T.Vector3() },
           uEarthMap: { value: null as Texture | null },
           uHasMap: { value: 0 },
+          uCloudMap: { value: null as Texture | null },
+          uHasClouds: { value: 0 },
           uDirEnu: { value: new T.Vector3() },
           uRightEnu: { value: new T.Vector3(1, 0, 0) },
           uUpEnu: { value: new T.Vector3(0, 1, 0) },
@@ -279,30 +282,36 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
       const sun = disc(0, Math.tan((0.533 * Math.PI) / 360));
       const earth = disc(1, Math.tan((1.9 * Math.PI) / 360));
       let mapRequest = 0;
+      const earthMaps = [
+        [earth.uniforms.uEarthMap, earth.uniforms.uHasMap, () => options.earthUrl()],
+        [earth.uniforms.uCloudMap, earth.uniforms.uHasClouds, () => options.cloudsUrl()],
+      ] as const;
       const loadEarthMap = () => {
         if (manifest.body !== "moon") return;
         const request = ++mapRequest;
-        if (earth.uniforms.uEarthMap.value !== null) {
-          earth.uniforms.uEarthMap.value.dispose();
-          earth.uniforms.uEarthMap.value = null;
-          earth.uniforms.uHasMap.value = 0;
-          options.redraw();
-        }
-        // The ground can draw while the map loads. Keep the cloud disc if the image is unavailable.
-        void loadImage(T, options.earthUrl()).then(
-          (texture) => {
-            if (request !== mapRequest) {
-              texture.dispose();
-              return;
-            }
-            texture.wrapS = T.RepeatWrapping;
-            texture.colorSpace = T.NoColorSpace;
-            earth.uniforms.uEarthMap.value = texture;
-            earth.uniforms.uHasMap.value = 1;
+        for (const [map, has, url] of earthMaps) {
+          if (map.value !== null) {
+            map.value.dispose();
+            map.value = null;
+            has.value = 0;
             options.redraw();
-          },
-          () => undefined,
-        );
+          }
+          // The ground can draw while a picture loads. Without the map the disc keeps its made clouds.
+          void loadImage(T, url()).then(
+            (texture) => {
+              if (request !== mapRequest) {
+                texture.dispose();
+                return;
+              }
+              texture.wrapS = T.RepeatWrapping;
+              texture.colorSpace = T.NoColorSpace;
+              map.value = texture;
+              has.value = 1;
+              options.redraw();
+            },
+            () => undefined,
+          );
+        }
       };
       loadEarthMap();
       // the sky of a body with air: one square behind the discs, hidden where there is none
@@ -914,7 +923,7 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
         },
         dispose() {
           mapRequest += 1;
-          earth.uniforms.uEarthMap.value?.dispose();
+          for (const [map] of earthMaps) map.value?.dispose();
           geometry.dispose();
           square.dispose();
           groundMaterial.dispose();

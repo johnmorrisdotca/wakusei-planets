@@ -448,6 +448,7 @@ export class WakuseiSurface extends HTMLElement {
       this.#makeLabels();
       const item = createSurfaceItem({
         earthUrl: () => `${texturePaths(this).textureBase()}earth-512.webp`,
+        cloudsUrl: () => `${texturePaths(this).textureBase()}earth-clouds-512.webp`,
         redraw: () => this.#changed(false),
         objects: this.#objects, traverse: this.#objects.length > 0 ? traverseOf(site.id) : [], levels: this.#terrain.levels, pictures: this.#terrain.pictures, horizons: this.#terrain.horizons, manifest: this.#terrain.manifest, groundY: (east, north) => this.#groundAt(east, north), key: `surface:${site.id}`,
       });
