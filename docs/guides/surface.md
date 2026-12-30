@@ -57,7 +57,9 @@ The ground texture is the Narrow Angle Camera's mosaic with the shading from the
 
 ## Lighting and shadows
 
-The Sun and Earth positions come from the package's own ephemeris. `moonSky(lat, lon, time)` returns their azimuth and altitude, their apparent sizes and the illuminated fraction of the Earth, which is the opposite of the Moon's (at full Moon the Earth is new). The ground uses the Lommel-Seeliger reflection model, which suits lunar dust (bright toward the Sun and dark toward shadow), with no atmosphere: no haze and a black sky.
+The Sun and Earth positions come from the package's own ephemeris. `moonSky(lat, lon, time)` returns their azimuth and altitude, their apparent sizes and the illuminated fraction of the Earth, which is nearly the opposite of the Moon's (at full Moon the Earth is new). The ground uses the Lommel-Seeliger reflection model, which suits lunar dust (bright toward the Sun and dark toward shadow), with no atmosphere: no haze and a black sky.
+
+The view turns NASA's Blue Marble map to show the face of Earth visible from the landing site at the chosen time. NASA's Blue Marble clouds lie over it, one still picture, not the weather of that day. To serve `earth-512.webp` and `earth-clouds-512.webp` from the package's `dist/textures/` folder, set `texture-base` to that folder's URL. While the map loads or if it fails, the view draws a blue disc with made-up clouds.
 
 ```ts
 import { moonSky } from "@johnmorrisdotca/wakusei-planets/surface";
@@ -130,7 +132,7 @@ The demo's Standing on the surface page shows the seven sites in a row and has a
 
 **What is real on Mars**: the Sun is where the package's ephemeris puts it for the place and time, at its size as seen from Mars (about a third of a degree, `standSky`). The sky has an atmosphere: butterscotch by day (NASA describes it as hazy and reddish from suspended dust), a pale blue glow around a low Sun, and a long twilight until the Sun is about 12 degrees below the horizon. **What is chosen, not measured**: those colours, the length of twilight (`marsAir`) and the reddish tone of the ground. The Earth is only a point of light from Mars, so it is not drawn. The Moon sites keep the black sky and the Earth.
 
-**The ground at the other six sites is a flat placeholder**, flat at the site's reference elevation (`flatTerrain`, `flatManifest`; nothing is downloaded), with no relief, craters or rocks (`detail` is ignored, since made-up relief would be relief that is not there). The view says so: "The ground here is a flat placeholder until height data is added. Nothing on it is measured." `SurfaceSite.ground` is `"flat"` for these sites and `"measured"` for Apollo 17. Elevations for them will come from published data (HiRISE or CTX on Mars, LROC or LOLA on the Moon), which has to be downloaded, so a site changes from `flat` to `measured` when its tiles are made.
+**The ground at the other six sites is a flat placeholder**, flat at the site's reference elevation (`flatTerrain`, `flatManifest`; no terrain tiles are downloaded), with no relief, craters or rocks (`detail` is ignored, since made-up relief would be relief that is not there). The view says so: "The ground here is a flat placeholder until height data is added. Nothing on it is measured." `SurfaceSite.ground` is `"flat"` for these sites and `"measured"` for Apollo 17. Elevations for them will come from published data (HiRISE or CTX on Mars, LROC or LOLA on the Moon), which has to be downloaded, so a site changes from `flat` to `measured` when its tiles are made.
 
 ## Made-up detail
 

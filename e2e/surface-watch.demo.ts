@@ -39,6 +39,7 @@ async function watch(page: Page, attributes: string, camera: "lander" | "ground"
       el.id = "test-surface";
       el.setAttribute("site", "apollo-17");
       el.setAttribute("tiles", "/wakusei-planets/tiles/");
+      el.setAttribute("texture-base", "/wakusei-planets/textures/");
       el.setAttribute("watch-camera", camera);
       for (const pair of text.split(" ")) {
         const [k, v] = pair.split("=");

@@ -411,7 +411,12 @@ uniform vec3 uSunEnu; // the Sun's direction in the sky's own frame (east, north
 uniform vec3 uDirEnu; // the disc's direction in the same frame
 uniform vec3 uRightEnu;
 uniform vec3 uUpEnu;
-uniform float uExposure;
+uniform vec3 uEarthPole;
+uniform vec3 uEarthMeridian;
+uniform sampler2D uEarthMap;
+uniform float uHasMap;
+uniform sampler2D uCloudMap;
+uniform float uHasClouds;
 varying vec2 vUv;
 float hash3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
 float vnoise3(vec3 p) {
@@ -431,14 +436,34 @@ void main() {
   vec3 nrm = normalize(-uDirEnu * sqrt(1.0 - r2) + uRightEnu * vUv.x + uUpEnu * vUv.y);
   float d = dot(nrm, uSunEnu);
   float day = smoothstep(-0.02, 0.06, d);
-  vec3 ocean = vec3(0.10, 0.27, 0.62);
-  vec3 cloud = vec3(0.85, 0.88, 0.92);
-  // clouds as noise in all three directions: a sine along one axis is a band, and with the sky's vertical as that axis it reads as a gas giant's
-  float blotch = 0.65 * vnoise3(nrm * 4.0) + 0.35 * vnoise3(nrm * 9.0);
-  vec3 c = mix(ocean, cloud, smoothstep(0.5, 0.8, blotch) * 0.6);
+  vec3 c;
+  if (uHasMap > 0.5) {
+    vec3 east = cross(uEarthPole, uEarthMeridian);
+    float lon = atan(dot(nrm, east), dot(nrm, uEarthMeridian));
+    float lat = asin(clamp(dot(nrm, uEarthPole), -1.0, 1.0));
+    vec2 uv = vec2(lon / 6.2831853, lat / 3.1415927) + 0.5;
+    // Take the short way across the date line when choosing the mip level.
+    vec2 dx = dFdx(uv);
+    vec2 dy = dFdy(uv);
+    dx.x -= round(dx.x);
+    dy.x -= round(dy.x);
+    // As the Earth looks in sunlight: sea and land lifted, with the blue of its air, and the clouds near white.
+    c = pow(textureGrad(uEarthMap, uv, dx, dy).rgb, vec3(2.2)) * 2.5 + vec3(0.008, 0.035, 0.11);
+    if (uHasClouds > 0.5) c = mix(c, vec3(0.93, 0.95, 0.98), smoothstep(0.2, 0.9, textureGrad(uCloudMap, uv, dx, dy).r));
+  } else {
+    vec3 ocean = vec3(0.10, 0.27, 0.62);
+    vec3 cloud = vec3(0.85, 0.88, 0.92);
+    float blotch = 0.65 * vnoise3(nrm * 4.0) + 0.35 * vnoise3(nrm * 9.0);
+    c = mix(ocean, cloud, smoothstep(0.5, 0.8, blotch) * 0.6);
+  }
   float limb = 1.0 - 0.35 * r2;
   vec3 colour = c * (0.04 + 0.96 * max(d, 0.0)) * day * limb;
   colour += c * 0.012; // the night side's own faint light
+  if (uHasMap > 0.5) {
+    // Bright up to a soft edge of night, with a thin blue rim of air.
+    float lit = smoothstep(-0.1, 0.15, d);
+    colour = c * lit * (0.2 + 0.9 * sqrt(max(d, 0.0))) * (1.0 - 0.12 * r2) + vec3(0.04, 0.11, 0.3) * lit * pow(r2, 5.0) + c * 0.004;
+  }
   gl_FragColor = vec4(pow(clamp(colour, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
 }
 `;

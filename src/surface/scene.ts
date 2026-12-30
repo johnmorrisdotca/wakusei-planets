@@ -2,7 +2,11 @@
 // a black sky. Nothing here draws by itself: the element hands over a state and asks. Only the parts of three.js the package's other views use are needed (no camera of its own is used: the
 // shaders take a view and projection matrix, so a page that hands over a subset of three.js does not have to add a perspective camera).
 import type { BuildContext, Item3D, Scene3D } from "@johnmorrisdotca/kazoku-ui/renderer";
+import type { Texture } from "three";
+import type { Pose } from "../ephemeris.ts";
 import type { ThreeParts } from "../scene/body.ts";
+import { loadImage } from "../scene/textures.ts";
+import { cross, unit } from "../vec.ts";
 import { rocksAround } from "./detail.ts";
 import { DISC_FRAGMENT, DISC_VERTEX, GROUND_FRAGMENT, GROUND_VERTEX, OBJECT_FRAGMENT, OBJECT_VERTEX, ROCK_FRAGMENT, ROCK_VERTEX, SHADOW_FRAGMENT, SHADOW_VERTEX, TRACK_FRAGMENT, TRACK_VERTEX, DUST_FRAGMENT, DUST_VERTEX, PLUME_FRAGMENT, PLUME_VERTEX, SKY_FRAGMENT, SKY_VERTEX } from "./glsl.ts";
 import { driveParts, type DriveState } from "./drive.ts";
@@ -22,6 +26,7 @@ export interface SurfaceState {
   look: Look;
   /** The sky: the Moon's (`moonSky`) or a body's with air (`standSky`: `air` is its colours, and `earthDisc` false hides the Earth's disc). */
   sky: MoonSky & { air?: SkyAir | null; earthDisc?: boolean };
+  earthPose: Pose | undefined;
   /** Brightness: the sunlit ground of an albedo of 0.14 comes out as this share of white times the Sun's height factor (default 4.5). */
   exposure?: number;
   /** The ground's own brightness, 0 to 1 (default 0.14, a grey a little lighter than the Moon's mean). */
@@ -53,6 +58,7 @@ export interface SurfaceState {
 /** The scene the shared renderer draws, with the one call that moves it. */
 export interface SurfaceScene extends Scene3D {
   apply(state: SurfaceState): void;
+  loadEarthMap(): void;
   /** Send what changed to the card: the names of the levels (`h5`), picture levels (`a5`) and horizon maps (`horizon:h5`) whose bytes have changed since. The rocks are made again on the next `apply`. */
   refresh(ids: Iterable<string>): void;
   /** The rocks made round the eyes now. */
@@ -75,6 +81,9 @@ export interface SurfaceItemOptions {
   /** The ground's height at a point, metres east and north of the site, for the rocks to stand on: the measured heights, the made craters, the Moon's curve taken off. */
   groundY?(east: number, north: number): number;
   manifest: TerrainManifest;
+  earthUrl(): string;
+  cloudsUrl(): string;
+  redraw(): void;
   /** The things at the site, at their published places, and the rover's traverses as lines (east, north, east, north, ...). */
   objects?: readonly SiteObject[];
   traverse?: readonly (readonly number[])[];
@@ -244,7 +253,7 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
       ground.frustumCulled = false;
       ground.renderOrder = 0;
       const square = squareGeometry(T);
-      const disc = (kind: number, half: number): { mesh: InstanceType<ThreeParts["Mesh"]>; material: InstanceType<ThreeParts["ShaderMaterial"]>; uniforms: Record<string, { value: unknown }> } => {
+      const disc = (kind: number, half: number) => {
         const u = {
           uVP: uniforms.uVP,
           uEyeWorld: { value: new T.Vector3() },
@@ -254,10 +263,15 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
           uHalf: { value: half },
           uKind: { value: kind },
           uSunEnu: { value: new T.Vector3() },
+          uEarthPole: { value: new T.Vector3() },
+          uEarthMeridian: { value: new T.Vector3() },
+          uEarthMap: { value: null as Texture | null },
+          uHasMap: { value: 0 },
+          uCloudMap: { value: null as Texture | null },
+          uHasClouds: { value: 0 },
           uDirEnu: { value: new T.Vector3() },
           uRightEnu: { value: new T.Vector3(1, 0, 0) },
           uUpEnu: { value: new T.Vector3(0, 1, 0) },
-          uExposure: uniforms.uExposure,
         };
         const material = new T.ShaderMaterial({ vertexShader: DISC_VERTEX, fragmentShader: DISC_FRAGMENT, uniforms: u, depthTest: false, depthWrite: false });
         const mesh = new T.Mesh(square as never, material);
@@ -267,6 +281,39 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
       };
       const sun = disc(0, Math.tan((0.533 * Math.PI) / 360));
       const earth = disc(1, Math.tan((1.9 * Math.PI) / 360));
+      let mapRequest = 0;
+      const earthMaps = [
+        [earth.uniforms.uEarthMap, earth.uniforms.uHasMap, () => options.earthUrl()],
+        [earth.uniforms.uCloudMap, earth.uniforms.uHasClouds, () => options.cloudsUrl()],
+      ] as const;
+      const loadEarthMap = () => {
+        if (manifest.body !== "moon") return;
+        const request = ++mapRequest;
+        for (const [map, has, url] of earthMaps) {
+          if (map.value !== null) {
+            map.value.dispose();
+            map.value = null;
+            has.value = 0;
+            options.redraw();
+          }
+          // The ground can draw while a picture loads. Without the map the disc keeps its made clouds.
+          void loadImage(T, url()).then(
+            (texture) => {
+              if (request !== mapRequest) {
+                texture.dispose();
+                return;
+              }
+              texture.wrapS = T.RepeatWrapping;
+              texture.colorSpace = T.NoColorSpace;
+              map.value = texture;
+              has.value = 1;
+              options.redraw();
+            },
+            () => undefined,
+          );
+        }
+      };
+      loadEarthMap();
       // the sky of a body with air: one square behind the discs, hidden where there is none
       const skyUniforms = {
         uForwardEnu: { value: new T.Vector3(0, 1, 0) },
@@ -766,21 +813,25 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
         const toEnu = (v: readonly [number, number, number]): [number, number, number] => [v[0], -v[2], v[1]];
         const sunWorld: [number, number, number] = [sky.sun.enu[0], sky.sun.enu[2], -sky.sun.enu[1]];
         const earthWorld: [number, number, number] = [sky.earth.enu[0], sky.earth.enu[2], -sky.earth.enu[1]];
+        // Keep the Earth perpendicular to its sightline even near the edge of the view.
         for (const [d, dir] of [[sun, sunWorld], [earth, earthWorld]] as const) {
-          d.uniforms.uEyeWorld!.value = world;
-          (d.uniforms.uDirWorld!.value as InstanceType<ThreeParts["Vector3"]>).set(dir[0], dir[1], dir[2]);
-          (d.uniforms.uRightWorld!.value as InstanceType<ThreeParts["Vector3"]>).set(axes.right[0], axes.right[1], axes.right[2]);
-          (d.uniforms.uUpWorld!.value as InstanceType<ThreeParts["Vector3"]>).set(axes.up[0], axes.up[1], axes.up[2]);
-          const de = toEnu(dir);
-          (d.uniforms.uDirEnu!.value as InstanceType<ThreeParts["Vector3"]>).set(de[0], de[1], de[2]);
-          const re = toEnu(axes.right);
-          (d.uniforms.uRightEnu!.value as InstanceType<ThreeParts["Vector3"]>).set(re[0], re[1], re[2]);
-          const ue = toEnu(axes.up);
-          (d.uniforms.uUpEnu!.value as InstanceType<ThreeParts["Vector3"]>).set(ue[0], ue[1], ue[2]);
-          (d.uniforms.uSunEnu!.value as InstanceType<ThreeParts["Vector3"]>).set(sky.sun.enu[0], sky.sun.enu[1], sky.sun.enu[2]);
+          const right = d === earth ? unit(cross(dir, axes.up)) : axes.right;
+          const up = d === earth ? cross(right, dir) : axes.up;
+          d.uniforms.uEyeWorld.value = world;
+          d.uniforms.uDirWorld.value.set(...dir);
+          d.uniforms.uRightWorld.value.set(...right);
+          d.uniforms.uUpWorld.value.set(...up);
+          d.uniforms.uDirEnu.value.set(...toEnu(dir));
+          d.uniforms.uRightEnu.value.set(...toEnu(right));
+          d.uniforms.uUpEnu.value.set(...toEnu(up));
         }
-        (earth.uniforms.uHalf as { value: number }).value = Math.tan((sky.earthDiameter * Math.PI) / 360);
-        (sun.uniforms.uHalf as { value: number }).value = Math.tan((sky.sunDiameter * Math.PI) / 360);
+        if (state.earthPose !== undefined) {
+          earth.uniforms.uEarthPole.value.set(...state.earthPose.pole);
+          earth.uniforms.uEarthMeridian.value.set(...state.earthPose.meridian);
+          earth.uniforms.uSunEnu.value.set(...state.earthPose.light);
+        }
+        earth.uniforms.uHalf.value = Math.tan((sky.earthDiameter * Math.PI) / 360);
+        sun.uniforms.uHalf.value = Math.tan((sky.sunDiameter * Math.PI) / 360);
         sun.mesh.visible = sky.sun.altitude > -1;
         earth.mesh.visible = sky.earthDisc !== false && sky.earth.altitude > 0;
         skyMesh.visible = air !== null;
@@ -856,6 +907,7 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
           }
         },
         apply: place,
+        loadEarthMap,
         refresh(ids) {
           const wanted = new Set(ids);
           options.levels.forEach((level, i) => wanted.has(level.id) && (textures[i]!.needsUpdate = true));
@@ -870,6 +922,8 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
           if (last !== undefined) place(last);
         },
         dispose() {
+          mapRequest += 1;
+          for (const [map] of earthMaps) map.value?.dispose();
           geometry.dispose();
           square.dispose();
           groundMaterial.dispose();

@@ -53,6 +53,11 @@ for (const id of mod.BODY_IDS as string[]) {
   pictureBytes += statSync(file).size;
   pictures += 1;
 }
+// The clouds the Moon's surface view lays over its Earth belong to no body's look.
+const clouds = new URL("../dist/textures/earth-clouds-512.webp", import.meta.url);
+if (!existsSync(clouds)) throw new Error("missing dist/textures/earth-clouds-512.webp");
+pictureBytes += statSync(clouds).size;
+pictures += 1;
 if (existsSync(new URL("../dist/textures/", import.meta.url)) && readdirSync(new URL("../dist/textures/", import.meta.url)).length !== pictures) throw new Error("dist/textures holds a picture no painted look names");
 if (pictureBytes > 2.4 * 1024 * 1024) throw new Error(`the pictures are ${(pictureBytes / 1048576).toFixed(2)} MB, over the 2.4 MB budget`);
 console.log(`pictures ok: ${pictures} pictures, ${(pictureBytes / 1048576).toFixed(2)} MB in the package`);

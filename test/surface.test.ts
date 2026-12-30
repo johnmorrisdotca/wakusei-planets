@@ -1,10 +1,12 @@
-// The standing view's maths: the sky from the Moon's surface (the Sun and the Earth in the right places, with the Earth's phase the opposite of the Moon's), the camera, the height tiles' addresses and decoding,
+// The standing view's maths: the sky from the Moon's surface (the Sun and the Earth in the right places, with the Earth's phase nearly the opposite of the Moon's), the camera, the height tiles' addresses and decoding,
 // the made detail (craters and rocks: seeded, fixed to the place, many small and few large, fading by distance, their slope the slope of their height) and the rocks' mesh. The GLSL holds the same formulas as
 // src/surface/detail.ts; the pinned craters below are what both must give, so a change to one is a change to the other.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
 import { apparent } from "../src/ephemeris.ts";
+import { pointUnder } from "../src/place-marks.ts";
+import { dot, scale } from "../src/vec.ts";
 import { driveParts, driveStep, driveView, ROVER, startDrive, type DriveState } from "../src/surface/drive.ts";
 import { DustField } from "../src/surface/dust.ts";
 import { calloutsBy, CALLOUTS, clockText, LANDING as DESCENT, landingAt, turnedBy, watchedLook, WATCH_PITCH_LIMIT } from "../src/surface/landing.ts";
@@ -13,7 +15,7 @@ import { craterIn, craterProfile, setKeepOut, madeGround, occupancy, OCTAVES, pc
 import { decodeHeight, drop, emptyLevel, fillFromCoarser, groundAt, joinCredits, placeTile, sampleLevel, tileAddress, type TerrainManifest } from "../src/surface/height.ts";
 import { loadPlan } from "../src/surface/load.ts";
 import { rockMesh, ROCK_VERTICES } from "../src/surface/rocks.ts";
-import { moonSky, localFrame } from "../src/surface/sky.ts";
+import { moonSky, moonView, localFrame } from "../src/surface/sky.ts";
 import { SURFACE_SITES, siteById } from "../src/surface/site.ts";
 import { LIGHT } from "../src/surface/glsl.ts";
 import { clampLook, forward, stepOver, viewProjection, FOV_LIMITS } from "../src/surface/view.ts";
@@ -30,11 +32,29 @@ test("at the Apollo 17 landing the Sun is 13 degrees up in the east and the Eart
   assert.ok(Math.abs(Math.hypot(...sky.sun.enu) - 1) < 1e-9 && Math.abs(Math.hypot(...sky.earth.enu) - 1) < 1e-9);
 });
 
-test("the Earth's lit share is the opposite of the Moon's, at any time", () => {
+test("the Earth's lit share is nearly the opposite of the Moon's, at any time", () => {
   for (const time of [LANDING, Date.UTC(2026, 10, 14, 12), Date.UTC(2026, 10, 24, 22, 53), Date.UTC(2026, 11, 9, 14)]) {
     const moon = apparent("moon", time);
     const sky = moonSky(0, 0, time);
     assert.ok(Math.abs(sky.earthIllumination - (1 - moon.illumination)) < 0.01, `${new Date(time).toISOString()}: ${sky.earthIllumination} against ${1 - moon.illumination}`);
+  }
+});
+
+test("the face of Earth and its lit share from Apollo 17 on two dates", () => {
+  // Earth and Moon vectors from test/data/horizons.json, with the site offset added
+  // to the Moon's centre. Mean sidereal time gives the longitude to within 0.05 degrees.
+  for (const [time, lon, lat, lit] of [
+    [Date.UTC(2000, 0, 1, 12), -58.072, -10.773, 0.77005],
+    [Date.UTC(2026, 10, 7, 12), -25.814, -13.277, 0.96607],
+  ] as const) {
+    const { sky, earthPose } = moonView(20.1911, 30.7723, time);
+    const observer = scale(sky.earth.enu, -1);
+    const centre = pointUnder(observer, earthPose.pole, earthPose.meridian);
+    const date = new Date(time).toISOString();
+    assert.ok(Math.abs(centre.lon - lon) < 0.05, `${date} longitude ${centre.lon}`);
+    assert.ok(Math.abs(centre.lat - lat) < 0.05, `${date} latitude ${centre.lat}`);
+    assert.ok(Math.abs(sky.earthIllumination - lit) < 0.0005, `${date} lit ${sky.earthIllumination}`);
+    assert.ok(Math.abs((1 + dot(observer, earthPose.light)) / 2 - sky.earthIllumination) < 1e-9);
   }
 });
 

@@ -44,6 +44,7 @@ const open = async (page: Page, extra = ""): Promise<void> => {
     el.id = "test-surface";
     el.setAttribute("site", "apollo-17");
     el.setAttribute("tiles", "/wakusei-planets/tiles/");
+    el.setAttribute("texture-base", "/wakusei-planets/textures/");
     el.setAttribute("quality", "fast");
     el.setAttribute("shadows", "off");
     el.style.cssText = "width: 200px";

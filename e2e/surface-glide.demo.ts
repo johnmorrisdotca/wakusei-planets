@@ -31,6 +31,7 @@ async function watching(page: Page, glide: string): Promise<Pose> {
     el.id = "test-surface";
     el.setAttribute("site", "apollo-17");
     el.setAttribute("tiles", "/wakusei-planets/tiles/");
+    el.setAttribute("texture-base", "/wakusei-planets/textures/");
     el.setAttribute("shadows", "off");
     el.setAttribute("detail", "off");
     el.setAttribute("watch-camera", "ground");
