@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- From the Moon, you can now see Earth’s continents and oceans. Earth turns and the sunlit side changes with the time you choose. / 月面から地球の大陸や海が見えるようになりました。時刻を変えると、地球が回り、太陽に照らされる部分も変わります。
+
 ## [1.6.1] - 2026-12-29
 
 - Jupiter's Great Red Spot now stays in place when you switch between the line drawing and the shaded view. / 木星の線画と陰影のある絵を切り替えても、大赤斑の位置がずれなくなりました。

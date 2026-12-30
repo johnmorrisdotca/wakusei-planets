@@ -1,7 +1,11 @@
 // The sky as a person standing on the Moon sees it: where the Sun and the Earth are, and how much of the Earth is lit. Pure: no DOM, no clock; the date is an argument.
-import { apparent, heliocentric } from "../ephemeris.ts";
+import { julianCenturies } from "../clock.ts";
+import { apparent, heliocentric, type Apparent, type Pose } from "../ephemeris.ts";
+import { BODIES } from "../facts.ts";
 import { surfacePoint } from "../pose.ts";
-import { cross, dot, length, unit, DEG, type Vec3 } from "../vec.ts";
+import { greenwichApparentSiderealTime } from "../sidereal.ts";
+import { eclipticJ2000ToTrueEquatorialOfDate } from "../sky/frames.ts";
+import { cross, dot, fromRaDec, length, scale, sub, unit, DEG, type Vec3 } from "../vec.ts";
 
 /**
  * A direction in the viewer's own sky: a unit vector east, north and up (`enu`), and the same as an azimuth (degrees clockwise from north) and an altitude (degrees above the horizon).
@@ -40,7 +44,7 @@ export interface MoonSky {
   earth: SkyDirection;
   /** The Earth's angular diameter in degrees (about 1.9). */
   earthDiameter: number;
-  /** The share of the Earth's disc that is lit, 0 (new) to 1 (full). It is the opposite of the Moon's phase from the Earth: a full Moon is a new Earth. */
+  /** The share of the Earth's disc that is lit, 0 (new) to 1 (full). It is nearly the opposite of the Moon's phase from the Earth. */
   earthIllumination: number;
 }
 
@@ -68,11 +72,14 @@ const direction = (enu: Vec3): SkyDirection => ({
  * ```
  */
 export function localFrame(lat: number, lon: number, time: number, body: "moon" | "mars" = "moon"): { east: Vec3; north: Vec3; up: Vec3; toLocal(v: Vec3): Vec3; light: Vec3; distanceKm: number } {
-  const moon = apparent(body, time);
-  const up = surfacePoint(moon, lon, lat);
-  const east = unit(cross(moon.pole, up));
+  return siteFrame(lat, lon, apparent(body, time));
+}
+
+function siteFrame(lat: number, lon: number, body: Apparent): ReturnType<typeof localFrame> {
+  const up = surfacePoint(body, lon, lat);
+  const east = unit(cross(body.pole, up));
   const north = cross(up, east);
-  return { east, north, up, toLocal: (v) => [dot(v, east), dot(v, north), dot(v, up)], light: moon.light, distanceKm: moon.distanceKm };
+  return { east, north, up, toLocal: (v) => [dot(v, east), dot(v, north), dot(v, up)], light: body.light, distanceKm: body.distanceKm };
 }
 
 /**
@@ -92,16 +99,36 @@ export function localFrame(lat: number, lon: number, time: number, body: "moon" 
  * ```
  */
 export function moonSky(lat: number, lon: number, time: number): MoonSky {
-  const frame = localFrame(lat, lon, time);
+  return moonView(lat, lon, time).sky;
+}
+
+export function moonView(lat: number, lon: number, time: number): { sky: MoonSky; earthPose: Pose } {
+  const moon = apparent("moon", time);
+  const frame = siteFrame(lat, lon, moon);
+  // The site is one lunar radius from the centre. The face of Earth points back along this sightline.
+  const toEarth = sub([0, 0, moon.distanceKm], scale(frame.up, BODIES.moon.radiusKm));
+  const distance = length(toEarth);
+  const earth = frame.toLocal(unit(toEarth));
   const sun = frame.toLocal(unit(frame.light));
-  const earth = frame.toLocal([0, 0, 1]);
-  return {
+  const sky = {
     sun: direction(sun),
     sunDiameter: 0.533,
     earth: direction(earth),
-    earthDiameter: (2 * Math.asin(6371 / frame.distanceKm)) * DEG,
+    earthDiameter: (2 * Math.asin(6371 / distance)) * DEG,
     earthIllumination: (1 - dot(sun, earth)) / 2,
   };
+
+  // Greenwich turns in the true equator of date. Express the Moon's viewing axes there
+  // so their dot products take the Earth's pole and meridian back into the local sky.
+  const emit = time - (1000 * distance) / 299792.458;
+  const T = julianCenturies(emit);
+  const right = eclipticJ2000ToTrueEquatorialOfDate(moon.frame.right, T);
+  const up = eclipticJ2000ToTrueEquatorialOfDate(moon.frame.up, T);
+  const toward = eclipticJ2000ToTrueEquatorialOfDate(moon.frame.toward, T);
+  const localAxis = (v: Vec3): Vec3 => frame.toLocal([dot(v, right), dot(v, up), dot(v, toward)]);
+  const pole = localAxis([0, 0, 1]);
+  const meridian = localAxis(fromRaDec(greenwichApparentSiderealTime(emit), 0));
+  return { sky, earthPose: { pole, meridian, light: sun } };
 }
 
 /**
@@ -236,13 +263,20 @@ export interface StandSky extends MoonSky {
  * ```
  */
 export function standSky(body: "moon" | "mars", lat: number, lon: number, time: number): StandSky {
-  if (body === "moon") return { ...moonSky(lat, lon, time), body, air: null, earthDisc: true };
+  return standView(body, lat, lon, time).sky;
+}
+
+export function standView(body: "moon" | "mars", lat: number, lon: number, time: number): { sky: StandSky; earthPose: Pose | undefined } {
+  if (body === "moon") {
+    const { sky, earthPose } = moonView(lat, lon, time);
+    return { sky: { ...sky, body, air: null, earthDisc: true }, earthPose };
+  }
   const frame = localFrame(lat, lon, time, "mars");
   const sun = frame.toLocal(unit(frame.light));
   const earth = frame.toLocal([0, 0, 1]);
   const sunAu = length(heliocentric("mars", time));
   const sunDirection = direction(sun);
-  return {
+  const sky = {
     body,
     sun: sunDirection,
     sunDiameter: 0.533 / sunAu,
@@ -252,4 +286,5 @@ export function standSky(body: "moon" | "mars", lat: number, lon: number, time: 
     air: marsAir(sunDirection.altitude),
     earthDisc: false,
   };
+  return { sky, earthPose: undefined };
 }

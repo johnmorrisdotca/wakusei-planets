@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "vitest";
 import { apparent } from "../src/ephemeris.ts";
+import { pointUnder } from "../src/place-marks.ts";
+import { dot, scale } from "../src/vec.ts";
 import { driveParts, driveStep, driveView, ROVER, startDrive, type DriveState } from "../src/surface/drive.ts";
 import { DustField } from "../src/surface/dust.ts";
 import { calloutsBy, CALLOUTS, clockText, LANDING as DESCENT, landingAt, turnedBy, watchedLook, WATCH_PITCH_LIMIT } from "../src/surface/landing.ts";
@@ -13,7 +15,7 @@ import { craterIn, craterProfile, setKeepOut, madeGround, occupancy, OCTAVES, pc
 import { decodeHeight, drop, emptyLevel, fillFromCoarser, groundAt, joinCredits, placeTile, sampleLevel, tileAddress, type TerrainManifest } from "../src/surface/height.ts";
 import { loadPlan } from "../src/surface/load.ts";
 import { rockMesh, ROCK_VERTICES } from "../src/surface/rocks.ts";
-import { moonSky, localFrame } from "../src/surface/sky.ts";
+import { moonSky, moonView, localFrame } from "../src/surface/sky.ts";
 import { SURFACE_SITES, siteById } from "../src/surface/site.ts";
 import { LIGHT } from "../src/surface/glsl.ts";
 import { clampLook, forward, stepOver, viewProjection, FOV_LIMITS } from "../src/surface/view.ts";
@@ -35,6 +37,24 @@ test("the Earth's lit share is the opposite of the Moon's, at any time", () => {
     const moon = apparent("moon", time);
     const sky = moonSky(0, 0, time);
     assert.ok(Math.abs(sky.earthIllumination - (1 - moon.illumination)) < 0.01, `${new Date(time).toISOString()}: ${sky.earthIllumination} against ${1 - moon.illumination}`);
+  }
+});
+
+test("the face of Earth and its lit share from Apollo 17 on two dates", () => {
+  // Earth and Moon vectors from test/data/horizons.json, with the site offset added
+  // to the Moon's centre. Mean sidereal time gives the longitude to within 0.05 degrees.
+  for (const [time, lon, lat, lit] of [
+    [Date.UTC(2000, 0, 1, 12), -58.072, -10.773, 0.77005],
+    [Date.UTC(2026, 10, 7, 12), -25.814, -13.277, 0.96607],
+  ] as const) {
+    const { sky, earthPose } = moonView(20.1911, 30.7723, time);
+    const observer = scale(sky.earth.enu, -1);
+    const centre = pointUnder(observer, earthPose.pole, earthPose.meridian);
+    const date = new Date(time).toISOString();
+    assert.ok(Math.abs(centre.lon - lon) < 0.05, `${date} longitude ${centre.lon}`);
+    assert.ok(Math.abs(centre.lat - lat) < 0.05, `${date} latitude ${centre.lat}`);
+    assert.ok(Math.abs(sky.earthIllumination - lit) < 0.0005, `${date} lit ${sky.earthIllumination}`);
+    assert.ok(Math.abs((1 + dot(observer, earthPose.light)) / 2 - sky.earthIllumination) < 1e-9);
   }
 });
 

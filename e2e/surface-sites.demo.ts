@@ -26,6 +26,7 @@ const open = async (page: Page, site: string, extra = ""): Promise<string[]> => 
       const el = document.createElement("wakusei-surface");
       el.id = "test-surface";
       el.setAttribute("site", name!);
+      el.setAttribute("texture-base", "/wakusei-planets/textures/");
       el.setAttribute("shadows", "off");
       el.setAttribute("pitch", "12");
       for (const pair of more!.split(" ")) {

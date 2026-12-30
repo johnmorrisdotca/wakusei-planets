@@ -59,6 +59,8 @@ The ground texture is the Narrow Angle Camera's mosaic with the shading from the
 
 The Sun and Earth positions come from the package's own ephemeris. `moonSky(lat, lon, time)` returns their azimuth and altitude, their apparent sizes and the illuminated fraction of the Earth, which is the opposite of the Moon's (at full Moon the Earth is new). The ground uses the Lommel-Seeliger reflection model, which suits lunar dust (bright toward the Sun and dark toward shadow), with no atmosphere: no haze and a black sky.
 
+The view turns NASA's Blue Marble map to show the face of Earth visible from the landing site at the chosen time. You can serve `earth-512.webp` from the package's `dist/textures/` folder by setting `texture-base` to that folder's URL. While the map loads or if it fails, the view draws a blue disc with made-up clouds.
+
 ```ts
 import { moonSky } from "@johnmorrisdotca/wakusei-planets/surface";
 

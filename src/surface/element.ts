@@ -5,7 +5,7 @@ import type { SharedRenderer, View } from "@johnmorrisdotca/kazoku-ui/renderer";
 import { createGate, frameCap, type Gate } from "../gate.ts";
 import type { ThreeParts } from "../scene/body.ts";
 import { setThreeLoader, takeRenderer, type ContextState } from "../scene/shared.ts";
-import { TILES_BASE } from "../scene/textures.ts";
+import { texturePaths, TILES_BASE } from "../scene/textures.ts";
 import { madeGround, rocksAround, setKeepOut, standingPlace } from "./detail.ts";
 import { driveStep, driveView, ROVER, startDrive, toWorld, type DriveDrag, type DriveState } from "./drive.ts";
 import { DustField } from "./dust.ts";
@@ -16,7 +16,7 @@ import { drop, groundAt, joinCredits, type HeightLevel, type TerrainManifest } f
 import { loadTerrain, type Terrain, type TerrainProgress } from "./load.ts";
 import { createSurfaceItem, type SurfaceScene } from "./scene.ts";
 import { objectsOf, traverseOf, type SiteObject } from "./objects.ts";
-import { standSky, type StandSky } from "./sky.ts";
+import { standView, type StandSky } from "./sky.ts";
 import { flatTerrain } from "./flat.ts";
 import { siteById } from "./site.ts";
 import { blendPose, easeInOut, GLIDE_MS, type Pose } from "./glide.ts";
@@ -111,7 +111,7 @@ export class WakuseiSurface extends HTMLElement {
   #look: Look = { azimuth: 232, pitch: 13, fov: 74 };
   #at = { east: 0, north: 0 };
   #time = 0;
-  #sky: StandSky | undefined;
+  #sky: (ReturnType<typeof standView> & { time: number }) | undefined;
   #visible = typeof IntersectionObserver !== "function";
   #io: IntersectionObserver | undefined;
   #keys = new Set<string>();
@@ -201,7 +201,7 @@ export class WakuseiSurface extends HTMLElement {
 
   /** The sky now: the Sun and the Earth in it. */
   get sky(): StandSky | undefined {
-    return this.#sky;
+    return this.#sky?.sky;
   }
 
   /** The moment shown, milliseconds since 1970. */
@@ -381,7 +381,7 @@ export class WakuseiSurface extends HTMLElement {
     const time = this.getAttribute("time");
     this.#time = time === null || time === "" ? site.time : time === "now" ? Date.now() : Number.isFinite(Number(time)) ? Number(time) : Date.parse(time);
     if (!Number.isFinite(this.#time)) this.#time = site.time;
-    this.#sky = standSky(site.body, site.lat, site.lon, this.#time);
+    this.#sky = { ...standView(site.body, site.lat, site.lon, this.#time), time: this.#time };
     const onMars = site.body === "mars";
     const lang = this.#lang();
     this.setAttribute("aria-label", lang === "fr" ? `${site.name.fr} : ${onMars ? "vue depuis la surface de Mars" : "vue depuis la surface de la Lune"}` : `${site.name[lang]}: ${lang === "ja" ? (onMars ? "火星表面に立った視点" : "月面に立った視点") : onMars ? "standing on Mars" : "standing on the Moon"}`);
@@ -441,7 +441,11 @@ export class WakuseiSurface extends HTMLElement {
         this.#release = taken.release;
       }
       this.#makeLabels();
-      const item = createSurfaceItem({ objects: this.#objects, traverse: this.#objects.length > 0 ? traverseOf(site.id) : [], levels: this.#terrain.levels, pictures: this.#terrain.pictures, horizons: this.#terrain.horizons, manifest: this.#terrain.manifest, groundY: (east, north) => this.#groundAt(east, north), key: `surface:${site.id}` });
+      const item = createSurfaceItem({
+        earthUrl: `${texturePaths(this).textureBase()}earth-512.webp`,
+        redraw: () => this.#changed(false),
+        objects: this.#objects, traverse: this.#objects.length > 0 ? traverseOf(site.id) : [], levels: this.#terrain.levels, pictures: this.#terrain.pictures, horizons: this.#terrain.horizons, manifest: this.#terrain.manifest, groundY: (east, north) => this.#groundAt(east, north), key: `surface:${site.id}`,
+      });
       this.#view = this.#renderer.view(this.#stage, item, { still: null });
     }
     const ok = await this.#view.focus();
@@ -560,7 +564,8 @@ export class WakuseiSurface extends HTMLElement {
     if (scene === undefined || this.#terrain === undefined) return;
     const site = this.#site();
     if (site === undefined) return;
-    this.#sky = standSky(site.body, site.lat, site.lon, this.#time);
+    if (this.#sky?.time !== this.#time) this.#sky = { ...standView(site.body, site.lat, site.lon, this.#time), time: this.#time };
+    const { sky, earthPose } = this.#sky;
     // `auto`: a draw at rest is timed now and then, and a machine that takes too long at rest steps down (a card does a draw at full quality in a few milliseconds; a phone may not)
     const auto = this.getAttribute("quality") === null || this.getAttribute("quality") === "auto";
     const was = scene.drawMs;
@@ -590,7 +595,7 @@ export class WakuseiSurface extends HTMLElement {
     const pose = this.#pose();
     if (this.#glide !== undefined && performance.now() - this.#glide.at >= this.#glide.ms) this.#glide = undefined;
     this.#lastPose = { pose, fromWatch: this.#landing !== undefined || this.#glide !== undefined };
-    scene.apply({ eye: { east: pose.east, north: pose.north, up: pose.up }, look: pose.look, sky: this.#sky, shadows: this.getAttribute("shadows") !== "off", detail: !this.#noDetail(), exposure: num(this.getAttribute("exposure"), this.#site()?.body === "mars" ? 1.5 : 1.6), quality: this.#quality(), scale: this.#drawScale, objects: this.#objects.length > 0, ...(this.#vehicle === undefined ? {} : { vehicle: this.#vehicle, ...(this.#model === undefined ? {} : { model: this.#model }), trail: this.#trail, dust: this.#dust.position }), ...(this.#landing === undefined ? {} : { lander: this.#landerState(), dust: this.#dust.position }), measure: measure || this.getAttribute("measure") !== null });
+    scene.apply({ eye: { east: pose.east, north: pose.north, up: pose.up }, look: pose.look, sky, earthPose, shadows: this.getAttribute("shadows") !== "off", detail: !this.#noDetail(), exposure: num(this.getAttribute("exposure"), this.#site()?.body === "mars" ? 1.5 : 1.6), quality: this.#quality(), scale: this.#drawScale, objects: this.#objects.length > 0, ...(this.#vehicle === undefined ? {} : { vehicle: this.#vehicle, ...(this.#model === undefined ? {} : { model: this.#model }), trail: this.#trail, dust: this.#dust.position }), ...(this.#landing === undefined ? {} : { lander: this.#landerState(), dust: this.#dust.position }), measure: measure || this.getAttribute("measure") !== null });
     this.#view!.invalidate();
     this.#draws += 1;
     this.#placeLabels();

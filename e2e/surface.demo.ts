@@ -42,6 +42,7 @@ const open = async (page: Page, attributes = "shadows=off detail=off", routed = 
     el.id = "test-surface";
     el.setAttribute("site", "apollo-17");
     el.setAttribute("tiles", "/wakusei-planets/tiles/");
+    el.setAttribute("texture-base", "/wakusei-planets/textures/");
     for (const pair of String(text).split(" ")) {
       const [k, v] = pair.split("=");
       if (k) el.setAttribute(k, v ?? "");
@@ -131,12 +132,34 @@ const detrended = (line: number[]): number => {
   return line.reduce((sum, v, i) => sum + (v - mean - slope * (i - centre)) ** 2, 0) / n;
 };
 
-test("the Earth in the Moon's sky has clouds that run along no one direction: down a line is as busy as across it, not banded like a gas giant", async ({ page }) => {
+test("the Earth map replaces the clouds when it arrives, even with the view at rest", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/lunar/earth-512.webp", async (route) => {
+    await held;
+    await route.fulfill({ path: "textures/earth-512.webp", contentType: "image/webp" });
+  });
+  await open(page, "shadows=off detail=off heading=242 pitch=46 fov=8 texture-base=/lunar/", false, 640);
+  const before = await reds(page);
+  const count = await draws(page);
+  release();
+  await drawnTo(page, count + 1);
+  const after = await reds(page);
+  const changed = before.red.filter((v, i) => Math.abs(v - after.red[i]!) > 10).length;
+  expect(changed, "the map changes the face of the disc").toBeGreaterThan(100);
+});
+
+test("when the map fails, the Earth's clouds run along no one direction", async ({ page }) => {
+  await page.route("**/lunar/earth-512.webp", (route) => route.abort());
   // the view is turned to the Earth and narrowed, so its disc is a quarter of the picture's height
-  await open(page, "shadows=off detail=off heading=242 pitch=46 fov=8", false, 640);
-  const sky = await read(page, (el) => ({ azimuth: el.look.azimuth, pitch: el.look.pitch, earthAz: el.sky.earth.azimuth, earthAlt: el.sky.earth.altitude }));
-  expect(Math.abs(sky.earthAz - sky.azimuth), "the Earth is in the middle of the picture").toBeLessThan(1);
-  expect(Math.abs(sky.earthAlt - sky.pitch)).toBeLessThan(1);
+  await open(page, "shadows=off detail=off heading=242 pitch=46 fov=8 texture-base=/lunar/", false, 640);
+  const count = await draws(page);
+  await read(page, (el) => {
+    el.look = { azimuth: el.sky.earth.azimuth, pitch: el.sky.earth.altitude, fov: 8 };
+  });
+  await drawnTo(page, count + 1);
   const { red, width, height } = await reds(page);
   // the disc's radius in pixels; a square of that side has its corners 0.7 of the radius from the middle, inside the disc
   const { diameter, fov } = await read(page, (el) => ({ diameter: el.sky.earthDiameter, fov: el.look.fov }));
