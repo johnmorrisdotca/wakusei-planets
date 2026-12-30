@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- From the Moon, you can now see Earth’s continents and oceans. Earth turns and the sunlit side changes with the time you choose. / 月面から地球の大陸や海が見えるようになりました。時刻を変えると、地球が回り、太陽に照らされる部分も変わります。
+- From the Moon, you can now see Earth’s continents, oceans and clouds. Earth turns and the sunlit side changes with the time you choose. The clouds are one still picture, not the weather of that day. / 月面から地球の大陸や海、雲が見えるようになりました。時刻を変えると、地球が回り、太陽に照らされる部分も変わります。雲は1枚の静止画で、その日の天気ではありません。
 
 ## [1.6.1] - 2026-12-29
 
