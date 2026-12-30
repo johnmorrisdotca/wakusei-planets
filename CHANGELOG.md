@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-29
+
 - Jupiter's Great Red Spot now stays in place when you switch between the line drawing and the shaded view. / 木星の線画と陰影のある絵を切り替えても、大赤斑の位置がずれなくなりました。
 - In the code builder, opening the iframe tab keeps the zoom you chose. / 「コードを作る」のページで、iframeのタブを開いても、選んだ拡大率が残るようになりました。
 
