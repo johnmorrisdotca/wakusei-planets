@@ -58,6 +58,7 @@ export interface SurfaceState {
 /** The scene the shared renderer draws, with the one call that moves it. */
 export interface SurfaceScene extends Scene3D {
   apply(state: SurfaceState): void;
+  loadEarthMap(): void;
   /** Send what changed to the card: the names of the levels (`h5`), picture levels (`a5`) and horizon maps (`horizon:h5`) whose bytes have changed since. The rocks are made again on the next `apply`. */
   refresh(ids: Iterable<string>): void;
   /** The rocks made round the eyes now. */
@@ -80,7 +81,7 @@ export interface SurfaceItemOptions {
   /** The ground's height at a point, metres east and north of the site, for the rocks to stand on: the measured heights, the made craters, the Moon's curve taken off. */
   groundY?(east: number, north: number): number;
   manifest: TerrainManifest;
-  earthUrl: string;
+  earthUrl(): string;
   redraw(): void;
   /** The things at the site, at their published places, and the rover's traverses as lines (east, north, east, north, ...). */
   objects?: readonly SiteObject[];
@@ -277,12 +278,20 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
       };
       const sun = disc(0, Math.tan((0.533 * Math.PI) / 360));
       const earth = disc(1, Math.tan((1.9 * Math.PI) / 360));
-      let disposed = false;
-      if (manifest.body === "moon") {
+      let mapRequest = 0;
+      const loadEarthMap = () => {
+        if (manifest.body !== "moon") return;
+        const request = ++mapRequest;
+        if (earth.uniforms.uEarthMap.value !== null) {
+          earth.uniforms.uEarthMap.value.dispose();
+          earth.uniforms.uEarthMap.value = null;
+          earth.uniforms.uHasMap.value = 0;
+          options.redraw();
+        }
         // The ground can draw while the map loads. Keep the cloud disc if the image is unavailable.
-        void loadImage(T, options.earthUrl).then(
+        void loadImage(T, options.earthUrl()).then(
           (texture) => {
-            if (disposed) {
+            if (request !== mapRequest) {
               texture.dispose();
               return;
             }
@@ -294,7 +303,8 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
           },
           () => {},
         );
-      }
+      };
+      loadEarthMap();
       // the sky of a body with air: one square behind the discs, hidden where there is none
       const skyUniforms = {
         uForwardEnu: { value: new T.Vector3(0, 1, 0) },
@@ -888,6 +898,7 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
           }
         },
         apply: place,
+        loadEarthMap,
         refresh(ids) {
           const wanted = new Set(ids);
           options.levels.forEach((level, i) => wanted.has(level.id) && (textures[i]!.needsUpdate = true));
@@ -902,7 +913,7 @@ export function createSurfaceItem(options: SurfaceItemOptions): Item3D<ThreePart
           if (last !== undefined) place(last);
         },
         dispose() {
-          disposed = true;
+          mapRequest += 1;
           earth.uniforms.uEarthMap.value?.dispose();
           geometry.dispose();
           square.dispose();

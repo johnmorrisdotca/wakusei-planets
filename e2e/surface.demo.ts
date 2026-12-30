@@ -2,7 +2,7 @@
 // a drag turns it, the keys walk it over the ground and zoom it, the picture says its detail is made, and the sky is the real one. The pictures are drawn small and with the shadows off, since software drawing
 // takes seconds a picture; the page's own draw is the same code. Nothing is downloaded from anywhere. Written to the rules of the test-rules page: what is counted is counted in the page.
 import { expect, test, type Page } from "@playwright/test";
-import { routeSurface } from "./surface-fixture.ts";
+import { earthMap, routeSurface } from "./surface-fixture.ts";
 
 test.describe.configure({ mode: "serial" });
 test.beforeEach(async ({ page }, testInfo) => {
@@ -141,7 +141,10 @@ test("the Earth map replaces the clouds when it arrives, even with the view at r
     await held;
     await route.fulfill({ path: "textures/earth-512.webp", contentType: "image/webp" });
   });
-  await open(page, "shadows=off detail=off heading=242 pitch=46 fov=8 texture-base=/lunar/", false, 640);
+  await Promise.all([
+    page.waitForRequest("**/lunar/earth-512.webp"),
+    open(page, "shadows=off detail=off heading=242 pitch=46 fov=8 texture-base=/lunar/", false, 640),
+  ]);
   const before = await reds(page);
   const count = await draws(page);
   release();
@@ -151,15 +154,41 @@ test("the Earth map replaces the clouds when it arrives, even with the view at r
   expect(changed, "the map changes the face of the disc").toBeGreaterThan(100);
 });
 
+test("a new map keeps the view on the western hemisphere from Apollo 17", async ({ page }) => {
+  await page.route("**/missing/earth-512.webp", (route) => route.abort());
+  await page.route("**/local/earth-512.webp", (route) => route.fulfill({ body: earthMap(), contentType: "image/png" }));
+  await open(page, "shadows=off detail=off time=2000-01-01T12:00:00Z texture-base=/missing/", false, 640);
+  const count = await draws(page);
+  const look = await read(page, (el) => {
+    const { azimuth, altitude } = el.sky.earth;
+    el.look = { azimuth, pitch: altitude, fov: 8 };
+    return el.look;
+  });
+  await drawnTo(page, count + 1);
+  await read(page, (el) => el.setAttribute("texture-base", "/local/"));
+  // The centre is 58 degrees west. The red half is lit here and the blue half has no red.
+  await expect.poll(async () => {
+    const { red, width, height } = await reds(page);
+    return red[Math.floor(height / 2) * width + Math.floor(width / 2)];
+  }, { timeout: 120_000 }).toBeGreaterThan(175);
+  expect(await read(page, (el) => el.look)).toEqual(look);
+});
+
 test("when the map fails, the Earth's clouds run along no one direction", async ({ page }) => {
   await page.route("**/lunar/earth-512.webp", (route) => route.abort());
   // the view is turned to the Earth and narrowed, so its disc is a quarter of the picture's height
-  await open(page, "shadows=off detail=off heading=242 pitch=46 fov=8 texture-base=/lunar/", false, 640);
+  await Promise.all([
+    page.waitForEvent("requestfailed", (request) => request.url().endsWith("/lunar/earth-512.webp")),
+    open(page, "shadows=off detail=off heading=242 pitch=46 fov=8 texture-base=/lunar/", false, 640),
+  ]);
   const count = await draws(page);
   await read(page, (el) => {
-    el.look = { azimuth: el.sky.earth.azimuth, pitch: el.sky.earth.altitude, fov: 8 };
+    const earth = el.sky.earth;
+    el.look = { azimuth: earth.azimuth, pitch: earth.altitude, fov: 8 };
+    earth.altitude = -1;
   });
   await drawnTo(page, count + 1);
+  expect(await read(page, (el) => el.sky.earth.altitude)).toBeGreaterThan(40);
   const { red, width, height } = await reds(page);
   // the disc's radius in pixels; a square of that side has its corners 0.7 of the radius from the middle, inside the disc
   const { diameter, fov } = await read(page, (el) => ({ diameter: el.sky.earthDiameter, fov: el.look.fov }));

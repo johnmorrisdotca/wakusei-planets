@@ -30,6 +30,13 @@ const png = (size: number, raw: Buffer): Buffer => {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", header), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
 };
 
+export function earthMap(): Buffer {
+  const west = [255, 0, 0];
+  const east = [0, 0, 255];
+  const row = [0, ...west, ...west, ...east, ...east];
+  return png(4, Buffer.from([...row, ...row, ...row, ...row]));
+}
+
 /** The made-up ground's height at a point, metres east and north of the site. */
 export const heightAt = (x: number, y: number): number => GROUND + 25 * Math.sin(x / 300) * Math.cos(y / 400) + 140 * Math.exp(-(((x - 500) / 350) ** 2 + ((y - 500) / 350) ** 2));
 

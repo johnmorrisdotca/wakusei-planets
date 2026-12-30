@@ -94,7 +94,7 @@ const num = (value: string | null, fallback: number): number => {
  * ```
  */
 export class WakuseiSurface extends HTMLElement {
-  static observedAttributes = ["quality", "shadows", "detail", "exposure", "site", "time", "heading", "pitch", "fov", "tiles", "lang", "body", "standby", "scale", "stick", "objects", "drive", "drive-camera", "drive-drag", "drive-model", "watch", "watch-from", "watch-camera"];
+  static observedAttributes = ["quality", "shadows", "detail", "exposure", "site", "time", "heading", "pitch", "fov", "tiles", "texture-base", "lang", "body", "standby", "scale", "stick", "objects", "drive", "drive-camera", "drive-drag", "drive-model", "watch", "watch-from", "watch-camera"];
 
   #root!: ShadowRoot;
   #stage!: HTMLElement;
@@ -201,7 +201,7 @@ export class WakuseiSurface extends HTMLElement {
 
   /** The sky now: the Sun and the Earth in it. */
   get sky(): StandSky | undefined {
-    return this.#sky?.sky;
+    return structuredClone(this.#sky?.sky);
   }
 
   /** The moment shown, milliseconds since 1970. */
@@ -299,6 +299,11 @@ export class WakuseiSurface extends HTMLElement {
 
   attributeChangedCallback(name: string): void {
     if (!this.isConnected) return;
+    if (name === "texture-base") {
+      const scene = this.#view?.scene as SurfaceScene | undefined;
+      scene?.loadEarthMap();
+      return;
+    }
     if (name === "drive") {
       this.#syncDrive();
       return;
@@ -442,7 +447,7 @@ export class WakuseiSurface extends HTMLElement {
       }
       this.#makeLabels();
       const item = createSurfaceItem({
-        earthUrl: `${texturePaths(this).textureBase()}earth-512.webp`,
+        earthUrl: () => `${texturePaths(this).textureBase()}earth-512.webp`,
         redraw: () => this.#changed(false),
         objects: this.#objects, traverse: this.#objects.length > 0 ? traverseOf(site.id) : [], levels: this.#terrain.levels, pictures: this.#terrain.pictures, horizons: this.#terrain.horizons, manifest: this.#terrain.manifest, groundY: (east, north) => this.#groundAt(east, north), key: `surface:${site.id}`,
       });

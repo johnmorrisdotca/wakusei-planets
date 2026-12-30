@@ -1,4 +1,4 @@
-// The standing view's maths: the sky from the Moon's surface (the Sun and the Earth in the right places, with the Earth's phase the opposite of the Moon's), the camera, the height tiles' addresses and decoding,
+// The standing view's maths: the sky from the Moon's surface (the Sun and the Earth in the right places, with the Earth's phase nearly the opposite of the Moon's), the camera, the height tiles' addresses and decoding,
 // the made detail (craters and rocks: seeded, fixed to the place, many small and few large, fading by distance, their slope the slope of their height) and the rocks' mesh. The GLSL holds the same formulas as
 // src/surface/detail.ts; the pinned craters below are what both must give, so a change to one is a change to the other.
 import assert from "node:assert/strict";
@@ -32,7 +32,7 @@ test("at the Apollo 17 landing the Sun is 13 degrees up in the east and the Eart
   assert.ok(Math.abs(Math.hypot(...sky.sun.enu) - 1) < 1e-9 && Math.abs(Math.hypot(...sky.earth.enu) - 1) < 1e-9);
 });
 
-test("the Earth's lit share is the opposite of the Moon's, at any time", () => {
+test("the Earth's lit share is nearly the opposite of the Moon's, at any time", () => {
   for (const time of [LANDING, Date.UTC(2026, 10, 14, 12), Date.UTC(2026, 10, 24, 22, 53), Date.UTC(2026, 11, 9, 14)]) {
     const moon = apparent("moon", time);
     const sky = moonSky(0, 0, time);
