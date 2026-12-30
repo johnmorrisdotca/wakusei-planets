@@ -284,6 +284,9 @@ test("the code builder: the picture zooms, and the iframe code and the embed lin
   await page.locator('#embed-panel button[data-kind="iframe"]').click();
   await expect(code, "the iframe code starts where the picture was left").toContainText(/zoom=\d/);
   await expect(page.locator('#embed-panel [part="open"]')).toHaveAttribute("href", /zoom=\d/);
+  await page.frameLocator('#embed-panel [part="preview"] iframe').locator("kazoku-view-controls .bar").waitFor({ timeout: 20_000 });
+  await expect(code, "and keeps it once the framed page has drawn").toContainText(/zoom=\d/);
+  await expect(page.locator('#embed-panel [part="open"]')).toHaveAttribute("href", /zoom=\d/);
   await page.locator('[data-testid="body-mars"]').click();
   await expect(code, "a new body starts at Fit").not.toContainText("zoom=");
 });
